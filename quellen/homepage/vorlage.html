@@ -28,6 +28,7 @@
       <h1>{{h_titel}}</h1>
       <p>{{h_text}}</p>
       <p>{{h_text2}}</p>
+      <p class="ohne">{{h_text3}}</p>
       <p class="knoepfe-reihe"><a class="knopf voll" href="https://github.com/suissetux/suissetux">{{h_knopf}}</a><a class="knopf" href="#philosophie">{{n_philosophie}}</a></p>
     </div>
     <img class="mond" src="{{wurzel}}seite/logo-aufgang.svg" alt="" width="420" height="420">
@@ -73,25 +74,41 @@
   </div>
 </section>
 
+<section id="spielen" class="spielen">
+  <div class="spiel-raster">
+    <div>
+      <h2>{{sp_titel}}</h2>
+      <p>{{sp_text}}</p>
+      <div class="fassungen"><p class="alt"><span>{{sp_deb}}</span><b>6.3</b></p><p class="neu"><span>{{sp_sux}}</span><b>{{kwin}}</b></p></div>
+    </div>
+    <dl>
+      <div><dt>{{sp_1}}</dt><dd>{{sp_1t}}</dd></div>
+      <div><dt>{{sp_2}}</dt><dd>{{sp_2t}}</dd></div>
+      <div><dt>{{sp_3}}</dt><dd>{{sp_3t}}</dd></div>
+      <div><dt>{{sp_4}}</dt><dd>{{sp_4t}}</dd></div>
+    </dl>
+  </div>
+</section>
+
 <section id="programme" class="see">
   <div class="mitte">
     <h2>{{p_titel}}</h2>
     <p>{{p_text}}</p>
   </div>
   <div class="programme">
-    <input type="radio" name="p" id="p-kal" checked><input type="radio" name="p" id="p-scan"><input type="radio" name="p" id="p-rech"><input type="radio" name="p" id="p-dat"><input type="radio" name="p" id="p-will">
+    <input type="radio" name="p" id="p-kal" checked><input type="radio" name="p" id="p-scan"><input type="radio" name="p" id="p-rech"><input type="radio" name="p" id="p-netz"><input type="radio" name="p" id="p-will">
     <div class="auswahl">
       <label for="p-kal"><img src="{{wurzel}}seite/kalender.svg" alt="" width="48" height="48"><span>{{p_kal}}</span></label>
       <label for="p-scan"><img src="{{wurzel}}seite/scanner.svg" alt="" width="48" height="48"><span>{{p_scan}}</span></label>
       <label for="p-rech"><img src="{{wurzel}}seite/rechner.svg" alt="" width="48" height="48"><span>{{p_rech}}</span></label>
-      <label for="p-dat"><img src="{{wurzel}}seite/dateien.svg" alt="" width="48" height="48"><span>{{p_dat}}</span></label>
+      <label for="p-netz"><img src="{{wurzel}}seite/netz.svg" alt="" width="48" height="48"><span>{{p_netz}}</span></label>
       <label for="p-will"><img src="{{wurzel}}seite/willkommen.svg" alt="" width="48" height="48"><span>{{p_will}}</span></label>
     </div>
     <div class="tafeln">
       <figure class="t-kal"><img class="fensterbild" src="{{bild}}kalender.webp" width="1202" height="821" alt="{{bild_kal}}"><figcaption>{{p_kal_t}}</figcaption></figure>
       <figure class="t-scan"><img class="fensterbild" src="{{bild}}scanner.webp" width="1292" height="841" alt="{{bild_scan}}"><figcaption>{{p_scan_t}}</figcaption></figure>
       <figure class="t-rech"><img class="fensterbild" src="{{bild}}rechner.webp" width="473" height="751" alt="{{bild_rech}}"><figcaption>{{p_rech_t}}</figcaption></figure>
-      <figure class="t-dat"><img class="fensterbild" src="{{bild}}dateien.webp" width="1182" height="801" alt="{{bild_dat}}"><figcaption>{{p_dat_t}}</figcaption></figure>
+      <figure class="t-netz"><img class="fensterbild" src="{{bild}}netz.webp" width="562" height="560" alt="{{bild_netz}}"><figcaption>{{p_netz_t}}</figcaption></figure>
       <figure class="t-will"><img class="fensterbild" src="{{bild}}willkommen.webp" width="1142" height="821" alt="{{bild_will}}"><figcaption>{{p_will_t}}</figcaption></figure>
     </div>
   </div>
@@ -188,6 +205,7 @@
   <a href="#anfang"><img src="{{wurzel}}seite/logo.svg" alt="" width="30" height="30"><span>{{n_anfang}}</span></a>
   <a href="#philosophie"><img src="{{wurzel}}seite/philosophie.svg" alt="" width="30" height="30"><span>{{n_philosophie}}</span></a>
   <a href="#desktop"><img src="{{wurzel}}seite/desktop.svg" alt="" width="30" height="30"><span>{{n_desktop}}</span></a>
+  <a href="#spielen"><img src="{{wurzel}}seite/spielen.svg" alt="" width="30" height="30"><span>{{n_spielen}}</span></a>
   <a href="#programme"><img src="{{wurzel}}seite/programme.svg" alt="" width="30" height="30"><span>{{n_programme}}</span></a>
   <a href="#zurueck"><img src="{{wurzel}}seite/zurueck.svg" alt="" width="30" height="30"><span>{{n_zurueck}}</span></a>
   <a href="#schutz"><img src="{{wurzel}}seite/schutz.svg" alt="" width="30" height="30"><span>{{n_schutz}}</span></a>

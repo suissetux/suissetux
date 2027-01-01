@@ -1,5 +1,5 @@
 # Aus den Backports kommt von selbst nur, was neue Hardware braucht: Kernel, Firmware, Grafik, Ton und die Werkzeuge für Btrfs. Für alles andere gilt Trixie, denn nur dort sorgt Debian verbindlich für Sicherheitsupdates.
-Package: src:linux:any src:linux-signed-amd64:any src:linux-base:any src:firmware-nonfree:any src:mesa:any src:libdrm:any src:libva:any src:intel-media-driver:any src:intel-media-driver-non-free:any src:nvidia-vaapi-driver:any src:pipewire:any src:wireplumber:any src:alsa-lib:any src:alsa-ucm-conf:any src:alsa-topology-conf:any src:btrfs-progs:any src:gamescope:any
+Package: src:linux:any src:linux-signed-amd64:any src:linux-base:any src:firmware-nonfree:any src:mesa:any src:libdrm:any src:libva:any src:intel-media-driver:any src:intel-media-driver-non-free:any src:nvidia-vaapi-driver:any src:pipewire:any src:wireplumber:any src:alsa-lib:any src:alsa-ucm-conf:any src:alsa-topology-conf:any src:btrfs-progs:any
 Pin: release n=trixie-backports
 Pin-Priority: 600
 
@@ -45,6 +45,11 @@ Pin-Priority: 500
 Package: steam:any steam-launcher:any steam-libs*:any
 Pin: origin repo.steampowered.com
 Pin-Priority: 500
+
+# Steam nur direkt von Valve, nie das umgebaute Paket aus Debian
+Package: steam:any steam-launcher:any steam-installer:any steam-libs*:any steam-devices:any
+Pin: release o=Debian
+Pin-Priority: -1
 
 # Grafiktreiber direkt von NVIDIA; der von Debian ist zu alt für neue Karten und darf sich nie daruntermischen
 Package: src:nvidia-graphics-drivers:any src:nvidia-graphics-drivers-tesla:any src:nvidia-open-gpu-kernel-modules:any src:nvidia-settings:any

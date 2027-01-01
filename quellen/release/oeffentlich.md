@@ -9,12 +9,14 @@
   <b>Homepage:</b> <a href="https://update.linux-tools.ch">Deutsch</a>, <a href="https://update.linux-tools.ch/fr/">Français</a>, <a href="https://update.linux-tools.ch/it/">Italiano</a>, <a href="https://update.linux-tools.ch/en/">English</a>
 </p>
 
-Eine freie Linux-Distribution mit eigenem Desktop auf KWin, eigenem Installer und eigenen Programmen, zum grössten Teil in Rust geschrieben. Ein privates Hobbyprojekt, noch in Arbeit: Eine ISO zum Herunterladen gibt es noch nicht.
+{{kopf}}
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="quellen/homepage/bilder/de/desktop-dunkel.webp">
   <img src="quellen/homepage/bilder/de/desktop-hell.webp" alt="{{de.bild_desktop}}">
 </picture>
+
+Ein privates Hobbyprojekt, noch in Arbeit: Eine ISO zum Herunterladen gibt es noch nicht.
 
 SuisseTux baut auf Paketen von Debian auf, ist aber **nicht Debian**. Es gehört nicht zum Debian-Projekt und wird von dort weder unterstützt noch geprüft. Alle genannten Namen und Marken gehören ihren Inhabern und stehen nur zur Bezeichnung da.
 
@@ -24,7 +26,8 @@ SuisseTux baut auf Paketen von Debian auf, ist aber **nicht Debian**. Es gehört
 | Bereich | Inhalt |
 |---|---|
 | Desktop | eigene Taskleiste, Startmenü mit Wetter und Suche, Mitteilungen und Einstellungen; sieben Designs, hell und dunkel; HDR und variable Bildrate |
-| Programme | SuiCalendar, Sui-Scanner, Sui-Calc, Sui-Software, Sui-Systeminfo, SuisseTux-Willkommen |
+| Eigene Programme | SuiCalendar, Sui-Scanner, Sui-Calc, Sui-Software, Sui-Systeminfo, Netzlaufwerk verbinden, SuisseTux-Willkommen |
+| Spiele | Steam direkt von Valve und GameMode sind vorinstalliert, KWin ist deutlich aktueller als in Debian 13 |
 | Wiederherstellung | mit Btrfs vor jedem Systemupdate ein Snapshot, dazu der Werkzustand; frühere Stände starten zuerst zur Probe |
 | Sicherheit | Secure Boot, LUKS2, FIDO2-Schlüssel, Fingerabdruck, AppArmor-Profile, Firewall. Das Passwort geht immer |
 | Grundlage | Debian 13 mit Kernel, Firmware und Mesa aus den Backports; ein älterer Kernel bleibt immer als Reserve im Bootmenü |
@@ -34,7 +37,7 @@ SuisseTux baut auf Paketen von Debian auf, ist aber **nicht Debian**. Es gehört
 | | |
 |---|---|
 | ![{{de.bild_kal}}](quellen/homepage/bilder/de/kalender.webp) | ![{{de.bild_zurueck}}](quellen/homepage/bilder/de/wiederherstellung.webp) |
-| ![{{de.bild_dat}}](quellen/homepage/bilder/de/dateien.webp) | ![{{de.bild_aussehen}}](quellen/homepage/bilder/de/aussehen.webp) |
+| ![{{de.bild_scan}}](quellen/homepage/bilder/de/scanner.webp) | ![{{de.bild_aussehen}}](quellen/homepage/bilder/de/aussehen.webp) |
 
 ## Updates
 Installierte Systeme holen die eigenen Pakete unterschrieben von `https://update.linux-tools.ch/debian` (Projekt [suissetux/updates](https://github.com/suissetux/updates)). Alles Übrige kommt direkt von Debian und den Herstellern.

@@ -2,6 +2,8 @@
 # Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
 # werkzeug/ns <befehl …>: führt etwas als „root“ in einem eigenen Namensraum aus (Rechte und Besitzer in Systembäumen stimmen, der PC bleibt unberührt).
 # Ohne das Paket uidmap geht das nicht als Benutzer; dann übernimmt eine kleine Bau-VM (werkzeug/bauvm).
+# Bei Debian fehlen diese Ordner im PATH gewöhnlicher Benutzer (chroot, mkfs, sfdisk)
+export PATH="$PATH:/usr/sbin:/sbin"
 if [ "$(id -u)" = 0 ]; then exec unshare --mount --pid --fork --mount-proc --kill-child "$@"
 elif command -v newuidmap > /dev/null; then exec unshare --map-users=auto --map-groups=auto --map-root-user --mount --pid --fork --mount-proc --kill-child "$@"
 else exec "$(dirname "$0")/bauvm" "$@"; fi

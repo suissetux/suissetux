@@ -9,22 +9,58 @@
   <b>Homepage:</b> <a href="https://update.linux-tools.ch">Deutsch</a>, <a href="https://update.linux-tools.ch/fr/">Français</a>, <a href="https://update.linux-tools.ch/it/">Italiano</a>, <a href="https://update.linux-tools.ch/en/">English</a>
 </p>
 
-Eine freie Linux-Distribution mit eigenem Desktop auf KWin, eigenem Installer und eigenen Programmen, zum grössten Teil in Rust geschrieben. Ein privates Hobbyprojekt, noch in Arbeit: Eine ISO zum Herunterladen gibt es noch nicht.
+SuisseTux ist ein freies Betriebssystem aus der Schweiz für den PC, basierend auf Debian Trixie mit Backports. Es baut auf einem aktuellen KWin auf, dem Fenstermanager von KDE Plasma, und der gesamte Desktop wurde grösstenteils in Rust neu entwickelt.
+
+Das Design wurde bewusst an bekannte und vertraute Oberflächen angepasst, und neue Elemente wurden auf modernere Art neu entwickelt.
+
+**Keine Werbung, kein Konto und keine Datensammlung.**
+
+## Spielen mit Steam und Proton
+Steam ist vorinstalliert und kommt direkt von Valve. Dank Proton laufen auch viele Spiele, die für Windows gemacht sind. Den Unterschied macht die Grundlage: SuisseTux setzt auf ein aktuelles KWin. Bei Systemen auf der Basis von Debian ist das kaum verbreitet.
+
+| KWin in Debian 13 | KWin in SuisseTux |
+|:---:|:---:|
+| 6.3 | **6.8** |
+
+- **HDR und variable Bildrate.** Für Spiele getrennt vom Desktop einstellbar, wenn Bildschirm und Grafikkarte sie beherrschen.
+- **Auf NVIDIA getestet.** Auf einer aktuellen Grafikkarte von NVIDIA gut getestet. Der Treiber kommt direkt vom Hersteller, dazu gibt es eigene Anpassungen für DLSS, HDR und den Shader-Cache.
+- **AMD und Intel.** Mesa und Kernel kommen aus den Backports und sind deutlich neuer als im Grundsystem von Debian 13.
+- **GameMode.** Ist schon installiert und gibt einem Spiel auf Wunsch den Vorrang, solange es läuft.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="quellen/homepage/bilder/de/desktop-dunkel.webp">
   <img src="quellen/homepage/bilder/de/desktop-hell.webp" alt="Der Desktop von SuisseTux mit offenem Startmenü vor den SuisseTux-Bergen">
 </picture>
 
+Ein privates Hobbyprojekt, noch in Arbeit: Eine ISO zum Herunterladen gibt es noch nicht.
+
 SuisseTux baut auf Paketen von Debian auf, ist aber **nicht Debian**. Es gehört nicht zum Debian-Projekt und wird von dort weder unterstützt noch geprüft. Alle genannten Namen und Marken gehören ihren Inhabern und stehen nur zur Bezeichnung da.
 
 <details>
-<summary><b>Français:</b> Notre philosophie</summary>
+<summary><b>Français:</b> SuisseTux, une distribution Linux libre avec son propre bureau</summary>
+
+SuisseTux est un système d’exploitation libre pour PC, venu de Suisse et basé sur Debian Trixie avec les backports. Il s’appuie sur une version actuelle de KWin, le gestionnaire de fenêtres de KDE Plasma, et l’ensemble du bureau a été redéveloppé en grande partie en Rust.
+
+Le design s’inspire volontairement d’interfaces connues et familières, et de nouveaux éléments ont été repensés de façon plus moderne.
+
+**Pas de publicité, pas de compte et pas de collecte de données.**
+
+## Jouer avec Steam et Proton
+Steam est préinstallé et vient directement de Valve. Grâce à Proton, de nombreux jeux conçus pour Windows fonctionnent aussi. La différence vient de la base : SuisseTux mise sur une version actuelle de KWin. C’est très rare parmi les systèmes basés sur Debian.
+
+| KWin dans Debian 13 | KWin dans SuisseTux |
+|:---:|:---:|
+| 6.3 | **6.8** |
+
+- **HDR et fréquence variable.** Réglables pour les jeux séparément du bureau, si l’écran et la carte graphique les prennent en charge.
+- **Testé sur NVIDIA.** Bien testé sur une carte graphique NVIDIA actuelle. Le pilote vient directement du fabricant, avec nos propres ajustements pour le DLSS, le HDR et le cache de shaders.
+- **AMD et Intel.** Mesa et le noyau viennent des backports et sont nettement plus récents que dans le système de base de Debian 13.
+- **GameMode.** Déjà installé, il donne à un jeu la priorité pendant qu’il tourne, si vous le souhaitez.
 
 ## Notre philosophie
 > Un PC doit être familier, agréable à regarder et fonctionner simplement.
 
-**Ce qu’est SuisseTux.** SuisseTux est un projet amateur privé basé sur Debian avec les backports activés : des fondations éprouvées, complétées par un noyau et des pilotes graphiques plus récents pour le matériel actuel. Le bureau est un développement propre au projet, écrit en grande partie en Rust. En dessous travaille KWin, le gestionnaire de fenêtres de KDE Plasma, dans une version assez récente et testée.
+**Ce qu’est SuisseTux.** SuisseTux est un projet amateur privé basé sur Debian avec les backports activés : des fondations éprouvées, complétées par un noyau et des pilotes graphiques plus récents pour le matériel actuel. Le bureau est un développement propre au projet, écrit en grande partie en Rust. En dessous travaille KWin, le gestionnaire de fenêtres de KDE Plasma, dans une version actuelle et testée.
 
 **À qui il s’adresse.** SuisseTux s’adresse à toutes les personnes qui souhaitent un bureau moderne et soigné, à l’organisation familière. Le menu Démarrer, la barre des tâches et les paramètres sont là où on les attend. Le système facilite le changement : il reconnaît le matériel, installe le pilote graphique, trouve les imprimantes et les scanners du réseau et explique, lors d’une visite guidée, ce qui porte un autre nom que d’habitude.
 
@@ -68,12 +104,30 @@ Une erreur n’est pas une intention : des erreurs, des pannes ou des dommages n
 </details>
 
 <details>
-<summary><b>Italiano:</b> La nostra filosofia</summary>
+<summary><b>Italiano:</b> SuisseTux, una distribuzione Linux libera con un proprio desktop</summary>
+
+SuisseTux è un sistema operativo libero per PC che viene dalla Svizzera, basato su Debian Trixie con i backport. Si appoggia a una versione attuale di KWin, il gestore delle finestre di KDE Plasma, e l’intero desktop è stato risviluppato in gran parte in Rust.
+
+Il design si ispira di proposito a interfacce note e familiari, e nuovi elementi sono stati sviluppati in modo più moderno.
+
+**Nessuna pubblicità, nessun account e nessuna raccolta di dati.**
+
+## Giocare con Steam e Proton
+Steam è preinstallato e arriva direttamente da Valve. Grazie a Proton funzionano anche molti giochi creati per Windows. La differenza sta nella base: SuisseTux punta su una versione attuale di KWin. Tra i sistemi basati su Debian è molto raro.
+
+| KWin in Debian 13 | KWin in SuisseTux |
+|:---:|:---:|
+| 6.3 | **6.8** |
+
+- **HDR e frequenza variabile.** Regolabili per i giochi separatamente dal desktop, se lo schermo e la scheda grafica li supportano.
+- **Testato su NVIDIA.** Ben testato su una scheda grafica NVIDIA attuale. Il driver arriva direttamente dal produttore, con nostri adattamenti per DLSS, HDR e la cache degli shader.
+- **AMD e Intel.** Mesa e il kernel provengono dai backport e sono nettamente più recenti che nel sistema di base di Debian 13.
+- **GameMode.** È già installato e, se lo desidera, dà la precedenza a un gioco mentre è in esecuzione.
 
 ## La nostra filosofia
 > Un PC deve essere familiare, bello da vedere e funzionare in modo semplice.
 
-**Che cos’è SuisseTux.** SuisseTux è un progetto amatoriale privato basato su Debian con i backport attivati: fondamenta collaudate, con kernel e driver grafici più recenti per l’hardware attuale. Il desktop è uno sviluppo proprio, scritto in gran parte in Rust. Sotto lavora KWin, il gestore delle finestre di KDE Plasma, in una versione piuttosto recente e testata.
+**Che cos’è SuisseTux.** SuisseTux è un progetto amatoriale privato basato su Debian con i backport attivati: fondamenta collaudate, con kernel e driver grafici più recenti per l’hardware attuale. Il desktop è uno sviluppo proprio, scritto in gran parte in Rust. Sotto lavora KWin, il gestore delle finestre di KDE Plasma, in una versione attuale e testata.
 
 **A chi si rivolge.** SuisseTux si rivolge a chi desidera un desktop moderno e curato, con una struttura familiare. Il menu Start, la barra delle applicazioni e le impostazioni sono dove ci si aspetta di trovarli. Il sistema facilita il passaggio: riconosce l’hardware, configura il driver grafico, trova stampanti e scanner in rete e spiega, in un giro guidato, che cosa ha un nome diverso dal solito.
 
@@ -117,12 +171,30 @@ Un errore non è un’intenzione: da errori, interruzioni o danni non si può de
 </details>
 
 <details>
-<summary><b>English:</b> Our philosophy</summary>
+<summary><b>English:</b> SuisseTux, a free Linux distribution with its own desktop</summary>
+
+SuisseTux is a free operating system for your PC, made in Switzerland and based on Debian Trixie with backports. It builds on an up-to-date KWin, the window manager of KDE Plasma, and the entire desktop has been newly developed, mostly in Rust.
+
+The design was deliberately modelled on well-known, familiar interfaces, and new elements were developed in a more modern way.
+
+**No adverts, no account and no data collection.**
+
+## Gaming with Steam and Proton
+Steam comes preinstalled, straight from Valve. Thanks to Proton, many games made for Windows run too. What makes the difference is the foundation: SuisseTux relies on an up-to-date KWin. That is very rare among systems based on Debian.
+
+| KWin in Debian 13 | KWin in SuisseTux |
+|:---:|:---:|
+| 6.3 | **6.8** |
+
+- **HDR and variable refresh rate.** Can be set for games separately from the desktop, if your display and graphics card support them.
+- **Tested on NVIDIA.** Well tested on a current NVIDIA graphics card. The driver comes straight from the manufacturer, with our own adjustments for DLSS, HDR and the shader cache.
+- **AMD and Intel.** Mesa and the kernel come from backports and are considerably newer than in the Debian 13 base system.
+- **GameMode.** Already installed, it gives a game priority while it is running if you want it to.
 
 ## Our philosophy
 > A PC should feel familiar, look good and simply work.
 
-**What SuisseTux is.** SuisseTux is a private hobby project based on Debian with backports enabled: a proven foundation, with a newer kernel and graphics drivers for current hardware. The desktop is our own development, written mostly in Rust. Underneath runs KWin, the window manager of KDE Plasma, in a fairly recent and tested version.
+**What SuisseTux is.** SuisseTux is a private hobby project based on Debian with backports enabled: a proven foundation, with a newer kernel and graphics drivers for current hardware. The desktop is our own development, written mostly in Rust. Underneath runs KWin, the window manager of KDE Plasma, in a current and tested version.
 
 **Who it is for.** SuisseTux is for anyone who wants a modern, good-looking desktop with a familiar layout. The Start menu, taskbar and settings are where you expect them. The system takes a lot of work off newcomers: it recognises the hardware, sets up the graphics driver, finds printers and scanners on the network and explains in a short tour what goes by a different name here.
 
@@ -168,7 +240,7 @@ A mistake is not an intention: errors, outages or damage do not imply any harmfu
 ## Unsere Philosophie
 > Ein PC soll vertraut sein, gut aussehen und einfach funktionieren.
 
-**Was SuisseTux ist.** SuisseTux ist ein privates Hobbyprojekt auf der Basis von Debian mit aktivierten Backports: ein bewährtes Fundament, dazu neuere Kernel und Grafiktreiber für aktuelle Hardware. Der Desktop ist eine eigene Entwicklung, zum grössten Teil in Rust geschrieben. Darunter arbeitet KWin, der Fenstermanager von KDE Plasma, in einer recht aktuellen und getesteten Fassung.
+**Was SuisseTux ist.** SuisseTux ist ein privates Hobbyprojekt auf der Basis von Debian mit aktivierten Backports: ein bewährtes Fundament, dazu neuere Kernel und Grafiktreiber für aktuelle Hardware. Der Desktop ist eine eigene Entwicklung, zum grössten Teil in Rust geschrieben. Darunter arbeitet KWin, der Fenstermanager von KDE Plasma, in einer aktuellen und getesteten Fassung.
 
 **Für wen es gedacht ist.** SuisseTux richtet sich an alle, die einen modernen, schönen Desktop mit vertrautem Aufbau möchten. Startmenü, Taskleiste und Einstellungen sind dort, wo man sie erwartet. Umsteigern nimmt das System vieles ab: Es erkennt die Hardware, richtet den Grafiktreiber ein, findet Drucker und Scanner im Netz und erklärt in einem Rundgang, was anders heisst als gewohnt.
 
@@ -213,7 +285,8 @@ Ein Fehler ist keine Absicht: Aus Fehlern, Ausfällen oder Schäden lässt sich 
 | Bereich | Inhalt |
 |---|---|
 | Desktop | eigene Taskleiste, Startmenü mit Wetter und Suche, Mitteilungen und Einstellungen; sieben Designs, hell und dunkel; HDR und variable Bildrate |
-| Programme | SuiCalendar, Sui-Scanner, Sui-Calc, Sui-Software, Sui-Systeminfo, SuisseTux-Willkommen |
+| Eigene Programme | SuiCalendar, Sui-Scanner, Sui-Calc, Sui-Software, Sui-Systeminfo, Netzlaufwerk verbinden, SuisseTux-Willkommen |
+| Spiele | Steam direkt von Valve und GameMode sind vorinstalliert, KWin ist deutlich aktueller als in Debian 13 |
 | Wiederherstellung | mit Btrfs vor jedem Systemupdate ein Snapshot, dazu der Werkzustand; frühere Stände starten zuerst zur Probe |
 | Sicherheit | Secure Boot, LUKS2, FIDO2-Schlüssel, Fingerabdruck, AppArmor-Profile, Firewall. Das Passwort geht immer |
 | Grundlage | Debian 13 mit Kernel, Firmware und Mesa aus den Backports; ein älterer Kernel bleibt immer als Reserve im Bootmenü |
@@ -223,7 +296,7 @@ Ein Fehler ist keine Absicht: Aus Fehlern, Ausfällen oder Schäden lässt sich 
 | | |
 |---|---|
 | ![SuiCalendar in der Wochenansicht](quellen/homepage/bilder/de/kalender.webp) | ![Einstellungen, Seite „Wiederherstellung“ mit früheren Ständen und dem Werkzustand](quellen/homepage/bilder/de/wiederherstellung.webp) |
-| ![Dateimanager mit dem Persönlichen Ordner](quellen/homepage/bilder/de/dateien.webp) | ![Einstellungen, Seite „Aussehen“: sieben Designs, hell oder dunkel, Glas und Symbole](quellen/homepage/bilder/de/aussehen.webp) |
+| ![Sui-Scanner vor dem ersten Scan](quellen/homepage/bilder/de/scanner.webp) | ![Einstellungen, Seite „Aussehen“: sieben Designs, hell oder dunkel, Glas und Symbole](quellen/homepage/bilder/de/aussehen.webp) |
 
 ## Updates
 Installierte Systeme holen die eigenen Pakete unterschrieben von `https://update.linux-tools.ch/debian` (Projekt [suissetux/updates](https://github.com/suissetux/updates)). Alles Übrige kommt direkt von Debian und den Herstellern.

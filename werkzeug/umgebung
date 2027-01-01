@@ -4,4 +4,7 @@ W=/tmp/sxdeb-werkzeug; Q="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/wurzel"
 # Unter /tmp könnte jemand anderes den Ordner angelegt haben
 [ ! -e $W ] || [ -O $W ] || { echo "$W gehört jemand anderem" >&2; exit 1; }
 [ -d $W ] || { mkdir -m755 $W && cp -r "$Q/." $W/ && chmod -R go=rX $W; }
-export PATH="$W/usr/bin:$PATH" LD_LIBRARY_PATH="$W/usr/lib/x86_64-linux-gnu:$W/usr/lib/x86_64-linux-gnu/swtpm"
+export PATH="$PATH:/usr/sbin:/sbin"   # bei Debian nicht im PATH gewöhnlicher Benutzer (mkfs, sfdisk, chroot)
+# Sind die Programme installiert (auf SuisseTux mit werkzeug/vorbereiten), gelten diese: Die mitgelieferten verlangen zum Teil eine neuere C-Bibliothek, als Debian 13 hat
+if command -v swtpm > /dev/null && command -v mmdebstrap > /dev/null && command -v xorriso > /dev/null && command -v ukify > /dev/null; then export LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}"
+else export PATH="$W/usr/bin:$PATH" LD_LIBRARY_PATH="$W/usr/lib/x86_64-linux-gnu:$W/usr/lib/x86_64-linux-gnu/swtpm"; fi

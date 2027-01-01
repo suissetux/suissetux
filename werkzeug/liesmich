@@ -11,6 +11,23 @@ def hinweise(s):
     o = '\n\n'.join(f'**{t}**\n\n' + '\n\n'.join(z) for t, z in (v[0], v[2], v[3]))
     if any(m.lower() not in o.lower() for m in MUSS[s]): sys.exit(f'{s}: Hinweise zu eigener Gefahr und Haftung fehlen')
     return o
+KWIN = re.search(r'(?m)^PLASMA=(\d+\.\d+)', open(f'{B}/quellen/kwin/versionen').read())[1]   # dieselbe Fassung, die wir ausliefern
+def kopf(s):
+    t = T[s]; spiel = '\n'.join(f'- **{t[f"sp_{n}"]}.** {t[f"sp_{n}t"]}' for n in range(1, 5))
+    return f'''{t["h_text"]}
+
+{t["h_text2"]}
+
+**{t["h_text3"]}**
+
+## {t["sp_titel"]}
+{t["sp_text"]}
+
+| {t["sp_deb"]} | {t["sp_sux"]} |
+|:---:|:---:|
+| 6.3 | **{KWIN}** |
+
+{spiel}'''
 def sprache(s):
     t = T[s]; werte = '\n'.join(f'- **{t[f"v_{n}"]}.** {t[f"v_{n}t"]}' for n in range(1, 5)); pc = '\n'.join(f'| {t[f"a_{n}"]} | {t[f"a_{n}m"]} | {t[f"a_{n}e"]} |' for n in range(1, 6))
     return f'''## {t["ph_titel"]}
@@ -35,8 +52,8 @@ def sprache(s):
 {hinweise(s)}
 
 [{t["f_recht"]}](quellen/herkunft/texte)'''
-def auf(s): return f'<details>\n<summary><b>{NAME[s]}:</b> {T[s]["ph_titel"]}</summary>\n\n{sprache(s)}\n\n</details>'
-t = open(f'{B}/quellen/release/oeffentlich.md', encoding='utf-8').read().replace('{{philosophie}}', '\n\n'.join(auf(s) for s in ('fr', 'it', 'en')) + '\n\n' + sprache('de'))
+def auf(s): return f'<details>\n<summary><b>{NAME[s]}:</b> {T[s]["titel"]}</summary>\n\n{kopf(s)}\n\n{sprache(s)}\n\n</details>'
+t = open(f'{B}/quellen/release/oeffentlich.md', encoding='utf-8').read().replace('{{kopf}}', kopf('de')).replace('{{philosophie}}', '\n\n'.join(auf(s) for s in ('fr', 'it', 'en')) + '\n\n' + sprache('de'))
 t = re.sub(r'\{\{(\w\w)\.(\w+)\}\}', lambda m: T[m[1]][m[2]], t)
 if '{{' in t or 'ß' in t: sys.exit('Platzhalter oder ß übrig')
 fehlt = [p for p in re.findall(r'(?:src|srcset)="([^"]+)"|\]\(((?:quellen|werkzeug)[^)]*)\)', t) for p in p if p and not os.path.exists(f'{B}/{p}')]
