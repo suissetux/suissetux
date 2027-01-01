@@ -1,0 +1,3 @@
+/* SuisseTux: Fenster von GNOME-Programmen gleich rund wie alle anderen (10 Punkte) */
+:root { --window-radius: 10px; }
+window.csd:not(.maximized):not(.fullscreen):not(.tiled):not(.popup) { border-radius: 10px; }

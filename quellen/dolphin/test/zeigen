@@ -1,0 +1,5 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# zeigen <programm …>: startet ein Programm in der Sitzung des Benutzers test (Protokoll: journalctl --user -u probe)
+cd "$(dirname "$0")/../../.."
+quellen/dolphin/test/u "systemctl --user stop probe 2>/dev/null; systemctl --user reset-failed probe 2>/dev/null; systemd-run --user --quiet --collect --unit=probe ${UMG:-} -- $*"

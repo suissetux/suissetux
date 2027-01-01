@@ -1,0 +1,18 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# werkzeug/werk <befehl …>: führt etwas in der Bauumgebung aus, einem abgeschlossenen Debian Trixie unter /tmp/sxdeb-bau/werk. Alle eigenen Programme entstehen dort:
+# Auf diesem PC gebaut, verlangten sie eine neuere C-Bibliothek, als Debian hat. Projekt, Rust und der Schlüssel der Paketquelle sind an ihrem gewohnten Ort eingehängt, sonst nichts vom Heimordner.
+# werkzeug/werk --neu: Umgebung neu anlegen (Paketliste: quellen/release/bauumgebung)
+set -euo pipefail; D=$(cd "$(dirname "$0")" && pwd); B=$(dirname "$D"); T=/tmp/sxdeb-bau/werk; mkdir -p -m755 /tmp/sxdeb-bau
+if [ "${1:-}" = --neu ]; then shift; "$D/ns" rm -rf "$T"; fi
+if [ ! -e "$T/fertig" ]; then
+  "$D/ns" bash -c 'rm -rf "$1"; mkdir -p -m755 "$1"' _ "$T"; (. "$D/umgebung"; . "$D/quellen"; "$D/baum" "$T" "$B/arbeit/werk.log" --include="$(grep -v '^#' "$B/quellen/release/bauumgebung" | tr -s ' \n' ',' | sed 's/,$//')" trixie - "${DEBIAN[@]}") || { tail -15 "$B/arbeit/werk.log"; exit 1; }
+  "$D/ns" bash -euc 'printf "de_CH.UTF-8 UTF-8\nen_US.UTF-8 UTF-8\nfr_CH.UTF-8 UTF-8\nit_CH.UTF-8 UTF-8\n" > "$1/etc/locale.gen"; "$2/chr" "$1" locale-gen > /dev/null; ln -sf /usr/bin/gjs "$1/usr/local/bin/cjs"; touch "$1/fertig"' _ "$T" "$D"
+fi
+[ $# -gt 0 ] || exit 0
+exec "$D/ns" bash -euc '
+T=$1 B=$2 H=$3 O=$4; shift 4
+haengen() { mkdir -p "$T$1"; mount --bind "$1" "$T$1"; }
+haengen "$B"; haengen "$H/.cargo"; haengen "$H/.rustup"; G=$(realpath "$B/geheim"); [ ! -d "$G" ] || haengen "$G"
+mount --rbind /dev "$T/dev"; mount -t proc proc "$T/proc"; mount --rbind /sys "$T/sys"; mount -t tmpfs tmpfs "$T/run"; mount -t tmpfs -o mode=1777,size=24G tmpfs "$T/tmp"; rm -f "$T/etc/resolv.conf"; cat /etc/resolv.conf > "$T/etc/resolv.conf"
+exec chroot "$T" /usr/bin/env -i PATH="$H/.cargo/bin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" HOME="$H" LANG=C.UTF-8 TERM=dumb XDG_RUNTIME_DIR=/tmp WERK=1 SUISSETUX_SCHRIFTEN="$B/quellen/schrift" ${WERKVAR:-} bash -c "cd \"\$1\"; shift; exec \"\$@\"" _ "$O" "$@"' _ "$T" "$B" "$HOME" "$PWD" "$@"

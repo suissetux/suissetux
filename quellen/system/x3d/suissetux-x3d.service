@@ -1,0 +1,25 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+[Unit]
+Description=SuisseTux: Kerne mit grossem Cache bevorzugen (Ryzen X3D)
+# Nur Prozessoren mit verschiedenen Kernblöcken melden dieses Gerät. Auf jedem anderen Computer läuft hier nichts
+ConditionPathExistsGlob=/sys/bus/acpi/devices/AMDI0101*
+After=display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/suissetux/x3d start
+# Fehlt das Modul für diesen Kernel, baut der Dienst es nach; das dauert Sekunden
+TimeoutStartSec=180
+Nice=10
+ProtectHome=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectControlGroups=yes
+ProtectKernelLogs=yes
+RestrictRealtime=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

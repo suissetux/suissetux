@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = ["gemein", "tresor", "pam", "programme", "treiberwahl", "sperre"]
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+[workspace.dependencies]
+gemein = { path = "gemein" }
+tresor = { path = "tresor" }
+libc = "0.2"
+zeroize = "1"
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+# nie "abort": Das PAM-Modul läuft im Anmeldeprozess von SDDM und fängt eigene Fehler ab (catch_unwind)
+panic = "unwind"
+overflow-checks = true

@@ -1,0 +1,9 @@
+[Desktop Entry]
+# KWin gibt Fensterliste und Bildschirmdaten nur Programmen, die sie hier ausdrücklich nennen
+Type=Application
+Name=SuisseTux
+Exec=/usr/bin/suissetux-schale
+Icon=suissetux
+NoDisplay=true
+X-KDE-Wayland-Interfaces=org_kde_plasma_window_management,org_kde_kwin_fake_input
+X-KDE-StartupNotify=false

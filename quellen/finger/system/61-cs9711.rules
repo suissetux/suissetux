@@ -1,0 +1,2 @@
+# SuisseTux: Der Fingerabdrucksensor CS9711 bleibt wach. systemd würde ihn als unbekanntes Gerät nach zwei Sekunden schlafen legen; das erste Bild danach ist dann oft leer.
+ACTION!="remove", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="2541", ATTR{idProduct}=="0236", TEST=="power/control", ATTR{power/control}="on"

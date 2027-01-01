@@ -1,0 +1,20 @@
+[package]
+name = "suissetux-werbeschutz"
+description = "SuisseTux: Werbung und Tracker über /etc/hosts sperren"
+version = "1.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+[dependencies]
+# Gleiche Bibliothek wie Schale und Sui-Software
+ureq = { version = "3", default-features = false, features = ["rustls"] }
+libc = "0.2"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+# Liest eine fremde Liste und ändert als root /etc/hosts: Ein Rechenüberlauf bricht ab, statt still falsch weiterzurechnen
+overflow-checks = true

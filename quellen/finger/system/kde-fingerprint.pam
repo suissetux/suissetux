@@ -1,0 +1,12 @@
+#%PAM-1.0
+# SuisseTux: Finger am Sperrbildschirm. Gilt anstelle von /usr/lib/pam.d/kde-fingerprint aus dem Paket libkscreenlocker6.
+# Dort wartet pam_fprintd nur 30 Sekunden und gibt beim Standby ganz auf. Unser Programm nimmt den Finger an, solange gesperrt ist, und öffnet den Sensor nach dem Aufwachen neu.
+# Das Passwort prüft kscreenlocker unabhängig davon über den Dienst „kde“. Fehlt oder scheitert unser Programm, bleibt das Passwort.
+auth       requisite  pam_nologin.so
+auth       required   pam_succeed_if.so user != root quiet_success
+auth       required   pam_exec.so quiet stdout /usr/lib/suissetux/fingerabdruck-sperre
+-auth      optional   pam_kwallet5.so
+
+@include common-account
+password   required   pam_deny.so
+session    required   pam_deny.so

@@ -1,0 +1,5 @@
+Die Programme unter /usr/lib/suissetux/kwin-nachtrag stammen von KDE, nicht von SuisseTux. Die Module im Ordner plugins sind von SuisseTux.
+
+hdrcalibrator: aus kscreen 6.8.4, https://invent.kde.org/plasma/kscreen, GPL-2.0-or-later (/usr/share/common-licenses/GPL-2).
+Geändert am 1.1.2027: kein Absturz mehr nach der ersten Seite. Die Änderung und die Bauanleitung liegen im Quelltext von SuisseTux:
+quellen/kwin/patches/kscreen/hdr-kalibrierung-absturz.patch und quellen/kwin/system.sh, https://github.com/suissetux/suissetux

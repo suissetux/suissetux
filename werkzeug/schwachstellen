@@ -1,0 +1,26 @@
+#!/usr/bin/env -S python3 -I
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+"""werkzeug/schwachstellen: gleicht alle Rust-Bausteine mit der öffentlichen Datenbank OSV ab (RUSTSEC). Vor jeder ISO laufen lassen.
+Gesendet werden nur Name und Version öffentlicher Bibliotheken von crates.io, nichts über das Projekt. Ende 1, wenn eine echte Lücke dabei ist."""
+import json, os, sys, tomllib, urllib.request
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); API = 'https://api.osv.dev/v1/'
+# Bewusst hingenommen, mit Grund
+BEKANNT = {'RUSTSEC-2026-0253': 'lru: nur ausnutzbar, wenn ein Schlüssel beim Löschen abstürzt und der Absturz aufgefangen wird; hier nicht der Fall (kommt über iced)'}
+def frage(was, daten=None): return json.load(urllib.request.urlopen(urllib.request.Request(API + was, json.dumps(daten).encode() if daten else None, {'Content-Type': 'application/json', 'User-Agent': 'curl/8'}), timeout=40))
+wo = {}
+for r, d, f in os.walk('.'):
+    d[:] = [x for x in d if x not in ('arbeit', 'target') and not x.startswith('ziel')]
+    if 'Cargo.lock' in f:
+        for p in tomllib.load(open(r + '/Cargo.lock', 'rb')).get('package', []):
+            if p.get('source', '').startswith('registry+https://github.com/rust-lang/crates.io-index'): wo.setdefault((p['name'], p['version']), set()).add(r[2:])
+alle = sorted(wo); schlecht = 0; still = []
+for i in range(0, len(alle), 500):
+    teil = alle[i:i + 500]
+    for k, x in zip(teil, frage('querybatch', {'queries': [{'package': {'ecosystem': 'crates.io', 'name': n}, 'version': v} for n, v in teil]})['results']):
+        for v in x.get('vulns', []):
+            if not v['id'].startswith('RUSTSEC'): continue
+            d = frage('vulns/' + v['id']); art = {a.get('database_specific', {}).get('informational') for a in d['affected']}
+            if art == {'unmaintained'}: still.append(k[0]); continue
+            if v['id'] in BEKANNT: print('bekannt  ', *k, v['id'], BEKANNT[v['id']]); continue
+            schlecht += 1; neu = [e['fixed'] for a in d['affected'] for r in a.get('ranges', []) for e in r['events'] if 'fixed' in e]; print('SCHLECHT ', *k, v['id'], d.get('summary', ''), 'behoben in', ', '.join(neu) or '-', 'benutzt in', ', '.join(sorted(wo[k])))
+print(f'{len(alle)} Bausteine geprüft, {schlecht} mit Lücke. Nicht mehr gepflegt: {", ".join(sorted(set(still))) or "keine"}'); sys.exit(schlecht > 0)

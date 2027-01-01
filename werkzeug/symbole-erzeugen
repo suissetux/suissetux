@@ -1,0 +1,15 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# werkzeug/symbole-erzeugen: zeichnet alles neu, was mit Symbolen zu tun hat. Beide Symbolthemen samt Ordnerfarben nach quellen/grafik/aus/symbole,
+# die eingebauten Bilder der eigenen Programme nach quellen/symbole/bilder und die des Installers. Danach prüfen: werkzeug/symbole-pruefen
+set -euo pipefail; B=$(cd "$(dirname "$0")/.." && pwd); G=$B/quellen/grafik; K=$B/quellen/symbole/bilder/klassisch; export CARGO_TARGET_DIR=${CARGO_TARGET_DIR:-$B/arbeit/ziel-symbole}
+# Strichzeichen werden zu Flächen, weil GTK nur Flächen umfärbt
+"$B/quellen/schale/bauen" build --release --quiet -p malen --example striche; ST=$CARGO_TARGET_DIR/release/examples/striche
+p() { python3 -I "$G/$1.py" "${@:2}"; }
+mkdir -p "$K"/{schale,scanner,rechner,dialoge,einstellungen,systeminfo,kalender}
+p schale_symbole "$K/schale"; p korb_store "$K/schale"; p scanner_symbole "$K/scanner"; p rechner_symbole "$K/rechner"; p dialoge_symbole "$K/dialoge"; p kalender_symbole "$K/kalender"
+for s in kiesel klassisch; do p symbole "$G/aus" "$ST" $s; done
+p bilder "$G/aus/symbole"
+cargo build --release --quiet --manifest-path "$B/quellen/symbole/pruefen/Cargo.toml"
+# Als Pixelbild, wo kein SVG geht (alte Programme, Weboberfläche des Scanners im Netz)
+for a in rechner/suicalc scanner/suiscanner schale/willkommen; do "$CARGO_TARGET_DIR/release/symbole-pruefen" png "$B/quellen/symbole/bilder/kiesel/$a.svg" 128 "$B/quellen/symbole/bilder/kiesel/$a-128.png"; done

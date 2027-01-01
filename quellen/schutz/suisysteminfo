@@ -1,0 +1,74 @@
+# SuisseTux: Sui-Systeminfo. Darf das System und die Liste der Prozesse lesen, das Fenster zeichnen und Programme des Benutzers beenden.
+# Im persönlichen Ordner sieht es nur seine Einstellungen, installierte Apps und Symbole; ins Internet darf es nicht.
+# Eigene Zusätze: /etc/apparmor.d/local/suisysteminfo
+abi <abi/4.0>,
+include <tunables/global>
+
+profile suisysteminfo /usr/bin/suisysteminfo {
+  include <abstractions/suissetux-geheim>
+
+  / r,
+  /{usr,etc,opt,var,sys}/{,**} r,
+  /{usr,opt}/** m,
+  # Grafikkarte, Fenster, Zwischenablage, Gerätedatenbank (/run/udev/data) und Drucker (/run/cups/cups.sock)
+  /{dev,run,tmp}/{,**} rwkm,
+  /memfd:** rwm,
+  # Prozesse: Auslastung, Speicher und zu welcher App sie gehören
+  @{PROC}/{,**} r,
+  ptrace (read),
+  ptrace (readby) peer={suisysteminfo,suissetux-firewall-stand,suissetux-schutzstand,suidialog},
+  # Prozesse mit mehr Rechten zeigen einzelne Angaben nicht; das ist in Ordnung und kein Eintrag im Protokoll
+  deny capability sys_ptrace,
+  owner @{PROC}/@{pid}/task/@{tid}/comm rw,
+  # Andere installierte Systeme beim Namen nennen
+  /{mnt,media,srv}/{,**/} r,
+  /{mnt,media,srv}/**/{etc,usr/lib}/os-release r,
+
+  @{HOME}/ r,
+  owner @{HOME}/.{config,cache,local,local/share,local/state}/ rw,
+  owner @{HOME}/.config/{,**} r,
+  owner @{HOME}/.local/share/{applications,flatpak,fonts,icons,themes,color-schemes,vulkan,glvnd,drirc.d}/{,**} r,
+  owner @{HOME}/.{fonts,icons,themes}/{,**} r,
+  owner @{HOME}/.drirc r,
+  owner @{HOME}/.config/suissetux/{,**} rwkl,
+  owner @{HOME}/.local/share/suissetux/{,**} rwkl,
+  # Zwischenspeicher der Grafiktreiber und Schriften
+  owner @{HOME}/.cache/{,**} rwkl,
+  owner @{HOME}/.nv/{,**} rwkl,
+
+  # Fragt die Paketverwaltung, ob der Treiber der neuste ist; beide behalten dieses Profil
+  /usr/bin/apt-cache ix,
+  /usr/bin/dpkg ix,
+  # Fragt die Grafiktreiber nach ihrer OpenGL-Fassung; behält dieses Profil
+  /usr/bin/eglinfo{,.x86_64-linux-gnu} ix,
+  # Der Treiber von NVIDIA legt damit fehlende Gerätedateien an; läuft mit dem eigenen, engen Profil von Debian
+  /usr/bin/nvidia-modprobe Px -> nvidia_modprobe,
+  # „Updates öffnen“ und „Über Sui-Systeminfo“; laufen ohne dieses Profil
+  /usr/bin/suisoftware PUx,
+  /usr/bin/suidialog Px,
+
+  # Nur die Antwortzeit zum eigenen Router (ICMP), auf Knopfdruck
+  network inet dgram,
+  network netlink raw,
+  unix,
+  # Bus der Sitzung: Fenster, Design und KWin (Programme beenden)
+  dbus bus=session,
+  # Über den Dienstverwalter der Sitzung liesse sich ein Programm ohne Schutzprofil starten
+  deny dbus send bus=session path=/org/freedesktop/systemd1{,/**},
+  dbus bus=accessibility,
+  # Systembus: nur fragen, nichts ändern. Laufwerke geben ihre Gesundheitswerte (SMART) über UDisks2 heraus, und zwar die schon
+  # gelesenen: „SmartUpdate“, Selbsttests, Ruhezustand, Löschen, Einhängen und Auswerfen sind hier mit Absicht nicht erlaubt.
+  dbus send bus=system path=/org/freedesktop/DBus interface=org.freedesktop.DBus member={Hello,NameHasOwner,GetNameOwner,AddMatch,RemoveMatch} peer=(name=org.freedesktop.DBus),
+  dbus send bus=system path=/org/freedesktop/UDisks2/** interface=org.freedesktop.DBus.Properties member=Get peer=(name=org.freedesktop.UDisks2),
+  dbus send bus=system path=/org/freedesktop/UDisks2/drives/* interface=org.freedesktop.UDisks2.{Drive.Ata,NVMe.Controller} member=SmartGetAttributes peer=(name=org.freedesktop.UDisks2),
+  dbus send bus=system path=/org/freedesktop interface=org.freedesktop.DBus.ObjectManager member=GetManagedObjects peer=(name=org.freedesktop.NetworkManager),
+  dbus send bus=system path=/ interface=org.freedesktop.DBus.ObjectManager member=GetManagedObjects peer=(name=org.bluez),
+  dbus send bus=system path=/ interface=org.freedesktop.fwupd member={GetDevices,GetUpgrades} peer=(name=org.freedesktop.fwupd),
+  dbus send bus=system path=/org/suissetux/Systeminfo interface=org.suissetux.Systeminfo1 member={Speichermodule,Verbrauch} peer=(name=org.suissetux.Systeminfo),
+  dbus receive bus=system,
+  signal receive,
+  # „Beenden“ und „Sofort beenden“; fremde Benutzer schützt der Kernel
+  signal send set=(term, kill, exists),
+
+  include if exists <local/suisysteminfo>
+}

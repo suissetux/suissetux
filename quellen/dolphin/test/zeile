@@ -1,0 +1,5 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# zeile <bild.png> <x> <y> <dx> <dy> [gui-befehle…]: Rechtsklick bei x,y, dann Klick auf die Menüzeile dx,dy daneben
+b=$1 x=$2 y=$3 a=$(($2+$4)) c=$(($3+$5)); shift 5
+exec "$(dirname "$0")/klick" "$b" rechts=$x,$y warte=.6 zeiger=$a,$((c-6)) warte=.1 zeiger=$a,$c warte=.3 klick=$a,$c warte=1.2 "$@"

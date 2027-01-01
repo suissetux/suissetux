@@ -1,0 +1,17 @@
+[Unit]
+Description=SuisseTux: AppImages vom Original-Ort aktuell halten
+ConditionPathExists=%h/.local/share/suissetux/appimages/verzeichnis.json
+ConditionPathExists=!/run/live
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/suissetux/suissetux-appimage --auffrischen
+Nice=15
+IOSchedulingClass=idle
+TimeoutStartSec=2h
+NoNewPrivileges=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+SystemCallArchitectures=native
+UMask=0077

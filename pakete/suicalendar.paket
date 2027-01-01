@@ -1,0 +1,15 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+RUST=$B/kalender; F=$RUST/packaging/files
+(export CARGO_TARGET_DIR="$B/arbeit/ziel-kalender"; "$RUST/bauen" build --release --locked --quiet -p mk-ui -p mk-daemon && "$RUST/bauen" test --release --locked --quiet --workspace > /dev/null)
+for p in suicalendar suicalendar-dienst; do
+  x "$B/arbeit/ziel-kalender/release/$p" "$Z/usr/bin/$p"; strip "$Z/usr/bin/$p"
+  mkdir -p "$Z/usr/share/man/man1"; gzip -9n -c "$F/$p.1" > "$Z/usr/share/man/man1/$p.1.gz"
+done
+i -t "$Z/usr/share/applications" "$F/suicalendar.desktop"; i -t "$Z/usr/share/icons/hicolor/scalable/apps" "$F/suicalendar.svg"
+i -t "$Z/usr/share/metainfo" "$F/org.suissetux.SuiCalendar.metainfo.xml"; i -t "$Z/usr/share/dbus-1/services" "$F"/org.suissetux.Calendar*.service
+i -t "$Z/usr/lib/systemd/user" "$F"/suicalendar-*.service
+# Erinnerungen laufen ab der Anmeldung; abschalten mit: systemctl --user mask suicalendar-dienst
+mkdir -p "$Z/usr/lib/systemd/user/graphical-session.target.wants"; ln -s ../suicalendar-dienst.service "$Z/usr/lib/systemd/user/graphical-session.target.wants/"
+i -t "$Z/usr/share/doc/suicalendar" "$F/copyright" "$RUST/SCHNITTSTELLE.md" "$RUST/docs/GOOGLE-EINRICHTUNG.md"
+paket suicalendar "libc6 (>= 2.41), libgcc-s1, libxkbcommon0, libwayland-client0, libwayland-egl1, libegl1, dbus-user-session, tzdata, xdg-utils, suissetux-boot
+Recommends: fonts-noto-core, xdg-desktop-portal, kwallet6 | gnome-keyring, mesa-vulkan-drivers" "SuisseTux: Kalender und Aufgaben (SuiCalendar)"

@@ -1,0 +1,6 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+RUST=$Q/snap/dienst
+(cd "$Q/snap/dienst" && CARGO_TARGET_DIR="$B/arbeit/ziel-snap" cargo build --release --quiet && CARGO_TARGET_DIR="$B/arbeit/ziel-snap" cargo test --release --quiet > /dev/null); cjs "$Q/snap/pruefung/abstand.js" "$Q/snap/kwin/contents/ui/Abstand.js" > /dev/null
+x "$B/arbeit/ziel-snap/release/suissetux-snap" "$Z/usr/bin/suissetux-snap"; mkdir -p "$Z/usr/share/kwin/scripts" "$Z/usr/share/dbus-1/services"; cp -r "$Q/snap/kwin" "$Z/usr/share/kwin/scripts/suissetuxsnap"
+printf '[D-BUS Service]\nName=org.suissetux.Snap\nExec=/usr/bin/suissetux-snap\n' > "$Z/usr/share/dbus-1/services/org.suissetux.Snap.service"
+paket suissetux-snap "kwin-wayland, plasma-desktoptheme, qml6-module-org-kde-kirigami, qml6-module-qtquick-effects, qml6-module-qtquick-window" "SuisseTux: Fenster andocken"

@@ -1,0 +1,1734 @@
+{
+ "uebersicht": {
+  "kurz": [
+   {
+    "a": "Kernel",
+    "b": "7.3.8"
+   },
+   {
+    "a": "Fenstermanager",
+    "b": "KWin 6.8, Wayland"
+   },
+   {
+    "a": "Oberfläche",
+    "b": "SuisseTux Desktop"
+   },
+   {
+    "a": "Theme",
+    "b": "SuisseTux Hell"
+   },
+   {
+    "a": "Pakete",
+    "b": "2148"
+   },
+   {
+    "a": "Grafiktreiber",
+    "b": "NVIDIA 610.47"
+   }
+  ],
+  "live": [
+   {
+    "art": "cpu",
+    "name": "Prozessor",
+    "modell": "AMD Ryzen 7 9700X",
+    "wort": "Auslastung",
+    "farbe": "#1F6FE0",
+    "last": "20",
+    "t": "50",
+    "tp": "50",
+    "watt": "38",
+    "wp": "43",
+    "wl": "Verbrauch",
+    "logo": {
+     "name": "AMD"
+    },
+    "mengen": [
+     {
+      "a": "Takt",
+      "b": "4,81 von 5,55 GHz"
+     },
+     {
+      "a": "Kerne",
+      "b": "8 / 16"
+     },
+     {
+      "a": "Spannung",
+      "b": "1,18 V"
+     }
+    ]
+   },
+   {
+    "art": "gpu",
+    "name": "Grafikkarte",
+    "modell": "GeForce RTX 5070",
+    "wort": "Auslastung",
+    "farbe": "#7A4BE0",
+    "last": "21",
+    "t": "47",
+    "tp": "47",
+    "watt": "62",
+    "wp": "25",
+    "wl": "Verbrauch",
+    "logo": {
+     "name": "NVIDIA"
+    },
+    "mengen": [
+     {
+      "a": "Grafikspeicher",
+      "b": "2,9 von 12 GB"
+     },
+     {
+      "a": "Takt",
+      "b": "1,62 von 2,51 GHz"
+     },
+     {
+      "a": "Anbindung",
+      "b": "PCIe 5.0 ×16"
+     }
+    ]
+   },
+   {
+    "art": "ram",
+    "name": "Arbeitsspeicher",
+    "modell": "32 GB DDR5, 5600 MT/s",
+    "wort": "belegt",
+    "farbe": "#0E9184",
+    "last": "28",
+    "t": "41",
+    "tp": "41",
+    "watt": "10",
+    "wp": "48",
+    "wl": "Geschätzt",
+    "logo": {
+     "name": ""
+    },
+    "mengen": [
+     {
+      "a": "Belegt",
+      "b": "9,0 von 32 GB"
+     },
+     {
+      "a": "Auslagerung",
+      "b": "0 von 4 GB"
+     },
+     {
+      "a": "Spannung",
+      "b": "1,25 V (EXPO)"
+     }
+    ]
+   }
+  ],
+  "hauptLw": [
+   {
+    "logo": {
+     "name": "Samsung"
+    },
+    "art": "nvme",
+    "name": "Samsung NVMe SSD",
+    "typ": "M.2, PCIe 5.0 ×4",
+    "temp": "46 °C",
+    "tw": "Temperatur",
+    "belegt": "742 GB",
+    "gross": "2 TB",
+    "frei": "1,26 TB frei",
+    "teile": [
+     {
+      "n": "EFI",
+      "p": 1,
+      "f": "#0E9184"
+     },
+     {
+      "n": "Boot",
+      "p": 1,
+      "f": "#7A4BE0"
+     },
+     {
+      "n": "System",
+      "p": 35,
+      "f": "#1F6FE0"
+     }
+    ],
+    "pro": 37,
+    "farbe": "#1F6FE0"
+   },
+   {
+    "logo": {
+     "name": "Samsung"
+    },
+    "art": "nvme",
+    "name": "Samsung NVMe SSD 2",
+    "typ": "M.2, PCIe 5.0 ×4",
+    "temp": "43 °C",
+    "tw": "Temperatur",
+    "belegt": "1,38 TB",
+    "gross": "2 TB",
+    "frei": "620 GB frei",
+    "teile": [
+     {
+      "n": "Spiele",
+      "p": 69,
+      "f": "#7A4BE0"
+     }
+    ],
+    "pro": 69,
+    "farbe": "#7A4BE0"
+   },
+   {
+    "logo": {
+     "name": "Seagate"
+    },
+    "art": "nvme",
+    "name": "Seagate NVMe SSD",
+    "typ": "M.2, PCIe 4.0 ×4",
+    "temp": "39 °C",
+    "tw": "Temperatur",
+    "belegt": "512 GB",
+    "gross": "1 TB",
+    "frei": "488 GB frei",
+    "teile": [
+     {
+      "n": "openSUSE",
+      "p": 32,
+      "f": "#DE6420"
+     },
+     {
+      "n": "Daten",
+      "p": 19,
+      "f": "#0E9184"
+     }
+    ],
+    "pro": 51,
+    "farbe": "#0E9184"
+   },
+   {
+    "logo": {
+     "name": ""
+    },
+    "art": "hdd",
+    "name": "Festplatte",
+    "typ": "3,5 Zoll, 7200 U/min",
+    "temp": "34 °C",
+    "tw": "Temperatur",
+    "belegt": "5,9 TB",
+    "gross": "8 TB",
+    "frei": "2,1 TB frei",
+    "teile": [
+     {
+      "n": "Archiv",
+      "p": 52,
+      "f": "#CC3D7C"
+     },
+     {
+      "n": "Fotos",
+      "p": 22,
+      "f": "#D99A0B"
+     }
+    ],
+    "pro": 74,
+    "farbe": "#DE6420"
+   }
+  ],
+  "netz": {
+   "dl": "337",
+   "ul": "49"
+  }
+ },
+ "system": {
+  "l": {
+   "art": "os",
+   "titel": "SuisseTux",
+   "unter": "Version 13, 64 Bit",
+   "gruppen": [
+    {
+     "name": "Betriebssystem",
+     "items": [
+      {
+       "logo": null,
+       "art": "base",
+       "a": "Paketbasis",
+       "b": "Debian 13 (trixie)",
+       "c": "Standardpfad, EXT4",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "kernel",
+       "a": "Kernel",
+       "b": "7.3.8",
+       "c": "Linux-Kernel",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "pkg",
+       "a": "Installierte Pakete",
+       "b": "2148 Pakete",
+       "c": "2136 deb, 12 Flatpak",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "os",
+       "a": "Rechnername",
+       "b": "suissetux-pc",
+       "c": "Läuft seit 3 Std. 12 Min.",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "nvme",
+       "a": "Installiert am",
+       "b": "12. Januar 2027",
+       "c": "EXT4 auf LUKS2",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "shield",
+       "a": "Firewall und Schutz",
+       "b": "UFW und AppArmor",
+       "c": "Aktiv",
+       "f": "var(--ok)"
+      }
+     ]
+    },
+    {
+     "name": "Oberfläche",
+     "items": [
+      {
+       "logo": {
+        "name": "KDE"
+       },
+       "art": "windows",
+       "a": "Fenstermanager",
+       "b": "KWin 6.8",
+       "c": "Wayland",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "screen",
+       "a": "Desktop-Technologie",
+       "b": "SuisseTux Desktop",
+       "c": "In Rust entwickelt, auf KWin",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "theme",
+       "a": "Theme",
+       "b": "SuisseTux Hell",
+       "c": "Symbole SuisseTux, Schrift Figtree",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "gpu",
+       "a": "Grafikschnittstelle",
+       "b": "Vulkan 1.4",
+       "c": "OpenGL 4.6",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": "LG"
+       },
+       "art": "screen",
+       "a": "Bildschirm",
+       "b": "2560 × 1440",
+       "c": "144 Hz, HDR möglich",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "speaker",
+       "a": "Audio",
+       "b": "PipeWire",
+       "c": "Ausgabe 48 kHz",
+       "f": "var(--mut)"
+      }
+     ]
+    }
+   ],
+   "logo": {
+    "name": ""
+   }
+  },
+  "distros": [
+   {
+    "name": "SuisseTux",
+    "version": "Version 13",
+    "ort": "Samsung NVMe SSD, Partition 3",
+    "logo": {
+     "name": "SuisseTux"
+    },
+    "status": "Läuft gerade",
+    "f": "var(--ok)"
+   },
+   {
+    "name": "openSUSE",
+    "version": "Tumbleweed, KDE Plasma",
+    "ort": "Seagate NVMe SSD, Partition 1",
+    "logo": {
+     "name": "openSUSE"
+    },
+    "status": "Installiert",
+    "f": "var(--mut)"
+   }
+  ]
+ },
+ "prozessor": {
+  "d": {
+   "logo": {
+    "name": "AMD"
+   },
+   "art": "cpu",
+   "modell": "AMD Ryzen 7 9700X",
+   "unter": "Sockel AM5, 8 Kerne",
+   "fakten": [
+    {
+     "a": "Basistakt",
+     "b": "3,80 GHz"
+    },
+    {
+     "a": "Höchster Takt",
+     "b": "5,50 GHz"
+    },
+    {
+     "a": "Kerne und Threads",
+     "b": "8 / 16"
+    },
+    {
+     "a": "Mikrocode",
+     "b": "0xb404023"
+    },
+    {
+     "a": "Architektur",
+     "b": "x86-64-v4, Zen 5"
+    },
+    {
+     "a": "Virtualisierung",
+     "b": "AMD-V aktiv"
+    },
+    {
+     "a": "Sockel",
+     "b": "1"
+    },
+    {
+     "a": "L1-Cache",
+     "b": "640 KB"
+    },
+    {
+     "a": "L2-Cache",
+     "b": "8 MB"
+    },
+    {
+     "a": "L3-Cache",
+     "b": "32 MB"
+    },
+    {
+     "a": "Taktsteuerung",
+     "b": "amd-pstate-epp"
+    }
+   ],
+   "kurven": [
+    {
+     "art": "cpu",
+     "name": "Auslastung",
+     "wert": "20 %",
+     "hoch": "Skala bis 60 %",
+     "farbe": "#1F6FE0"
+    },
+    {
+     "art": "temp",
+     "name": "Temperatur",
+     "wert": "50 °C",
+     "hoch": "Skala bis 95 °C",
+     "farbe": "#DE6420"
+    },
+    {
+     "art": "bolt",
+     "name": "Stromverbrauch",
+     "wert": "38 W",
+     "hoch": "Skala bis 88 W",
+     "farbe": "#D99A0B"
+    }
+   ],
+   "jetzt": [
+    {
+     "a": "Takt",
+     "b": "4,81 von 5,55 GHz"
+    },
+    {
+     "a": "Spannung",
+     "b": "1,18 V"
+    },
+    {
+     "a": "Energiemodus",
+     "b": "Ausgewogen"
+    },
+    {
+     "a": "Läuft seit",
+     "b": "1 Tg. 2 Std."
+    },
+    {
+     "a": "Laufende Prozesse",
+     "b": "642"
+    },
+    {
+     "a": "Laufende Threads",
+     "b": "2211"
+    },
+    {
+     "a": "Offene Dateien",
+     "b": "14’827"
+    }
+   ]
+  },
+  "kerne": [
+   {
+    "n": 1,
+    "f": "#1F6FE0",
+    "h": "30"
+   },
+   {
+    "n": 2,
+    "f": "#1F6FE0",
+    "h": "44"
+   },
+   {
+    "n": 3,
+    "f": "#1F6FE0",
+    "h": "31"
+   },
+   {
+    "n": 4,
+    "f": "#1F6FE0",
+    "h": "8"
+   },
+   {
+    "n": 5,
+    "f": "#1F6FE0",
+    "h": "46"
+   },
+   {
+    "n": 6,
+    "f": "#1F6FE0",
+    "h": "34"
+   },
+   {
+    "n": 7,
+    "f": "#1F6FE0",
+    "h": "28"
+   },
+   {
+    "n": 8,
+    "f": "#1F6FE0",
+    "h": "10"
+   },
+   {
+    "n": 9,
+    "f": "#1F6FE0",
+    "h": "53"
+   },
+   {
+    "n": 10,
+    "f": "#1F6FE0",
+    "h": "29"
+   },
+   {
+    "n": 11,
+    "f": "#1F6FE0",
+    "h": "20"
+   },
+   {
+    "n": 12,
+    "f": "#1F6FE0",
+    "h": "25"
+   },
+   {
+    "n": 13,
+    "f": "#1F6FE0",
+    "h": "47"
+   },
+   {
+    "n": 14,
+    "f": "#1F6FE0",
+    "h": "30"
+   },
+   {
+    "n": 15,
+    "f": "#1F6FE0",
+    "h": "10"
+   },
+   {
+    "n": 16,
+    "f": "#1F6FE0",
+    "h": "42"
+   }
+  ]
+ },
+ "grafik": {
+  "d": {
+   "logo": {
+    "name": ""
+   },
+   "art": "gpu",
+   "modell": "GeForce RTX 5070",
+   "unter": "NVIDIA Blackwell, 12 GB GDDR7",
+   "fakten": [
+    {
+     "a": "Anbindung",
+     "b": "PCIe 5.0 ×16"
+    },
+    {
+     "a": "Leistungsgrenze",
+     "b": "250 W"
+    },
+    {
+     "a": "Kernelmodul",
+     "b": "nvidia-open"
+    },
+    {
+     "a": "OpenGL",
+     "b": "4.6"
+    },
+    {
+     "a": "Vulkan",
+     "b": "1.4.357"
+    }
+   ],
+   "kurven": [
+    {
+     "art": "gpu",
+     "name": "Auslastung",
+     "wert": "21 %",
+     "hoch": "Skala bis 100 %",
+     "farbe": "#7A4BE0"
+    },
+    {
+     "art": "temp",
+     "name": "Temperatur",
+     "wert": "47 °C",
+     "hoch": "Skala bis 90 °C",
+     "farbe": "#DE6420"
+    },
+    {
+     "art": "bolt",
+     "name": "Stromverbrauch",
+     "wert": "62 W",
+     "hoch": "Skala bis 250 W",
+     "farbe": "#D99A0B",
+     "dazu": "von 250 W"
+    }
+   ],
+   "jetzt": [
+    {
+     "a": "Grafikspeicher",
+     "b": "2,9 von 12 GB"
+    },
+    {
+     "a": "GPU-Takt",
+     "b": "1,62 von 2,51 GHz"
+    },
+    {
+     "a": "Speichertakt",
+     "b": "7,00 von 14,00 GHz"
+    },
+    {
+     "a": "Lüfter",
+     "b": "31 %"
+    },
+    {
+     "a": "Video kodieren",
+     "b": "0 %"
+    },
+    {
+     "a": "Video dekodieren",
+     "b": "4 %"
+    }
+   ]
+  }
+ },
+ "speicher": {
+  "d": {
+   "logo": {
+    "name": ""
+   },
+   "art": "ram",
+   "modell": "32 GB DDR5, 5600 MT/s",
+   "unter": "Dual Channel, EXPO-Profil aktiv",
+   "fakten": [
+    {
+     "a": "Geschwindigkeit",
+     "b": "5600 MT/s"
+    },
+    {
+     "a": "Takt",
+     "b": "2800 MHz"
+    },
+    {
+     "a": "Spannung",
+     "b": "1,25 V laut EXPO-Profil 1"
+    },
+    {
+     "a": "Timings",
+     "b": "36-38-38-80 laut EXPO-Profil 1"
+    },
+    {
+     "a": "Fehlerkorrektur",
+     "b": "On-Die ECC"
+    },
+    {
+     "a": "Kanäle",
+     "b": "Dual Channel"
+    },
+    {
+     "a": "Bauform",
+     "b": "DIMM"
+    },
+    {
+     "a": "Ränge je Modul",
+     "b": "2"
+    }
+   ],
+   "kurven": [
+    {
+     "art": "ram",
+     "name": "Belegung",
+     "wert": "28 %",
+     "hoch": "Skala bis 60 %",
+     "farbe": "#0E9184",
+     "dazu": "9,0 von 32 GB"
+    },
+    {
+     "art": "temp",
+     "name": "Temperatur",
+     "wert": "41 °C",
+     "hoch": "Skala bis 85 °C",
+     "farbe": "#DE6420"
+    },
+    {
+     "art": "bolt",
+     "name": "Stromverbrauch (geschätzt)",
+     "wert": "10 W",
+     "hoch": "Skala bis 20 W",
+     "farbe": "#D99A0B"
+    }
+   ],
+   "jetzt": [
+    {
+     "a": "Belegt",
+     "b": "9,0 von 32 GB"
+    },
+    {
+     "a": "Frei",
+     "b": "23,0 GB"
+    },
+    {
+     "a": "Zwischenspeicher",
+     "b": "7,4 GB"
+    },
+    {
+     "a": "Auslagerung",
+     "b": "0 von 4 GB"
+    }
+   ]
+  },
+  "slots": [
+   {
+    "voll": false,
+    "a": "Steckplatz A1",
+    "b": "Leer",
+    "c": "",
+    "bg": "transparent",
+    "rand": "2px dashed var(--line)"
+   },
+   {
+    "voll": true,
+    "a": "Steckplatz A2",
+    "b": "16 GB DDR5",
+    "c": "5600 MT/s, 41 °C",
+    "bg": "var(--bg)",
+    "rand": "1px solid var(--line)"
+   },
+   {
+    "voll": false,
+    "a": "Steckplatz B1",
+    "b": "Leer",
+    "c": "",
+    "bg": "transparent",
+    "rand": "2px dashed var(--line)"
+   },
+   {
+    "voll": true,
+    "a": "Steckplatz B2",
+    "b": "16 GB DDR5",
+    "c": "5600 MT/s, 41 °C",
+    "bg": "var(--bg)",
+    "rand": "1px solid var(--line)"
+   }
+  ]
+ },
+ "laufwerke": {
+  "lw": [
+   {
+    "logo": {
+     "name": "Samsung"
+    },
+    "art": "nvme",
+    "name": "Samsung NVMe SSD",
+    "typ": "M.2, PCIe 5.0 ×4",
+    "temp": "46 °C",
+    "tw": "Temperatur",
+    "belegt": "742 GB",
+    "gross": "2 TB",
+    "frei": "1,26 TB frei",
+    "teile": [
+     {
+      "n": "EFI",
+      "p": 1,
+      "f": "#0E9184"
+     },
+     {
+      "n": "Boot",
+      "p": 1,
+      "f": "#7A4BE0"
+     },
+     {
+      "n": "System",
+      "p": 35,
+      "f": "#1F6FE0"
+     }
+    ],
+    "pro": 37,
+    "farbe": "#1F6FE0"
+   },
+   {
+    "logo": {
+     "name": "Samsung"
+    },
+    "art": "nvme",
+    "name": "Samsung NVMe SSD 2",
+    "typ": "M.2, PCIe 5.0 ×4",
+    "temp": "43 °C",
+    "tw": "Temperatur",
+    "belegt": "1,38 TB",
+    "gross": "2 TB",
+    "frei": "620 GB frei",
+    "teile": [
+     {
+      "n": "Spiele",
+      "p": 69,
+      "f": "#7A4BE0"
+     }
+    ],
+    "pro": 69,
+    "farbe": "#7A4BE0"
+   },
+   {
+    "logo": {
+     "name": "Seagate"
+    },
+    "art": "nvme",
+    "name": "Seagate NVMe SSD",
+    "typ": "M.2, PCIe 4.0 ×4",
+    "temp": "39 °C",
+    "tw": "Temperatur",
+    "belegt": "512 GB",
+    "gross": "1 TB",
+    "frei": "488 GB frei",
+    "teile": [
+     {
+      "n": "openSUSE",
+      "p": 32,
+      "f": "#DE6420"
+     },
+     {
+      "n": "Daten",
+      "p": 19,
+      "f": "#0E9184"
+     }
+    ],
+    "pro": 51,
+    "farbe": "#0E9184"
+   },
+   {
+    "logo": {
+     "name": ""
+    },
+    "art": "ssd",
+    "name": "SATA-SSD",
+    "typ": "2,5 Zoll, SATA 6 Gb/s",
+    "temp": "31 °C",
+    "tw": "Temperatur",
+    "belegt": "610 GB",
+    "gross": "1 TB",
+    "frei": "390 GB frei",
+    "teile": [
+     {
+      "n": "Projekte",
+      "p": 61,
+      "f": "#DE6420"
+     }
+    ],
+    "pro": 61
+   },
+   {
+    "logo": {
+     "name": ""
+    },
+    "art": "hdd",
+    "name": "Festplatte",
+    "typ": "3,5 Zoll, 7200 U/min",
+    "temp": "34 °C",
+    "tw": "Temperatur",
+    "belegt": "5,9 TB",
+    "gross": "8 TB",
+    "frei": "2,1 TB frei",
+    "teile": [
+     {
+      "n": "Archiv",
+      "p": 52,
+      "f": "#CC3D7C"
+     },
+     {
+      "n": "Fotos",
+      "p": 22,
+      "f": "#D99A0B"
+     }
+    ],
+    "pro": 74,
+    "farbe": "#DE6420"
+   },
+   {
+    "logo": {
+     "name": ""
+    },
+    "art": "exthdd",
+    "name": "Externe Festplatte",
+    "typ": "USB 3.2 Gen 1",
+    "temp": "33 °C",
+    "tw": "Temperatur",
+    "belegt": "2,8 TB",
+    "gross": "4 TB",
+    "frei": "1,2 TB frei",
+    "teile": [
+     {
+      "n": "Sicherung",
+      "p": 70,
+      "f": "#CC3D7C"
+     }
+    ],
+    "pro": 70
+   },
+   {
+    "logo": {
+     "name": ""
+    },
+    "art": "usb",
+    "name": "USB-Stick",
+    "typ": "USB 3.2 Gen 1",
+    "temp": "–",
+    "tw": "kein Sensor",
+    "belegt": "7,1 GB",
+    "gross": "64 GB",
+    "frei": "56,9 GB frei",
+    "teile": [
+     {
+      "n": "SuisseTux ISO",
+      "p": 11,
+      "f": "#1F6FE0"
+     }
+    ],
+    "pro": 11
+   },
+   {
+    "logo": {
+     "name": ""
+    },
+    "art": "sd",
+    "name": "Speicherkarte",
+    "typ": "SDXC im Kartenleser",
+    "temp": "–",
+    "tw": "kein Sensor",
+    "belegt": "94 GB",
+    "gross": "128 GB",
+    "frei": "34 GB frei",
+    "teile": [
+     {
+      "n": "Kamera",
+      "p": 73,
+      "f": "#7A4BE0"
+     }
+    ],
+    "pro": 73
+   },
+   {
+    "logo": {
+     "name": ""
+    },
+    "art": "bluray",
+    "name": "Blu-ray-Laufwerk",
+    "typ": "BD-RE eingelegt",
+    "temp": "–",
+    "tw": "kein Sensor",
+    "belegt": "18,2 GB",
+    "gross": "25 GB",
+    "frei": "6,8 GB frei",
+    "teile": [
+     {
+      "n": "Disc",
+      "p": 73,
+      "f": "#0E9184"
+     }
+    ],
+    "pro": 73
+   }
+  ]
+ },
+ "netzwerk": {
+  "d": {
+   "logo": {
+    "name": "Intel"
+   },
+   "art": "lan",
+   "modell": "Kabelnetzwerk",
+   "unter": "Intel I226-V, 2,5 Gb/s, verbunden",
+   "fakten": [
+    {
+     "a": "IPv4-Adresse",
+     "b": "192.0.2.20"
+    },
+    {
+     "a": "Gateway",
+     "b": "192.0.2.1"
+    },
+    {
+     "a": "DNS-Server",
+     "b": "192.0.2.1"
+    },
+    {
+     "a": "IPv6",
+     "b": "Aktiv"
+    },
+    {
+     "a": "Heute empfangen",
+     "b": "18,6 GB"
+    },
+    {
+     "a": "Heute gesendet",
+     "b": "2,4 GB"
+    },
+    {
+     "a": "Antwortzeit",
+     "b": "4 ms"
+    },
+    {
+     "a": "Paketverluste",
+     "b": "0 %"
+    }
+   ],
+   "kurven": [
+    {
+     "art": "lan",
+     "name": "Auslastung",
+     "wert": "13 %",
+     "hoch": "Skala bis 50 %",
+     "farbe": "#7A4BE0"
+    },
+    {
+     "art": "down",
+     "name": "Download",
+     "wert": "337 Mb/s",
+     "hoch": "Skala bis 1000 Mb/s",
+     "farbe": "#1F6FE0"
+    },
+    {
+     "art": "up",
+     "name": "Upload",
+     "wert": "49 Mb/s",
+     "hoch": "Skala bis 120 Mb/s",
+     "farbe": "#0E9184"
+    }
+   ]
+  },
+  "adapter": [
+   {
+    "logo": {
+     "name": "Intel"
+    },
+    "art": "lan",
+    "name": "Intel I226-V",
+    "status": "Verbunden, 2,5 Gb/s",
+    "f": "var(--ok)",
+    "werte": [
+     {
+      "a": "Treiber",
+      "b": "igc"
+     },
+     {
+      "a": "Version",
+      "b": "7.3.8 (Kernel)"
+     },
+     {
+      "a": "Firmware",
+      "b": "2022:1057"
+     }
+    ]
+   },
+   {
+    "logo": {
+     "name": "MediaTek"
+    },
+    "art": "wifi",
+    "name": "Wi-Fi 7",
+    "status": "Ausgeschaltet",
+    "f": "var(--mut)",
+    "werte": [
+     {
+      "a": "Treiber",
+      "b": "mt7925e"
+     },
+     {
+      "a": "Version",
+      "b": "7.3.8 (Kernel)"
+     },
+     {
+      "a": "Signal",
+      "b": "–"
+     }
+    ]
+   },
+   {
+    "logo": {
+     "name": ""
+    },
+    "art": "bt",
+    "name": "Bluetooth 5.4",
+    "status": "1 Gerät verbunden",
+    "f": "var(--ok)",
+    "werte": [
+     {
+      "a": "Treiber",
+      "b": "btusb"
+     },
+     {
+      "a": "Version",
+      "b": "7.3.8 (Kernel)"
+     },
+     {
+      "a": "Dienst",
+      "b": "BlueZ"
+     }
+    ]
+   }
+  ]
+ },
+ "mainboard": {
+  "l": {
+   "art": "board",
+   "titel": "PRIME B850-PLUS",
+   "unter": "ASUS, Sockel AM5, Chipsatz AMD B850",
+   "gruppen": [
+    {
+     "name": "Mainboard und BIOS",
+     "items": [
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "board",
+       "a": "Version",
+       "b": "Rev 1.xx",
+       "c": "Hersteller ASUSTeK",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "bios",
+       "a": "BIOS-Version",
+       "b": "1067",
+       "c": "Vom 6. November 2026",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "shield",
+       "a": "Secure Boot",
+       "b": "Aktiv",
+       "c": "Startkette geprüft",
+       "f": "var(--ok)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "tpm",
+       "a": "Sicherheitschip",
+       "b": "TPM 2.0",
+       "c": "Bereit",
+       "f": "var(--ok)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "os",
+       "a": "Startmodus",
+       "b": "UEFI",
+       "c": "Ein Booteintrag",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "ram",
+       "a": "Speicherplätze",
+       "b": "2 von 4 belegt",
+       "c": "Maximal 192 GB",
+       "f": "var(--mut)"
+      }
+     ]
+    },
+    {
+     "name": "Sensoren und Anschlüsse",
+     "items": [
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "temp",
+       "a": "Mainboard-Temperatur",
+       "b": "36 °C",
+       "c": "Chipsatz 51 °C",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "fan",
+       "a": "CPU-Lüfter",
+       "b": "842 U/min",
+       "c": "Gehäuse 610 U/min",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "nvme",
+       "a": "M.2-Steckplätze",
+       "b": "3 von 5 belegt",
+       "c": "2 × PCIe 5.0",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": "NVIDIA"
+       },
+       "art": "gpu",
+       "a": "PCIe-Steckplatz 1",
+       "b": "×16, PCIe 5.0",
+       "c": "Grafikkarte",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": "Intel"
+       },
+       "art": "lan",
+       "a": "Netzwerk",
+       "b": "2,5 Gb/s",
+       "c": "Verbunden",
+       "f": "var(--ok)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "wifi",
+       "a": "WLAN",
+       "b": "Wi-Fi 7",
+       "c": "Bluetooth 5.4",
+       "f": "var(--mut)"
+      }
+     ]
+    }
+   ],
+   "logo": {
+    "name": "ASUS"
+   }
+  }
+ },
+ "usb": {
+  "l": {
+   "art": "hub",
+   "titel": "USB-Geräte",
+   "unter": "12 Geräte an 4 Controllern",
+   "gruppen": [
+    {
+     "name": "USB 3 und schneller",
+     "items": [
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "exthdd",
+       "a": "Speicher, 5 Gb/s",
+       "b": "Externe Festplatte",
+       "c": "Firmware 4.04, 896 mA",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "usb",
+       "a": "Speicher, 5 Gb/s",
+       "b": "USB-Stick 64 GB",
+       "c": "Firmware 1.00, 224 mA",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "bluray",
+       "a": "Laufwerk, 5 Gb/s",
+       "b": "Blu-ray-Laufwerk",
+       "c": "Firmware 1.02, 896 mA",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "sd",
+       "a": "Kartenleser, 5 Gb/s",
+       "b": "SD-Kartenleser",
+       "c": "Firmware 12.01, 128 mA",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "hub",
+       "a": "Hub, 10 Gb/s",
+       "b": "USB-Hub, 4 Anschlüsse",
+       "c": "Firmware 60.90, 2 belegt",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "cam",
+       "a": "Video, 5 Gb/s",
+       "b": "Webcam 4K",
+       "c": "Firmware 3.17, 500 mA",
+       "f": "var(--mut)"
+      }
+     ]
+    },
+    {
+     "name": "USB 2",
+     "items": [
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "kbd",
+       "a": "Eingabe, 12 Mb/s",
+       "b": "Tastatur",
+       "c": "Firmware 2.11, 100 mA",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "mouse",
+       "a": "Eingabe, 12 Mb/s",
+       "b": "Maus",
+       "c": "Firmware 1.08, 100 mA",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "key",
+       "a": "FIDO2, 12 Mb/s",
+       "b": "Sicherheitsschlüssel",
+       "c": "Firmware 5.4, 30 mA",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "headset",
+       "a": "Audio, 12 Mb/s",
+       "b": "Headset",
+       "c": "Firmware 1.21, 100 mA",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "printer",
+       "a": "Drucker, 480 Mb/s",
+       "b": "Drucker",
+       "c": "Firmware 1.00, eigene Stromversorgung",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "bt",
+       "a": "Funk, 12 Mb/s",
+       "b": "Bluetooth-Adapter",
+       "c": "Firmware 1.00, intern",
+       "f": "var(--mut)"
+      }
+     ]
+    }
+   ],
+   "logo": {
+    "name": ""
+   }
+  }
+ },
+ "firmware": {
+  "l": {
+   "art": "bios",
+   "titel": "Firmware",
+   "unter": "Ein Update verfügbar, alles andere ist aktuell",
+   "gruppen": [
+    {
+     "name": "Mainboard, Prozessor und Grafik",
+     "items": [
+      {
+       "logo": {
+        "name": "ASUS"
+       },
+       "art": "bios",
+       "a": "UEFI-BIOS",
+       "b": "1067",
+       "c": "Aktuell",
+       "f": "var(--ok)"
+      },
+      {
+       "logo": {
+        "name": "AMD"
+       },
+       "art": "cpu",
+       "a": "Prozessor-Mikrocode",
+       "b": "0xb404023",
+       "c": "Aktuell",
+       "f": "var(--ok)"
+      },
+      {
+       "logo": {
+        "name": "NVIDIA"
+       },
+       "art": "gpu",
+       "a": "Grafikkarten-BIOS",
+       "b": "98.05.1a.00.0c",
+       "c": "Nur Anzeige",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": "AMD"
+       },
+       "art": "tpm",
+       "a": "TPM",
+       "b": "AMD fTPM 6.31",
+       "c": "Aktuell",
+       "f": "var(--ok)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "shield",
+       "a": "Secure-Boot-Sperrliste",
+       "b": "dbx 20250902",
+       "c": "Aktuell",
+       "f": "var(--ok)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "pkg",
+       "a": "Firmware-Paket",
+       "b": "linux-firmware 20261110",
+       "c": "Aktuell",
+       "f": "var(--ok)"
+      }
+     ]
+    },
+    {
+     "name": "Laufwerke und Geräte",
+     "items": [
+      {
+       "logo": {
+        "name": "Samsung"
+       },
+       "art": "nvme",
+       "a": "Samsung NVMe SSD",
+       "b": "EXA7301Q",
+       "c": "Update auf EXA7401Q",
+       "f": "var(--acc)"
+      },
+      {
+       "logo": {
+        "name": "Seagate"
+       },
+       "art": "nvme",
+       "a": "Seagate NVMe SSD",
+       "b": "STNSC014",
+       "c": "Aktuell",
+       "f": "var(--ok)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "ssd",
+       "a": "SATA-SSD",
+       "b": "R05",
+       "c": "Aktuell",
+       "f": "var(--ok)"
+      },
+      {
+       "logo": {
+        "name": "Intel"
+       },
+       "art": "lan",
+       "a": "Netzwerkkarte",
+       "b": "2022:1057",
+       "c": "Nur Anzeige",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": "MediaTek"
+       },
+       "art": "wifi",
+       "a": "WLAN und Bluetooth",
+       "b": "18.6.0.2",
+       "c": "Aktuell",
+       "f": "var(--ok)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "key",
+       "a": "Sicherheitsschlüssel",
+       "b": "5.7",
+       "c": "Nicht änderbar",
+       "f": "var(--mut)"
+      }
+     ]
+    }
+   ],
+   "logo": {
+    "name": ""
+   }
+  }
+ },
+ "geraete": {
+  "l": {
+   "art": "kbd",
+   "titel": "Weitere Geräte",
+   "unter": "Alles, was angeschlossen oder verbunden ist",
+   "gruppen": [
+    {
+     "name": "Bild und Ton",
+     "items": [
+      {
+       "logo": {
+        "name": "LG"
+       },
+       "art": "screen",
+       "a": "Monitor",
+       "b": "Dell, 2560 × 1440",
+       "c": "DisplayPort, 144 Hz",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "cam",
+       "a": "Kamera",
+       "b": "Webcam 4K",
+       "c": "USB",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "headset",
+       "a": "Kopfhörer",
+       "b": "Headset",
+       "c": "USB",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "speaker",
+       "a": "Lautsprecher",
+       "b": "Mainboard-Audio",
+       "c": "Klinke",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "mic",
+       "a": "Mikrofon",
+       "b": "Headset-Mikrofon",
+       "c": "USB",
+       "f": "var(--mut)"
+      }
+     ]
+    },
+    {
+     "name": "Eingabe, Netzwerk und Drucken",
+     "items": [
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "kbd",
+       "a": "Tastatur",
+       "b": "Deutsch (Schweiz)",
+       "c": "USB",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "mouse",
+       "a": "Maus",
+       "b": "1200 dpi",
+       "c": "USB",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "pad",
+       "a": "Gamepad",
+       "b": "Akku 80 %",
+       "c": "Bluetooth",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "key",
+       "a": "Sicherheitsschlüssel",
+       "b": "FIDO2 mit Fingerabdruck",
+       "c": "USB",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "lan",
+       "a": "Kabelnetzwerk",
+       "b": "2,5 Gb/s",
+       "c": "Verbunden",
+       "f": "var(--ok)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "wifi",
+       "a": "WLAN",
+       "b": "Ausgeschaltet",
+       "c": "Wi-Fi 7",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "bt",
+       "a": "Bluetooth",
+       "b": "1 Gerät verbunden",
+       "c": "Version 5.4",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": ""
+       },
+       "art": "printer",
+       "a": "Drucker",
+       "b": "Bereit",
+       "c": "USB",
+       "f": "var(--mut)"
+      },
+      {
+       "logo": {
+        "name": "QNAP"
+       },
+       "art": "nas",
+       "a": "Netzwerkspeicher",
+       "b": "2 TB, zwei Laufwerke",
+       "c": "Im Heimnetz",
+       "f": "var(--mut)"
+      }
+     ]
+    }
+   ],
+   "logo": {
+    "name": ""
+   }
+  }
+ }
+}

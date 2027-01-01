@@ -1,0 +1,6 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# druckprobe <bild.png> <Dateimuster …>: druckt in der VM auf den virtuellen Drucker und zeigt die Seiten als Bild
+cd "$(dirname "$0")/../../.."; aus=$1; shift; S=$(mktemp -d); l=; for f; do l+=" $f"; done
+vm/s 2253 'rm -rf /home/test/PDF/*'; quellen/dolphin/test/u "cd ~/Documents/Prüfung; time suissetux-aktion drucken $l; echo Rückgabe \$?; ls -A \$XDG_RUNTIME_DIR | grep suissetux-aktion"
+for i in $(seq 40); do vm/s 2253 '[ -z "$(lpstat -o)" ]' && break; sleep .5; done; vm/s 2253 'tar -C /home/test/PDF -cf - .' | (cd "$S"; tar -xf - 2>/dev/null); python3 -I quellen/dolphin/test/blatt.py "$S" "$aus" 4; rm -rf "$S"

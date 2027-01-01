@@ -1,0 +1,31 @@
+[Icon Theme]
+Name=SuisseTux Klassisch Modern Blau
+Comment=Classic Modern, blue folders
+Comment[de]=Klassisch Modern, Ordner blau
+Comment[fr]=Classique moderne, dossiers bleus
+Comment[it]=Classico moderno, cartelle blu
+Inherits=suissetux-klassisch,suissetux,breeze,hicolor
+FollowsColorScheme=true
+Example=folder
+DesktopDefault=48
+DesktopSizes=16,22,32,48,64,128,256
+ToolbarDefault=22
+MainToolbarDefault=22
+SmallDefault=16
+PanelDefault=48
+DialogDefault=48
+Directories=places/16,places/48
+
+[places/16]
+Context=Places
+Size=16
+MinSize=16
+MaxSize=27
+Type=Scalable
+
+[places/48]
+Context=Places
+Size=48
+MinSize=28
+MaxSize=512
+Type=Scalable

@@ -1,0 +1,44 @@
+[workspace]
+resolver = "3"
+members = ["kern", "dienst", "appimage", "oberflaeche"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+[workspace.dependencies]
+kern = { path = "kern", package = "software-kern" }
+kwinwahl = { path = "../kwinwahl" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml_ng = "0.10"
+quick-xml = "0.43"
+flate2 = "1"
+sha2 = "0.10"
+tar = { version = "0.4", default-features = false }
+toml = "1"
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+rustix = { version = "1", features = ["process", "fs", "pty", "termios", "stdio", "system", "time"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync", "io-util", "process", "fs", "signal"] }
+zbus = { version = "6", default-features = false, features = ["tokio", "proxy", "service"] }
+
+# Dieselben angepassten Bibliotheken wie SuiCalendar, siehe bau/kalender/fremd/LIESMICH.md
+[patch.crates-io]
+softbuffer = { path = "../../kalender/fremd/softbuffer" }
+iced_tiny_skia = { path = "../../kalender/fremd/iced_tiny_skia" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true
+
+# Beide lesen fremde Pakete und Listen, der Dienst als root: Ein Rechenüberlauf bricht ab, statt still falsch weiterzurechnen
+[profile.release.package.software-kern]
+overflow-checks = true
+[profile.release.package.suisoftware-dienst]
+overflow-checks = true
+
+[profile.dev.package."*"]
+opt-level = 2

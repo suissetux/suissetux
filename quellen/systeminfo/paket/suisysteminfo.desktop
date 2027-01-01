@@ -1,0 +1,99 @@
+[Desktop Entry]
+Type=Application
+Name=Sui-Systeminfo
+GenericName=System Information
+GenericName[de]=Systeminformationen
+GenericName[fr]=Informations système
+GenericName[it]=Informazioni di sistema
+Comment=Hardware, temperatures, drives and running programs at a glance
+Comment[de]=Hardware, Temperaturen, Laufwerke und laufende Programme auf einen Blick
+Comment[fr]=Matériel, températures, disques et programmes en cours en un coup d’œil
+Comment[it]=Hardware, temperature, unità e programmi in esecuzione in un colpo d’occhio
+Keywords=system;info;monitor;task manager;process;kill;hardware;cpu;processor;gpu;graphics;ram;memory;temperature;sensor;fan;power;drive;disk;ssd;network;mainboard;motherboard;bios;uefi;usb;firmware;driver;kernel;
+Keywords[de]=System;Info;Systemmonitor;Taskmanager;Prozesse;Beenden;Auslastung;Hardware;CPU;Prozessor;GPU;Grafikkarte;RAM;Arbeitsspeicher;Temperatur;Sensor;Lüfter;Stromverbrauch;Laufwerk;Festplatte;SSD;Netzwerk;Mainboard;Hauptplatine;BIOS;UEFI;USB;Firmware;Treiber;Kernel;
+Keywords[fr]=système;infos;moniteur système;gestionnaire des tâches;processus;arrêter;charge;matériel;CPU;processeur;GPU;carte graphique;RAM;mémoire vive;température;capteur;ventilateur;consommation;disque;SSD;réseau;carte mère;BIOS;UEFI;USB;firmware;pilote;noyau;
+Keywords[it]=sistema;info;monitor di sistema;gestione attività;processi;terminare;carico;hardware;CPU;processore;GPU;scheda grafica;RAM;memoria;temperatura;sensore;ventola;consumo;unità;disco;SSD;rete;scheda madre;BIOS;UEFI;USB;firmware;driver;kernel;
+Exec=suisysteminfo
+Icon=suisysteminfo
+Terminal=false
+Categories=X-SuisseTux-Apps;System;Monitor;
+StartupNotify=true
+StartupWMClass=suisysteminfo
+Actions=System;Prozessor;Grafik;Speicher;Laufwerke;Netzwerk;Mainboard;Usb;Firmware;Geraete;Programme;
+
+[Desktop Action System]
+Name=System
+Name[de]=System
+Name[fr]=Système
+Name[it]=Sistema
+Exec=suisysteminfo system
+
+[Desktop Action Prozessor]
+Name=Processor
+Name[de]=Prozessor
+Name[fr]=Processeur
+Name[it]=Processore
+Exec=suisysteminfo prozessor
+
+[Desktop Action Grafik]
+Name=Graphics card
+Name[de]=Grafikkarte
+Name[fr]=Carte graphique
+Name[it]=Scheda grafica
+Exec=suisysteminfo grafik
+
+[Desktop Action Speicher]
+Name=Memory
+Name[de]=Arbeitsspeicher
+Name[fr]=Mémoire vive
+Name[it]=Memoria RAM
+Exec=suisysteminfo speicher
+
+[Desktop Action Laufwerke]
+Name=Drives
+Name[de]=Laufwerke
+Name[fr]=Disques
+Name[it]=Unità
+Exec=suisysteminfo laufwerke
+
+[Desktop Action Netzwerk]
+Name=Network
+Name[de]=Netzwerk
+Name[fr]=Réseau
+Name[it]=Rete
+Exec=suisysteminfo netzwerk
+
+[Desktop Action Mainboard]
+Name=Mainboard
+Name[de]=Mainboard
+Name[fr]=Carte mère
+Name[it]=Scheda madre
+Exec=suisysteminfo mainboard
+
+[Desktop Action Usb]
+Name=USB devices
+Name[de]=USB-Geräte
+Name[fr]=Appareils USB
+Name[it]=Dispositivi USB
+Exec=suisysteminfo usb
+
+[Desktop Action Firmware]
+Name=Firmware
+Name[de]=Firmware
+Name[fr]=Firmware
+Name[it]=Firmware
+Exec=suisysteminfo firmware
+
+[Desktop Action Geraete]
+Name=Other devices
+Name[de]=Weitere Geräte
+Name[fr]=Autres appareils
+Name[it]=Altri dispositivi
+Exec=suisysteminfo geraete
+
+[Desktop Action Programme]
+Name=Running programs
+Name[de]=Laufende Programme
+Name[fr]=Programmes en cours
+Name[it]=Programmi in esecuzione
+Exec=suisysteminfo programme

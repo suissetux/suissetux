@@ -1,0 +1,15 @@
+{
+  "KPackageStructure": "Plasma/Shell",
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "SuisseTux"
+      }
+    ],
+    "Id": "org.suissetux.sperre",
+    "License": "GPL-3.0-or-later",
+    "Name": "SuisseTux Sperrbildschirm",
+    "Version": "1.0"
+  },
+  "X-Plasma-APIVersion": "2"
+}

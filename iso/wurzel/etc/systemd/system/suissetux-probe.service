@@ -1,0 +1,14 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# Sieht nach, ob die Grafikkarte selbst zeichnet, solange das Startbild noch steht. Erst danach geht das Startbild weg, und der Installer weiss gleich Bescheid.
+[Unit]
+Description=SuisseTux: Grafikkarte prüfen
+After=systemd-udev-trigger.service
+Before=plymouth-quit.service suissetux-installer.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash -c 'timeout 5 /usr/local/bin/grafik-probe; echo $$? > /run/suissetux-grafik'
+TimeoutStartSec=8
+
+[Install]
+WantedBy=graphical.target

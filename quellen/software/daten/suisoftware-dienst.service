@@ -1,0 +1,16 @@
+[Unit]
+Description=Sui-Software: Software installieren und aktualisieren
+After=dbus.socket
+
+[Service]
+Type=dbus
+BusName=org.suissetux.Software
+ExecStart=/usr/libexec/suissetux/suisoftware-dienst
+RuntimeDirectory=suissetux-software
+RuntimeDirectoryPreserve=yes
+StateDirectory=suissetux-software
+# Endet der Dienst mitten im Auftrag, arbeitet apt weiter: ein abgeschossenes dpkg wäre schlimmer.
+KillMode=process
+UMask=0022
+OOMScoreAdjust=-500
+# Keine weitere Abschottung: Paketskripte erben sie und müssen Kernel, Startabbild und Dienste einrichten können.

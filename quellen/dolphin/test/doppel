@@ -1,0 +1,4 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# doppel <bild> <ordner> <nr> <sekunden>: Ordner frisch gross öffnen und die n-te Datei doppelt anklicken
+d=$(dirname "$0"); "$d/neu" "$2"; "$d/klick" "$1" klick=1000,237 klick=1000,237 warte=1.2; x=$((291+141*($3-1))); "$d/klick" "$1" klick=$x,135 klick=$x,135 warte=$4

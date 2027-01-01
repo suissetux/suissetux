@@ -1,0 +1,19 @@
+[package]
+name = "suisysteminfo-dienst"
+description = "Sui-Systeminfo: kleiner Dienst, der zwei Werte liest, die nur root lesen darf"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "dienst"
+
+[[bin]]
+name = "suisysteminfo-dienst"
+path = "src/main.rs"
+
+[dependencies]
+zbus.workspace = true
+tokio.workspace = true
+serde.workspace = true

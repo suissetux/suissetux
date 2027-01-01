@@ -1,0 +1,34 @@
+# SuisseTux: Aussehen des Bootmenüs für 7 Zeilen. Erzeugt von grafik/boot.py
+# Mit Secure Boot lädt GRUB keine eigenen Schriften, darum sind alle Beschriftungen Bilder (icons/sx-*.png, hinweis.png); /usr/lib/suissetux/bootmenue legt sie in der Systemsprache ab.
+title-text: ""
+desktop-image: "hintergrund.png"
+desktop-image-scale-method: "crop"
+desktop-image-v-align: "bottom"
+desktop-color: "#0D0E1F"
+terminal-left: "0"
+terminal-top: "0"
+terminal-width: "100%"
+terminal-height: "100%"
+terminal-border: "0"
+# GRUB macht die Liste mindestens so breit wie Bild, Abstand und die Wörter „Typical OS“ zusammen. Der Text der Einträge ist leer, darum darf der Abstand negativ sein
++ boot_menu {
+    left = 50%-494
+    top = 12%+262
+    width = 988
+    height = 35%+63
+    item_color = "#C9D2F2"
+    selected_item_color = "#FFFFFF"
+    item_height = 61
+    item_padding = 0
+    item_spacing = 2
+    item_icon_space = -64
+    icon_width = 944
+    icon_height = 40
+    selected_item_pixmap_style = "eng_*.png"
+    scrollbar = false
+}
++ image { left = 50%-500 top = 57%+276 width = 1000 height = 40 file = "hinweis.png" }
++ circular_progress { id = "__timeout__" left = 50%-101 top = 6%+10 width = 201 height = 201 center_bitmap = "mitte.png" tick_bitmap = "deckel.png" num_ticks = 90 start_angle = -43 ticks_disappear = true }
++ image { left = 50%-200 top = 6%+13 width = 400 height = 280 file = "kopf.png" }
+# Kasten hinter der Liste als ein Bild. Steht am Schluss, weil GRUB Späteres zuunterst zeichnet
++ image { left = 50%-508 top = 12%+249 width = 1016 height = 467 file = "kasten-7.png" }

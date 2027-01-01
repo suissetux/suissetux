@@ -1,0 +1,200 @@
+<!doctype html>
+<!-- Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben. -->
+<html lang="{{sprache}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{titel}}</title>
+<meta name="description" content="{{kurz}}">
+<meta name="theme-color" content="#0D0E1F">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="{{titel}}">
+<meta property="og:description" content="{{kurz}}">
+<meta property="og:image" content="https://update.linux-tools.ch/seite/teilen.jpg">
+<meta property="og:type" content="website">
+{{hreflang}}
+<link rel="icon" href="{{wurzel}}seite/logo.svg" type="image/svg+xml">
+<link rel="preload" href="{{wurzel}}seite/Figtree-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="{{wurzel}}seite/seite.css">
+</head>
+<body>
+<a class="sprung" href="#philosophie">{{zum_inhalt}}</a>
+
+<header class="nacht" id="anfang">
+  <div class="himmel">
+    <div class="worte">
+      <p class="name"><b>Suisse</b><strong>Tux</strong></p>
+      <h1>{{h_titel}}</h1>
+      <p>{{h_text}}</p>
+      <p>{{h_text2}}</p>
+      <p class="knoepfe-reihe"><a class="knopf voll" href="https://github.com/suissetux/suissetux">{{h_knopf}}</a><a class="knopf" href="#philosophie">{{n_philosophie}}</a></p>
+    </div>
+    <img class="mond" src="{{wurzel}}seite/logo-aufgang.svg" alt="" width="420" height="420">
+  </div>
+</header>
+
+<main>
+<section id="philosophie" class="philosophie">
+  <div class="kopf">
+    <h2>{{ph_titel}}</h2>
+    <p class="satz">{{ph_satz}}</p>
+  </div>
+  <div class="spalte">
+    <h3>{{ph_1}}</h3>
+    <p>{{ph_1t}}</p>
+    <h3>{{ph_2}}</h3>
+    <p>{{ph_2t}}</p>
+    <h3>{{ph_3}}</h3>
+    <dl>
+      <div><dt>{{v_1}}</dt><dd>{{v_1t}}</dd></div>
+      <div><dt>{{v_2}}</dt><dd>{{v_2t}}</dd></div>
+      <div><dt>{{v_3}}</dt><dd>{{v_3t}}</dd></div>
+      <div><dt>{{v_4}}</dt><dd>{{v_4t}}</dd></div>
+    </dl>
+    <h3>{{ph_4}}</h3>
+    <p>{{ph_4t}}</p>
+  </div>
+</section>
+
+<section id="desktop" class="desktop">
+  <div class="mitte">
+    <h2>{{d_titel}}</h2>
+    <p>{{d_text}}</p>
+  </div>
+  <div class="ansicht">
+    <input type="radio" name="d" id="d-hell" checked><input type="radio" name="d" id="d-dunkel">
+    <div class="schalter"><label for="d-hell">{{hell}}</label><label for="d-dunkel">{{dunkel}}</label></div>
+    <div class="schirm"><img class="a-hell" src="{{bild}}desktop-hell.webp" width="2400" height="1350" alt="{{bild_desktop}}"><img class="a-dunkel" src="{{bild}}desktop-dunkel.webp" width="2400" height="1350" alt="{{bild_desktop}}"></div>
+  </div>
+  <div class="paar">
+    <ul class="punkte"><li>{{d_1}}</li><li>{{d_2}}</li><li>{{d_3}}</li><li>{{d_4}}</li></ul>
+    <img class="fensterbild" src="{{bild}}aussehen.webp" width="1121" height="821" alt="{{bild_aussehen}}">
+  </div>
+</section>
+
+<section id="programme" class="see">
+  <div class="mitte">
+    <h2>{{p_titel}}</h2>
+    <p>{{p_text}}</p>
+  </div>
+  <div class="programme">
+    <input type="radio" name="p" id="p-kal" checked><input type="radio" name="p" id="p-scan"><input type="radio" name="p" id="p-rech"><input type="radio" name="p" id="p-dat"><input type="radio" name="p" id="p-will">
+    <div class="auswahl">
+      <label for="p-kal"><img src="{{wurzel}}seite/kalender.svg" alt="" width="48" height="48"><span>{{p_kal}}</span></label>
+      <label for="p-scan"><img src="{{wurzel}}seite/scanner.svg" alt="" width="48" height="48"><span>{{p_scan}}</span></label>
+      <label for="p-rech"><img src="{{wurzel}}seite/rechner.svg" alt="" width="48" height="48"><span>{{p_rech}}</span></label>
+      <label for="p-dat"><img src="{{wurzel}}seite/dateien.svg" alt="" width="48" height="48"><span>{{p_dat}}</span></label>
+      <label for="p-will"><img src="{{wurzel}}seite/willkommen.svg" alt="" width="48" height="48"><span>{{p_will}}</span></label>
+    </div>
+    <div class="tafeln">
+      <figure class="t-kal"><img class="fensterbild" src="{{bild}}kalender.webp" width="1202" height="821" alt="{{bild_kal}}"><figcaption>{{p_kal_t}}</figcaption></figure>
+      <figure class="t-scan"><img class="fensterbild" src="{{bild}}scanner.webp" width="1292" height="841" alt="{{bild_scan}}"><figcaption>{{p_scan_t}}</figcaption></figure>
+      <figure class="t-rech"><img class="fensterbild" src="{{bild}}rechner.webp" width="473" height="751" alt="{{bild_rech}}"><figcaption>{{p_rech_t}}</figcaption></figure>
+      <figure class="t-dat"><img class="fensterbild" src="{{bild}}dateien.webp" width="1182" height="801" alt="{{bild_dat}}"><figcaption>{{p_dat_t}}</figcaption></figure>
+      <figure class="t-will"><img class="fensterbild" src="{{bild}}willkommen.webp" width="1142" height="821" alt="{{bild_will}}"><figcaption>{{p_will_t}}</figcaption></figure>
+    </div>
+  </div>
+  <p class="mitte klein">{{p_mehr}}</p>
+</section>
+
+<section id="zurueck" class="paar umgekehrt">
+  <div class="text">
+    <h2>{{z_titel}}</h2>
+    <p>{{z_text}}</p>
+    <ol class="weg">
+      <li><h3>{{z_1}}</h3><p>{{z_1t}}</p></li>
+      <li><h3>{{z_2}}</h3><p>{{z_2t}}</p></li>
+      <li><h3>{{z_3}}</h3><p>{{z_3t}}</p></li>
+    </ol>
+  </div>
+  <img class="fensterbild" src="{{bild}}wiederherstellung.webp" width="1121" height="821" alt="{{bild_zurueck}}">
+</section>
+
+<section id="schutz" class="schutz">
+  <div class="mitte">
+    <h2>{{s_titel}}</h2>
+    <p>{{s_text}}</p>
+  </div>
+  <div class="schutz-raster">
+    <img class="fensterbild" src="{{bild}}sicherheit.webp" width="1121" height="821" alt="{{bild_schutz}}">
+    <dl>
+      <div><dt>{{s_1}}</dt><dd>{{s_1t}}</dd></div>
+      <div><dt>{{s_2}}</dt><dd>{{s_2t}}</dd></div>
+      <div><dt>{{s_3}}</dt><dd>{{s_3t}}</dd></div>
+      <div><dt>{{s_4}}</dt><dd>{{s_4t}}</dd></div>
+      <div><dt>{{s_5}}</dt><dd>{{s_5t}}</dd></div>
+      <div><dt>{{s_6}}</dt><dd>{{s_6t}}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="technik" class="technik">
+  <h2>{{t_titel}}</h2>
+  <table>
+    <tr><th scope="row">{{t_1}}</th><td>{{t_1t}}</td></tr>
+    <tr><th scope="row">{{t_2}}</th><td>{{t_2t}}</td></tr>
+    <tr><th scope="row">{{t_3}}</th><td>{{t_3t}}</td></tr>
+    <tr><th scope="row">{{t_4}}</th><td>{{t_4t}}</td></tr>
+    <tr><th scope="row">{{t_5}}</th><td>{{t_5t}}</td></tr>
+    <tr><th scope="row">{{t_6}}</th><td>{{t_6t}}</td></tr>
+    <tr><th scope="row">{{t_7}}</th><td>{{t_7t}}</td></tr>
+  </table>
+  <h3 class="bedarf">{{a_titel}}</h3>
+  <table class="drei">
+    <thead><tr><td></td><th scope="col">{{a_min}}</th><th scope="col">{{a_empf}}</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">{{a_1}}</th><td>{{a_1m}}</td><td>{{a_1e}}</td></tr>
+    <tr><th scope="row">{{a_2}}</th><td>{{a_2m}}</td><td>{{a_2e}}</td></tr>
+    <tr><th scope="row">{{a_3}}</th><td>{{a_3m}}</td><td>{{a_3e}}</td></tr>
+    <tr><th scope="row">{{a_4}}</th><td>{{a_4m}}</td><td>{{a_4e}}</td></tr>
+    <tr><th scope="row">{{a_5}}</th><td>{{a_5m}}</td><td>{{a_5e}}</td></tr>
+    </tbody>
+  </table>
+</section>
+</main>
+
+<div class="tal" id="stand">
+  <div class="fenster worte">
+    <div class="leiste"><img src="{{wurzel}}seite/logo.svg" alt="" width="18" height="18"><span>SuisseTux</span><i class="knoepfe" aria-hidden="true"></i></div>
+    <div class="inhalt">
+      <h2>{{w_titel}}</h2>
+      <p>{{w_text}}</p>
+      <ul class="punkte"><li>{{w_1}}</li><li>{{w_2}}</li><li>{{w_3}}</li></ul>
+      <p class="knoepfe-reihe"><a class="knopf voll" href="https://github.com/suissetux/suissetux/issues">{{w_knopf}}</a><a class="knopf" href="https://github.com/suissetux/suissetux">{{f_quelle}}</a></p>
+    </div>
+  </div>
+</div>
+
+<section id="hinweise" class="hinweise">
+  <h2>{{r_titel}}</h2>
+  <p class="satz">{{r_satz}}</p>
+  <div class="recht">
+{{hinweise_kurz}}
+  </div>
+  <details><summary>{{r_alle}}</summary>
+{{hinweise_alle}}
+  </details>
+</section>
+
+<footer>
+  <p>{{f_debian}}</p>
+  <p>{{f_lizenz}} {{f_daten}}</p>
+  <p class="verweise"><a href="#hinweise">{{n_hinweise}}</a><a href="https://github.com/suissetux/suissetux">{{f_quelle}}</a><a href="https://github.com/suissetux/suissetux/blob/main/LIZENZ-ZUSATZ.md">{{f_recht}}</a><a href="https://github.com/suissetux/updates">{{f_pakete}}</a></p>
+  <p>Original: SuisseTux, https://github.com/suissetux/suissetux</p>
+</footer>
+
+<nav class="taskleiste" aria-label="SuisseTux">
+  <a href="#anfang"><img src="{{wurzel}}seite/logo.svg" alt="" width="30" height="30"><span>{{n_anfang}}</span></a>
+  <a href="#philosophie"><img src="{{wurzel}}seite/philosophie.svg" alt="" width="30" height="30"><span>{{n_philosophie}}</span></a>
+  <a href="#desktop"><img src="{{wurzel}}seite/desktop.svg" alt="" width="30" height="30"><span>{{n_desktop}}</span></a>
+  <a href="#programme"><img src="{{wurzel}}seite/programme.svg" alt="" width="30" height="30"><span>{{n_programme}}</span></a>
+  <a href="#zurueck"><img src="{{wurzel}}seite/zurueck.svg" alt="" width="30" height="30"><span>{{n_zurueck}}</span></a>
+  <a href="#schutz"><img src="{{wurzel}}seite/schutz.svg" alt="" width="30" height="30"><span>{{n_schutz}}</span></a>
+  <a href="#technik"><img src="{{wurzel}}seite/technik.svg" alt="" width="30" height="30"><span>{{n_technik}}</span></a>
+  <a href="#stand"><img src="{{wurzel}}seite/stand.svg" alt="" width="30" height="30"><span>{{n_stand}}</span></a>
+  <details class="sprachen"><summary aria-label="{{n_sprache}}">{{kuerzel}}</summary><div>{{sprachen}}</div></details>
+</nav>
+<script src="{{wurzel}}seite/seite.js" defer></script>
+</body>
+</html>

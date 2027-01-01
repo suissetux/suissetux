@@ -1,0 +1,22 @@
+/* Farben des gewählten SuisseTux-Designs, wird beim Umschalten neu geschrieben */
+@define-color theme_bg_color FELD; @define-color theme_base_color KARTE; @define-color theme_fg_color TEXT; @define-color theme_text_color TEXT; @define-color theme_selected_bg_color AKZENT; @define-color theme_selected_fg_color AUF;
+@define-color theme_unfocused_bg_color FELD; @define-color theme_unfocused_base_color KARTE; @define-color theme_unfocused_fg_color TEXT; @define-color theme_unfocused_selected_bg_color AKZENT; @define-color theme_unfocused_selected_fg_color AUF; @define-color borders LINIE; @define-color unfocused_borders LINIE;
+.background { background-color: FELD; color: TEXT; }
+headerbar, .titlebar:not(headerbar) { background: FELD; border-color: LINIE; color: TEXT; box-shadow: none; }
+.view, .view text, textview text, iconview, treeview.view, list { background-color: KARTE; color: TEXT; }
+.sidebar, .sidebar list, stacksidebar list { background-color: FELD; }
+entry, spinbutton:not(.vertical) { background-color: KARTE; background-image: none; border-color: RAND; color: TEXT; }
+entry:focus, spinbutton:focus { border-color: AKZENT; box-shadow: inset 0 0 0 1px AKZENT; }
+button:not(.flat):not(.titlebutton):not(.link):not(.suggested-action):not(.destructive-action) { background-image: none; background-color: KARTE; border-color: RAND; color: TEXT; text-shadow: none; box-shadow: none; }
+button:hover:not(:disabled):not(.titlebutton):not(.link):not(.suggested-action):not(.destructive-action) { background-image: none; background-color: WEICH; }
+button:checked:not(:disabled):not(.titlebutton):not(.link):not(.suggested-action):not(.destructive-action), button:active:not(:disabled):not(.titlebutton):not(.link):not(.suggested-action):not(.destructive-action) { background-image: none; background-color: DRUCK; }
+button:disabled:not(.flat):not(.titlebutton):not(.link):not(.suggested-action):not(.destructive-action) { background-image: none; background-color: FELD; color: AUS; } button:disabled label { color: AUS; }
+button.suggested-action:not(:disabled) { background-image: none; background-color: AKZENT; border-color: AKZENT; color: AUF; text-shadow: none; box-shadow: none; }
+button.suggested-action:not(:disabled):hover { background-color: AKZENT2; }
+row:selected, treeview.view:selected, .view:selected, iconview:selected, .view text selection, textview text selection, entry selection, label selection, flowbox flowboxchild:selected, calendar:selected { background-color: AKZENT; color: AUF; }
+row:selected label { color: AUF; }
+check:checked, check:indeterminate, radio:checked, radio:indeterminate, switch:checked { background-image: none; background-color: AKZENT; border-color: AKZENT; color: AUF; }
+scale highlight, progressbar progress, levelbar block.filled { background-image: none; background-color: AKZENT; border-color: AKZENT; }
+menu, .menu, .context-menu, popover.background { background-color: KARTE; border: 2px solid RAHMEN; color: TEXT; }
+menuitem:hover, modelbutton:hover { background-color: WEICH; color: TEXT; }
+*:link, button.link > label { color: AKZENT; }

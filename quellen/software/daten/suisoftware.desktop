@@ -1,0 +1,30 @@
+[Desktop Entry]
+Type=Application
+Name=Sui-Software
+GenericName=App store
+GenericName[de]=App-Store
+GenericName[fr]=Boutique d’apps
+GenericName[it]=Negozio di app
+Comment=Find, install and update apps
+Comment[de]=Apps finden, installieren und aktualisieren
+Comment[fr]=Trouver, installer et mettre à jour des apps
+Comment[it]=Trovare, installare e aggiornare app
+Keywords=software;store;apps;install;update;package;flatpak;appimage;
+Keywords[de]=Software;Store;Laden;Apps;installieren;Updates;Aktualisierung;Paket;Flatpak;AppImage;
+Keywords[fr]=logiciel;boutique;apps;installer;mises à jour;paquet;Flatpak;AppImage;
+Keywords[it]=software;negozio;app;installare;aggiornamenti;pacchetto;Flatpak;AppImage;
+Exec=suisoftware %u
+Icon=suisoftware
+Terminal=false
+Categories=X-SuisseTux-Apps;System;PackageManager;
+MimeType=x-scheme-handler/appstream;x-scheme-handler/flatpak+https;application/vnd.flatpak.ref;application/vnd.flatpak.repo;application/vnd.flatpak;application/vnd.debian.binary-package;application/x-deb;application/x-debian-package;application/x-suissetux-appimage;application/vnd.appimage;application/x-iso9660-appimage;
+StartupNotify=true
+StartupWMClass=suisoftware
+Actions=Updates;
+
+[Desktop Action Updates]
+Name=Check for updates
+Name[de]=Nach Updates suchen
+Name[fr]=Rechercher des mises à jour
+Name[it]=Cerca aggiornamenti
+Exec=suisoftware --updates

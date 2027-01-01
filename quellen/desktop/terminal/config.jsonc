@@ -1,0 +1,47 @@
+// SuisseTux: Übersicht beim Start des Terminals und für den Befehl „fastfetch“.
+// Eigene Fassung: Diese Datei nach ~/.config/fastfetch/config.jsonc kopieren und dort ändern.
+// Abschalten: Einstellungen → Terminal-Übersicht.
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {
+        "type": "file",
+        "source": "/usr/share/suissetux/terminal/logo.txt",
+        "color": { "1": "1;39", "2": "38;2;242;122;84", "3": "38;2;224;176;46", "4": "38;2;61;187;124", "5": "38;2;63;162;240", "6": "38;2;123;107;243", "7": "38;2;124;138;208", "8": "38;2;142;155;221", "9": "38;2;95;109;184" },
+        "padding": { "top": 1, "left": 1, "right": 3 }
+    },
+    "display": {
+        "color": { "keys": "1;38;2;123;107;243", "title": "1;38;2;123;107;243", "separator": "90" },
+        "separator": ": ",
+        "percent": { "type": 1, "green": 60, "yellow": 85 }
+    },
+    "modules": [
+        "break",
+        "title",
+        "separator",
+        { "type": "os", "format": "{name} {version} {arch}" },
+        "host",
+        "kernel",
+        "uptime",
+        "packages",
+        "shell",
+        { "type": "display", "key": "Display ({name})" },
+        { "type": "custom", "key": "DE", "format": "SuisseTux Desktop" },
+        "wm",
+        { "type": "custom", "key": "WM Theme", "format": "SuisseTux" },
+        "theme",
+        "icons",
+        "font",
+        "cursor",
+        "terminal",
+        "cpu",
+        "gpu",
+        "memory",
+        "swap",
+        { "type": "disk", "folders": "/:/home", "showExternal": true, "showHidden": false },
+        { "type": "localip", "showIpv6": false, "compact": true },
+        "battery",
+        "locale",
+        "break",
+        "colors"
+    ]
+}

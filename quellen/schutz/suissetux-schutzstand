@@ -1,0 +1,57 @@
+# SuisseTux: Dienst, der den Stand von AppArmor und Antivirenprogrammen liest. Läuft als root, damit er sieht, welche Programme
+# Dateien beim Öffnen prüfen. Er liest davon nur die Liste der offenen Nummern und deren Beschreibung, nie Speicher, Umgebung oder
+# Befehlszeile eines Programms, nie eine Datei eines Antivirenprogramms ausser dem Kopf der ClamAV-Liste. Er schreibt nichts,
+# startet nichts und kommt nicht ins Netz. Gilt zusätzlich zur Abschottung in suissetux-schutzstand.service.
+# Eigene Zusätze: /etc/apparmor.d/local/suissetux-schutzstand
+abi <abi/4.0>,
+include <tunables/global>
+
+# attach_disconnected: Der Dienst hat eigene Einhängepunkte; das Protokoll von systemd liegt ausserhalb davon
+profile suissetux-schutzstand /usr/{libexec/suissetux/schutzstand-dienst,lib/suissetux/schutzstand} flags=(attach_disconnected) {
+  include <abstractions/base>
+  include <abstractions/consoles>
+  include <abstractions/suissetux-allgemein>
+
+  /usr/libexec/suissetux/schutzstand-dienst r,
+  # Derselbe Bericht im Terminal: fragt den Dienst
+  /usr/lib/suissetux/schutzstand r,
+  dbus send bus=system path=/org/suissetux/Schutzstand interface=org.suissetux.Schutzstand1 member=Lesen peer=(name=org.suissetux.Schutzstand),
+  /usr/share/suissetux/schutzprogramme.toml r,
+  /etc/suissetux/schutzprogramme.d/{,*.toml} r,
+
+  /var/lib/dpkg/status r,
+  /usr/share/applications/{,*.desktop} r,
+  # Programme aus Flatpak und Snap: Auch ein Antivirenprogramm kann von dort kommen
+  /var/lib/flatpak/{exports/share/applications/,app/**}{,**} r,
+  /var/lib/snapd/desktop/applications/{,**} r,
+  @{PROC}/modules r,
+
+  # Zahl der Schutzprofile
+  @{sys}/module/apparmor/parameters/{mode,enabled} r,
+  @{sys}/kernel/security/apparmor/{,.}profiles r,
+
+  # Wer sieht beim Öffnen von Dateien zu? „ptrace (read)“ heisst nur: Angaben unter /proc lesen, nicht eingreifen
+  capability sys_ptrace,
+  capability dac_read_search,
+  ptrace (read),
+  @{PROC}/ r,
+  @{PROC}/@{pid}/fd/ r,
+  @{PROC}/@{pid}/fdinfo/* r,
+  @{PROC}/@{pid}/{cgroup,status} r,
+
+  # Alter der Virenlisten: Ordner auflisten, Dateien darin nicht öffnen. Ausnahme ist ClamAV, dort steht das Datum am Anfang der Datei
+  /{var/,}opt/{,**/} r,
+  /var/lib/avast/ r,
+  /var/lib/clamav/daily.c[lv]d r,
+
+  # Systembus: eigener Name, Rückfrage bei polkit, Antworten
+  /run/dbus/system_bus_socket rw,
+  dbus bind bus=system name=org.suissetux.Schutzstand,
+  dbus send bus=system path=/org/freedesktop/DBus interface=org.freedesktop.DBus member={Hello,RequestName,ReleaseName,AddMatch,RemoveMatch,GetNameOwner,NameHasOwner} peer=(name=org.freedesktop.DBus),
+  dbus receive bus=system path=/org/freedesktop/DBus interface=org.freedesktop.DBus member={NameAcquired,NameLost,NameOwnerChanged} peer=(name=org.freedesktop.DBus),
+  dbus send bus=system path=/org/freedesktop/PolicyKit1/Authority interface=org.freedesktop.PolicyKit1.Authority member=CheckAuthorization peer=(name=org.freedesktop.PolicyKit1),
+  dbus receive bus=system path=/org/suissetux/Schutzstand interface=org.suissetux.Schutzstand1 member=Lesen,
+  dbus receive bus=system interface=org.freedesktop.DBus.{Introspectable,Peer},
+
+  include if exists <local/suissetux-schutzstand>
+}

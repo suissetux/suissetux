@@ -1,0 +1,8 @@
+[Unit]
+Description=SuisseTux: Vorlagen für „Neu“ anlegen und der Sprache anpassen
+After=suissetux-schale.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/suissetux-aktion vorlagen-einrichten
+Nice=10

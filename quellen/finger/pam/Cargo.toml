@@ -1,0 +1,13 @@
+[package]
+name = "pam-suissetux-finger"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PAM-Modul: Anmeldung mit geprüftem Finger"
+[lib]
+name = "pam_suissetux_finger"
+crate-type = ["cdylib"]
+[dependencies]
+gemein.workspace = true
+libc.workspace = true
+tresor.workspace = true

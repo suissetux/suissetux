@@ -1,0 +1,31 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# werkzeug/bauvm <befehl …>: führt den Befehl als root in einer kleinen VM aus. Der Bauordner ist unter demselben Pfad eingehängt, der Rest liegt in arbeit/bauvm.img (aus arbeit/live.tar).
+# Weitergereicht werden der Arbeitsordner und die Umgebungswerte STUFE, PRUEF, INITRD, NETZ, SPIEGEL.
+set -euo pipefail; H=$(cd "$(dirname "$0")/.." && pwd); L=$PWD; cd "$H"; . werkzeug/umgebung; . werkzeug/virtuell; I=arbeit/bauvm.img; K=arbeit/bauvm-kern; T=$(mktemp -d /tmp/sxdeb-bauvm.XXXX); trap 'rm -rf "$T"' EXIT
+exec 8> arbeit/bauvm.sperre; flock 8
+if [ ! -e arbeit/bauvm.fertig ]; then
+  rm -f $I $K; tar -xOf arbeit/live.tar "./boot/$(tar -tf arbeit/live.tar | grep -oE 'vmlinuz-[0-9].*' | sort -V | tail -1)" > $K
+  mkdir "$T/x"; mkdir -p "$T/x/projekt" "$T/x/dev" "$T/x/proc" "$T/x/sys" "$T/x/run"
+  cat > "$T/x/bauvm-init" <<'Y'
+#!/bin/bash
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin HOME=/root LC_ALL=C.UTF-8 TERM=dumb
+mount -t proc proc /proc; mount -t sysfs sys /sys; mount -t devtmpfs dev /dev 2>/dev/null; mkdir -p /dev/pts /dev/shm; mount -t devpts pts /dev/pts; mount -t tmpfs shm /dev/shm; mount -t tmpfs run /run; ln -sf /proc/self/fd /dev/fd 2>/dev/null
+modprobe 9pnet_virtio; modprobe 9p; mount -t 9p -o trans=virtio,version=9p2000.L,msize=1048576,cache=loose projekt /projekt; mount -t 9p -o trans=virtio,version=9p2000.L auftrag /mnt
+ip link set lo up; N=$(ls /sys/class/net | grep -v '^lo$' | head -1); ip link set "$N" up; ip addr add 10.0.2.15/24 dev "$N"; ip route add default via 10.0.2.2; rm -f /etc/resolv.conf; echo 'nameserver 10.0.2.3' > /etc/resolv.conf
+(. /mnt/auftrag) > /mnt/aus 2>&1; echo $? > /mnt/ende; sync; umount /projekt /mnt; mount -o remount,ro /; echo o > /proc/sysrq-trigger; sleep 10
+Y
+  chmod 755 "$T/x/bauvm-init"; truncate -s 60G $I; cp arbeit/live.tar "$T/l.tar"; tar -C "$T/x" --owner=0 --group=0 --numeric-owner -rf "$T/l.tar" ./projekt ./dev ./proc ./sys ./run ./bauvm-init
+  env -u LD_LIBRARY_PATH mke2fs -q -t ext4 -O ^has_journal -d "$T/l.tar" $I; rm "$T/l.tar"; rm -rf "$T/x"; EINRICHTEN=1
+fi
+lauf() { # Auftrag liegt in $T/a/auftrag
+  : > "$T/a/aus"; qemu-system-x86_64 "${QL[@]}" -name bauvm -machine q35,accel=kvm -cpu host -smp ${BAUVM_CPU:-24} -m ${BAUVM_RAM:-24G} -display none -vga none -kernel $K -append "root=/dev/vda rw init=/bauvm-init console=ttyS0 loglevel=4 panic=-1" \
+    -drive "file=$I,if=virtio,format=raw,cache=unsafe,discard=unmap" -virtfs "local,path=${H//,/,,},mount_tag=projekt,security_model=none,multidevs=remap" -virtfs "local,path=$T/a,mount_tag=auftrag,security_model=none" \
+    -nic user,model=virtio-net-pci -device virtio-rng-pci -no-reboot -monitor none -serial "file:$T/konsole" & local q=$!; tail -f -n +1 --pid=$q "$T/a/aus" 2> /dev/null; wait $q || true
+  [ -s "$T/a/ende" ] || { echo "Bau-VM abgebrochen:"; tail -20 "$T/konsole"; return 1; }; return "$(cat "$T/a/ende")"; }
+mkdir "$T/a"
+if [ "${EINRICHTEN:-0}" = 1 ]; then
+  echo 'apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends squashfs-tools mtools dosfstools xorriso mmdebstrap zstd xz-utils file > /tmp/apt.log 2>&1 || { tail /tmp/apt.log; exit 1; }' > "$T/a/auftrag"; lauf; rm "$T/a/ende"; touch arbeit/bauvm.fertig
+fi
+{ echo "mkdir -p $(printf %q "$H"); mount --bind /projekt $(printf %q "$H"); cd $(printf %q "$L")"; for v in STUFE PRUEF INITRD NETZ SPIEGEL; do [ -z "${!v:-}" ] || printf 'export %s=%q\n' $v "${!v}"; done; echo "cp -r $(printf %q "$H/werkzeug/wurzel")/. /tmp/sxdeb-werkzeug/ 2>/dev/null || { mkdir -p /tmp/sxdeb-werkzeug; cp -r $(printf %q "$H/werkzeug/wurzel")/. /tmp/sxdeb-werkzeug/; }; chmod -R go=rX /tmp/sxdeb-werkzeug; mkdir -p -m755 /tmp/sxdeb-bau"; printf '%q ' unshare --mount --pid --fork --mount-proc "$@"; echo; } > "$T/a/auftrag"
+lauf

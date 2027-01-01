@@ -1,0 +1,69 @@
+# Allgemeine KDE-Ereignisse. Alle KDE-Programme und das Portal der Flatpak-Apps melden darüber; ohne diese Datei
+# (sie gehört sonst zu plasma-workspace) verwirft KDE solche Meldungen. Die Klänge spielt der Desktop selbst.
+[Global]
+IconName=dialog-information
+Name=SuisseTux
+Comment=SuisseTux
+
+[Event/notification]
+Name=Notification
+Name[de]=Mitteilung
+Name[fr]=Notification
+Name[it]=Notifica
+Action=Popup
+
+[Event/warning]
+Name=Warning
+Name[de]=Warnung
+Name[fr]=Avertissement
+Name[it]=Avviso
+Action=Popup
+
+[Event/fatalerror]
+Name=Fatal Error
+Name[de]=Schwerer Fehler
+Name[fr]=Erreur fatale
+Name[it]=Errore grave
+Action=Popup
+Urgency=Critical
+
+[Event/catastrophe]
+Name=Catastrophe
+Name[de]=Systemfehler
+Name[fr]=Erreur système
+Name[it]=Errore di sistema
+Action=Popup
+Urgency=Critical
+
+# Diese gehören zu einem Fenster, das schon offen ist: keine zweite Meldung
+[Event/messageInformation]
+Name=Information Message
+Action=
+
+[Event/messageWarning]
+Name=Warning Message
+Action=
+
+[Event/messageCritical]
+Name=Critical Message
+Action=
+
+[Event/messageQuestion]
+Name=Question
+Action=
+
+[Event/messageboxInformation]
+Name=Information Message
+Action=
+
+[Event/messageboxWarning]
+Name=Warning Message
+Action=
+
+[Event/messageboxQuestion]
+Name=Question
+Action=
+
+[Event/beep]
+Name=System Bell
+Action=

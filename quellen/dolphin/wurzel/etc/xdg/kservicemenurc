@@ -1,0 +1,16 @@
+# Rechtsklick-Menü der Dateien: Was SuisseTux selbst zeigt oder nicht braucht, ist hier ausgeschaltet, damit nichts doppelt steht.
+# Wieder einschalten: Dolphin > Einstellungen > Kontextmenü
+[Show]
+compressfileitemaction=false
+extractfileitemaction=false
+sharefileitemaction=false
+forgetfileitemaction=false
+hidefileitemaction=false
+kactivitymanagerd_fileitem_linking_plugin=false
+kio-admin=false
+makefileactions=false
+movetonewfolderitemaction=false
+setfoldericonitemaction=false
+slideshowfileitemaction=false
+filelight=false
+runInKonsole=false

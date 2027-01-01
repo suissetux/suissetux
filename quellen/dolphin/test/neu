@@ -1,0 +1,4 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# neu <ordner>: beendet das zuvor so gestartete Dolphin (Einheit „probe“) und öffnet es frisch im Ordner
+"$(dirname "$0")/zeigen" dolphin "$@"; sleep 4

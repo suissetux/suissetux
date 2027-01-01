@@ -1,0 +1,56 @@
+# Aus den Backports kommt von selbst nur, was neue Hardware braucht: Kernel, Firmware, Grafik, Ton und die Werkzeuge für Btrfs. Für alles andere gilt Trixie, denn nur dort sorgt Debian verbindlich für Sicherheitsupdates.
+Package: src:linux:any src:linux-signed-amd64:any src:linux-base:any src:firmware-nonfree:any src:mesa:any src:libdrm:any src:libva:any src:intel-media-driver:any src:intel-media-driver-non-free:any src:nvidia-vaapi-driver:any src:pipewire:any src:wireplumber:any src:alsa-lib:any src:alsa-ucm-conf:any src:alsa-topology-conf:any src:btrfs-progs:any src:gamescope:any
+Pin: release n=trixie-backports
+Pin-Priority: 600
+
+# Firefox und Thunderbird nur direkt von Mozilla: normale Version, nie ESR, nie Beta
+Package: firefox* thunderbird*
+Pin: origin packages.mozilla.org
+Pin-Priority: 1001
+
+Package: firefox firefox-l10n-* thunderbird thunderbird-l10n-*
+Pin: release o=Debian
+Pin-Priority: -1
+
+Package: firefox-esr* firefox-beta* firefox-nightly* firefox-devedition* thunderbird-esr* thunderbird-beta* thunderbird-nightly*
+Pin: release *
+Pin-Priority: -1
+
+# Keine Programme, die Angaben über den PC oder sein Verhalten melden
+Package: popularity-contest kerneloops* reportbug
+Pin: release *
+Pin-Priority: -1
+
+# Fremde Quellen liefern nur, wofür sie da sind. Alles andere daraus gilt weniger als jedes Paket von Debian und ersetzt nie eines
+Package: *
+Pin: origin packages.mozilla.org
+Pin-Priority: 100
+
+Package: *
+Pin: origin download.onlyoffice.com
+Pin-Priority: 100
+
+Package: *
+Pin: origin repo.steampowered.com
+Pin-Priority: 100
+
+Package: *
+Pin: origin developer.download.nvidia.com
+Pin-Priority: -1
+
+Package: onlyoffice-desktopeditors*
+Pin: origin download.onlyoffice.com
+Pin-Priority: 500
+
+Package: steam:any steam-launcher:any steam-libs*:any
+Pin: origin repo.steampowered.com
+Pin-Priority: 500
+
+# Grafiktreiber direkt von NVIDIA; der von Debian ist zu alt für neue Karten und darf sich nie daruntermischen
+Package: src:nvidia-graphics-drivers:any src:nvidia-graphics-drivers-tesla:any src:nvidia-open-gpu-kernel-modules:any src:nvidia-settings:any
+Pin: release o=Debian
+Pin-Priority: -1
+
+Package: nvidia-open:any nvidia-driver*:any nvidia-kernel-*:any nvidia-modprobe:any nvidia-persistenced:any nvidia-powerd:any nvidia-settings:any nvidia-xconfig:any nvidia-egl-icd:any nvidia-vulkan-icd:any nvidia-vdpau-driver:any nvidia-opencl-*:any firmware-nvidia-gsp:any libnvidia-*:any libegl-nvidia0:any libgles-nvidia*:any libglx-nvidia0:any libcuda1:any libcudadebugger1:any libnvcuvid1:any libnvoptix1:any libxnvctrl0:any xserver-xorg-video-nvidia:any
+Pin: origin developer.download.nvidia.com
+Pin-Priority: 1001

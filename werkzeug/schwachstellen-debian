@@ -1,0 +1,31 @@
+#!/usr/bin/env -S python3 -I
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+"""werkzeug/schwachstellen-debian <liste>: gleicht die Debian-Pakete einer Testinstallation mit dem Sicherheitsverzeichnis von Debian ab. Vor jeder ISO laufen lassen.
+Liste erzeugen: dpkg-query -W -f '${source:Package} ${source:Version}\\n' | sort -u
+Das ganze Verzeichnis wird geladen (rund 80 MB) und hier verglichen; gesendet wird nichts. Ende 1, wenn ein Update bereitliegt, das in der Installation fehlt."""
+import json, os, re, subprocess, sys, tempfile, time, urllib.request
+A = 'https://security-tracker.debian.org/tracker/data/json'; Z = os.path.join(tempfile.gettempdir(), f'debian-tracker-{os.getuid()}.json')
+if not os.path.exists(Z) or time.time() - os.path.getmtime(Z) > 6 * 3600:
+    with urllib.request.urlopen(urllib.request.Request(A, headers={'User-Agent': 'curl/8'}), timeout=90) as r, open(Z + '.neu', 'wb') as f: f.write(r.read())
+    os.replace(Z + '.neu', Z)
+D = json.load(open(Z, encoding='utf8')); aelter = lambda a, b: subprocess.run(['dpkg', '--compare-versions', a, 'lt', b]).returncode == 0
+q = sorted({tuple(z.split()[:2]) for z in open(sys.argv[1], encoding='utf8') if z.strip() and not re.match(r'sui(ssetux|c|s)', z)})
+fehlt, bpo, offen, zahl = [], [], {}, {}
+for n, v in q:
+    for c, x in D.get(n, {}).items():
+        if not c.startswith('CVE'): continue
+        r = x['releases']; t = r.get('trixie', {}); s = r.get('sid', {}); von = '~bpo' in v
+        if von:
+            # Backports folgen der nächsten Debian-Version: Dort steht, seit wann eine Lücke behoben ist
+            f = s.get('fixed_version')
+            if f and f != '0' and aelter(v.split('~bpo')[0], f): bpo.append((n, v, c, f))
+            elif s.get('status') == 'open' and s.get('urgency') not in ('unimportant', 'end-of-life'): offen.setdefault(n, []).append(c)
+            continue
+        f = t.get('fixed_version')
+        if t.get('status') == 'resolved' and f and f != '0' and aelter(v, f): fehlt.append((n, v, c, f))
+        elif t.get('status') == 'open' and t.get('urgency') not in ('unimportant', 'end-of-life'): offen.setdefault(n, []).append((c, t.get('nodsa_reason') is None and 'nodsa' not in t)); zahl[n] = zahl.get(n, 0) + 1
+for o in fehlt: print('UPDATE FEHLT ', *o)
+for o in bpo: print('BACKPORT ALT ', *o)
+print(f'{len(q)} Quellpakete geprüft: {len(fehlt)} fehlende Updates, {len(bpo)} Lücken in Backports, die Debian anderswo schon behoben hat')
+ernst = {n: [c[0] for c in w if isinstance(c, tuple) and c[1]] for n, w in offen.items()}
+print('Offen, von Debian noch ohne Update und nicht als nebensächlich eingestuft:', '; '.join(f'{n}: {", ".join(sorted(w)[:6])}{" …" if len(w) > 6 else ""}' for n, w in sorted(ernst.items()) if w) or 'keine'); sys.exit(bool(fehlt))

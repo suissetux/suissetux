@@ -1,0 +1,10 @@
+# SuisseTux: Schlüssel, Passwörter, Browser und Post. Kein eigenes Programm liest oder ändert sie. Ein Verbot gilt immer, auch wenn das Profil sonst viel erlaubt.
+  audit deny @{HOME}/.{ssh,gnupg,aws,password-store,kube,docker,azure}/{,**} mrwkl,
+  audit deny @{HOME}/.{netrc,git-credentials,pgpass} mrwkl,
+  audit deny @{HOME}/.{mozilla,thunderbird}/{,**} mrwkl,
+  audit deny @{HOME}/.config/{mozilla,thunderbird,chromium,evolution}/{,**} mrwkl,
+  audit deny @{HOME}/.config/{gh,rclone,keepassxc,KeePassXC,Bitwarden,1Password,Signal}/{,**} mrwkl,
+  audit deny @{HOME}/.config/{google-chrome*,BraveSoftware,microsoft-edge*,vivaldi*,opera*}/{,**} mrwkl,
+  audit deny @{HOME}/.local/share/{keyrings,kwalletd}/{,**} mrwkl,
+  audit deny @{HOME}/.*_history mrwkl,
+  audit deny @{HOME}/.{bash*,zsh*,profile,inputrc} wl,

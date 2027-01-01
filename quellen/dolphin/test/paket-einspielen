@@ -1,0 +1,5 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# paket-einspielen: neustes Paket suissetux-dateien in die VM, danach neue Sitzung
+cd "$(dirname "$0")/../../.."; f=$(ls arbeit/repo/suissetux-dateien_*.deb)
+vm/s 2253 'cat > /root/d.deb; dpkg --force-confnew -i /root/d.deb 2>&1 | tail -2; grep ^widgetStyle /etc/xdg/kdeglobals; [ -n "'"$1"'" ] || { systemctl restart sddm; sleep 7; }' < "$f"

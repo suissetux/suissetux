@@ -1,0 +1,9 @@
+[package]
+name = "treiberwahl"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Startet fprintd mit dem passenden Treiber für den Sensor CS9711"
+[[bin]]
+name = "fprintd-start"
+path = "src/main.rs"

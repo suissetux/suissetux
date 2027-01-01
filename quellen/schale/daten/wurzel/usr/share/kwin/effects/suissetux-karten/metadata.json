@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [{ "Name": "SuisseTux" }],
+        "Category": "Window Open/Close Animation",
+        "Description": "Startmenü, Kalender und Hinweise von SuisseTux weich ein- und ausblenden",
+        "EnabledByDefault": true,
+        "Id": "suissetux-karten",
+        "License": "GPL-3.0-or-later",
+        "Name": "SuisseTux-Karten"
+    },
+    "X-KDE-Ordering": 40,
+    "X-Plasma-API": "javascript"
+}

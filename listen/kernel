@@ -1,0 +1,2 @@
+# Hauptkernel aus den Backports. Den Notkernel (aus Trixie, 6.12) wählt suissetux-notkernel, weil sein Paketname bei jedem Update ein anderer ist
+linux-image-amd64

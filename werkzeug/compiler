@@ -1,0 +1,48 @@
+# einlesen mit: . werkzeug/compiler   (B = Bauordner)
+# Fehlen Compiler oder Rust auf dem PC, kommen sie aus den Paketen des Baurechners: nur entpackt nach arbeit/compiler, nichts wird installiert.
+B=${B:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}
+if ! command -v g++ > /dev/null; then
+  _k=$B/arbeit/compiler
+  if [ ! -e "$_k/fertig" ]; then
+    rm -rf "$_k"; mkdir -p "$_k/deb" "$_k/bin" "$_k/w"
+    (cd "$_k/deb"; apt-get download $(apt-cache depends --recurse --no-recommends --no-suggests --no-conflicts --no-breaks --no-replaces --no-enhances g++ libc6-dev pkgconf | grep '^[a-z]' | grep -v ':' | grep -vE '^(debconf|dpkg|perl|tar|install-info|cdebconf)') > /dev/null)
+    for d in "$_k"/deb/*.deb; do dpkg -x "$d" "$_k/w"; done; rm -rf "$_k/deb"
+    for n in lib lib64 bin; do [ -e "$_k/w/$n" ] || ln -s "usr/$n" "$_k/w/$n"; done
+    for n in gcc g++; do printf '#!/bin/bash\nW=$(dirname "$(dirname "$(realpath "$0")")")/w\nexport LD_LIBRARY_PATH="$W/usr/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" PATH="$W/usr/bin:$PATH"\nexec "$W/usr/bin/x86_64-linux-gnu-%s" --sysroot="$W" "$@"\n' "$n" > "$_k/bin/$n"; done
+    cp "$_k/bin/gcc" "$_k/bin/cc"; cp "$_k/bin/g++" "$_k/bin/c++"
+    for n in ar ranlib strip ld as nm objcopy pkgconf; do printf '#!/bin/bash\nW=$(dirname "$(dirname "$(realpath "$0")")")/w\nexport LD_LIBRARY_PATH="$W/usr/lib/x86_64-linux-gnu"\nexec "$W/usr/bin/%s" "$@"\n' "$n" > "$_k/bin/$n"; done
+    mv "$_k/bin/pkgconf" "$_k/bin/pkg-config"; chmod 755 "$_k"/bin/*; touch "$_k/fertig"
+  fi
+  export PATH="$_k/bin:$PATH"
+fi
+# Rust: vom PC, sonst aus dem Heimordner, in dem das Projekt liegt (etwa auf der eingehängten alten Platte)
+if ! command -v cargo > /dev/null; then
+  for _h in "$HOME" "$(realpath "$B/../../..")" /run/media/*/*/home/* /media/*/*/home/*; do if [ -x "$_h/.cargo/bin/cargo" ]; then export CARGO_HOME="$_h/.cargo" RUSTUP_HOME="$_h/.rustup" PATH="$_h/.cargo/bin:$PATH"; break; fi; done
+  command -v cargo > /dev/null || echo "werkzeug/compiler: Rust fehlt. Entweder das Projekt an seinem Originalplatz benutzen oder Rust mit rustup ins Heimverzeichnis installieren." >&2
+fi
+# Fehlen Entwicklerpakete, die Rust nur zum Verknüpfen braucht (Installer), genügen die Laufzeitbibliotheken des PCs
+_p=$B/arbeit/compiler/pc; mkdir -p "$_p"
+for _e in "fontconfig fontconfig 1 2.15.0" "libudev udev 1 255" "libinput input 10 1.28.0" "gbm gbm 1 25.0.0" "libdrm drm 2 2.4.120" "xkbcommon xkbcommon 0 1.7.0" "libseat seat 1 0.9.0"; do
+  read -r _n _b _s _v <<< "$_e"; [ -e "$_p/$_n.pc" ] || pkg-config --exists "$_n" 2> /dev/null || { ln -sf "/usr/lib/x86_64-linux-gnu/lib$_b.so.$_s" "$_p/lib$_b.so"; printf 'Name: %s\nDescription: %s\nVersion: %s\nLibs: -l%s\nCflags:\n' "$_n" "$_n" "$_v" "$_b" > "$_p/$_n.pc"; }
+done
+[ -e /usr/lib/x86_64-linux-gnu/libpam.so ] || ln -sf /usr/lib/x86_64-linux-gnu/libpam.so.0 "$_p/libpam.so.0"
+export PKG_CONFIG_PATH="$_p${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}" LIBRARY_PATH="$_p${LIBRARY_PATH:+:$LIBRARY_PATH}"
+# JavaScript für die Prüfung der Fensterabstände: cjs (Linux Mint) oder gjs (Ubuntu), sonst gjs nur entpackt
+if ! command -v cjs > /dev/null; then
+  if command -v gjs > /dev/null; then mkdir -p "$B/arbeit/compiler/js"; ln -sf "$(command -v gjs)" "$B/arbeit/compiler/js/cjs"
+  elif [ ! -x "$B/arbeit/compiler/js/cjs" ]; then
+    mkdir -p "$B/arbeit/compiler/js/deb"
+    (cd "$B/arbeit/compiler/js/deb" || exit 1; apt-get download $(apt-cache depends --recurse --no-recommends --no-suggests --no-conflicts --no-breaks --no-replaces --no-enhances gjs | grep '^[a-z]' | grep -E '^(gjs|libgjs|libmozjs|libgirepository|gir1)' | grep -v ':' | sort -u) > /dev/null; for d in *.deb; do dpkg -x "$d" ../w; done); rm -r "$B/arbeit/compiler/js/deb"
+    printf '#!/bin/bash\nW=$(dirname "$(realpath "$0")")/w/usr\nexport LD_LIBRARY_PATH="$W/lib/x86_64-linux-gnu:$W/lib/x86_64-linux-gnu/gjs" GI_TYPELIB_PATH="$W/lib/x86_64-linux-gnu/girepository-1.0:/usr/lib/x86_64-linux-gnu/girepository-1.0"\nexec "$W/bin/gjs-console" "$@"\n' > "$B/arbeit/compiler/js/cjs"; chmod 755 "$B/arbeit/compiler/js/cjs"
+  fi
+  export PATH="$PATH:$B/arbeit/compiler/js"
+fi
+# Zum Unterschreiben der Paketquelle und der Prüfsummen braucht gpg seinen Agenten; fehlt das Paket gpg-agent, kommt er ebenfalls nur entpackt dazu
+if [ ! -x /usr/bin/gpg-agent ]; then
+  _g=$B/arbeit/compiler/gpg
+  if [ ! -x "$_g/gpg" ]; then
+    mkdir -p "$_g/deb"; (cd "$_g/deb" || exit 1; apt-get download gpg-agent > /dev/null; for d in *.deb; do dpkg -x "$d" ../w; done); rm -r "$_g/deb"
+    printf '#!/bin/bash\nexec /usr/bin/gpg --agent-program "$(dirname "$(realpath "$0")")/w/usr/bin/gpg-agent" "$@"\n' > "$_g/gpg"; chmod 755 "$_g/gpg"
+  fi
+  export PATH="$_g:$PATH"
+fi

@@ -1,0 +1,21 @@
+# Passwortabfrage für Systemrechte. Fällt sie aus, aus welchem Grund auch immer, übernimmt sofort die von KDE (OnFailure).
+# Bewusst ohne Restart=: Nach einem Fehler gilt bis zur nächsten Anmeldung die andere. So laufen nie beide, und es gibt nie keine.
+[Unit]
+Description=SuisseTux: Passwortabfrage
+PartOf=graphical-session.target
+After=plasma-kwin_wayland.service
+Requisite=plasma-kwin_wayland.service
+OnFailure=plasma-polkit-agent.service
+
+[Service]
+Type=notify
+NotifyAccess=main
+ExecStart=/usr/bin/suidialog agent
+# Nur dieses Signal endet ohne Fehler. Wird das Programm sonst beendet, springt KDE ein.
+KillSignal=SIGUSR1
+TimeoutStartSec=6s
+TimeoutStopSec=3s
+WatchdogSec=20s
+Slice=session.slice
+OOMScoreAdjust=-100
+LimitCORE=0

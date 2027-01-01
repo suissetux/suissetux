@@ -1,0 +1,44 @@
+#!/usr/bin/python3 -I
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+"""werkzeug/liesmich <ziel>: baut die README für GitHub aus quellen/release/oeffentlich.md. Philosophie, Anforderungen und Hinweise kommen in allen vier Sprachen
+aus denselben Dateien wie auf der Homepage, damit beide nie Verschiedenes sagen. Bricht ab, wenn ein Text oder ein Bild fehlt. SPDX: GPL-3.0-or-later"""
+import os, re, sys, tomllib
+B = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); T = tomllib.load(open(f'{B}/quellen/homepage/texte.toml', 'rb'))
+NAME = {'de': 'Deutsch', 'fr': 'Français', 'it': 'Italiano', 'en': 'English'}; GEFAHR = {'de': 'Hinweise', 'fr': 'Avertissements', 'it': 'Avvertenze', 'en': 'Notices'}
+MUSS = {'de': ('auf eigene Gefahr', 'Keine Haftung'), 'fr': ('propres risques', 'Aucune responsabilité'), 'it': ('proprio rischio', 'Nessuna responsabilità'), 'en': ('own risk', 'No liability')}
+def hinweise(s):
+    v = [(a.split('\n')[0].strip(), a.strip().split('\n')[1:]) for a in open(f'{B}/quellen/herkunft/texte/hinweise-{s}.txt', encoding='utf-8').read().split('\n# ')[1:]]
+    o = '\n\n'.join(f'**{t}**\n\n' + '\n\n'.join(z) for t, z in (v[0], v[2], v[3]))
+    if any(m.lower() not in o.lower() for m in MUSS[s]): sys.exit(f'{s}: Hinweise zu eigener Gefahr und Haftung fehlen')
+    return o
+def sprache(s):
+    t = T[s]; werte = '\n'.join(f'- **{t[f"v_{n}"]}.** {t[f"v_{n}t"]}' for n in range(1, 5)); pc = '\n'.join(f'| {t[f"a_{n}"]} | {t[f"a_{n}m"]} | {t[f"a_{n}e"]} |' for n in range(1, 6))
+    return f'''## {t["ph_titel"]}
+> {t["ph_satz"]}
+
+**{t["ph_1"]}.** {t["ph_1t"]}
+
+**{t["ph_2"]}.** {t["ph_2t"]}
+
+**{t["ph_3"]}**
+
+{werte}
+
+**{t["ph_4"]}.** {t["ph_4t"]}
+
+### {t["a_titel"]}
+| | {t["a_min"]} | {t["a_empf"]} |
+|---|---|---|
+{pc}
+
+### {GEFAHR[s]}
+{hinweise(s)}
+
+[{t["f_recht"]}](quellen/herkunft/texte)'''
+def auf(s): return f'<details>\n<summary><b>{NAME[s]}:</b> {T[s]["ph_titel"]}</summary>\n\n{sprache(s)}\n\n</details>'
+t = open(f'{B}/quellen/release/oeffentlich.md', encoding='utf-8').read().replace('{{philosophie}}', '\n\n'.join(auf(s) for s in ('fr', 'it', 'en')) + '\n\n' + sprache('de'))
+t = re.sub(r'\{\{(\w\w)\.(\w+)\}\}', lambda m: T[m[1]][m[2]], t)
+if '{{' in t or 'ß' in t: sys.exit('Platzhalter oder ß übrig')
+fehlt = [p for p in re.findall(r'(?:src|srcset)="([^"]+)"|\]\(((?:quellen|werkzeug)[^)]*)\)', t) for p in p if p and not os.path.exists(f'{B}/{p}')]
+if fehlt: sys.exit(f'fehlt: {fehlt}')
+open(sys.argv[1], 'w', encoding='utf-8').write(t); print(f'README: {len(t.split())} Wörter, 4 Sprachen')

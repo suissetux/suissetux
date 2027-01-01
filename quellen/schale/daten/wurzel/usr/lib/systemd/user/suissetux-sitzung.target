@@ -1,0 +1,10 @@
+[Unit]
+Description=SuisseTux-Sitzung
+# BindsTo statt Requires: Fällt KWin samt Aufpasser ganz aus, endet die Sitzung, und der Anmeldebildschirm kommt. Sonst bliebe der Bildschirm schwarz
+BindsTo=plasma-kwin_wayland.service
+BindsTo=graphical-session.target
+Before=graphical-session.target
+Wants=graphical-session-pre.target suissetux-schale.service plasma-polkit-agent.service plasma-powerdevil.service plasma-kwallet-pam.service plasma-kded6.service suissetux-bildausgabe.service suissetux-bildausgabe-stunde.timer xdg-desktop-autostart.target
+After=graphical-session-pre.target plasma-kwin_wayland.service suissetux-schale.service
+Before=xdg-desktop-autostart.target
+RefuseManualStart=no

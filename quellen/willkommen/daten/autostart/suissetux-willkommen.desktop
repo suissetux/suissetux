@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SuisseTux-Willkommen
+Comment=Begrüsst nach der Anmeldung; abschaltbar im Fenster selbst
+Exec=suissetux-willkommen --anmeldung
+Icon=suissetux-willkommen
+NoDisplay=true
+X-GNOME-Autostart-Delay=2

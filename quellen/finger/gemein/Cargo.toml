@@ -1,0 +1,8 @@
+[package]
+name = "gemein"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Gemeinsames der Fingerabdruck-Anmeldung: Pfade, Marke, Einstellungen"
+[dependencies]
+libc.workspace = true

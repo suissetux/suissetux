@@ -1,0 +1,14 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# Debians Kernel bringt ohne den Treiber der Grafikkarte nur einen einfachen Bildspeicher (/dev/fb0) mit; Wayland braucht mehr. Dieser Dienst springt
+# nur ein, wenn keine Karte erscheint: mit nomodeset sofort, sonst nach 8 Sekunden.
+[Unit]
+Description=SuisseTux: Bild ohne Grafiktreiber
+Before=suissetux-installer.service
+After=systemd-udev-trigger.service
+
+[Service]
+Type=exec
+ExecCondition=/bin/bash -c 'shopt -s nullglob; for i in {1..32}; do v=(/sys/class/drm/card[0-9]*); [[ $${#v[@]} == 0 ]] || exit 1; [[ " $$(< /proc/cmdline) " != *" nomodeset "* ]] || break; sleep .25; done; [[ -e /dev/fb0 ]]'
+ExecStart=/usr/bin/Xorg :9 vt7 -ac -nolisten tcp -noreset -s 0 -config /etc/suissetux-bild.conf
+Restart=on-failure
+RestartSec=1

@@ -1,0 +1,48 @@
+[package]
+name = "suissetux-willkommen"
+description = "SuisseTux-Willkommen: Begrüssung, erste Schritte und Rundgang"
+version = "1.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+[lib]
+name = "willkommen"
+path = "src/lib.rs"
+
+[[bin]]
+name = "suissetux-willkommen"
+path = "src/main.rs"
+
+[dependencies]
+herkunft = { path = "../herkunft" }
+# Dieselbe Einstellungsdatei und Sprachwahl wie der Desktop
+kern = { path = "../schale/kern" }
+symbole = { path = "../symbole", features = ["schale", "einstellungen", "dialoge", "thema"] }
+# Symbole der Apps zeichnen wie der Desktop: gleiche Suche, gleiche Bilder
+malen = { path = "../schale/malen" }
+iced = { version = "0.14", default-features = false, features = ["wgpu", "tiny-skia", "crisp", "web-colors", "wayland", "tokio", "canvas", "advanced", "svg", "image"] }
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+serde_json = "1"
+rustix = { version = "1", features = ["process", "fs"] }
+zbus = { version = "5", default-features = false, features = ["tokio"] }
+tokio = { version = "1", features = ["rt", "time", "process"] }
+
+[dev-dependencies]
+iced_test = "0.14"
+
+# Schatten ohne Grafikbeschleunigung richtig zeichnen, siehe ../../kalender/fremd/LIESMICH.md
+[patch.crates-io]
+softbuffer = { path = "../../kalender/fremd/softbuffer" }
+iced_tiny_skia = { path = "../../kalender/fremd/iced_tiny_skia" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2

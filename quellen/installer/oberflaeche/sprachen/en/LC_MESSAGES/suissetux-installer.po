@@ -1,0 +1,1162 @@
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Willkommen"
+msgstr "Welcome"
+
+msgid "{} %"
+msgstr "{}%"
+
+msgid "Netzwerk"
+msgstr "Network"
+
+msgid "Laufwerk"
+msgstr "Drive"
+
+msgid "Konto"
+msgstr "Account"
+
+msgid "Sicherheitsschlüssel"
+msgstr "Security key"
+
+msgid "Übersicht"
+msgstr "Summary"
+
+msgid "Installation"
+msgstr "Installation"
+
+msgid "Verbunden: {}"
+msgstr "Connected: {}"
+
+msgid "Nicht verbunden"
+msgstr "Not connected"
+
+msgid "Ausschalten"
+msgstr "Shut down"
+
+msgid "Zurück"
+msgstr "Back"
+
+msgid "Ohne Schlüssel weiter"
+msgstr "Continue without key"
+
+msgid "Weiter"
+msgstr "Next"
+
+msgid "Jetzt installieren"
+msgstr "Install now"
+
+msgid "Einzelheiten ausblenden"
+msgstr "Hide details"
+
+msgid "Einzelheiten anzeigen"
+msgstr "Show details"
+
+msgid "Neu starten ({})"
+msgstr "Restart ({})"
+
+msgid "Neu starten"
+msgstr "Restart"
+
+msgid "Willkommen bei SuisseTux"
+msgstr "Welcome to SuisseTux"
+
+msgid "Sprache, Region und Tastatur sind voreingestellt. Passen Sie an, was nicht stimmt."
+msgstr "Language, region and keyboard are preset. Change anything that isn't right."
+
+msgid "Tastatur hier ausprobieren, zum Beispiel ü é ç @ €"
+msgstr "Try your keyboard here, for example @ # £ €"
+
+msgid "Ihr PC wird passend eingerichtet"
+msgstr "Your PC will be set up to match"
+
+msgid "Prozessor"
+msgstr "Processor"
+
+msgid "Grafik"
+msgstr "Graphics"
+
+msgid "Arbeitsspeicher"
+msgstr "Memory"
+
+msgid "Tastatur"
+msgstr "Keyboard"
+
+msgid "Masseinheiten"
+msgstr "Units"
+
+msgid "Metrisch, Celsius, A4"
+msgstr "Metric, Celsius, A4"
+
+msgid "US-Masse, Fahrenheit, Letter"
+msgstr "US units, Fahrenheit, Letter"
+
+msgid "Sprache"
+msgstr "Language"
+
+msgid "Region und Zeitzone"
+msgstr "Region and time zone"
+
+msgid "Mit dem Internet verbunden"
+msgstr "Connected to the internet"
+
+msgid "Internetverbindung herstellen"
+msgstr "Connect to the internet"
+
+msgid "SuisseTux lädt immer die neusten Pakete direkt herunter. Dafür braucht es das Internet."
+msgstr "SuisseTux always downloads the latest packages, so it needs the internet."
+
+msgid "Die Verbindung steht."
+msgstr "You're online."
+
+msgid "Heruntergeladen werden rund 3 GB. Je nach Anschluss dauert das wenige Minuten bis eine Stunde."
+msgstr "About 3 GB will be downloaded. Depending on your connection, this takes a few minutes to an hour."
+
+msgid "Verbindung wird gesucht …"
+msgstr "Looking for a connection …"
+
+msgid "Keine Verbindung gefunden."
+msgstr "No connection found."
+
+msgid "Stecken Sie ein Netzwerkkabel ein. Die Verbindung wird dann von selbst erkannt."
+msgstr "Plug in a network cable. The connection is then detected automatically."
+
+msgid "Erneut suchen"
+msgstr "Search again"
+
+msgid "Verbunden"
+msgstr "Connected"
+
+msgid "WLAN-Passwort"
+msgstr "Wi-Fi password"
+
+msgid "Verbinde …"
+msgstr "Connecting …"
+
+msgid "Verbinden"
+msgstr "Connect"
+
+msgid "Wo soll SuisseTux installiert werden?"
+msgstr "Where should SuisseTux be installed?"
+
+msgid "Das gewählte Laufwerk wird vollständig verwendet. Alle anderen bleiben unberührt."
+msgstr "The chosen drive is used completely. All others are left untouched."
+
+msgid "Kein geeignetes Laufwerk gefunden."
+msgstr "No suitable drive found."
+
+msgid "SuisseTux braucht ein Laufwerk mit mindestens 60 GB."
+msgstr "SuisseTux needs a drive with at least 60 GB."
+
+msgid "So wird das Laufwerk aufgeteilt"
+msgstr "How the drive will be divided"
+
+msgid "Start"
+msgstr "Boot"
+
+msgid "4 GB für Kernel und Startdateien"
+msgstr "4 GB for kernel and boot files"
+
+msgid "System und Daten"
+msgstr "System and data"
+
+msgid "{0} GB, {1}"
+msgstr "{0} GB, {1}"
+
+msgid "9 GB für Startdateien, auch von früheren Ständen"
+msgstr "9 GB for boot files, including those of earlier states"
+
+msgid "Btrfs, mit Wiederherstellung"
+msgstr "Btrfs, with recovery"
+
+msgid "Empfohlen. Klappt nach einem Update etwas nicht, starten Sie einen früheren Stand."
+msgstr "Recommended. If an update causes trouble, you start an earlier state."
+
+msgid "ext4, schlicht"
+msgstr "ext4, plain"
+
+msgid "Bewährt und ohne frühere Stände. Das System sichern Sie mit Timeshift."
+msgstr "Proven, without earlier states. You back up the system with Timeshift."
+
+msgid "Verschlüsseltes System"
+msgstr "Encrypted system"
+
+msgid "Auf diesem Computer ist auch {} installiert. Um es zu starten, drücken Sie die Esc-Taste, sobald das Startbild erscheint."
+msgstr "{} is also installed on this computer. To start it, press the Esc key as soon as the startup image appears."
+
+msgid "Auf diesem Computer sind noch weitere Systeme installiert:"
+msgstr "Other systems are also installed on this computer:"
+
+msgid "Um eines davon zu starten, drücken Sie die Esc-Taste, sobald das Startbild erscheint. Wählen Sie es dann im Menü aus."
+msgstr "To start one of them, press the Esc key as soon as the startup image appears, then choose it from the menu."
+
+msgid "Das geschieht erst, wenn Sie die Übersicht bestätigen."
+msgstr "This only happens once you confirm the summary."
+
+msgid "Ihr Konto"
+msgstr "Your account"
+
+msgid "Mit diesem Konto melden Sie sich an und verwalten den PC."
+msgstr "You use this account to sign in and manage the PC."
+
+msgid "Ihr Name"
+msgstr "Your name"
+
+msgid "Benutzername"
+msgstr "Username"
+
+msgid "Name des PCs"
+msgstr "PC name"
+
+msgid "Passwort"
+msgstr "Password"
+
+msgid "Passwort wiederholen"
+msgstr "Repeat password"
+
+msgid "Beim Start automatisch anmelden"
+msgstr "Sign in automatically at startup"
+
+msgid "Laufwerk verschlüsseln"
+msgstr "Encrypt the drive"
+
+msgid "Geht der PC verloren, bleiben Ihre Daten unlesbar. Beim Einschalten geben Sie zuerst das Passwort ein."
+msgstr "If the PC is lost, your data stays unreadable. You enter the password when switching on."
+
+msgid "Ohne Verschlüsselung kann jeder die Daten lesen, der das Laufwerk in die Hand bekommt."
+msgstr "Without encryption, anyone who gets hold of the drive can read the data."
+
+msgid "Gleiches Passwort wie das Konto"
+msgstr "Same password as the account"
+
+msgid "Eigenes Passwort für das Laufwerk"
+msgstr "Separate password for the drive"
+
+msgid "Passwort des Laufwerks"
+msgstr "Drive password"
+
+msgid "Wiederholen"
+msgstr "Repeat"
+
+msgid "Bewahren Sie das Passwort sicher auf. Ohne Passwort lassen sich die Daten nicht retten."
+msgstr "Keep the password safe. Without it, the data cannot be recovered."
+
+msgid "Der Sicherheitsschlüssel ist bereit"
+msgstr "The security key is ready"
+
+msgid "Mit dem YubiKey entsperren"
+msgstr "Unlock with your YubiKey"
+
+msgid "Ein Schlüssel mit Fingerabdruck ist eingesteckt. Wenn Sie möchten, öffnet künftig Ihr Finger das Laufwerk."
+msgstr "A key with a fingerprint reader is plugged in. If you like, your finger will unlock the drive."
+
+msgid "Ein Sicherheitsschlüssel ist eingesteckt. Wenn Sie möchten, öffnet er künftig das Laufwerk."
+msgstr "A security key is plugged in. If you like, it will unlock the drive."
+
+msgid "Freiwillig: Ein YubiKey oder anderer FIDO2-Schlüssel kann das Laufwerk öffnen."
+msgstr "Optional: a YubiKey or other FIDO2 key can unlock the drive."
+
+msgid "PIN bestätigt"
+msgstr "PIN confirmed"
+
+msgid "PIN eingeben"
+msgstr "Enter the PIN"
+
+msgid "Die Einrichtung verlangt sie einmal, der Start danach nicht."
+msgstr "It's needed once for setup, not at startup."
+
+msgid "Die PIN Ihres Schlüssels, nicht das Passwort des PCs."
+msgstr "The PIN of your key, not the password of the PC."
+
+msgid "Prüfe …"
+msgstr "Checking …"
+
+msgid "Bestätigen"
+msgstr "Confirm"
+
+msgid "Schlüssel einrichten"
+msgstr "Set up the key"
+
+msgid "Der Schlüssel hat keine PIN. Zum Entsperren genügt künftig eine Berührung."
+msgstr "The key has no PIN. A touch will be enough to unlock."
+
+msgid "Einrichten"
+msgstr "Set up"
+
+msgid "Finger auflegen"
+msgstr "Place your finger"
+
+msgid "Schlüssel berühren"
+msgstr "Touch the key"
+
+msgid "Legen Sie einen Finger auf, den Ihr Schlüssel bereits kennt. Das kann zweimal nötig sein."
+msgstr "Use a finger your key already knows. This may be needed twice."
+
+msgid "Berühren Sie den Schlüssel, sobald er blinkt. Das kann zweimal nötig sein."
+msgstr "Touch the key when it blinks. This may be needed twice."
+
+msgid "Fertig"
+msgstr "Done"
+
+msgid "Der Schlüssel ist mit dem Laufwerk verbunden."
+msgstr "The key is linked to the drive."
+
+msgid "So starten Sie danach"
+msgstr "How you'll start up"
+
+msgid "Finger auflegen,\nbis zu 3 Versuche"
+msgstr "Place your finger,\nup to 3 tries"
+
+msgid "PIN eingeben,\nSchlüssel berühren"
+msgstr "Enter the PIN,\ntouch the key"
+
+msgid "Schlüssel\nberühren"
+msgstr "Touch\nthe key"
+
+msgid "sonst"
+msgstr "or else"
+
+msgid "Passwort\neingeben"
+msgstr "Enter the\npassword"
+
+msgid "Ihr Passwort funktioniert immer, auch ohne Schlüssel."
+msgstr "Your password always works, even without the key."
+
+msgid "Schlüssel jetzt einstecken"
+msgstr "Plug in your key now"
+
+msgid "Er wird von selbst erkannt. Haben Sie keinen, klicken Sie auf «Ohne Schlüssel weiter». Nachträglich lässt er sich nur im Terminal einrichten."
+msgstr "It's detected automatically. If you don't have one, click “Continue without key”. Later on, it can only be set up in the terminal."
+
+msgid "Auf dem Schlüssel ist noch kein Fingerabdruck gespeichert."
+msgstr "No fingerprint is stored on the key yet."
+
+msgid "Speichern Sie zuerst einen mit dem Programm des Herstellers, oder machen Sie ohne Schlüssel weiter."
+msgstr "Add one first with the manufacturer's app, or continue without the key."
+
+msgid "Dieser Schlüssel kann kein Laufwerk entsperren."
+msgstr "This key can't unlock a drive."
+
+msgid "Es braucht einen FIDO2-Schlüssel mit der Funktion hmac-secret."
+msgstr "A FIDO2 key with the hmac-secret feature is needed."
+
+msgid "Es sind mehrere Schlüssel eingesteckt."
+msgstr "Several keys are plugged in."
+
+msgid "Bitte lassen Sie nur einen stecken."
+msgstr "Please leave only one plugged in."
+
+msgid "Alles bereit?"
+msgstr "All set?"
+
+msgid "Prüfen Sie die Angaben. Mit «Zurück» können Sie noch alles ändern."
+msgstr "Check the details. You can still change everything with “Back”."
+
+msgid "Sprache und Zeitzone"
+msgstr "Language and time zone"
+
+msgid "Verschlüsselung"
+msgstr "Encryption"
+
+msgid "Das lässt sich nicht rückgängig machen."
+msgstr "This cannot be undone."
+
+msgid "Ja, dieses Laufwerk vollständig löschen"
+msgstr "Yes, erase this drive completely"
+
+msgid "Das Startmenü"
+msgstr "The Start menu"
+
+msgid "Tippen Sie einfach los: Die Suche findet Apps, Dateien und Einstellungen. Ihre liebsten Apps heften Sie oben an."
+msgstr "Just start typing: search finds apps, files and settings. Pin your favourite apps at the top."
+
+msgid "Wetter"
+msgstr "Weather"
+
+msgid "Apps, Dateien und Einstellungen suchen"
+msgstr "Search apps, files and settings"
+
+msgid "Angeheftet"
+msgstr "Pinned"
+
+msgid "Fenster andocken"
+msgstr "Snap windows"
+
+msgid "Ziehen Sie ein Fenster an den oberen Rand und wählen Sie eine Aufteilung. Mit den Tasten Meta und Z geht es auch ohne Maus."
+msgstr "Drag a window to the top edge and choose a layout. Meta key and Z does the same without a mouse."
+
+msgid "Dateien"
+msgstr "Files"
+
+msgid "Tausende Apps aus geprüften Quellen und von Flathub, dazu ein eigener Bereich mit den Apps von SuisseTux. Ein Klick genügt zum Installieren."
+msgstr "Thousands of apps from verified sources and Flathub, plus a section with the SuisseTux apps. One click is all it takes to install."
+
+msgid "Öffnen"
+msgstr "Open"
+
+msgid "Installieren"
+msgstr "Install"
+
+msgid "Entdecken"
+msgstr "Discover"
+
+msgid "Kategorien"
+msgstr "Categories"
+
+msgid "Installiert"
+msgstr "Installed"
+
+msgid "Updates"
+msgstr "Updates"
+
+msgid "Quellen"
+msgstr "Sources"
+
+msgid "Systempaket"
+msgstr "Package"
+
+msgid "Updates an einem Ort"
+msgstr "Updates in one place"
+
+msgid "System, Programme, Flatpak-Apps und Firmware finden Sie gemeinsam in Sui-Software. Wann neu gestartet wird, bestimmen Sie."
+msgstr "The system, programs, Flatpak apps and firmware are all together in Sui-Software. You decide when to restart."
+
+msgid "Alles aktualisieren"
+msgstr "Update all"
+
+msgid "Linux-Kernel"
+msgstr "Linux kernel"
+
+msgid "System"
+msgstr "System"
+
+msgid "Übersichtliche Einstellungen"
+msgstr "Clear settings"
+
+msgid "Neun Bereiche und eine Suche. HDR und die variable Bildrate schalten Sie unter «Bildschirm» ein, wenn Ihr Monitor sie unterstützt."
+msgstr "Nine sections and a search. Turn on HDR and variable refresh rate under “Display” if your monitor supports them."
+
+msgid "Einstellungen"
+msgstr "Settings"
+
+msgid "Bildschirm"
+msgstr "Display"
+
+msgid "Ton"
+msgstr "Sound"
+
+msgid "Aussehen"
+msgstr "Appearance"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Geräte"
+msgstr "Devices"
+
+msgid "Apps"
+msgstr "Apps"
+
+msgid "Energie"
+msgstr "Power"
+
+msgid "Benutzer und Sicherheit"
+msgstr "User and security"
+
+msgid "Variable Bildrate"
+msgstr "Variable refresh rate"
+
+msgid "Ihre Daten bleiben geschützt"
+msgstr "Your data stays protected"
+
+msgid "Fingerabdruck"
+msgstr "Fingerprint"
+
+msgid "freiwillig"
+msgstr "optional"
+
+msgid "geht immer"
+msgstr "always works"
+
+msgid "Weniger Werbung"
+msgstr "Fewer ads"
+
+msgid "Der Werbeschutz sperrt bekannte Adressen von Werbung und Trackern. Er ist schon eingeschaltet und lässt sich in den Einstellungen abschalten."
+msgstr "The ad blocker stops known addresses of ads and trackers. It is already on and can be turned off in the settings."
+
+msgid "Termine und Aufgaben an einem Ort: auf diesem PC, mit Nextcloud oder mit Google. Ein Klick auf die Uhr zeigt die Übersicht."
+msgstr "Events and tasks in one place: on this PC, with Nextcloud or with Google. Click the clock for an overview."
+
+msgid "Mo"
+msgstr "Mon"
+
+msgid "Di"
+msgstr "Tue"
+
+msgid "Mi"
+msgstr "Wed"
+
+msgid "Do"
+msgstr "Thu"
+
+msgid "Fr"
+msgstr "Fri"
+
+msgid "Sa"
+msgstr "Sat"
+
+msgid "So"
+msgstr "Sun"
+
+msgid "Bereit für den Alltag"
+msgstr "Ready for every day"
+
+msgid "Programme für Internet, E-Mail, Büro, Fotos und Filme sind schon installiert. Sie können sofort loslegen."
+msgstr "Apps for Internet, email, office, photos and films are already installed. You can start right away."
+
+msgid "E-Mail"
+msgstr "Email"
+
+msgid "Büro"
+msgstr "Office"
+
+msgid "Fotos"
+msgstr "Photos"
+
+msgid "Filme"
+msgstr "Films"
+
+msgid "Spielen"
+msgstr "Gaming"
+
+msgid "Steam ist schon installiert. Dank Proton laufen auch viele Spiele, die für Windows gemacht sind."
+msgstr "Steam is already installed. Thanks to Proton, many games made for Windows run too."
+
+msgid "Bilder für Tag und Nacht"
+msgstr "Pictures for day and night"
+
+msgid "Jedes Motiv gibt es für den hellen und den dunklen Stil. Sie wechseln es in den Einstellungen unter «Aussehen»."
+msgstr "Each picture comes in a light and a dark version. Change it in the settings under “Appearance”."
+
+msgid "Hell"
+msgstr "Light"
+
+msgid "Dunkel"
+msgstr "Dark"
+
+msgid "In Ihrer Sprache"
+msgstr "In your language"
+
+msgid "Ihre Wahl gilt vom Bootmenü bis zum Desktop. Ändern können Sie sie jederzeit in den Einstellungen unter «Datum und Sprache»."
+msgstr "Your choice applies from the boot menu to the desktop. Change it any time in the settings under “Date and language”."
+
+msgid "Handy verbinden"
+msgstr "Connect your phone"
+
+msgid "Mit KDE Connect tauschen Sie Dateien und Nachrichten zwischen Handy und PC aus. Installieren Sie die App auch auf dem Handy."
+msgstr "KDE Connect shares files and messages between your phone and PC. Install the app on your phone too."
+
+msgid "Ein Update macht Probleme?"
+msgstr "An update causing trouble?"
+
+msgid "Drücken Sie nach dem Einschalten Esc. Im Bootmenü steht neben dem neusten Kernel immer ein zweiter, älterer bereit."
+msgstr "Press Esc after switching on. Next to the newest kernel, the boot menu always offers a second, older one."
+
+msgid "mit älterem Kernel"
+msgstr "with an older kernel"
+
+msgid "Einstellungen des PCs (UEFI)"
+msgstr "PC settings (UEFI)"
+
+msgid "Auswählen mit den Pfeiltasten, starten mit Enter"
+msgstr "Select with the arrow keys, start with Enter"
+
+msgid "SuisseTux ist installiert"
+msgstr "SuisseTux is installed"
+
+msgid "Die Installation wurde angehalten"
+msgstr "The installation has stopped"
+
+msgid "SuisseTux wird installiert"
+msgstr "Installing SuisseTux"
+
+msgid "Ziehen Sie den USB-Stick heraus und starten Sie den PC neu."
+msgstr "Remove the USB stick and restart the PC."
+
+msgid "Ziehen Sie den USB-Stick heraus. Der PC startet gleich von selbst neu."
+msgstr "Remove the USB stick. The PC will restart by itself shortly."
+
+msgid "Es ist ein Fehler aufgetreten. Ihre anderen Laufwerke sind unverändert."
+msgstr "Something went wrong. Your other drives are unchanged."
+
+msgid "Sie können den PC in dieser Zeit stehen lassen. Er startet am Ende neu."
+msgstr "You can leave the PC alone in the meantime. It restarts at the end."
+
+msgid "Suchen"
+msgstr "Search"
+
+msgid "Der grosse Cache wird beim Start aktiviert."
+msgstr "The large cache is enabled at startup."
+
+msgid "Läuft ohne besondere Einstellungen."
+msgstr "Works without special settings."
+
+msgid "Treiber und Einstellungen für Spiele kommen mit."
+msgstr "Driver and gaming settings included."
+
+msgid "Ältere Karte: der freie Treiber wird verwendet."
+msgstr "Older card: the open driver is used."
+
+msgid "Der passende Treiber ist schon enthalten."
+msgstr "The right driver is already included."
+
+msgid "Dazu kommt eine Auslagerungsdatei mit {} GB."
+msgstr "Plus a swap file of {} GB."
+
+msgid "Genug Speicher, keine Auslagerungsdatei nötig."
+msgstr "Plenty of memory, no swap file needed."
+
+msgid "Nicht möglich"
+msgstr "Not possible"
+
+msgid "Ausgeschaltet"
+msgstr "Turned off"
+
+msgid "Eingeschaltet"
+msgstr "Turned on"
+
+msgid "Der PC ist nicht im UEFI-Modus gestartet."
+msgstr "The PC was not started in UEFI mode."
+
+msgid "Läuft auch so. Einschalten geht jederzeit im UEFI."
+msgstr "Works like this too. You can turn it on in the UEFI at any time."
+
+msgid "Wird vollständig unterstützt."
+msgstr "Fully supported."
+
+msgid "Ist im UEFI ausgeschaltet. SuisseTux startet mit und ohne Secure Boot, Sie können es jederzeit einschalten."
+msgstr "Turned off in the UEFI. SuisseTux starts with and without Secure Boot, you can turn it on at any time."
+
+msgid "Ist eingeschaltet. SuisseTux startet damit, ohne dass Sie etwas einrichten müssen."
+msgstr "Turned on. SuisseTux starts with it, there is nothing to set up."
+
+msgid "Nicht verfügbar."
+msgstr "Not available."
+
+msgid "{} von {} belegt"
+msgstr "{} of {} used"
+
+msgid "{} insgesamt"
+msgstr "{} in total"
+
+msgid "Leer"
+msgstr "Empty"
+
+msgid "Daten"
+msgstr "Data"
+
+msgid "Von diesem Laufwerk läuft die Installation"
+msgstr "The installer is running from this drive"
+
+msgid "Zu klein, nötig sind 60 GB"
+msgstr "Too small, 60 GB needed"
+
+msgid "Schreibgeschützt"
+msgstr "Write-protected"
+
+msgid "In Gebrauch"
+msgstr "In use"
+
+msgid "Nicht wählbar"
+msgstr "Not available"
+
+msgid "Alles auf «{}» wird gelöscht."
+msgstr "Everything on “{}” will be erased."
+
+msgid "Netzwerkkabel"
+msgstr "Network cable"
+
+msgid "Mindestens 8 Zeichen."
+msgstr "At least 8 characters."
+
+msgid "Zu lang."
+msgstr "Too long."
+
+msgid "Dieses Zeichen ist nicht erlaubt."
+msgstr "This character is not allowed."
+
+msgid "Für das Laufwerk bitte nur Buchstaben ohne Umlaute, Ziffern und Satzzeichen. Umlaute sind beim Einschalten nicht verlässlich."
+msgstr "For the drive, please use only letters without accents, digits and punctuation. Accents are not reliable at startup."
+
+msgid "Die Passwörter sind verschieden."
+msgstr "The passwords don't match."
+
+msgid "Nur Kleinbuchstaben, Ziffern und Bindestrich."
+msgstr "Lowercase letters, digits and hyphens only."
+
+msgid "Dieser Name ist vergeben."
+msgstr "This name is taken."
+
+msgid "Schwach"
+msgstr "Weak"
+
+msgid "Mittel"
+msgstr "Fair"
+
+msgid "Gut"
+msgstr "Good"
+
+msgid "Sehr gut"
+msgstr "Very good"
+
+msgid "Das Passwort stimmt nicht."
+msgstr "The password is wrong."
+
+msgid "Die Verbindung hat nicht geklappt."
+msgstr "Could not connect."
+
+msgid "Der Schlüssel hat nicht bestätigt. Bitte noch einmal versuchen."
+msgstr "The key didn't confirm. Please try again."
+
+msgid "Der Schlüssel ist nicht mehr eingesteckt."
+msgstr "The key is no longer plugged in."
+
+msgid "Dieser Schlüssel lässt sich nicht verwenden."
+msgstr "This key can't be used."
+
+msgid "Das Einrichten hat nicht geklappt. Sie können ohne Schlüssel weitermachen."
+msgstr "Setup didn't work. You can continue without the key."
+
+msgid "{0} ({1}) auf {2}"
+msgstr "{0} ({1}) on {2}"
+
+msgid "Aus"
+msgstr "Off"
+
+msgid "An, mit eigenem Passwort"
+msgstr "On, with its own password"
+
+msgid "An, mit dem Passwort des Kontos"
+msgstr "On, with the account password"
+
+msgid "Fingerabdruck, sonst Passwort"
+msgstr "Fingerprint, or else password"
+
+msgid "PIN und Berührung, sonst Passwort"
+msgstr "PIN and touch, or else password"
+
+msgid "Berührung, sonst Passwort"
+msgstr "Touch, or else password"
+
+msgid "Ohne"
+msgstr "None"
+
+msgid "Laufwerk vorbereiten"
+msgstr "Prepare the drive"
+
+msgid "Grundsystem"
+msgstr "Base system"
+
+msgid "Treiber"
+msgstr "Drivers"
+
+msgid "Desktop und Programme"
+msgstr "Desktop and apps"
+
+msgid "Bootmenü"
+msgstr "Boot menu"
+
+msgid "Konto und Sicherheitsschlüssel"
+msgstr "Account and security key"
+
+msgid "Abschlussprüfung"
+msgstr "Final check"
+
+msgid "Das Laufwerk wird vorbereitet"
+msgstr "Preparing the drive"
+
+msgid "Das Grundsystem wird installiert"
+msgstr "Installing the base system"
+
+msgid "Die Treiber werden eingerichtet"
+msgstr "Setting up drivers"
+
+msgid "Desktop und Programme werden installiert"
+msgstr "Installing desktop and apps"
+
+msgid "Das Bootmenü wird eingerichtet"
+msgstr "The boot menu is being set up"
+
+msgid "Ihr Konto wird angelegt"
+msgstr "Creating your account"
+
+msgid "Alles wird noch einmal geprüft"
+msgstr "Checking everything once more"
+
+msgid "Noch etwa eine Minute"
+msgstr "About a minute left"
+
+msgid "Noch etwa {} Minuten"
+msgstr "About {} minutes left"
+
+msgid "Fertig nach {} Minuten"
+msgstr "Finished in {} minutes"
+
+msgid "Angehalten"
+msgstr "Stopped"
+
+msgid "Der Installationsdienst antwortet nicht. Bitte starten Sie den PC neu."
+msgstr "The installation service isn't responding. Please restart the PC."
+
+msgid "Die Verbindung zu den Paketservern ist abgebrochen. Prüfen Sie das Netzwerk, starten Sie den PC neu und beginnen Sie noch einmal."
+msgstr "The connection to the package servers was lost. Check the network, restart the PC and try again."
+
+msgid "Das Laufwerk liess sich nicht vorbereiten. Prüfen Sie, ob es richtig angeschlossen und nicht defekt ist."
+msgstr "The drive could not be prepared. Check that it is connected properly and not faulty."
+
+msgid "Ein Schritt ist gescheitert. Starten Sie den PC neu und versuchen Sie es noch einmal. Unter «Einzelheiten» steht, was passiert ist."
+msgstr "A step failed. Restart the PC and try again. The details show what happened."
+
+msgid "TB"
+msgstr "TB"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "Schweiz, Zürich"
+msgstr "Switzerland, Zurich"
+
+msgid "Liechtenstein, Vaduz"
+msgstr "Liechtenstein, Vaduz"
+
+msgid "Österreich, Wien"
+msgstr "Austria, Vienna"
+
+msgid "Deutschland, Berlin"
+msgstr "Germany, Berlin"
+
+msgid "Frankreich, Paris"
+msgstr "France, Paris"
+
+msgid "Italien, Rom"
+msgstr "Italy, Rome"
+
+msgid "Grossbritannien, London"
+msgstr "United Kingdom, London"
+
+msgid "Luxemburg"
+msgstr "Luxembourg"
+
+msgid "USA, New York"
+msgstr "United States, New York"
+
+msgid "Die PIN stimmt nicht. Es bleibt ein einziger Versuch, danach ist der Schlüssel gesperrt."
+msgstr "The PIN is wrong. One try left before the key is locked."
+
+msgid "Die PIN stimmt nicht. Noch {} Versuche, danach ist der Schlüssel gesperrt."
+msgstr "The PIN is wrong. {} tries left before the key is locked."
+
+msgid "Die PIN stimmt nicht."
+msgstr "The PIN is wrong."
+
+msgid "Der Schlüssel nimmt keine PIN mehr an. Ziehen Sie ihn heraus und stecken Sie ihn wieder ein, oder machen Sie ohne Schlüssel weiter."
+msgstr "The key no longer accepts a PIN. Unplug it and plug it back in, or continue without the key."
+
+msgid "«{}» ist leer und wird neu eingerichtet."
+msgstr "“{}” is empty and will be set up."
+
+msgid "Verschlüsselter Bereich"
+msgstr "Encrypted volume"
+
+msgid "Die PIN ist jetzt gesperrt. Der Schlüssel muss zurückgesetzt werden, bevor er wieder nutzbar ist. Machen Sie ohne Schlüssel weiter."
+msgstr "The PIN is now locked. The key must be reset before it can be used again. Continue without the key."
+
+msgid "Keine Internetverbindung. Es geht von selbst weiter, sobald sie wieder da ist."
+msgstr "No Internet connection. Installation resumes as soon as it is back."
+
+msgid "Mit dem Finger anmelden?"
+msgstr "Sign in with your finger?"
+
+msgid "Ihr PC hat einen Fingerabdrucksensor. Ob Sie ihn verwenden, entscheiden Sie."
+msgstr "Your PC has a fingerprint reader. Whether you use it is up to you."
+
+msgid "Ohne Fingerabdruck"
+msgstr "Without fingerprint"
+
+msgid "Sie melden sich mit dem Passwort an. Es wird nichts zusätzlich installiert."
+msgstr "You sign in with your password. Nothing extra is installed."
+
+msgid "Fingerabdruck einrichten"
+msgstr "Set up fingerprint"
+
+msgid "Beim Einschalten entsperren Sie das Laufwerk wie gewohnt. Danach meldet Sie der Finger am Desktop an."
+msgstr "When you switch on, you unlock the drive as usual. Then your finger signs you in to the desktop."
+
+msgid "Nach dem Einschalten meldet Sie der Finger am Desktop an. Für gespeicherte Passwörter kann einmal Ihr Anmeldepasswort nötig sein."
+msgstr "After power-on, your finger signs you in to the desktop. Saved passwords may need your password once."
+
+msgid "Diesen Finger einlernen"
+msgstr "Enrol this finger"
+
+msgid "Finger einlernen"
+msgstr "Enrol your finger"
+
+msgid "Legen Sie den Finger immer wieder auf, jedes Mal ein wenig anders."
+msgstr "Place your finger again and again, slightly differently each time."
+
+msgid "Ihr Finger ist eingelernt"
+msgstr "Your finger is enrolled"
+
+msgid "Bei der ersten Anmeldung geben Sie noch einmal das Passwort ein. Danach genügt der Finger."
+msgstr "Enter your password once more at the first sign-in. After that, your finger is enough."
+
+msgid "Finger gewählt"
+msgstr "Finger chosen"
+
+msgid "{0} von {1} Berührungen"
+msgstr "{0} of {1} touches"
+
+msgid "Der Abdruck ist gespeichert."
+msgstr "The fingerprint is saved."
+
+msgid "Noch einmal versuchen"
+msgstr "Try again"
+
+msgid "Der Finger ist mit Ihrem Konto verbunden."
+msgstr "The finger is linked to your account."
+
+msgid "Der Finger wird mit Ihrem Konto verbunden."
+msgstr "The finger will be linked to your account."
+
+msgid "So melden Sie sich danach an"
+msgstr "How you will sign in"
+
+msgid "Finger auflegen,\nder Desktop öffnet sich"
+msgstr "Place your finger,\nthe desktop opens"
+
+msgid "Ihr Passwort funktioniert immer, auch ohne Sensor."
+msgstr "Your password always works, even without the reader."
+
+msgid "Doch nicht verwenden"
+msgstr "Don’t use it after all"
+
+msgid "Ohne Fingerabdruck weiter"
+msgstr "Continue without fingerprint"
+
+msgid "Rechter Zeigefinger"
+msgstr "Right index finger"
+
+msgid "Rechter Mittelfinger"
+msgstr "Right middle finger"
+
+msgid "Rechter Daumen"
+msgstr "Right thumb"
+
+msgid "Rechter Ringfinger"
+msgstr "Right ring finger"
+
+msgid "Rechter kleiner Finger"
+msgstr "Right little finger"
+
+msgid "Linker Zeigefinger"
+msgstr "Left index finger"
+
+msgid "Linker Mittelfinger"
+msgstr "Left middle finger"
+
+msgid "Linker Daumen"
+msgstr "Left thumb"
+
+msgid "Linker Ringfinger"
+msgstr "Left ring finger"
+
+msgid "Linker kleiner Finger"
+msgstr "Left little finger"
+
+msgid "Legen Sie den Finger auf den Sensor und heben Sie ihn wieder ab."
+msgstr "Place your finger on the reader, then lift it again."
+
+msgid "Gut. Finger abheben und wieder auflegen."
+msgstr "Good. Lift your finger and place it again."
+
+msgid "Jetzt etwas weiter links auflegen."
+msgstr "Now place it slightly further left."
+
+msgid "Jetzt etwas weiter rechts auflegen."
+msgstr "Now place it slightly further right."
+
+msgid "Jetzt mehr mit der Fingerspitze."
+msgstr "Now more with the fingertip."
+
+msgid "Jetzt mehr mit der unteren Hälfte."
+msgstr "Now more with the lower half."
+
+msgid "Das war zu kurz. Bitte etwas länger."
+msgstr "That was too short. Hold it a little longer."
+
+msgid "Bitte den Finger in die Mitte legen."
+msgstr "Place your finger in the centre."
+
+msgid "Finger abheben und noch einmal auflegen."
+msgstr "Lift your finger and place it once more."
+
+msgid "Nicht lesbar. Bitte noch einmal auflegen."
+msgstr "Not readable. Please place it again."
+
+msgid "Der Sensor antwortet nicht mehr. Prüfen Sie den Anschluss, oder machen Sie ohne Fingerabdruck weiter."
+msgstr "The reader no longer responds. Check the connection, or continue without fingerprint."
+
+msgid "Dieser Finger ist im Sensor schon gespeichert. Bitte einen anderen Finger wählen."
+msgstr "This finger is already stored in the reader. Please choose another finger."
+
+msgid "Das Einlernen hat nicht geklappt. Versuchen Sie es noch einmal, oder machen Sie ohne Fingerabdruck weiter."
+msgstr "Enrolment did not work. Try again, or continue without fingerprint."
+
+msgid "Anmeldung"
+msgstr "Sign-in"
+
+msgid "Automatisch"
+msgstr "Automatic"
+
+msgid "Mit Passwort"
+msgstr "With password"
+
+msgid "Anmeldung mit Fingerabdruck eingerichtet"
+msgstr "Fingerprint sign-in is set up"
+
+msgid "{} (verschlüsselt)"
+msgstr "{} (encrypted)"
+
+msgid "Startdateien von {}"
+msgstr "Boot files of {}"
+
+msgid "{} Daten"
+msgstr "{} of data"
+
+msgid "Ja, {} und alle Daten auf diesem Laufwerk löschen"
+msgstr "Yes, erase {} and all data on this drive"
+
+msgid "Auf «{0}» wird gelöscht: {1}"
+msgstr "Will be erased on “{0}”: {1}"
+
+msgid "Das wird endgültig gelöscht:"
+msgstr "This will be erased for good:"
+
+msgid "Ihr neuer Desktop"
+msgstr "Your new desktop"
+
+msgid "Startmenü, Suche und Ihre Apps sind sofort zur Hand, auf Wunsch auch das Wetter. Hell oder dunkel, wie es Ihnen gefällt."
+msgstr "The Start menu, search and your apps are right at hand, and the weather too if you like. Light or dark, whichever you prefer."
+
+msgid "Auslastung, Temperatur und Stromverbrauch auf einen Blick. Dazu sehen Sie, was in Ihrem PC steckt und welche Apps gerade laufen."
+msgstr "Usage, temperature and power draw at a glance. You also see what is inside your PC and which apps are running."
+
+msgid "Eigene Apps für den Alltag"
+msgstr "Our own apps for every day"
+
+msgid "Sui-Scanner macht aus Papier durchsuchbare PDF-Dateien. Sui-Calc rechnet alles vom Einkauf bis zur Währung."
+msgstr "Sui-Scanner turns paper into searchable PDF files. Sui-Calc handles everything from shopping to currencies."
+
+msgid "Verschlüsselung, Fingerabdruck und YubiKey sind freiwillig, Ihr Passwort geht immer. Firewall und AppArmor sind schon aktiv, ein Antivirenprogramm erkennt SuisseTux von selbst."
+msgstr "Encryption, fingerprint and YubiKey are optional, your password always works. Firewall and AppArmor are already active, and SuisseTux detects antivirus software by itself."
+
+msgid "Startet Ihr PC danach zweimal nicht richtig, nimmt er von selbst einen früheren Stand. Im Bootmenü wählen Sie auch jeden anderen."
+msgstr "If your PC then fails to start properly twice, it goes back to an earlier state by itself. The boot menu lets you choose any other one too."
+
+msgid "Zurück, wenn etwas nicht klappt"
+msgstr "Go back if something goes wrong"
+
+msgid "Vor jedem Update merkt sich SuisseTux, wie das System war. Probieren Sie einen früheren Stand aus und behalten Sie ihn, wenn alles stimmt."
+msgstr "Before every update, SuisseTux remembers how the system was. Try out an earlier state and keep it if everything is fine."
+
+msgid "So, wie es Ihnen gefällt"
+msgstr "Just the way you like it"
+
+msgid "Sieben Designs, Ordner in acht Farben und auf Wunsch Glas. Die Ordner passen sich dem Design an, ändern können Sie alles unter «Aussehen»."
+msgstr "Seven designs, folders in eight colours and glass if you like. Folders follow the design, and you can change everything under “Appearance”."
+
+msgid "Frühere Stände"
+msgstr "Earlier states"
+
+msgid "Geprüfter Stand"
+msgstr "Checked state"
+
+msgid "Werkzustand"
+msgstr "Factory state"
+
+msgid "An drei Tagen geprüft"
+msgstr "Checked on three days"
+
+msgid "Bleibt immer erhalten"
+msgstr "Always kept"
+
+msgid "Vor einem Update"
+msgstr "Before an update"
+
+msgid "Ausprobieren"
+msgstr "Try out"
+
+msgid "22.01.2027, 07:40"
+msgstr "22 Jan 2027, 07:40"
+
+msgid "Firewall"
+msgstr "Firewall"
+
+msgid "Firmen-WLAN mit Benutzername richten Sie nach der Installation in den Einstellungen ein. Nehmen Sie jetzt ein Netzwerkkabel oder den Hotspot Ihres Handys."
+msgstr "Company Wi-Fi with a user name is set up after installation, in Settings. For now, use a network cable or your phone’s hotspot."
+
+msgid "Ich habe die Hinweise zu Nutzung und Haftung gelesen und bin vollständig damit einverstanden."
+msgstr "I have read the notes on use and liability and fully agree to them."
+
+msgid "Hinweise lesen"
+msgstr "Read the notes"
+
+msgid "Bitte bis zum Schluss lesen. SuisseTux wird nur installiert, wenn Sie vollständig einverstanden sind."
+msgstr "Please read to the end. SuisseTux is only installed if you fully agree."
+
+msgid "Unten geht es noch weiter."
+msgstr "There is more text below."
+
+msgid "Nicht einverstanden"
+msgstr "I do not agree"
+
+msgid "Ich bin vollständig einverstanden"
+msgstr "I fully agree"
+
+msgid "Ist eingeschaltet. Für einen Treiber dieses Computers braucht es nach der Installation eine einmalige Bestätigung. Am Schluss sehen Sie Schritt für Schritt, wie das geht."
+msgstr "Is switched on. A driver for this computer needs a one-time confirmation after installation. At the end you will see how to do it, step by step."
+
+msgid "Noch ein Schritt: Treiber freigeben"
+msgstr "One more step: allow the driver"
+
+msgid "Beim nächsten Start erscheint einmal ein blauer Bildschirm auf Englisch. Das ist richtig so: Secure Boot fragt, ob es einem Treiber dieses Computers vertrauen darf. Fotografieren Sie diese Seite oder schreiben Sie den Code ab."
+msgstr "On the next start, a blue screen appears once. This is expected: Secure Boot asks whether it may trust a driver for this computer. Take a photo of this page or write down the code."
+
+msgid "Ihr Code"
+msgstr "Your code"
+
+msgid "Innert 10 Sekunden eine Taste drücken"
+msgstr "Press any key within 10 seconds"
+
+msgid "«Enroll MOK» wählen"
+msgstr "Choose “Enroll MOK”"
+
+msgid "«Continue» wählen"
+msgstr "Choose “Continue”"
+
+msgid "«Yes» wählen, dann den Code eintippen"
+msgstr "Choose “Yes”, then type the code"
+
+msgid "«Reboot» wählen, fertig"
+msgstr "Choose “Reboot”, done"
+
+msgid "Wählen mit den Pfeiltasten, bestätigen mit der Eingabetaste. Den Code tippen Sie mit den Zifferntasten der oberen Reihe, ohne Umschalttaste. Er bleibt beim Tippen unsichtbar."
+msgstr "Move with the arrow keys and confirm with Enter. Type the code with the number keys in the top row, without Shift. It stays invisible while you type."
+
+msgid "Verpasst? Kein Problem: SuisseTux startet trotzdem und zeigt Ihnen die Anleitung noch einmal."
+msgstr "Missed it? No problem: SuisseTux starts anyway and shows you the instructions again."
+

@@ -1,0 +1,1162 @@
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Willkommen"
+msgstr "Bienvenue"
+
+msgid "{} %"
+msgstr "{} %"
+
+msgid "Netzwerk"
+msgstr "Réseau"
+
+msgid "Laufwerk"
+msgstr "Disque"
+
+msgid "Konto"
+msgstr "Compte"
+
+msgid "Sicherheitsschlüssel"
+msgstr "Clé de sécurité"
+
+msgid "Übersicht"
+msgstr "Résumé"
+
+msgid "Installation"
+msgstr "Installation"
+
+msgid "Verbunden: {}"
+msgstr "Connecté : {}"
+
+msgid "Nicht verbunden"
+msgstr "Non connecté"
+
+msgid "Ausschalten"
+msgstr "Éteindre"
+
+msgid "Zurück"
+msgstr "Retour"
+
+msgid "Ohne Schlüssel weiter"
+msgstr "Continuer sans clé"
+
+msgid "Weiter"
+msgstr "Suivant"
+
+msgid "Jetzt installieren"
+msgstr "Installer maintenant"
+
+msgid "Einzelheiten ausblenden"
+msgstr "Masquer les détails"
+
+msgid "Einzelheiten anzeigen"
+msgstr "Afficher les détails"
+
+msgid "Neu starten ({})"
+msgstr "Redémarrer ({})"
+
+msgid "Neu starten"
+msgstr "Redémarrer"
+
+msgid "Willkommen bei SuisseTux"
+msgstr "Bienvenue sur SuisseTux"
+
+msgid "Sprache, Region und Tastatur sind voreingestellt. Passen Sie an, was nicht stimmt."
+msgstr "La langue, la région et le clavier sont préréglés. Corrigez ce qui ne convient pas."
+
+msgid "Tastatur hier ausprobieren, zum Beispiel ü é ç @ €"
+msgstr "Essayez le clavier ici, par exemple é è ç @ €"
+
+msgid "Ihr PC wird passend eingerichtet"
+msgstr "Votre PC sera configuré sur mesure"
+
+msgid "Prozessor"
+msgstr "Processeur"
+
+msgid "Grafik"
+msgstr "Graphique"
+
+msgid "Arbeitsspeicher"
+msgstr "Mémoire vive"
+
+msgid "Tastatur"
+msgstr "Clavier"
+
+msgid "Masseinheiten"
+msgstr "Unités de mesure"
+
+msgid "Metrisch, Celsius, A4"
+msgstr "Métrique, Celsius, A4"
+
+msgid "US-Masse, Fahrenheit, Letter"
+msgstr "Unités US, Fahrenheit, Letter"
+
+msgid "Sprache"
+msgstr "Langue"
+
+msgid "Region und Zeitzone"
+msgstr "Région et fuseau horaire"
+
+msgid "Mit dem Internet verbunden"
+msgstr "Connecté à Internet"
+
+msgid "Internetverbindung herstellen"
+msgstr "Se connecter à Internet"
+
+msgid "SuisseTux lädt immer die neusten Pakete direkt herunter. Dafür braucht es das Internet."
+msgstr "SuisseTux télécharge toujours les derniers paquets. Une connexion Internet est nécessaire."
+
+msgid "Die Verbindung steht."
+msgstr "La connexion est établie."
+
+msgid "Heruntergeladen werden rund 3 GB. Je nach Anschluss dauert das wenige Minuten bis eine Stunde."
+msgstr "Environ 3 Go seront téléchargés. Selon la connexion, cela prend de quelques minutes à une heure."
+
+msgid "Verbindung wird gesucht …"
+msgstr "Recherche d'une connexion …"
+
+msgid "Keine Verbindung gefunden."
+msgstr "Aucune connexion trouvée."
+
+msgid "Stecken Sie ein Netzwerkkabel ein. Die Verbindung wird dann von selbst erkannt."
+msgstr "Branchez un câble réseau. La connexion sera détectée automatiquement."
+
+msgid "Erneut suchen"
+msgstr "Rechercher à nouveau"
+
+msgid "Verbunden"
+msgstr "Connecté"
+
+msgid "WLAN-Passwort"
+msgstr "Mot de passe Wi-Fi"
+
+msgid "Verbinde …"
+msgstr "Connexion …"
+
+msgid "Verbinden"
+msgstr "Se connecter"
+
+msgid "Wo soll SuisseTux installiert werden?"
+msgstr "Où installer SuisseTux ?"
+
+msgid "Das gewählte Laufwerk wird vollständig verwendet. Alle anderen bleiben unberührt."
+msgstr "Le disque choisi sera utilisé en entier. Les autres ne seront pas modifiés."
+
+msgid "Kein geeignetes Laufwerk gefunden."
+msgstr "Aucun disque approprié trouvé."
+
+msgid "SuisseTux braucht ein Laufwerk mit mindestens 60 GB."
+msgstr "SuisseTux a besoin d'un disque d'au moins 60 Go."
+
+msgid "So wird das Laufwerk aufgeteilt"
+msgstr "Répartition du disque"
+
+msgid "Start"
+msgstr "Démarrage"
+
+msgid "4 GB für Kernel und Startdateien"
+msgstr "4 Go pour le noyau et les fichiers de démarrage"
+
+msgid "System und Daten"
+msgstr "Système et données"
+
+msgid "{0} GB, {1}"
+msgstr "{0} Go, {1}"
+
+msgid "9 GB für Startdateien, auch von früheren Ständen"
+msgstr "9 Go pour les fichiers de démarrage, y compris des états antérieurs"
+
+msgid "Btrfs, mit Wiederherstellung"
+msgstr "Btrfs, avec restauration"
+
+msgid "Empfohlen. Klappt nach einem Update etwas nicht, starten Sie einen früheren Stand."
+msgstr "Recommandé. Si une mise à jour pose problème, vous démarrez un état antérieur."
+
+msgid "ext4, schlicht"
+msgstr "ext4, simple"
+
+msgid "Bewährt und ohne frühere Stände. Das System sichern Sie mit Timeshift."
+msgstr "Éprouvé, sans états antérieurs. Vous sauvegardez le système avec Timeshift."
+
+msgid "Verschlüsseltes System"
+msgstr "Système chiffré"
+
+msgid "Auf diesem Computer ist auch {} installiert. Um es zu starten, drücken Sie die Esc-Taste, sobald das Startbild erscheint."
+msgstr "{} est aussi installé sur cet ordinateur. Pour le démarrer, appuyez sur la touche Esc dès que l’image de démarrage apparaît."
+
+msgid "Auf diesem Computer sind noch weitere Systeme installiert:"
+msgstr "D’autres systèmes sont installés sur cet ordinateur :"
+
+msgid "Um eines davon zu starten, drücken Sie die Esc-Taste, sobald das Startbild erscheint. Wählen Sie es dann im Menü aus."
+msgstr "Pour en démarrer un, appuyez sur la touche Esc dès que l’image de démarrage apparaît, puis choisissez-le dans le menu."
+
+msgid "Das geschieht erst, wenn Sie die Übersicht bestätigen."
+msgstr "Cela n'aura lieu qu'après confirmation du résumé."
+
+msgid "Ihr Konto"
+msgstr "Votre compte"
+
+msgid "Mit diesem Konto melden Sie sich an und verwalten den PC."
+msgstr "Ce compte sert à vous connecter et à gérer le PC."
+
+msgid "Ihr Name"
+msgstr "Votre nom"
+
+msgid "Benutzername"
+msgstr "Nom d'utilisateur"
+
+msgid "Name des PCs"
+msgstr "Nom du PC"
+
+msgid "Passwort"
+msgstr "Mot de passe"
+
+msgid "Passwort wiederholen"
+msgstr "Répéter le mot de passe"
+
+msgid "Beim Start automatisch anmelden"
+msgstr "Ouvrir la session automatiquement"
+
+msgid "Laufwerk verschlüsseln"
+msgstr "Chiffrer le disque"
+
+msgid "Geht der PC verloren, bleiben Ihre Daten unlesbar. Beim Einschalten geben Sie zuerst das Passwort ein."
+msgstr "En cas de perte du PC, vos données restent illisibles. Le mot de passe est demandé à l'allumage."
+
+msgid "Ohne Verschlüsselung kann jeder die Daten lesen, der das Laufwerk in die Hand bekommt."
+msgstr "Sans chiffrement, toute personne ayant le disque en main peut lire les données."
+
+msgid "Gleiches Passwort wie das Konto"
+msgstr "Même mot de passe que le compte"
+
+msgid "Eigenes Passwort für das Laufwerk"
+msgstr "Mot de passe propre au disque"
+
+msgid "Passwort des Laufwerks"
+msgstr "Mot de passe du disque"
+
+msgid "Wiederholen"
+msgstr "Répéter"
+
+msgid "Bewahren Sie das Passwort sicher auf. Ohne Passwort lassen sich die Daten nicht retten."
+msgstr "Conservez bien le mot de passe. Sans lui, les données sont irrécupérables."
+
+msgid "Der Sicherheitsschlüssel ist bereit"
+msgstr "La clé de sécurité est prête"
+
+msgid "Mit dem YubiKey entsperren"
+msgstr "Déverrouiller avec la YubiKey"
+
+msgid "Ein Schlüssel mit Fingerabdruck ist eingesteckt. Wenn Sie möchten, öffnet künftig Ihr Finger das Laufwerk."
+msgstr "Une clé à empreinte digitale est branchée. Si vous le souhaitez, votre doigt ouvrira le disque."
+
+msgid "Ein Sicherheitsschlüssel ist eingesteckt. Wenn Sie möchten, öffnet er künftig das Laufwerk."
+msgstr "Une clé de sécurité est branchée. Si vous le souhaitez, elle ouvrira le disque."
+
+msgid "Freiwillig: Ein YubiKey oder anderer FIDO2-Schlüssel kann das Laufwerk öffnen."
+msgstr "Facultatif : une YubiKey ou une autre clé FIDO2 peut ouvrir le disque."
+
+msgid "PIN bestätigt"
+msgstr "PIN confirmé"
+
+msgid "PIN eingeben"
+msgstr "Saisir le PIN"
+
+msgid "Die Einrichtung verlangt sie einmal, der Start danach nicht."
+msgstr "Il est demandé une seule fois, pas au démarrage."
+
+msgid "Die PIN Ihres Schlüssels, nicht das Passwort des PCs."
+msgstr "Le PIN de la clé, pas le mot de passe du PC."
+
+msgid "Prüfe …"
+msgstr "Vérification …"
+
+msgid "Bestätigen"
+msgstr "Confirmer"
+
+msgid "Schlüssel einrichten"
+msgstr "Configurer la clé"
+
+msgid "Der Schlüssel hat keine PIN. Zum Entsperren genügt künftig eine Berührung."
+msgstr "La clé n'a pas de PIN. Un simple contact suffira pour déverrouiller."
+
+msgid "Einrichten"
+msgstr "Configurer"
+
+msgid "Finger auflegen"
+msgstr "Poser le doigt"
+
+msgid "Schlüssel berühren"
+msgstr "Toucher la clé"
+
+msgid "Legen Sie einen Finger auf, den Ihr Schlüssel bereits kennt. Das kann zweimal nötig sein."
+msgstr "Posez un doigt déjà enregistré sur la clé. Deux fois peuvent être nécessaires."
+
+msgid "Berühren Sie den Schlüssel, sobald er blinkt. Das kann zweimal nötig sein."
+msgstr "Touchez la clé dès qu'elle clignote. Deux fois peuvent être nécessaires."
+
+msgid "Fertig"
+msgstr "Terminé"
+
+msgid "Der Schlüssel ist mit dem Laufwerk verbunden."
+msgstr "La clé est associée au disque."
+
+msgid "So starten Sie danach"
+msgstr "Au prochain démarrage"
+
+msgid "Finger auflegen,\nbis zu 3 Versuche"
+msgstr "Poser le doigt,\n3 essais au plus"
+
+msgid "PIN eingeben,\nSchlüssel berühren"
+msgstr "Saisir le PIN,\ntoucher la clé"
+
+msgid "Schlüssel\nberühren"
+msgstr "Toucher\nla clé"
+
+msgid "sonst"
+msgstr "sinon"
+
+msgid "Passwort\neingeben"
+msgstr "Saisir le\nmot de passe"
+
+msgid "Ihr Passwort funktioniert immer, auch ohne Schlüssel."
+msgstr "Votre mot de passe fonctionne toujours, même sans clé."
+
+msgid "Schlüssel jetzt einstecken"
+msgstr "Branchez la clé maintenant"
+
+msgid "Er wird von selbst erkannt. Haben Sie keinen, klicken Sie auf «Ohne Schlüssel weiter». Nachträglich lässt er sich nur im Terminal einrichten."
+msgstr "Elle est détectée automatiquement. Si vous n'en avez pas, cliquez sur « Continuer sans clé ». Plus tard, la configuration se fait uniquement dans le terminal."
+
+msgid "Auf dem Schlüssel ist noch kein Fingerabdruck gespeichert."
+msgstr "Aucune empreinte n'est encore enregistrée sur la clé."
+
+msgid "Speichern Sie zuerst einen mit dem Programm des Herstellers, oder machen Sie ohne Schlüssel weiter."
+msgstr "Enregistrez-en d'abord une avec le logiciel du fabricant, ou continuez sans clé."
+
+msgid "Dieser Schlüssel kann kein Laufwerk entsperren."
+msgstr "Cette clé ne peut pas déverrouiller un disque."
+
+msgid "Es braucht einen FIDO2-Schlüssel mit der Funktion hmac-secret."
+msgstr "Il faut une clé FIDO2 avec la fonction hmac-secret."
+
+msgid "Es sind mehrere Schlüssel eingesteckt."
+msgstr "Plusieurs clés sont branchées."
+
+msgid "Bitte lassen Sie nur einen stecken."
+msgstr "N'en laissez qu'une seule."
+
+msgid "Alles bereit?"
+msgstr "Tout est prêt ?"
+
+msgid "Prüfen Sie die Angaben. Mit «Zurück» können Sie noch alles ändern."
+msgstr "Vérifiez les indications. « Retour » permet encore de tout modifier."
+
+msgid "Sprache und Zeitzone"
+msgstr "Langue et fuseau horaire"
+
+msgid "Verschlüsselung"
+msgstr "Chiffrement"
+
+msgid "Das lässt sich nicht rückgängig machen."
+msgstr "Cette action est irréversible."
+
+msgid "Ja, dieses Laufwerk vollständig löschen"
+msgstr "Oui, effacer entièrement ce disque"
+
+msgid "Das Startmenü"
+msgstr "Le menu Démarrer"
+
+msgid "Tippen Sie einfach los: Die Suche findet Apps, Dateien und Einstellungen. Ihre liebsten Apps heften Sie oben an."
+msgstr "Commencez à taper : la recherche trouve apps, fichiers et réglages. Épinglez vos apps préférées tout en haut."
+
+msgid "Wetter"
+msgstr "Météo"
+
+msgid "Apps, Dateien und Einstellungen suchen"
+msgstr "Rechercher des apps, fichiers et réglages"
+
+msgid "Angeheftet"
+msgstr "Épinglées"
+
+msgid "Fenster andocken"
+msgstr "Ancrer les fenêtres"
+
+msgid "Ziehen Sie ein Fenster an den oberen Rand und wählen Sie eine Aufteilung. Mit den Tasten Meta und Z geht es auch ohne Maus."
+msgstr "Glissez une fenêtre vers le bord supérieur et choisissez une disposition. Meta et Z permettent de le faire sans souris."
+
+msgid "Dateien"
+msgstr "Fichiers"
+
+msgid "Tausende Apps aus geprüften Quellen und von Flathub, dazu ein eigener Bereich mit den Apps von SuisseTux. Ein Klick genügt zum Installieren."
+msgstr "Des milliers d’applications issues de sources vérifiées et de Flathub, plus une section avec les applications de SuisseTux. Un clic suffit pour installer."
+
+msgid "Öffnen"
+msgstr "Ouvrir"
+
+msgid "Installieren"
+msgstr "Installer"
+
+msgid "Entdecken"
+msgstr "Découvrir"
+
+msgid "Kategorien"
+msgstr "Catégories"
+
+msgid "Installiert"
+msgstr "Installées"
+
+msgid "Updates"
+msgstr "Mises à jour"
+
+msgid "Quellen"
+msgstr "Sources"
+
+msgid "Systempaket"
+msgstr "Paquet"
+
+msgid "Updates an einem Ort"
+msgstr "Les mises à jour au même endroit"
+
+msgid "System, Programme, Flatpak-Apps und Firmware finden Sie gemeinsam in Sui-Software. Wann neu gestartet wird, bestimmen Sie."
+msgstr "Système, applications, apps Flatpak et micrologiciels sont réunis dans Sui-Software. Vous décidez quand redémarrer."
+
+msgid "Alles aktualisieren"
+msgstr "Tout mettre à jour"
+
+msgid "Linux-Kernel"
+msgstr "Noyau Linux"
+
+msgid "System"
+msgstr "Système"
+
+msgid "Übersichtliche Einstellungen"
+msgstr "Des réglages clairs"
+
+msgid "Neun Bereiche und eine Suche. HDR und die variable Bildrate schalten Sie unter «Bildschirm» ein, wenn Ihr Monitor sie unterstützt."
+msgstr "Neuf sections et une recherche. HDR et la fréquence variable s'activent sous « Écran », si votre moniteur les prend en charge."
+
+msgid "Einstellungen"
+msgstr "Réglages"
+
+msgid "Bildschirm"
+msgstr "Écran"
+
+msgid "Ton"
+msgstr "Son"
+
+msgid "Aussehen"
+msgstr "Apparence"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Geräte"
+msgstr "Appareils"
+
+msgid "Apps"
+msgstr "Apps"
+
+msgid "Energie"
+msgstr "Énergie"
+
+msgid "Benutzer und Sicherheit"
+msgstr "Compte et sécurité"
+
+msgid "Variable Bildrate"
+msgstr "Fréquence variable"
+
+msgid "Ihre Daten bleiben geschützt"
+msgstr "Vos données restent protégées"
+
+msgid "Fingerabdruck"
+msgstr "Empreinte"
+
+msgid "freiwillig"
+msgstr "facultatif"
+
+msgid "geht immer"
+msgstr "toujours valable"
+
+msgid "Weniger Werbung"
+msgstr "Moins de publicité"
+
+msgid "Der Werbeschutz sperrt bekannte Adressen von Werbung und Trackern. Er ist schon eingeschaltet und lässt sich in den Einstellungen abschalten."
+msgstr "La protection bloque les adresses connues de publicités et de traqueurs. Déjà activée, elle se désactive dans les réglages."
+
+msgid "Termine und Aufgaben an einem Ort: auf diesem PC, mit Nextcloud oder mit Google. Ein Klick auf die Uhr zeigt die Übersicht."
+msgstr "Rendez-vous et tâches au même endroit : sur ce PC, avec Nextcloud ou Google. Un clic sur l'heure affiche l'aperçu."
+
+msgid "Mo"
+msgstr "Lu"
+
+msgid "Di"
+msgstr "Ma"
+
+msgid "Mi"
+msgstr "Me"
+
+msgid "Do"
+msgstr "Je"
+
+msgid "Fr"
+msgstr "Ve"
+
+msgid "Sa"
+msgstr "Sa"
+
+msgid "So"
+msgstr "Di"
+
+msgid "Bereit für den Alltag"
+msgstr "Prêt pour le quotidien"
+
+msgid "Programme für Internet, E-Mail, Büro, Fotos und Filme sind schon installiert. Sie können sofort loslegen."
+msgstr "Les applications pour Internet, e-mail, bureautique, photos et films sont déjà installées. Vous pouvez commencer tout de suite."
+
+msgid "E-Mail"
+msgstr "E-mail"
+
+msgid "Büro"
+msgstr "Bureau"
+
+msgid "Fotos"
+msgstr "Photos"
+
+msgid "Filme"
+msgstr "Films"
+
+msgid "Spielen"
+msgstr "Jouer"
+
+msgid "Steam ist schon installiert. Dank Proton laufen auch viele Spiele, die für Windows gemacht sind."
+msgstr "Steam est déjà installé. Grâce à Proton, de nombreux jeux conçus pour Windows fonctionnent aussi."
+
+msgid "Bilder für Tag und Nacht"
+msgstr "Des images pour le jour et la nuit"
+
+msgid "Jedes Motiv gibt es für den hellen und den dunklen Stil. Sie wechseln es in den Einstellungen unter «Aussehen»."
+msgstr "Chaque motif existe pour le style clair et le style sombre. Vous le changez dans les réglages, sous « Apparence »."
+
+msgid "Hell"
+msgstr "Clair"
+
+msgid "Dunkel"
+msgstr "Sombre"
+
+msgid "In Ihrer Sprache"
+msgstr "Dans votre langue"
+
+msgid "Ihre Wahl gilt vom Bootmenü bis zum Desktop. Ändern können Sie sie jederzeit in den Einstellungen unter «Datum und Sprache»."
+msgstr "Votre choix vaut du menu de démarrage au bureau. Il se modifie à tout moment dans les réglages, sous « Date et langue »."
+
+msgid "Handy verbinden"
+msgstr "Connecter le téléphone"
+
+msgid "Mit KDE Connect tauschen Sie Dateien und Nachrichten zwischen Handy und PC aus. Installieren Sie die App auch auf dem Handy."
+msgstr "KDE Connect échange fichiers et messages entre le téléphone et le PC. Installez l'app sur le téléphone aussi."
+
+msgid "Ein Update macht Probleme?"
+msgstr "Une mise à jour pose problème ?"
+
+msgid "Drücken Sie nach dem Einschalten Esc. Im Bootmenü steht neben dem neusten Kernel immer ein zweiter, älterer bereit."
+msgstr "Appuyez sur Échap après l'allumage. Outre le noyau le plus récent, le menu de démarrage en propose toujours un second, plus ancien."
+
+msgid "mit älterem Kernel"
+msgstr "avec un noyau plus ancien"
+
+msgid "Einstellungen des PCs (UEFI)"
+msgstr "Réglages du PC (UEFI)"
+
+msgid "Auswählen mit den Pfeiltasten, starten mit Enter"
+msgstr "Choisir avec les flèches, démarrer avec Entrée"
+
+msgid "SuisseTux ist installiert"
+msgstr "SuisseTux est installé"
+
+msgid "Die Installation wurde angehalten"
+msgstr "L'installation s'est arrêtée"
+
+msgid "SuisseTux wird installiert"
+msgstr "Installation de SuisseTux"
+
+msgid "Ziehen Sie den USB-Stick heraus und starten Sie den PC neu."
+msgstr "Retirez la clé USB et redémarrez le PC."
+
+msgid "Ziehen Sie den USB-Stick heraus. Der PC startet gleich von selbst neu."
+msgstr "Retirez la clé USB. Le PC va bientôt redémarrer tout seul."
+
+msgid "Es ist ein Fehler aufgetreten. Ihre anderen Laufwerke sind unverändert."
+msgstr "Une erreur est survenue. Vos autres disques n'ont pas été modifiés."
+
+msgid "Sie können den PC in dieser Zeit stehen lassen. Er startet am Ende neu."
+msgstr "Vous pouvez laisser le PC travailler. Il redémarrera à la fin."
+
+msgid "Suchen"
+msgstr "Rechercher"
+
+msgid "Der grosse Cache wird beim Start aktiviert."
+msgstr "Le grand cache est activé au démarrage."
+
+msgid "Läuft ohne besondere Einstellungen."
+msgstr "Fonctionne sans réglage particulier."
+
+msgid "Treiber und Einstellungen für Spiele kommen mit."
+msgstr "Pilotes et réglages pour les jeux inclus."
+
+msgid "Ältere Karte: der freie Treiber wird verwendet."
+msgstr "Carte ancienne : le pilote libre est utilisé."
+
+msgid "Der passende Treiber ist schon enthalten."
+msgstr "Le pilote adapté est déjà inclus."
+
+msgid "Dazu kommt eine Auslagerungsdatei mit {} GB."
+msgstr "Avec un fichier d'échange de {} Go."
+
+msgid "Genug Speicher, keine Auslagerungsdatei nötig."
+msgstr "Mémoire suffisante, aucun fichier d'échange."
+
+msgid "Nicht möglich"
+msgstr "Impossible"
+
+msgid "Ausgeschaltet"
+msgstr "Désactivé"
+
+msgid "Eingeschaltet"
+msgstr "Activé"
+
+msgid "Der PC ist nicht im UEFI-Modus gestartet."
+msgstr "Le PC n'a pas démarré en mode UEFI."
+
+msgid "Läuft auch so. Einschalten geht jederzeit im UEFI."
+msgstr "Fonctionne aussi ainsi. Activation possible à tout moment dans l'UEFI."
+
+msgid "Wird vollständig unterstützt."
+msgstr "Entièrement pris en charge."
+
+msgid "Ist im UEFI ausgeschaltet. SuisseTux startet mit und ohne Secure Boot, Sie können es jederzeit einschalten."
+msgstr "Désactivé dans l'UEFI. SuisseTux démarre avec ou sans Secure Boot, vous pouvez l'activer à tout moment."
+
+msgid "Ist eingeschaltet. SuisseTux startet damit, ohne dass Sie etwas einrichten müssen."
+msgstr "Activé. SuisseTux démarre ainsi, sans aucune configuration."
+
+msgid "Nicht verfügbar."
+msgstr "Non disponible."
+
+msgid "{} von {} belegt"
+msgstr "{} utilisés sur {}"
+
+msgid "{} insgesamt"
+msgstr "{} au total"
+
+msgid "Leer"
+msgstr "Vide"
+
+msgid "Daten"
+msgstr "Données"
+
+msgid "Von diesem Laufwerk läuft die Installation"
+msgstr "L'installation s'exécute depuis ce disque"
+
+msgid "Zu klein, nötig sind 60 GB"
+msgstr "Trop petit, il faut 60 Go"
+
+msgid "Schreibgeschützt"
+msgstr "Protégé en écriture"
+
+msgid "In Gebrauch"
+msgstr "En cours d'utilisation"
+
+msgid "Nicht wählbar"
+msgstr "Non sélectionnable"
+
+msgid "Alles auf «{}» wird gelöscht."
+msgstr "Tout le contenu de « {} » sera effacé."
+
+msgid "Netzwerkkabel"
+msgstr "Câble réseau"
+
+msgid "Mindestens 8 Zeichen."
+msgstr "Au moins 8 caractères."
+
+msgid "Zu lang."
+msgstr "Trop long."
+
+msgid "Dieses Zeichen ist nicht erlaubt."
+msgstr "Ce caractère n'est pas autorisé."
+
+msgid "Für das Laufwerk bitte nur Buchstaben ohne Umlaute, Ziffern und Satzzeichen. Umlaute sind beim Einschalten nicht verlässlich."
+msgstr "Pour le disque, utilisez des lettres sans accents, des chiffres et des signes de ponctuation. Les accents ne sont pas fiables au démarrage."
+
+msgid "Die Passwörter sind verschieden."
+msgstr "Les mots de passe sont différents."
+
+msgid "Nur Kleinbuchstaben, Ziffern und Bindestrich."
+msgstr "Minuscules, chiffres et trait d'union seulement."
+
+msgid "Dieser Name ist vergeben."
+msgstr "Ce nom est déjà pris."
+
+msgid "Schwach"
+msgstr "Faible"
+
+msgid "Mittel"
+msgstr "Moyen"
+
+msgid "Gut"
+msgstr "Bon"
+
+msgid "Sehr gut"
+msgstr "Très bon"
+
+msgid "Das Passwort stimmt nicht."
+msgstr "Le mot de passe est incorrect."
+
+msgid "Die Verbindung hat nicht geklappt."
+msgstr "La connexion a échoué."
+
+msgid "Der Schlüssel hat nicht bestätigt. Bitte noch einmal versuchen."
+msgstr "La clé n'a pas confirmé. Veuillez réessayer."
+
+msgid "Der Schlüssel ist nicht mehr eingesteckt."
+msgstr "La clé n'est plus branchée."
+
+msgid "Dieser Schlüssel lässt sich nicht verwenden."
+msgstr "Cette clé n'est pas utilisable."
+
+msgid "Das Einrichten hat nicht geklappt. Sie können ohne Schlüssel weitermachen."
+msgstr "La configuration a échoué. Vous pouvez continuer sans clé."
+
+msgid "{0} ({1}) auf {2}"
+msgstr "{0} ({1}) sur {2}"
+
+msgid "Aus"
+msgstr "Désactivé"
+
+msgid "An, mit eigenem Passwort"
+msgstr "Activé, mot de passe propre"
+
+msgid "An, mit dem Passwort des Kontos"
+msgstr "Activé, mot de passe du compte"
+
+msgid "Fingerabdruck, sonst Passwort"
+msgstr "Empreinte, sinon mot de passe"
+
+msgid "PIN und Berührung, sonst Passwort"
+msgstr "PIN et contact, sinon mot de passe"
+
+msgid "Berührung, sonst Passwort"
+msgstr "Contact, sinon mot de passe"
+
+msgid "Ohne"
+msgstr "Sans"
+
+msgid "Laufwerk vorbereiten"
+msgstr "Préparation du disque"
+
+msgid "Grundsystem"
+msgstr "Système de base"
+
+msgid "Treiber"
+msgstr "Pilotes"
+
+msgid "Desktop und Programme"
+msgstr "Bureau et applications"
+
+msgid "Bootmenü"
+msgstr "Menu de démarrage"
+
+msgid "Konto und Sicherheitsschlüssel"
+msgstr "Compte et clé de sécurité"
+
+msgid "Abschlussprüfung"
+msgstr "Vérification finale"
+
+msgid "Das Laufwerk wird vorbereitet"
+msgstr "Préparation du disque"
+
+msgid "Das Grundsystem wird installiert"
+msgstr "Installation du système de base"
+
+msgid "Die Treiber werden eingerichtet"
+msgstr "Configuration des pilotes"
+
+msgid "Desktop und Programme werden installiert"
+msgstr "Installation du bureau et des applications"
+
+msgid "Das Bootmenü wird eingerichtet"
+msgstr "Le menu de démarrage est configuré"
+
+msgid "Ihr Konto wird angelegt"
+msgstr "Création de votre compte"
+
+msgid "Alles wird noch einmal geprüft"
+msgstr "Dernière vérification"
+
+msgid "Noch etwa eine Minute"
+msgstr "Encore environ une minute"
+
+msgid "Noch etwa {} Minuten"
+msgstr "Encore environ {} minutes"
+
+msgid "Fertig nach {} Minuten"
+msgstr "Terminé en {} minutes"
+
+msgid "Angehalten"
+msgstr "Arrêté"
+
+msgid "Der Installationsdienst antwortet nicht. Bitte starten Sie den PC neu."
+msgstr "Le service d'installation ne répond pas. Redémarrez le PC."
+
+msgid "Die Verbindung zu den Paketservern ist abgebrochen. Prüfen Sie das Netzwerk, starten Sie den PC neu und beginnen Sie noch einmal."
+msgstr "La connexion aux serveurs de paquets a été interrompue. Vérifiez le réseau, redémarrez le PC et recommencez."
+
+msgid "Das Laufwerk liess sich nicht vorbereiten. Prüfen Sie, ob es richtig angeschlossen und nicht defekt ist."
+msgstr "Le disque n'a pas pu être préparé. Vérifiez qu'il est bien branché et en bon état."
+
+msgid "Ein Schritt ist gescheitert. Starten Sie den PC neu und versuchen Sie es noch einmal. Unter «Einzelheiten» steht, was passiert ist."
+msgstr "Une étape a échoué. Redémarrez le PC et réessayez. Les détails indiquent ce qui s'est passé."
+
+msgid "TB"
+msgstr "To"
+
+msgid "GB"
+msgstr "Go"
+
+msgid "Schweiz, Zürich"
+msgstr "Suisse, Zurich"
+
+msgid "Liechtenstein, Vaduz"
+msgstr "Liechtenstein, Vaduz"
+
+msgid "Österreich, Wien"
+msgstr "Autriche, Vienne"
+
+msgid "Deutschland, Berlin"
+msgstr "Allemagne, Berlin"
+
+msgid "Frankreich, Paris"
+msgstr "France, Paris"
+
+msgid "Italien, Rom"
+msgstr "Italie, Rome"
+
+msgid "Grossbritannien, London"
+msgstr "Royaume-Uni, Londres"
+
+msgid "Luxemburg"
+msgstr "Luxembourg"
+
+msgid "USA, New York"
+msgstr "États-Unis, New York"
+
+msgid "Die PIN stimmt nicht. Es bleibt ein einziger Versuch, danach ist der Schlüssel gesperrt."
+msgstr "Le PIN est incorrect. Il reste un seul essai avant le blocage de la clé."
+
+msgid "Die PIN stimmt nicht. Noch {} Versuche, danach ist der Schlüssel gesperrt."
+msgstr "Le PIN est incorrect. Encore {} essais avant le blocage de la clé."
+
+msgid "Die PIN stimmt nicht."
+msgstr "Le PIN est incorrect."
+
+msgid "Der Schlüssel nimmt keine PIN mehr an. Ziehen Sie ihn heraus und stecken Sie ihn wieder ein, oder machen Sie ohne Schlüssel weiter."
+msgstr "La clé n'accepte plus de PIN. Débranchez-la puis rebranchez-la, ou continuez sans clé."
+
+msgid "«{}» ist leer und wird neu eingerichtet."
+msgstr "« {} » est vide et sera configuré."
+
+msgid "Verschlüsselter Bereich"
+msgstr "Volume chiffré"
+
+msgid "Die PIN ist jetzt gesperrt. Der Schlüssel muss zurückgesetzt werden, bevor er wieder nutzbar ist. Machen Sie ohne Schlüssel weiter."
+msgstr "Le PIN est maintenant bloqué. La clé doit être réinitialisée avant de pouvoir resservir. Continuez sans clé."
+
+msgid "Keine Internetverbindung. Es geht von selbst weiter, sobald sie wieder da ist."
+msgstr "Pas de connexion Internet. L'installation reprendra dès qu'elle sera rétablie."
+
+msgid "Mit dem Finger anmelden?"
+msgstr "Se connecter avec le doigt ?"
+
+msgid "Ihr PC hat einen Fingerabdrucksensor. Ob Sie ihn verwenden, entscheiden Sie."
+msgstr "Votre PC a un lecteur d’empreintes. C’est vous qui décidez de l’utiliser ou non."
+
+msgid "Ohne Fingerabdruck"
+msgstr "Sans empreinte"
+
+msgid "Sie melden sich mit dem Passwort an. Es wird nichts zusätzlich installiert."
+msgstr "Vous vous connectez avec le mot de passe. Rien de plus n’est installé."
+
+msgid "Fingerabdruck einrichten"
+msgstr "Configurer l’empreinte"
+
+msgid "Beim Einschalten entsperren Sie das Laufwerk wie gewohnt. Danach meldet Sie der Finger am Desktop an."
+msgstr "Au démarrage, vous déverrouillez le disque comme d’habitude. Ensuite, le doigt ouvre votre session."
+
+msgid "Nach dem Einschalten meldet Sie der Finger am Desktop an. Für gespeicherte Passwörter kann einmal Ihr Anmeldepasswort nötig sein."
+msgstr "Après l’allumage, le doigt ouvre votre session. Pour les mots de passe enregistrés, le mot de passe peut être demandé une fois."
+
+msgid "Diesen Finger einlernen"
+msgstr "Enregistrer ce doigt"
+
+msgid "Finger einlernen"
+msgstr "Enregistrer le doigt"
+
+msgid "Legen Sie den Finger immer wieder auf, jedes Mal ein wenig anders."
+msgstr "Posez le doigt plusieurs fois, chaque fois un peu différemment."
+
+msgid "Ihr Finger ist eingelernt"
+msgstr "Votre doigt est enregistré"
+
+msgid "Bei der ersten Anmeldung geben Sie noch einmal das Passwort ein. Danach genügt der Finger."
+msgstr "À la première connexion, saisissez encore une fois le mot de passe. Ensuite, le doigt suffit."
+
+msgid "Finger gewählt"
+msgstr "Doigt choisi"
+
+msgid "{0} von {1} Berührungen"
+msgstr "{0} contacts sur {1}"
+
+msgid "Der Abdruck ist gespeichert."
+msgstr "L’empreinte est enregistrée."
+
+msgid "Noch einmal versuchen"
+msgstr "Réessayer"
+
+msgid "Der Finger ist mit Ihrem Konto verbunden."
+msgstr "Le doigt est associé à votre compte."
+
+msgid "Der Finger wird mit Ihrem Konto verbunden."
+msgstr "Le doigt sera associé à votre compte."
+
+msgid "So melden Sie sich danach an"
+msgstr "Vous vous connecterez ainsi"
+
+msgid "Finger auflegen,\nder Desktop öffnet sich"
+msgstr "Posez le doigt,\nle bureau s’ouvre"
+
+msgid "Ihr Passwort funktioniert immer, auch ohne Sensor."
+msgstr "Votre mot de passe fonctionne toujours, même sans lecteur."
+
+msgid "Doch nicht verwenden"
+msgstr "Finalement ne pas l’utiliser"
+
+msgid "Ohne Fingerabdruck weiter"
+msgstr "Continuer sans empreinte"
+
+msgid "Rechter Zeigefinger"
+msgstr "Index droit"
+
+msgid "Rechter Mittelfinger"
+msgstr "Majeur droit"
+
+msgid "Rechter Daumen"
+msgstr "Pouce droit"
+
+msgid "Rechter Ringfinger"
+msgstr "Annulaire droit"
+
+msgid "Rechter kleiner Finger"
+msgstr "Auriculaire droit"
+
+msgid "Linker Zeigefinger"
+msgstr "Index gauche"
+
+msgid "Linker Mittelfinger"
+msgstr "Majeur gauche"
+
+msgid "Linker Daumen"
+msgstr "Pouce gauche"
+
+msgid "Linker Ringfinger"
+msgstr "Annulaire gauche"
+
+msgid "Linker kleiner Finger"
+msgstr "Auriculaire gauche"
+
+msgid "Legen Sie den Finger auf den Sensor und heben Sie ihn wieder ab."
+msgstr "Posez le doigt sur le lecteur, puis relevez-le."
+
+msgid "Gut. Finger abheben und wieder auflegen."
+msgstr "Bien. Relevez le doigt et reposez-le."
+
+msgid "Jetzt etwas weiter links auflegen."
+msgstr "Posez-le maintenant un peu plus à gauche."
+
+msgid "Jetzt etwas weiter rechts auflegen."
+msgstr "Posez-le maintenant un peu plus à droite."
+
+msgid "Jetzt mehr mit der Fingerspitze."
+msgstr "Maintenant plutôt le bout du doigt."
+
+msgid "Jetzt mehr mit der unteren Hälfte."
+msgstr "Maintenant plutôt la moitié inférieure."
+
+msgid "Das war zu kurz. Bitte etwas länger."
+msgstr "C’était trop court. Un peu plus longtemps, s’il vous plaît."
+
+msgid "Bitte den Finger in die Mitte legen."
+msgstr "Placez le doigt au centre."
+
+msgid "Finger abheben und noch einmal auflegen."
+msgstr "Relevez le doigt et posez-le encore une fois."
+
+msgid "Nicht lesbar. Bitte noch einmal auflegen."
+msgstr "Illisible. Posez le doigt encore une fois."
+
+msgid "Der Sensor antwortet nicht mehr. Prüfen Sie den Anschluss, oder machen Sie ohne Fingerabdruck weiter."
+msgstr "Le lecteur ne répond plus. Vérifiez le branchement ou continuez sans empreinte."
+
+msgid "Dieser Finger ist im Sensor schon gespeichert. Bitte einen anderen Finger wählen."
+msgstr "Ce doigt est déjà enregistré dans le lecteur. Choisissez un autre doigt."
+
+msgid "Das Einlernen hat nicht geklappt. Versuchen Sie es noch einmal, oder machen Sie ohne Fingerabdruck weiter."
+msgstr "L’enregistrement a échoué. Réessayez ou continuez sans empreinte."
+
+msgid "Anmeldung"
+msgstr "Connexion"
+
+msgid "Automatisch"
+msgstr "Automatique"
+
+msgid "Mit Passwort"
+msgstr "Avec mot de passe"
+
+msgid "Anmeldung mit Fingerabdruck eingerichtet"
+msgstr "Connexion par empreinte configurée"
+
+msgid "{} (verschlüsselt)"
+msgstr "{} (chiffré)"
+
+msgid "Startdateien von {}"
+msgstr "Fichiers de démarrage de {}"
+
+msgid "{} Daten"
+msgstr "{} de données"
+
+msgid "Ja, {} und alle Daten auf diesem Laufwerk löschen"
+msgstr "Oui, effacer {} et toutes les données de ce disque"
+
+msgid "Auf «{0}» wird gelöscht: {1}"
+msgstr "Sera effacé sur « {0} » : {1}"
+
+msgid "Das wird endgültig gelöscht:"
+msgstr "Sera effacé définitivement :"
+
+msgid "Ihr neuer Desktop"
+msgstr "Votre nouveau bureau"
+
+msgid "Startmenü, Suche und Ihre Apps sind sofort zur Hand, auf Wunsch auch das Wetter. Hell oder dunkel, wie es Ihnen gefällt."
+msgstr "Le menu Démarrer, la recherche et vos apps sont à portée de main, et la météo si vous le souhaitez. En clair ou en sombre, selon vos goûts."
+
+msgid "Auslastung, Temperatur und Stromverbrauch auf einen Blick. Dazu sehen Sie, was in Ihrem PC steckt und welche Apps gerade laufen."
+msgstr "Utilisation, température et consommation en un coup d’œil. Vous voyez aussi ce que contient votre PC et quelles apps sont ouvertes."
+
+msgid "Eigene Apps für den Alltag"
+msgstr "Nos propres apps au quotidien"
+
+msgid "Sui-Scanner macht aus Papier durchsuchbare PDF-Dateien. Sui-Calc rechnet alles vom Einkauf bis zur Währung."
+msgstr "Sui-Scanner transforme le papier en PDF dans lesquels on peut chercher. Sui-Calc calcule tout, des courses aux devises."
+
+msgid "Verschlüsselung, Fingerabdruck und YubiKey sind freiwillig, Ihr Passwort geht immer. Firewall und AppArmor sind schon aktiv, ein Antivirenprogramm erkennt SuisseTux von selbst."
+msgstr "Chiffrement, empreinte et YubiKey sont facultatifs, votre mot de passe fonctionne toujours. Le pare-feu et AppArmor sont déjà actifs, et SuisseTux reconnaît lui-même un antivirus."
+
+msgid "Startet Ihr PC danach zweimal nicht richtig, nimmt er von selbst einen früheren Stand. Im Bootmenü wählen Sie auch jeden anderen."
+msgstr "Si votre PC ne démarre pas correctement deux fois de suite, il reprend de lui-même un état antérieur. Le menu de démarrage propose aussi tous les autres."
+
+msgid "Zurück, wenn etwas nicht klappt"
+msgstr "Revenir en arrière si besoin"
+
+msgid "Vor jedem Update merkt sich SuisseTux, wie das System war. Probieren Sie einen früheren Stand aus und behalten Sie ihn, wenn alles stimmt."
+msgstr "Avant chaque mise à jour, SuisseTux retient l’état du système. Essayez un état antérieur et gardez-le si tout va bien."
+
+msgid "So, wie es Ihnen gefällt"
+msgstr "Comme il vous plaît"
+
+msgid "Sieben Designs, Ordner in acht Farben und auf Wunsch Glas. Die Ordner passen sich dem Design an, ändern können Sie alles unter «Aussehen»."
+msgstr "Sept designs, des dossiers en huit couleurs et, si vous le souhaitez, du verre. Les dossiers suivent le design ; tout se change sous « Apparence »."
+
+msgid "Frühere Stände"
+msgstr "États antérieurs"
+
+msgid "Geprüfter Stand"
+msgstr "État vérifié"
+
+msgid "Werkzustand"
+msgstr "État d’usine"
+
+msgid "An drei Tagen geprüft"
+msgstr "Vérifié pendant trois jours"
+
+msgid "Bleibt immer erhalten"
+msgstr "Toujours conservé"
+
+msgid "Vor einem Update"
+msgstr "Avant une mise à jour"
+
+msgid "Ausprobieren"
+msgstr "Essayer"
+
+msgid "22.01.2027, 07:40"
+msgstr "22.01.2027, 07:40"
+
+msgid "Firewall"
+msgstr "Pare-feu"
+
+msgid "Firmen-WLAN mit Benutzername richten Sie nach der Installation in den Einstellungen ein. Nehmen Sie jetzt ein Netzwerkkabel oder den Hotspot Ihres Handys."
+msgstr "Un Wi-Fi d’entreprise avec nom d’utilisateur se configure après l’installation, dans les Réglages. Utilisez pour l’instant un câble réseau ou le partage de connexion de votre téléphone."
+
+msgid "Ich habe die Hinweise zu Nutzung und Haftung gelesen und bin vollständig damit einverstanden."
+msgstr "J’ai lu les remarques sur l’utilisation et la responsabilité et je les accepte entièrement."
+
+msgid "Hinweise lesen"
+msgstr "Lire les remarques"
+
+msgid "Bitte bis zum Schluss lesen. SuisseTux wird nur installiert, wenn Sie vollständig einverstanden sind."
+msgstr "Veuillez lire jusqu’à la fin. SuisseTux n’est installé que si vous acceptez entièrement ces remarques."
+
+msgid "Unten geht es noch weiter."
+msgstr "Le texte continue plus bas."
+
+msgid "Nicht einverstanden"
+msgstr "Je n’accepte pas"
+
+msgid "Ich bin vollständig einverstanden"
+msgstr "J’accepte entièrement"
+
+msgid "Ist eingeschaltet. Für einen Treiber dieses Computers braucht es nach der Installation eine einmalige Bestätigung. Am Schluss sehen Sie Schritt für Schritt, wie das geht."
+msgstr "Est activé. Un pilote de cet ordinateur demande une confirmation unique après l’installation. Les étapes à suivre s’affichent à la fin."
+
+msgid "Noch ein Schritt: Treiber freigeben"
+msgstr "Encore une étape : autoriser le pilote"
+
+msgid "Beim nächsten Start erscheint einmal ein blauer Bildschirm auf Englisch. Das ist richtig so: Secure Boot fragt, ob es einem Treiber dieses Computers vertrauen darf. Fotografieren Sie diese Seite oder schreiben Sie den Code ab."
+msgstr "Au prochain démarrage, un écran bleu en anglais s’affiche une seule fois. C’est normal : Secure Boot demande s’il peut faire confiance à un pilote de cet ordinateur. Photographiez cette page ou notez le code."
+
+msgid "Ihr Code"
+msgstr "Votre code"
+
+msgid "Innert 10 Sekunden eine Taste drücken"
+msgstr "Presser une touche sous 10 secondes"
+
+msgid "«Enroll MOK» wählen"
+msgstr "Choisir « Enroll MOK »"
+
+msgid "«Continue» wählen"
+msgstr "Choisir « Continue »"
+
+msgid "«Yes» wählen, dann den Code eintippen"
+msgstr "Choisir « Yes », puis saisir le code"
+
+msgid "«Reboot» wählen, fertig"
+msgstr "Choisir « Reboot », terminé"
+
+msgid "Wählen mit den Pfeiltasten, bestätigen mit der Eingabetaste. Den Code tippen Sie mit den Zifferntasten der oberen Reihe, ohne Umschalttaste. Er bleibt beim Tippen unsichtbar."
+msgstr "Choisissez avec les flèches et validez avec la touche Entrée. Saisissez le code avec les touches de la rangée du haut, sans la touche Maj. Il reste invisible pendant la saisie."
+
+msgid "Verpasst? Kein Problem: SuisseTux startet trotzdem und zeigt Ihnen die Anleitung noch einmal."
+msgstr "Manqué ? Pas de souci : SuisseTux démarre quand même et réaffiche les instructions."
+

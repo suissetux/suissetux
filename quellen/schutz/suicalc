@@ -1,0 +1,47 @@
+# SuisseTux: Sui-Calc. Darf das System lesen, das Fenster zeichnen und Währungskurse holen.
+# Im persönlichen Ordner sieht es nur seine Einstellungen; Dokumente und Bilder bleiben ihm verborgen. Es startet nur das Fenster „Über Sui-Calc“ mit Herkunft und Lizenz.
+# Eigene Zusätze: /etc/apparmor.d/local/suicalc
+abi <abi/4.0>,
+include <tunables/global>
+
+profile suicalc /usr/bin/suicalc {
+  include <abstractions/suissetux-geheim>
+
+  / r,
+  /{usr,etc,opt,var,sys}/{,**} r,
+  /{usr,opt}/** m,
+  # Grafikkarte, Fenster und Zwischenablage
+  /{dev,run,tmp}/{,**} rwkm,
+  /memfd:** rwm,
+  @{PROC}/{,**} r,
+  owner @{PROC}/@{pid}/task/@{tid}/comm rw,
+
+  @{HOME}/ r,
+  owner @{HOME}/.{config,cache,local,local/share,local/state}/ rw,
+  owner @{HOME}/.config/{,**} r,
+  owner @{HOME}/.local/share/{fonts,icons,themes,color-schemes,vulkan,glvnd,drirc.d}/{,**} r,
+  owner @{HOME}/.{fonts,icons,themes}/{,**} r,
+  owner @{HOME}/.drirc r,
+  owner @{HOME}/.config/suissetux/{,**} rwkl,
+  owner @{HOME}/.local/share/suissetux/{,**} rwkl,
+  # Zwischenspeicher der Grafiktreiber und Schriften
+  owner @{HOME}/.cache/{,**} rwkl,
+  owner @{HOME}/.nv/{,**} rwkl,
+
+  # „Über Sui-Calc“; läuft mit seinem eigenen Profil
+  /usr/bin/suidialog Px,
+
+  network inet,
+  network inet6,
+  network netlink raw,
+  unix,
+  dbus,
+  # Über den Dienstverwalter der Sitzung liesse sich ein Programm ohne Schutzprofil starten
+  deny dbus send bus=session path=/org/freedesktop/systemd1{,/**},
+  signal receive,
+  # Sui-Systeminfo zeigt laufende Programme samt Auslastung
+  ptrace (readby) peer={suisysteminfo,suissetux-firewall-stand,suissetux-schutzstand,suidialog},
+  signal send peer=@{profile_name},
+
+  include if exists <local/suicalc>
+}

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Open disc image
+Name[de]=Abbild öffnen
+Name[fr]=Ouvrir l’image disque
+Name[it]=Apri immagine disco
+Exec=suissetux-aktion abbild %f
+Icon=media-optical
+MimeType=application/vnd.efi.iso;application/x-iso9660-image;application/x-cd-image;
+NoDisplay=true
+StartupNotify=false

@@ -1,0 +1,33 @@
+[package]
+name = "suisoftware-dienst"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "suisoftware-dienst"
+path = "src/main.rs"
+
+[[bin]]
+name = "suissetux-treiber"
+path = "src/treiber.rs"
+
+[[bin]]
+name = "suissetux-kwin"
+path = "src/kwin.rs"
+
+[[bin]]
+name = "suissetux-ende"
+path = "src/ende.rs"
+
+[dependencies]
+kern.workspace = true
+kwinwahl.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rustix.workspace = true
+tokio.workspace = true
+chrono.workspace = true
+sha2.workspace = true
+zbus.workspace = true

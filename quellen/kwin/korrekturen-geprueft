@@ -1,0 +1,5 @@
+# Korrekturen von Qt, die das Werkzeug nicht sicher zuordnen konnte und die von Hand im Quelltext nachgesehen wurden: Qt-Version Datei Befund
+6.12.1 CVE-2026-131915-qtbase-6.12-0009.diff schon in 6.12.1 (entityHash.clear() steht in init())
+6.12.1 CVE-2026-123706-qtdeclarative-6.12.diff schon in 6.12.1 ((indexCount + 1) / 2, spätere Umstellung daneben)
+6.12.1 CVE-2026-100140-qt5compat-6.12-0002.diff schon in 6.12.1 (qsizetype überall, keine getrennten Längen mehr)
+6.12.1 CVE-2026-105925-qt5compat-6.12-0002.diff schon in 6.12.1 (addToExpandedEntitySize vorhanden)

@@ -1,0 +1,2 @@
+# Auf der ISO läuft nur, was in /etc/systemd/system verlinkt ist. Sonst schaltet systemd beim ersten Start weitere Dienste ein.
+disable *

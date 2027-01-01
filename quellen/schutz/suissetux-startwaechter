@@ -1,0 +1,24 @@
+# SuisseTux: merkt sich die Startdateien und warnt, wenn sie sich ausserhalb eines Updates verändert haben. /boot liest er nur.
+# Eigene Zusätze: /etc/apparmor.d/local/suissetux-startwaechter
+abi <abi/4.0>,
+include <tunables/global>
+
+profile suissetux-startwaechter /usr/lib/suissetux/startwaechter flags=(attach_disconnected) {
+  include <abstractions/suissetux-helfer>
+  /usr/lib/suissetux/startwaechter mr,
+  /boot/{,**} r,
+  /var/lib/suissetux/{,**} rwkl,
+  @{sys}/class/tpm/{,**} r,
+  @{sys}/devices/{,**} r,
+  @{sys}/kernel/security/tpm0/* r,
+  /run/user/@{uid}/bus rw,
+  /usr/bin/notify-send ix,
+  /usr/share/icons/{,**} r,
+  capability dac_override,
+  capability dac_read_search,
+  capability fowner,
+  capability chown,
+  dbus bus=session,
+
+  include if exists <local/suissetux-startwaechter>
+}

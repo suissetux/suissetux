@@ -1,0 +1,27 @@
+[Unit]
+Description=SuisseTux: Meldet, wenn ein Antivirenprogramm ausfällt
+PartOf=graphical-session.target
+After=graphical-session.target
+# Nie im Live-System des Installationsmediums
+ConditionPathExists=!/usr/bin/suissetux-installd
+
+[Service]
+Type=exec
+ExecStart=/usr/lib/suissetux/schutzwaechter
+Restart=on-failure
+RestartSec=30
+Slice=background.slice
+Nice=10
+MemoryMax=128M
+TasksMax=16
+LimitCORE=0
+NoNewPrivileges=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM

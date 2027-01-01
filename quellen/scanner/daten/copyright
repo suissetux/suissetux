@@ -1,0 +1,41 @@
+Sui-Scanner
+
+Sui-Scanner beruht auf NAPS2 (Not Another PDF Scanner) von Ben Olden-Cooligan und Mitwirkenden.
+Es ist eine veränderte Fassung: für SuisseTux im Dezember 2026 in Rust neu geschrieben, mit eigener
+Oberfläche und eigenen Symbolen. Es ist nicht das Original. Die Entwickler von NAPS2 haben mit
+Sui-Scanner nichts zu tun; Fragen und Fehler zu Sui-Scanner gehören nicht zu ihnen.
+
+  Original:  https://www.naps2.com
+  Quelltext: https://github.com/cyanfish/naps2 (Zweig master, Stand 9.0b1, Dezember 2026)
+
+Urheber von NAPS2
+  Copyright 2009-2026 NAPS2 Contributors
+  Ben Olden-Cooligan (Copyright 2012-2026), Hauptentwickler von NAPS2
+  Pavel Sorejs (Copyright 2009), Entwickler des ursprünglichen NAPS
+  Mit Beiträgen von Michael Adams (Copyright 2012), Luca De Petrillo (Copyright 2015),
+  Peter De Leeuw, Peter Hommel, Alexander Rabenstein
+  und weiteren: https://github.com/cyanfish/naps2/graphs/contributors
+
+Lizenz von NAPS2
+  GNU General Public License, Version 2 oder (nach Wahl) jede neuere.
+  Die Teile NAPS2.Escl.*, NAPS2.Images.*, NAPS2.Internals und NAPS2.Sdk stehen zusätzlich unter der
+  GNU Lesser General Public License, Version 2.1 oder jeder neueren.
+
+Lizenz von Sui-Scanner
+  Copyright 2026 SuisseTux, dazu die oben genannten Urheber von NAPS2
+  GNU General Public License, Version 3 oder (nach Wahl) jede neuere (GPL-3.0-or-later).
+
+  Dieses Programm ist freie Software. Es wird in der Hoffnung verbreitet, dass es nützlich ist, aber
+  OHNE JEDE GEWÄHR, auch ohne die Gewähr der Marktreife oder der Eignung für einen bestimmten Zweck.
+
+  Volle Texte: /usr/share/common-licenses/GPL-2, /usr/share/common-licenses/GPL-3,
+               /usr/share/common-licenses/LGPL-2.1
+  Der ganze Quelltext von Sui-Scanner liegt in diesem Ordner: quelltext.tar.xz
+
+Aus NAPS2 unverändert übernommene Datei
+  daten/GlyphlessFont.ttf (NAPS2.Sdk/Pdf/GlyphlessFont.ttf), Schrift ohne sichtbare Zeichen für den
+  unsichtbaren Text im PDF.
+
+Nicht übernommen wurden Name, Logo und Symbole von NAPS2.
+
+Eingebaute Rust-Bibliotheken und ihre Lizenzen: DRITTE.txt in diesem Ordner.

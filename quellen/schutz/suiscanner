@@ -1,0 +1,49 @@
+# SuisseTux: Sui-Scanner. Darf Scanner und Drucker benutzen und Dokumente überall lesen und speichern, aber nicht an Schlüssel, Browser und Post.
+# Eigene Zusätze: /etc/apparmor.d/local/suiscanner
+abi <abi/4.0>,
+include <tunables/global>
+
+profile suiscanner /usr/bin/suiscanner {
+  include <abstractions/suissetux-geheim>
+  # Was hier liegt, startet der Desktop später ohne Profil
+  audit deny @{HOME}/.local/share/{applications,flatpak}/{,**} wl,
+
+  / r,
+  /** rwkl,
+  /{usr,opt,dev,run,tmp}/** m,
+  /memfd:** rwm,
+
+  # Eigene Helfer für PDF, Texterkennung, Druck und Zwischenablage, sie behalten dieses Profil. Treiber der Hersteller bringen teils eigene Hilfsprogramme mit
+  /usr/bin/suiscanner ix,
+  /usr/bin/pdfimages ix,
+  /usr/bin/pdfinfo ix,
+  /usr/bin/pdftoppm ix,
+  /usr/bin/pdftotext ix,
+  /usr/bin/tesseract ix,
+  /usr/bin/lp ix,
+  /usr/bin/lpstat ix,
+  /usr/bin/wl-copy ix,
+  /usr/bin/wl-paste ix,
+  /usr/lib/** ix,
+  /usr/libexec/** ix,
+
+  # Nichts läuft von hier aus ohne dieses Profil. „Bearbeiten mit …“, E-Mail, Links und die Freigabe als Dienst erledigt der Desktop auf Bitte (org.suissetux.Desktop), und nur diese
+  /usr/{,local/}bin/* ix,
+  /opt/** ix,
+  audit deny /{,usr/}bin/{,ba,da,z,k,fi,tc,c}sh x,
+  audit deny /usr/bin/{python*,perl*,ruby*,node,env,systemd-run,at,crontab} x,
+
+  network inet,
+  network inet6,
+  network netlink raw,
+  unix,
+  dbus,
+  # Über den Dienstverwalter der Sitzung liesse sich ein Programm ohne Schutzprofil starten
+  deny dbus send bus=session path=/org/freedesktop/systemd1{,/**},
+  signal receive,
+  # Sui-Systeminfo zeigt laufende Programme samt Auslastung
+  ptrace (readby) peer={suisysteminfo,suissetux-firewall-stand,suissetux-schutzstand,suidialog},
+  signal send,
+
+  include if exists <local/suiscanner>
+}

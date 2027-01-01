@@ -1,0 +1,56 @@
+# SuisseTux: verwaltet die Anmeldung mit Fingerabdruck. Fällt es aus, gilt immer das Passwort.
+# Eigene Zusätze: /etc/apparmor.d/local/suissetux-fingerabdruck
+abi <abi/4.0>,
+include <tunables/global>
+
+profile suissetux-fingerabdruck /usr/bin/suissetux-fingerabdruck flags=(attach_disconnected, mediate_deleted) {
+  include <abstractions/suissetux-helfer>
+  /etc/suissetux/{,fingerabdruck.conf*} rw,
+  /var/lib/fprint/{,**} rwkl,
+  /var/lib/sddm/state.conf r,
+  /usr/share/wayland-sessions/{,**} r,
+  /usr/share/suissetux/{,**} r,
+  /usr/lib/suissetux-cs9711/{,**} r,
+  /etc/pam.d/{,*} r,
+  /etc/sddm.conf.d/{,**} r,
+  @{sys}/bus/usb/devices/ r,
+  @{sys}/class/{tpm,tpmrm}/{,**} r,
+  @{sys}/dev/block/{,**} r,
+  @{sys}/devices/{,**} r,
+  @{sys}/firmware/efi/efivars/{,**} r,
+  @{PROC}/{,**} r,
+  # Das Passwort liegt mit dem TPM versiegelt; das macht systemd-creds
+  /usr/bin/systemd-creds mrix,
+  # Den Schlüssel dafür legt es beim ersten Mal als Datei ohne Namen an und gibt ihr erst dann den Namen
+  /var/lib/systemd/ rw,
+  /var/lib/systemd/credential.secret rwl,
+  /var/lib/systemd/#* rwl,
+  /dev/urandom rw,
+  /dev/tpmrm0 rw,
+  /dev/tpm0 rw,
+  /run/systemd/{,tpm2-*} r,
+  /run/systemd/userdb/ r,
+  /run/systemd/tpm-rng-credited rw,
+  # busctl möchte nur einen grösseren Puffer; ohne geht es genauso
+  deny capability net_admin,
+  /run/dbus/system_bus_socket rw,
+  capability dac_override,
+  capability dac_read_search,
+  capability chown,
+  capability fowner,
+  capability fsetid,
+  capability kill,
+  capability sys_tty_config,
+  capability sys_resource,
+  capability linux_immutable,
+  /usr/bin/suissetux-fingerabdruck mr,
+  /etc/pam.d/{,.}sddm-autologin{,.*} rwl,
+  /etc/sddm.conf.d/{,**} rwl,
+  /run/suissetux-fingerabdruck.sperre rwk,
+  /run/suissetux-finger/{,**} rwkl,
+  /usr/bin/{busctl,fprintd-list,fprintd-enroll,fprintd-delete,fprintd-verify} ix,
+  signal send set=(term, kill, int),
+  dbus bus=system,
+
+  include if exists <local/suissetux-fingerabdruck>
+}

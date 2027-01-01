@@ -1,0 +1,4 @@
+# SuisseTux: Befehlszeilen und Skriptsprachen startet kein eigenes Fensterprogramm.
+  audit deny /{,usr/}bin/{,ba,da,z,k,fi,tc,c}sh x,
+  audit deny /{,usr/}bin/{python*,perl*,ruby*,node,env,at,crontab} x,
+  audit deny /{,usr/}{,s}bin/{sudo,su,doas} x,

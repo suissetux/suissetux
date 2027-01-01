@@ -1,0 +1,15 @@
+{
+ "KPlugin": {
+  "Authors": [
+   {
+    "Name": "SuisseTux"
+   }
+  ],
+  "Id": "SuisseTUX-Schwung",
+  "License": "GPL-3.0-or-later",
+  "Name": "SuisseTux Sweep",
+  "Name[de]": "SuisseTux Schwung",
+  "Name[fr]": "SuisseTux Élan",
+  "Name[it]": "SuisseTux Slancio"
+ }
+}

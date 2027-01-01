@@ -1,0 +1,47 @@
+[Unit]
+Description=SuisseTux Werbeschutz: Sperrliste in /etc/hosts eintragen
+# Zuerst laden. Klappt das nicht, gilt die vorhandene Liste weiter
+Wants=suissetux-werbeschutz-holen.service
+After=suissetux-werbeschutz-holen.service local-fs.target
+ConditionPathExists=!/etc/suissetux/werbeschutz/aus
+ConditionKernelCommandLine=!rd.live.image
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/suissetux-werbeschutz anwenden
+TimeoutStartSec=60
+Nice=15
+IOSchedulingClass=idle
+# Ersetzt /etc/hosts in einem Zug: neue Datei daneben, dann umbenennen. Dafür muss der Ordner /etc beschreibbar sein.
+# Darum hat dieser Dienst kein Netz und keine Sonderrechte, und was über Anmeldung und Rechte entscheidet, bleibt auch ihm verschlossen.
+StateDirectory=suissetux/werbeschutz
+ProtectSystem=strict
+ReadWritePaths=/etc
+ReadOnlyPaths=-/etc/passwd -/etc/group -/etc/subuid -/etc/subgid -/etc/sudoers -/etc/sudoers.d -/etc/pam.d -/etc/pam.conf -/etc/security -/etc/polkit-1 -/etc/ssh -/etc/ssl -/etc/ca-certificates -/etc/systemd -/etc/init.d -/etc/udev -/etc/dbus-1 -/etc/apt -/etc/dpkg -/etc/alternatives -/etc/cron.d -/etc/cron.daily -/etc/crontab -/etc/ld.so.conf -/etc/ld.so.conf.d -/etc/ld.so.cache -/etc/profile -/etc/profile.d -/etc/bash.bashrc -/etc/environment -/etc/environment.d -/etc/xdg -/etc/skel -/etc/modprobe.d -/etc/modules-load.d -/etc/sysctl.d -/etc/default -/etc/grub.d -/etc/dracut.conf.d -/etc/apparmor.d -/etc/nsswitch.conf -/etc/fstab -/etc/crypttab -/etc/suissetux
+InaccessiblePaths=-/etc/shadow -/etc/gshadow -/etc/NetworkManager/system-connections
+PrivateNetwork=yes
+RestrictAddressFamilies=none
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectProc=invisible
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+MemoryMax=256M
+TasksMax=16
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM

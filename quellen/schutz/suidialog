@@ -1,0 +1,30 @@
+# SuisseTux: kleine Fenster des Desktops, darunter die Passwortabfrage für Systemrechte. Was hier eingetippt wird, gibt es nur an die Prüfung von polkit weiter.
+# Fällt es aus, übernimmt das ursprüngliche Programm.
+# Eigene Zusätze: /etc/apparmor.d/local/suidialog
+abi <abi/4.0>,
+include <tunables/global>
+
+profile suidialog /usr/bin/suidialog {
+  include <abstractions/suissetux-schluesselorte>
+  include <abstractions/suissetux-keine-shell>
+  include <abstractions/suissetux-fenster>
+
+  owner /** r,
+  # Seitenleiste des Dateimanagers: ein verbundenes Netzlaufwerk anheften
+  owner @{HOME}/.local/share/user-places.xbel{,*} rwkl,
+  # Wer fragt? Name und Befehl des Programms
+  ptrace (read),
+  /usr/bin/suidialog ix,
+  /usr/bin/dpkg-query ix,
+  /usr/lib/polkit-1/polkit-agent-helper-1 Ux,
+  /usr/bin/{kdialog,zenity,pinentry*,plasma-discover,suisoftware,suissetux-aktion,dolphin,xdg-open} PUx,
+  /usr/lib/@{multiarch}/libexec/{kwin_killer_helper,ksshaskpass} PUx,
+  # „Programm beenden“; ABRT hinterlässt den Entwicklern eine Spur, warum das Programm hing
+  signal send set=(term, kill, abrt, exists),
+
+  # Sucht Netzlaufwerke im eigenen Netz
+  network inet,
+  network inet6,
+
+  include if exists <local/suidialog>
+}

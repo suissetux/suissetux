@@ -1,0 +1,56 @@
+[package]
+name = "suicalc"
+description = "SuisseTux: Sui-Calc, der Taschenrechner"
+version = "1.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+[lib]
+name = "suicalc"
+path = "src/lib.rs"
+
+[[bin]]
+name = "suicalc"
+path = "src/main.rs"
+
+[dependencies]
+herkunft = { path = "../herkunft" }
+# Dieselbe Einstellungsdatei und Sprachwahl wie der Desktop
+kern = { path = "../schale/kern" }
+symbole = { path = "../symbole", features = ["rechner"] }
+iced = { version = "0.14", default-features = false, features = ["wgpu", "tiny-skia", "crisp", "web-colors", "wayland", "tokio", "canvas", "advanced", "svg"] }
+# Beliebig grosse ganze Zahlen und Brüche: Darauf rechnet zahl.rs genau
+num-bigint = "0.4"
+num-integer = "0.1"
+num-rational = "0.4"
+num-traits = "0.2"
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rustix = { version = "1", features = ["process"] }
+# Tageskurse der Europäischen Zentralbank
+ureq = { version = "3", default-features = false, features = ["rustls"] }
+roxmltree = "0.21"
+# „Im Vordergrund halten“ über KWin
+zbus = { version = "5", default-features = false, features = ["tokio"] }
+tokio = { version = "1", features = ["rt", "time"] }
+
+[dev-dependencies]
+iced_test = "0.14"
+
+# Schatten ohne Grafikbeschleunigung richtig zeichnen, siehe ../../kalender/fremd/LIESMICH.md
+[patch.crates-io]
+softbuffer = { path = "../../kalender/fremd/softbuffer" }
+iced_tiny_skia = { path = "../../kalender/fremd/iced_tiny_skia" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2

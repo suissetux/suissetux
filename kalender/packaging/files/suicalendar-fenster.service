@@ -1,0 +1,11 @@
+[Unit]
+Description=SuiCalendar: Hauptfenster
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=dbus
+BusName=org.suissetux.Calendar.Window
+ExecStart=/usr/bin/suicalendar --main
+# Ein daraus gestarteter Browser bleibt offen, wenn der Kalender endet
+KillMode=process

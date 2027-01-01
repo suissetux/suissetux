@@ -1,0 +1,18 @@
+# SuisseTux: ändert die Firewall, nur über ufw. Selbst schreibt es nichts.
+# Eigene Zusätze: /etc/apparmor.d/local/suissetux-firewall
+abi <abi/4.0>,
+include <tunables/global>
+
+profile suissetux-firewall /usr/lib/suissetux/firewall {
+  include <abstractions/suissetux-helfer>
+  /usr/lib/suissetux/firewall mr,
+  /etc/default/ufw r,
+  /etc/ufw/{,**} r,
+  /usr/sbin/ufw Ux,
+  /usr/bin/{systemctl,ss} Ux,
+  @{PROC}/{,**} r,
+  capability dac_read_search,
+  capability dac_override,
+
+  include if exists <local/suissetux-firewall>
+}

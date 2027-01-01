@@ -1,0 +1,10 @@
+#!/bin/sh
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# SuisseTux: steht an der Stelle von dkms_autoinstaller und common.postinst und ruft Debians Fassung auf. Lässt sich ein Kernelmodul nicht bauen, steht es im Protokoll, aber Installation und Update laufen zu Ende:
+# Der Computer startet dann mit dem Kernel, der ein Modul hat, sonst mit nouveau. Ein halb eingerichtetes Paket würde dagegen jedes weitere Update sperren
+n=${0##*/}; [ -x "/usr/lib/dkms/$n.debian" ] || exit 0
+"/usr/lib/dkms/$n.debian" "$@" && exit 0
+logger -t suissetux-nvidia "$n $*: Modul nicht gebaut" 2>/dev/null || true
+# Debians Skript hört beim ersten Fehler auf. Die übrigen Kernel bekommen ihr Modul trotzdem
+[ "$n" = dkms_autoinstaller ] || for k in /usr/lib/modules/*/build/include; do [ -d "$k" ] || continue; k=${k%/build/include}; k=${k##*/}; /usr/sbin/dkms autoinstall --kernelver "$k" || echo "SuisseTux: Kernelmodul für $k nicht gebaut" >&2; done
+exit 0

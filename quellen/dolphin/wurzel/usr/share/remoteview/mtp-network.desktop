@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Link
+Icon=smartphone
+URL=mtp:/
+Name=Phones and cameras
+Name[de]=Handys und Kameras
+Name[fr]=Téléphones et appareils photo
+Name[it]=Telefoni e fotocamere
+# Open=false

@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.suissetux.Calendar.Dienst
+Exec=/usr/bin/suicalendar-dienst
+SystemdService=suicalendar-dienst.service

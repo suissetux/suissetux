@@ -1,0 +1,14 @@
+[package]
+name = "systeme"
+description = "SuisseTux: erkennt, welche Systeme auf den Laufwerken liegen (Installer und Bootmenü)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+protokoll = { path = "../protokoll" }
+serde_json.workspace = true
+
+[lints]
+workspace = true

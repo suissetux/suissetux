@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.suissetux.Calendar.Window
+Exec=/usr/bin/suicalendar --main
+SystemdService=suicalendar-fenster.service

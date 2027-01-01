@@ -1,0 +1,144 @@
+// Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+import "schrift/Figtree-Regular.ttf"; import "schrift/Figtree-Bold.ttf"; import "schrift/Figtree-Light.ttf"; import "schrift/Figtree-Medium.ttf"; import "schrift/Figtree-SemiBold.ttf";
+import { ListView } from "std-widgets.slint";
+import { Fund } from "daten.slint";
+
+export global S {
+    out property <color> blau: #5146D8; out property <color> blau-hell: #7B6BF3; out property <color> text: #16202E; out property <color> grau: #45536A; out property <color> leise: #5A6778;
+    out property <color> rand: #DDE1F0; out property <color> feldrand: #C6CBE2; out property <color> linie: #777E9E; out property <color> flaeche: #F8F8FD;
+    out property <color> gruen: #1E9E63; out property <color> gruen-text: #12734A; out property <color> rot: #C0322F; out property <duration> kurz: 140ms;
+}
+export component T inherits Text { color: S.text; font-size: 19px; }
+export component Halbfett inherits Text { color: S.text; font-size: 20px; font-weight: 600; }
+export component Klein inherits Text { color: S.leise; font-size: 16px; }
+component Fokusring inherits Rectangle { in property <bool> an; in property <length> ecke: 6px; Rectangle { x: -4px; y: -4px; width: root.width + 8px; height: root.height + 8px; border-radius: root.ecke + 4px; border-width: root.an ? 2px : 0px; border-color: S.text; } }
+
+export component Knopf inherits Rectangle {
+    in property <string> text; in property <bool> haupt; in property <bool> frei: true; in property <bool> gefahr; callback druck();
+    accessible-role: button; accessible-label: root.text; accessible-enabled: root.frei; accessible-action-default => { if (root.frei) { root.druck(); } }
+    property <color> grund: !root.frei ? (root.haupt ? #D6D8E8 : #F3F4FA) : root.haupt ? (root.gefahr ? #C0322F : S.blau) : #FFFFFF;
+    height: 48px; min-width: 148px; horizontal-stretch: 0; border-radius: 8px; border-width: root.haupt ? 0px : 1px; border-color: S.feldrand;
+    background: t.pressed ? root.grund.darker(12%) : t.has-hover && root.frei ? (root.haupt ? root.grund.brighter(12%) : #F3F3FC) : root.grund; animate background { duration: S.kurz; }
+    HorizontalLayout { padding-left: 26px; padding-right: 26px; Text { text: root.text; font-size: 19px; font-weight: root.haupt ? 600 : 400; color: !root.frei ? #686F8C : root.haupt ? #FFFFFF : S.text; horizontal-alignment: center; vertical-alignment: center; } }
+    f := FocusScope { focus-on-click: false; enabled: root.frei; key-pressed(e) => { if (e.text == " " || e.text == Key.Return) { root.druck(); return accept; } return reject; } }
+    t := TouchArea { enabled: root.frei; mouse-cursor: root.frei ? pointer : default; clicked => { root.druck(); } }
+    Fokusring { an: f.has-focus; ecke: 8px; }
+}
+export component Bildknopf inherits Rectangle {
+    in property <image> bild; in property <string> text; callback druck(); width: 44px; height: 44px; border-radius: 6px;
+    accessible-role: button; accessible-label: root.text; accessible-action-default => { root.druck(); }
+    background: t.pressed ? #DEE0F0 : t.has-hover ? #EEEFF9 : transparent; animate background { duration: S.kurz; }
+    Image { source: root.bild; width: 24px; height: 24px; }
+    f := FocusScope { focus-on-click: false; key-pressed(e) => { if (e.text == " " || e.text == Key.Return) { root.druck(); return accept; } return reject; } }
+    t := TouchArea { mouse-cursor: pointer; clicked => { root.druck(); } }
+    Fokusring { an: f.has-focus; }
+    if t.has-hover: Rectangle { y: -40px; x: 0; width: h.preferred-width + 24px; height: 34px; background: #16202E; border-radius: 5px; h := Text { text: root.text; color: white; font-size: 16px; } }
+}
+export component Schalter inherits Rectangle {
+    in-out property <bool> an; in property <string> text; in property <int> staerke: 400; callback neu();
+    accessible-role: switch; accessible-label: root.text; accessible-checkable: true; accessible-checked: root.an; accessible-action-default => { root.um(); }
+    function um() { root.an = !root.an; root.neu(); }
+    height: 34px;
+    r := Rectangle { x: 0; width: 50px; height: 26px; border-radius: 13px; border-width: 2px; border-color: root.an ? S.blau : S.linie; background: root.an ? S.blau : white; animate background, border-color { duration: S.kurz; }
+        Rectangle { x: root.an ? 29px : 7px; width: 14px; height: 14px; border-radius: 7px; background: root.an ? white : S.leise; animate x { duration: S.kurz; easing: ease-out; } }
+        Fokusring { an: f.has-focus; ecke: 13px; } }
+    Text { x: 66px; width: parent.width - 66px; text: root.text; font-size: 20px; font-weight: root.staerke; color: S.text; vertical-alignment: center; }
+    f := FocusScope { focus-on-click: false; key-pressed(e) => { if (e.text == " ") { root.um(); return accept; } return reject; } }
+    TouchArea { mouse-cursor: pointer; clicked => { root.um(); } }
+}
+export component Punkt inherits Rectangle { in property <bool> an; width: 24px; height: 24px; border-radius: 12px; border-width: root.an ? 7px : 2px; border-color: root.an ? S.blau : S.linie; background: white; animate border-width { duration: S.kurz; } }
+export component Radio inherits Rectangle {
+    in property <bool> an; in property <string> text; callback druck(); height: 30px;
+    accessible-role: radio-button; accessible-label: root.text; accessible-checked: root.an; accessible-action-default => { root.druck(); }
+    Punkt { x: 0; an: root.an; Fokusring { an: f.has-focus; ecke: 12px; } }
+    Text { x: 38px; width: parent.width - 38px; text: root.text; font-size: 19px; color: S.text; vertical-alignment: center; }
+    f := FocusScope { focus-on-click: false; key-pressed(e) => { if (e.text == " ") { root.druck(); return accept; } return reject; } }
+    TouchArea { mouse-cursor: pointer; clicked => { root.druck(); } }
+}
+export component Kasten inherits Rectangle {
+    in-out property <bool> an; in property <string> text; callback neu(); height: 34px;
+    accessible-role: checkbox; accessible-label: root.text; accessible-checkable: true; accessible-checked: root.an; accessible-action-default => { root.um(); }
+    function um() { root.an = !root.an; root.neu(); }
+    Rectangle { x: 0; width: 26px; height: 26px; border-radius: 5px; border-width: root.an ? 0px : 2px; border-color: S.linie; background: root.an ? S.blau : white; if root.an: Image { source: @image-url("bilder/z-haken.svg"); width: 20px; height: 20px; } Fokusring { an: f.has-focus; } }
+    Text { x: 42px; width: parent.width - 42px; text: root.text; font-size: 20px; font-weight: 600; color: S.text; vertical-alignment: center; overflow: elide; }
+    f := FocusScope { focus-on-click: false; key-pressed(e) => { if (e.text == " ") { root.um(); return accept; } return reject; } }
+    TouchArea { mouse-cursor: pointer; clicked => { root.um(); } }
+}
+// Eingabefeld mit Beschriftung darüber und Fehlertext darunter; geheim = Passwort mit Auge
+export component Eingabe inherits Rectangle {
+    in property <string> titel; in-out property <string> wert; in property <string> fehler; in property <string> hinweis; in property <bool> geheim; in property <bool> frei: true; callback neu(); callback fertig();
+    property <bool> offen; height: (root.titel == "" ? 0px : 31px) + 58px;
+    public function fokus() { e.focus(); }
+    if root.titel != "": Text { x: 0; y: 0; text: root.titel; font-size: 17px; color: #2C3350; }
+    k := Rectangle { x: 0; y: root.titel == "" ? 0px : 31px; width: 100%; height: 58px; border-radius: 6px; border-width: 1px; border-color: root.fehler != "" ? S.rot : S.feldrand; background: root.frei ? white : #F3F4FA; clip: true;
+        Rectangle { y: parent.height - self.height; height: e.has-focus ? 3px : 2px; background: root.fehler != "" ? S.rot : e.has-focus ? S.blau : S.linie; }
+        if e.text == "" && root.hinweis != "": Text { x: 18px; text: root.hinweis; font-size: 19px; color: S.leise; vertical-alignment: center; height: 100%; }
+        e := TextInput { x: 18px; width: parent.width - (root.geheim ? 74px : 36px); height: 100%; text <=> root.wert; font-size: 20px; color: S.text; vertical-alignment: center; single-line: true; enabled: root.frei; selection-background-color: S.blau; selection-foreground-color: white;
+            input-type: root.geheim && !root.offen ? password : text; accessible-role: text-input; accessible-label: root.titel != "" ? root.titel : root.hinweis; edited => { root.neu(); } accepted => { root.fertig(); } }
+        if root.geheim: TouchArea { x: parent.width - 52px; width: 52px; mouse-cursor: pointer; clicked => { root.offen = !root.offen; } Image { source: @image-url("bilder/z-auge.svg"); width: 24px; opacity: root.offen ? 1 : 0.75; } } }
+    if root.fehler != "": Text { x: 0; y: k.y + 60px; text: root.fehler; font-size: 15px; color: S.rot; }
+}
+// Auswahlkarte mit Liste; mit suche lässt sich die Liste eingrenzen
+export component Auswahl inherits Rectangle {
+    in property <image> bild; in property <string> titel; in property <string> wert; in property <[string]> werte; in property <bool> suche; callback gewaehlt(int, string); callback suchen(string);
+    // index: gewählter Eintrag; marke: mit den Pfeiltasten angesteuerter Eintrag
+    in property <int> index: -1; property <int> marke: -1;
+    function auf() { root.marke = root.index; p.show(); }
+    accessible-role: combobox; accessible-label: root.titel; accessible-value: root.wert; accessible-action-default => { root.auf(); }
+    height: 98px; border-radius: 10px; border-width: 1px; border-color: S.rand; background: t.has-hover ? #FBFBFF : white; animate background { duration: S.kurz; }
+    Image { x: 22px; source: root.bild; width: 44px; height: 44px; }
+    Klein { x: 86px; y: 23px; text: root.titel; }
+    Halbfett { x: 86px; y: 46px; width: parent.width - 140px; text: root.wert; font-size: 21px; overflow: elide; }
+    Image { x: parent.width - 44px; source: @image-url("bilder/z-pfeil.svg"); width: 24px; }
+    f := FocusScope { focus-on-click: false; key-pressed(e) => { if (e.text == " " || e.text == Key.Return || e.text == Key.DownArrow) { root.auf(); return accept; } return reject; } }
+    t := TouchArea { mouse-cursor: pointer; clicked => { root.auf(); } }
+    Fokusring { an: f.has-focus; ecke: 10px; }
+    p := PopupWindow { x: 0; y: root.height + 4px; width: root.width; height: min(400px, root.werte.length * 48px + 16px + (root.suche ? 66px : 0px)).max(root.suche ? 400px : 0px); close-policy: close-on-click-outside;
+        Rectangle { background: white; border-radius: 10px; border-width: 1px; border-color: S.feldrand; drop-shadow-blur: 18px; drop-shadow-offset-y: 6px; drop-shadow-color: #14152F38;
+            tasten := FocusScope { focus-on-click: false;
+                function geh(ziel: int) { root.marke = ziel.clamp(0, root.werte.length - 1); liste.content-y = min(-root.marke * 48px + liste.visible-height - 48px, max(-root.marke * 48px, liste.content-y)).max(-root.marke * 48px).min(0px); }
+                init => { if (root.suche) { such.fokus(); } else { self.focus(); } if (root.marke > 0) { self.geh(root.marke); } }
+                capture-key-pressed(e) => {
+                    if (root.werte.length == 0) { return reject; }
+                    if (e.text == Key.DownArrow) { self.geh(root.marke + 1); return accept; } if (e.text == Key.UpArrow) { self.geh(root.marke - 1); return accept; }
+                    if (e.text == Key.PageDown) { self.geh(root.marke + 7); return accept; } if (e.text == Key.PageUp) { self.geh(root.marke - 7); return accept; }
+                    if (e.text == Key.Return && root.marke >= 0 && root.marke < root.werte.length) { root.gewaehlt(root.marke, root.werte[root.marke]); p.close(); return accept; }
+                    return reject; }
+            VerticalLayout { padding: 8px;
+                Rectangle { height: root.suche ? 66px : 0px; visible: root.suche; such := Eingabe { y: 0; hinweis: @tr("Suchen"); neu => { root.suchen(self.wert); root.marke = 0; liste.content-y = 0px; } } }
+                liste := ListView { for w[i] in root.werte: Rectangle { height: 48px; border-radius: 5px; background: tt.has-hover || i == root.marke ? #EFEEFD : w == root.wert ? #F4F4FB : transparent;
+                    accessible-role: list-item; accessible-label: w;
+                    if w == root.wert: Rectangle { x: 0; width: 4px; height: 22px; border-radius: 2px; background: S.blau; }
+                    Text { x: 18px; width: parent.width - 30px; text: w; font-size: 19px; color: S.text; vertical-alignment: center; height: 100%; overflow: elide; }
+                    tt := TouchArea { mouse-cursor: pointer; clicked => { root.gewaehlt(i, w); p.close(); } } } } } } } }
+}
+// Drehender Bogen während einer Arbeit
+export component Kreisel inherits Rectangle {
+    in property <length> g: 28px; in property <length> dicke: 4px; width: g; height: g; accessible-role: none;
+    Path { width: 100%; height: 100%; viewbox-width: 100; viewbox-height: 100; stroke: #D9D6F7; stroke-width: root.dicke; MoveTo { x: 50; y: 8; } ArcTo { radius-x: 42; radius-y: 42; x: 49.9; y: 8; sweep: true; large-arc: true; } }
+    property <angle> w: mod(animation-tick(), 1.1s) / 1.1s * 360deg;
+    Path { width: 100%; height: 100%; viewbox-width: 100; viewbox-height: 100; stroke: S.blau; stroke-width: root.dicke; stroke-line-cap: round;
+        MoveTo { x: 50 + 42 * sin(root.w); y: 50 - 42 * cos(root.w); } ArcTo { radius-x: 42; radius-y: 42; x: 50 + 42 * sin(root.w + 110deg); y: 50 - 42 * cos(root.w + 110deg); sweep: true; } }
+}
+export component Hinweis inherits Rectangle {
+    in property <string> titel; in property <string> text; in property <image> bild: @image-url("bilder/warnung.svg"); in property <bool> ernst; in property <color> grund: root.ernst ? #FDECEA : #FFF4DA; in property <color> kante: root.ernst ? #D9635C : #F0D089;
+    background: grund; border-width: 1px; border-color: kante; border-radius: 10px; height: l.preferred-height;
+    l := HorizontalLayout { padding: 18px; padding-left: 26px; padding-right: 26px; spacing: 20px; VerticalLayout { alignment: center; Image { source: root.bild; width: 40px; height: 40px; } }
+        VerticalLayout { alignment: center; spacing: 3px; if root.titel != "": T { text: root.titel; font-weight: 600; wrap: word-wrap; color: root.ernst ? #9C2622 : S.text; } if root.text != "": T { text: root.text; wrap: word-wrap; } } }
+}
+// Bild zu `Fund.art`; ab 10 ein Logo, das wir weitergeben dürfen, in der Reihenfolge von `LOGOS` in main.rs. Alle anderen Systeme bekommen den allgemeinen Pinguin
+export global Systembilder {
+    out property <[image]> logos: [@image-url("bilder/distro/debian.svg")];
+    pure public function bild(art: int) -> image { return art >= 10 ? logos[art - 10] : art == 0 ? @image-url("bilder/sys-windows.svg") : art == 1 ? @image-url("bilder/logo.svg") : art == 2 ? @image-url("bilder/sys-linux.svg") : art == 3 ? @image-url("bilder/sys-mac.svg") : art == 4 ? @image-url("bilder/schloss.svg") : art == 5 ? @image-url("bilder/sys-start.svg") : @image-url("bilder/platte.svg"); }
+}
+// Gefundenes System als Schild: neutral, bleibt erhalten (grün) oder wird gelöscht (rot)
+export component Systemschild inherits Rectangle {
+    in property <Fund> fund; in property <bool> weg; in property <bool> bleibt; in property <bool> klein;
+    height: 34px; border-radius: 17px; border-width: 1px; border-color: root.weg ? #E08A84 : root.bleibt ? #A9D8BF : S.rand; background: root.weg ? #FDECEA : root.bleibt ? #EAF7F0 : #F0F1FA;
+    animate background, border-color { duration: S.kurz; }
+    accessible-role: text; accessible-label: root.fund.name;
+    HorizontalLayout { padding-left: 6px; padding-right: root.klein ? 11px : 15px; spacing: root.klein ? 6px : 9px; alignment: start;
+        VerticalLayout { alignment: center; Rectangle { width: 24px; height: 24px;
+            Image { width: 24px; height: 24px; image-fit: contain; source: Systembilder.bild(root.fund.art); }
+            if root.weg: Image { x: 12px; y: 11px; width: 15px; height: 15px; source: @image-url("bilder/weg.svg"); } } }
+        Text { text: root.fund.name; overflow: elide; min-width: min(self.preferred-width, 88px); font-size: root.klein ? 15px : 17px; font-weight: 600; color: root.weg ? #9C2622 : root.bleibt ? S.gruen-text : S.text; vertical-alignment: center; } } }

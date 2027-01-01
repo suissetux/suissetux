@@ -1,0 +1,3 @@
+# Adresse der Paketquelle von SuisseTux. Von hier holt Sui-Software neue Fassungen der eigenen Pakete, von KWin und von Qt.
+# Eine eigene Adresse gehört nach /etc/suissetux/quelle; ist jene Datei leer, wird nichts von hier geholt.
+https://update.linux-tools.ch/debian

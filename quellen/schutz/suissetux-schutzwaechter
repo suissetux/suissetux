@@ -1,0 +1,33 @@
+# SuisseTux: meldet, wenn ein Antivirenprogramm ausfällt. Schreibt nichts, startet nichts, kommt nicht ins Netz.
+# Eigene Zusätze: /etc/apparmor.d/local/suissetux-schutzwaechter
+abi <abi/4.0>,
+include <tunables/global>
+
+profile suissetux-schutzwaechter /usr/lib/suissetux/schutzwaechter {
+  include <abstractions/suissetux-allgemein>
+  include <abstractions/suissetux-schluesselorte>
+
+  /{usr,etc}/{,**} r,
+  /usr/** m,
+  @{sys}/{,**} r,
+  /dev/{null,urandom,random} rw,
+  /var/lib/dpkg/{,status,info/,info/*.list} r,
+  # Datum der Virenliste von ClamAV steht am Anfang der Datei
+  /var/lib/clamav/ r,
+  /var/lib/clamav/daily.c[lv]d r,
+  /{,var/}opt/{,**/} r,
+  # Startdateien der Flatpaks und Snaps: auch ihr Ausfall soll auffallen
+  /var/lib/flatpak/{exports/share/applications/,app/**}{,**} r,
+  /var/lib/snapd/desktop/applications/{,**} r,
+  @{PROC}/{,**} r,
+  /run/user/@{uid}/bus rw,
+  /run/dbus/system_bus_socket rw,
+  /run/systemd/{,**} r,
+  owner @{HOME}/.config/{,suissetux/**} r,
+  owner @{HOME}/.local/state/suissetux/{,**} rwk,
+  unix,
+  dbus,
+  deny dbus send bus=session path=/org/freedesktop/systemd1{,/**} member=Start*,
+
+  include if exists <local/suissetux-schutzwaechter>
+}

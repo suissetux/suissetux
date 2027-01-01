@@ -1,0 +1,8 @@
+
+  SuisseTux Rettungssystem
+
+  rettung      installiertes SuisseTux öffnen und reparieren (fragt nach dem Laufwerk-Passwort)
+  nmtui        WLAN verbinden
+  loadkeys us  Tastatur wechseln (Vorgabe: Deutsch Schweiz)
+  reboot       neu starten
+

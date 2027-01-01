@@ -1,0 +1,31 @@
+[package]
+name = "mk-daemon"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "suicalendar-dienst"
+path = "src/main.rs"
+
+[dependencies]
+mk-core.workspace = true
+mk-sync.workspace = true
+mk-google.workspace = true
+anyhow.workspace = true
+chrono.workspace = true
+chrono-tz.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+zbus.workspace = true
+rusqlite.workspace = true
+futures-util = "0.3"
+uuid.workspace = true
+url.workspace = true
+oo7 = { version = "0.7", default-features = false, features = ["tokio", "native_crypto"] }
+
+[dev-dependencies]
+tempfile.workspace = true

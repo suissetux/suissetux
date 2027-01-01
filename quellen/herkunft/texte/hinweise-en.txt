@@ -1,0 +1,25 @@
+Notes on use and liability
+# A free hobby project
+SuisseTux is a hobby project. It is made in spare time, costs nothing and has no commercial goals. There is no company behind SuisseTux. There is no entitlement to support, bug fixes, updates or the continuation of the project.
+# No connection to companies
+SuisseTux does not belong to any company and does not work with any. This also applies to Microsoft, Apple, Google, NVIDIA, AMD, Intel and all other manufacturers whose names appear in the system. None of these companies has reviewed, recommended or supported SuisseTux.
+SuisseTux builds on free software and on packages from Debian, but it is not Debian and is not part of the Debian project. All names and trademarks belong to their owners. They are used only to identify devices, programs and systems.
+# Use at your own risk
+You use SuisseTux at your own risk. You receive it as is, without any warranty: neither that it is free of errors, secure or available, nor that it is fit for a particular purpose or works with your devices.
+SuisseTux is developed with care and in good faith. Even so, people make mistakes, and all software contains some. SuisseTux is not intended for uses in which an error could endanger people or cause major damage, for example in medicine, transport or the control of industrial systems.
+# No liability
+To the extent permitted by law, neither the SuisseTux project nor the people who develop it or contribute to it are liable, including personally or by name. This applies to direct and indirect damage of any kind, for example lost or corrupted data, damage to devices, outages, security flaws, lost profit, consequential damage and claims by third parties. It applies regardless of the legal basis.
+A mistake is not an intention: errors, outages or damage do not imply any harmful intent. Liability that is mandatory by law remains unaffected. If any point of these notes is invalid, the others continue to apply.
+# Your responsibility
+You are responsible for your own security, your privacy and your data.
+• The installation erases the selected drive. This cannot be undone.
+• Back up your data before the installation and regularly afterwards, somewhere outside this PC. Earlier system states are not a backup.
+• Keep your passwords safe. Without the password or a security key you have set up, encrypted data is lost. Nobody can recover it, not even us: there is no back door.
+• Install updates and follow the laws of your country.
+# Privacy
+The programs made by SuisseTux do not collect or send any usage data. When programs and updates are downloaded, the servers involved see your IP address, as with any access on the internet. Other providers decide which data their own programs and services process.
+# Programs from other providers
+The system includes programs and drivers from other providers, some of which are not free software. The licences and terms of those providers apply to them.
+# Free software with a notice of origin
+SuisseTux’s own programs are free software under the GNU General Public License, version 3 or later. You may use them, pass them on, change them and make your own versions of them.
+The condition is that the notice naming the original source SuisseTux (github.com/suissetux/suissetux) is always kept and that changed versions are marked as such. Anyone who removes the notice loses these rights.

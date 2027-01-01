@@ -1,0 +1,5 @@
+# SuisseTux: Was für jedes eigene Programm mit Schutzprofil gilt.
+  # Sui-Systeminfo zeigt laufende Programme samt Auslastung, der Schutzstand sucht Antivirenprogramme, die Passwortabfrage nennt den Fragenden
+  ptrace (readby) peer={suisysteminfo,suissetux-firewall-stand,suissetux-schutzstand,suidialog},
+  signal receive,
+  signal send peer=@{profile_name},

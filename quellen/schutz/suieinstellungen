@@ -1,0 +1,36 @@
+# SuisseTux: Einstellungen. Ändert die Einstellungen des Desktops; das System nur über kleine Helfer nach einer Passwortabfrage.
+# An Schlüssel, Passwörter, Browser und Post kommt es nicht.
+# Eigene Zusätze: /etc/apparmor.d/local/suieinstellungen
+abi <abi/4.0>,
+include <tunables/global>
+
+profile suieinstellungen /usr/bin/suieinstellungen {
+  include <abstractions/suissetux-schluesselorte>
+  include <abstractions/suissetux-keine-shell>
+  include <abstractions/suissetux-fenster>
+
+  # Hintergrundbilder, Farbprofile und Kontobilder liegen, wo der Benutzer sie hinlegt
+  owner /** r,
+  /{media,mnt,srv}/{,**} r,
+  owner @{HOME}/.config/{,**} rwkl,
+  owner @{HOME}/.local/{share,state}/{,**} rwkl,
+  owner @{HOME}/.{gtkrc-2.0,face,face.icon,Xresources}{,.*} rwl,
+  owner @{HOME}/.{icons,themes,fonts}/{,**} rwl,
+  owner @{PROC}/@{pid}/{oom_score_adj,timerslack_ns} rw,
+  # Werkzeuge des Systems und andere Programme laufen ohne dieses Profil
+  /usr/bin/suieinstellungen ix,
+  /usr/{,local/}{,s}bin/* PUx,
+  /usr/lib/suissetux/* PUx,
+  /usr/lib/** PUx,
+  /opt/** PUx,
+
+  network inet,
+  network inet6,
+  network bluetooth,
+
+  # Hört auf eigene Helfer wie die Tonprobe wieder auf
+  signal (send) set=(kill, term, int) peer=unconfined,
+  signal (send) set=(kill, term, int) peer=suissetux-*,
+
+  include if exists <local/suieinstellungen>
+}

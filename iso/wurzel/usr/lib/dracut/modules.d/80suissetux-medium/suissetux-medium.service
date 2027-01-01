@@ -1,0 +1,9 @@
+[Unit]
+Description=SuisseTux: Installationsmedium suchen
+DefaultDependencies=no
+After=systemd-udevd.service
+Conflicts=initrd-switch-root.target shutdown.target
+Before=initrd-switch-root.target shutdown.target
+
+[Service]
+ExecStart=/usr/lib/suissetux/medium-suche

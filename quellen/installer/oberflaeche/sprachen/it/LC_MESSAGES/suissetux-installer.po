@@ -1,0 +1,1162 @@
+msgid ""
+msgstr ""
+"Language: it\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Willkommen"
+msgstr "Benvenuti"
+
+msgid "{} %"
+msgstr "{}%"
+
+msgid "Netzwerk"
+msgstr "Rete"
+
+msgid "Laufwerk"
+msgstr "Disco"
+
+msgid "Konto"
+msgstr "Account"
+
+msgid "Sicherheitsschlüssel"
+msgstr "Chiave di sicurezza"
+
+msgid "Übersicht"
+msgstr "Riepilogo"
+
+msgid "Installation"
+msgstr "Installazione"
+
+msgid "Verbunden: {}"
+msgstr "Connesso: {}"
+
+msgid "Nicht verbunden"
+msgstr "Non connesso"
+
+msgid "Ausschalten"
+msgstr "Spegni"
+
+msgid "Zurück"
+msgstr "Indietro"
+
+msgid "Ohne Schlüssel weiter"
+msgstr "Continua senza chiave"
+
+msgid "Weiter"
+msgstr "Avanti"
+
+msgid "Jetzt installieren"
+msgstr "Installa ora"
+
+msgid "Einzelheiten ausblenden"
+msgstr "Nascondi dettagli"
+
+msgid "Einzelheiten anzeigen"
+msgstr "Mostra dettagli"
+
+msgid "Neu starten ({})"
+msgstr "Riavvia ({})"
+
+msgid "Neu starten"
+msgstr "Riavvia"
+
+msgid "Willkommen bei SuisseTux"
+msgstr "Benvenuti in SuisseTux"
+
+msgid "Sprache, Region und Tastatur sind voreingestellt. Passen Sie an, was nicht stimmt."
+msgstr "Lingua, regione e tastiera sono preimpostate. Corregga ciò che non va bene."
+
+msgid "Tastatur hier ausprobieren, zum Beispiel ü é ç @ €"
+msgstr "Provi qui la tastiera, per esempio è ò ç @ €"
+
+msgid "Ihr PC wird passend eingerichtet"
+msgstr "Il Suo PC verrà configurato su misura"
+
+msgid "Prozessor"
+msgstr "Processore"
+
+msgid "Grafik"
+msgstr "Grafica"
+
+msgid "Arbeitsspeicher"
+msgstr "Memoria"
+
+msgid "Tastatur"
+msgstr "Tastiera"
+
+msgid "Masseinheiten"
+msgstr "Unità di misura"
+
+msgid "Metrisch, Celsius, A4"
+msgstr "Metriche, Celsius, A4"
+
+msgid "US-Masse, Fahrenheit, Letter"
+msgstr "Unità USA, Fahrenheit, Letter"
+
+msgid "Sprache"
+msgstr "Lingua"
+
+msgid "Region und Zeitzone"
+msgstr "Regione e fuso orario"
+
+msgid "Mit dem Internet verbunden"
+msgstr "Connesso a Internet"
+
+msgid "Internetverbindung herstellen"
+msgstr "Connettersi a Internet"
+
+msgid "SuisseTux lädt immer die neusten Pakete direkt herunter. Dafür braucht es das Internet."
+msgstr "SuisseTux scarica sempre i pacchetti più recenti. Serve una connessione a Internet."
+
+msgid "Die Verbindung steht."
+msgstr "La connessione è attiva."
+
+msgid "Heruntergeladen werden rund 3 GB. Je nach Anschluss dauert das wenige Minuten bis eine Stunde."
+msgstr "Vengono scaricati circa 3 GB. A seconda della connessione servono da pochi minuti a un'ora."
+
+msgid "Verbindung wird gesucht …"
+msgstr "Ricerca della connessione …"
+
+msgid "Keine Verbindung gefunden."
+msgstr "Nessuna connessione trovata."
+
+msgid "Stecken Sie ein Netzwerkkabel ein. Die Verbindung wird dann von selbst erkannt."
+msgstr "Colleghi un cavo di rete. La connessione verrà rilevata automaticamente."
+
+msgid "Erneut suchen"
+msgstr "Cerca di nuovo"
+
+msgid "Verbunden"
+msgstr "Connesso"
+
+msgid "WLAN-Passwort"
+msgstr "Password Wi-Fi"
+
+msgid "Verbinde …"
+msgstr "Connessione …"
+
+msgid "Verbinden"
+msgstr "Connetti"
+
+msgid "Wo soll SuisseTux installiert werden?"
+msgstr "Dove installare SuisseTux?"
+
+msgid "Das gewählte Laufwerk wird vollständig verwendet. Alle anderen bleiben unberührt."
+msgstr "Il disco scelto verrà usato interamente. Gli altri restano intatti."
+
+msgid "Kein geeignetes Laufwerk gefunden."
+msgstr "Nessun disco adatto trovato."
+
+msgid "SuisseTux braucht ein Laufwerk mit mindestens 60 GB."
+msgstr "SuisseTux richiede un disco di almeno 60 GB."
+
+msgid "So wird das Laufwerk aufgeteilt"
+msgstr "Suddivisione del disco"
+
+msgid "Start"
+msgstr "Avvio"
+
+msgid "4 GB für Kernel und Startdateien"
+msgstr "4 GB per kernel e file di avvio"
+
+msgid "System und Daten"
+msgstr "Sistema e dati"
+
+msgid "{0} GB, {1}"
+msgstr "{0} GB, {1}"
+
+msgid "9 GB für Startdateien, auch von früheren Ständen"
+msgstr "9 GB per i file di avvio, anche degli stati precedenti"
+
+msgid "Btrfs, mit Wiederherstellung"
+msgstr "Btrfs, con ripristino"
+
+msgid "Empfohlen. Klappt nach einem Update etwas nicht, starten Sie einen früheren Stand."
+msgstr "Consigliato. Se un aggiornamento crea problemi, avvia uno stato precedente."
+
+msgid "ext4, schlicht"
+msgstr "ext4, semplice"
+
+msgid "Bewährt und ohne frühere Stände. Das System sichern Sie mit Timeshift."
+msgstr "Collaudato, senza stati precedenti. Il sistema si salva con Timeshift."
+
+msgid "Verschlüsseltes System"
+msgstr "Sistema cifrato"
+
+msgid "Auf diesem Computer ist auch {} installiert. Um es zu starten, drücken Sie die Esc-Taste, sobald das Startbild erscheint."
+msgstr "Su questo computer è installato anche {}. Per avviarlo, prema il tasto Esc appena compare l’immagine di avvio."
+
+msgid "Auf diesem Computer sind noch weitere Systeme installiert:"
+msgstr "Su questo computer sono installati altri sistemi:"
+
+msgid "Um eines davon zu starten, drücken Sie die Esc-Taste, sobald das Startbild erscheint. Wählen Sie es dann im Menü aus."
+msgstr "Per avviarne uno, prema il tasto Esc appena compare l’immagine di avvio, poi lo scelga nel menu."
+
+msgid "Das geschieht erst, wenn Sie die Übersicht bestätigen."
+msgstr "Avverrà solo dopo la conferma del riepilogo."
+
+msgid "Ihr Konto"
+msgstr "Il Suo account"
+
+msgid "Mit diesem Konto melden Sie sich an und verwalten den PC."
+msgstr "Con questo account accede e gestisce il PC."
+
+msgid "Ihr Name"
+msgstr "Il Suo nome"
+
+msgid "Benutzername"
+msgstr "Nome utente"
+
+msgid "Name des PCs"
+msgstr "Nome del PC"
+
+msgid "Passwort"
+msgstr "Password"
+
+msgid "Passwort wiederholen"
+msgstr "Ripetere la password"
+
+msgid "Beim Start automatisch anmelden"
+msgstr "Accedere automaticamente all'avvio"
+
+msgid "Laufwerk verschlüsseln"
+msgstr "Cifrare il disco"
+
+msgid "Geht der PC verloren, bleiben Ihre Daten unlesbar. Beim Einschalten geben Sie zuerst das Passwort ein."
+msgstr "Se il PC va perso, i dati restano illeggibili. All'accensione viene chiesta la password."
+
+msgid "Ohne Verschlüsselung kann jeder die Daten lesen, der das Laufwerk in die Hand bekommt."
+msgstr "Senza cifratura chiunque abbia in mano il disco può leggere i dati."
+
+msgid "Gleiches Passwort wie das Konto"
+msgstr "Stessa password dell'account"
+
+msgid "Eigenes Passwort für das Laufwerk"
+msgstr "Password propria per il disco"
+
+msgid "Passwort des Laufwerks"
+msgstr "Password del disco"
+
+msgid "Wiederholen"
+msgstr "Ripetere"
+
+msgid "Bewahren Sie das Passwort sicher auf. Ohne Passwort lassen sich die Daten nicht retten."
+msgstr "Conservi bene la password. Senza di essa i dati non sono recuperabili."
+
+msgid "Der Sicherheitsschlüssel ist bereit"
+msgstr "La chiave di sicurezza è pronta"
+
+msgid "Mit dem YubiKey entsperren"
+msgstr "Sbloccare con la YubiKey"
+
+msgid "Ein Schlüssel mit Fingerabdruck ist eingesteckt. Wenn Sie möchten, öffnet künftig Ihr Finger das Laufwerk."
+msgstr "È inserita una chiave con impronta digitale. Se vuole, il dito aprirà il disco."
+
+msgid "Ein Sicherheitsschlüssel ist eingesteckt. Wenn Sie möchten, öffnet er künftig das Laufwerk."
+msgstr "È inserita una chiave di sicurezza. Se vuole, aprirà il disco."
+
+msgid "Freiwillig: Ein YubiKey oder anderer FIDO2-Schlüssel kann das Laufwerk öffnen."
+msgstr "Facoltativo: una YubiKey o un'altra chiave FIDO2 può aprire il disco."
+
+msgid "PIN bestätigt"
+msgstr "PIN confermato"
+
+msgid "PIN eingeben"
+msgstr "Inserire il PIN"
+
+msgid "Die Einrichtung verlangt sie einmal, der Start danach nicht."
+msgstr "Viene chiesto una sola volta, non all'avvio."
+
+msgid "Die PIN Ihres Schlüssels, nicht das Passwort des PCs."
+msgstr "Il PIN della chiave, non la password del PC."
+
+msgid "Prüfe …"
+msgstr "Verifica …"
+
+msgid "Bestätigen"
+msgstr "Conferma"
+
+msgid "Schlüssel einrichten"
+msgstr "Configurare la chiave"
+
+msgid "Der Schlüssel hat keine PIN. Zum Entsperren genügt künftig eine Berührung."
+msgstr "La chiave non ha un PIN. Per sbloccare basterà un tocco."
+
+msgid "Einrichten"
+msgstr "Configura"
+
+msgid "Finger auflegen"
+msgstr "Appoggiare il dito"
+
+msgid "Schlüssel berühren"
+msgstr "Toccare la chiave"
+
+msgid "Legen Sie einen Finger auf, den Ihr Schlüssel bereits kennt. Das kann zweimal nötig sein."
+msgstr "Appoggi un dito già registrato sulla chiave. Può servire due volte."
+
+msgid "Berühren Sie den Schlüssel, sobald er blinkt. Das kann zweimal nötig sein."
+msgstr "Tocchi la chiave quando lampeggia. Può servire due volte."
+
+msgid "Fertig"
+msgstr "Fatto"
+
+msgid "Der Schlüssel ist mit dem Laufwerk verbunden."
+msgstr "La chiave è associata al disco."
+
+msgid "So starten Sie danach"
+msgstr "Al prossimo avvio"
+
+msgid "Finger auflegen,\nbis zu 3 Versuche"
+msgstr "Appoggiare il dito,\nfino a 3 tentativi"
+
+msgid "PIN eingeben,\nSchlüssel berühren"
+msgstr "Inserire il PIN,\ntoccare la chiave"
+
+msgid "Schlüssel\nberühren"
+msgstr "Toccare\nla chiave"
+
+msgid "sonst"
+msgstr "altrimenti"
+
+msgid "Passwort\neingeben"
+msgstr "Inserire la\npassword"
+
+msgid "Ihr Passwort funktioniert immer, auch ohne Schlüssel."
+msgstr "La password funziona sempre, anche senza chiave."
+
+msgid "Schlüssel jetzt einstecken"
+msgstr "Inserisca ora la chiave"
+
+msgid "Er wird von selbst erkannt. Haben Sie keinen, klicken Sie auf «Ohne Schlüssel weiter». Nachträglich lässt er sich nur im Terminal einrichten."
+msgstr "Viene rilevata automaticamente. Se non ne ha, faccia clic su «Continua senza chiave». In seguito si configura solo dal terminale."
+
+msgid "Auf dem Schlüssel ist noch kein Fingerabdruck gespeichert."
+msgstr "Sulla chiave non è ancora registrata un'impronta."
+
+msgid "Speichern Sie zuerst einen mit dem Programm des Herstellers, oder machen Sie ohne Schlüssel weiter."
+msgstr "Ne registri prima una con il programma del produttore, oppure continui senza chiave."
+
+msgid "Dieser Schlüssel kann kein Laufwerk entsperren."
+msgstr "Questa chiave non può sbloccare un disco."
+
+msgid "Es braucht einen FIDO2-Schlüssel mit der Funktion hmac-secret."
+msgstr "Serve una chiave FIDO2 con la funzione hmac-secret."
+
+msgid "Es sind mehrere Schlüssel eingesteckt."
+msgstr "Sono inserite più chiavi."
+
+msgid "Bitte lassen Sie nur einen stecken."
+msgstr "Ne lasci inserita una sola."
+
+msgid "Alles bereit?"
+msgstr "Tutto pronto?"
+
+msgid "Prüfen Sie die Angaben. Mit «Zurück» können Sie noch alles ändern."
+msgstr "Controlli i dati. Con «Indietro» può ancora modificare tutto."
+
+msgid "Sprache und Zeitzone"
+msgstr "Lingua e fuso orario"
+
+msgid "Verschlüsselung"
+msgstr "Cifratura"
+
+msgid "Das lässt sich nicht rückgängig machen."
+msgstr "Questa operazione è irreversibile."
+
+msgid "Ja, dieses Laufwerk vollständig löschen"
+msgstr "Sì, cancellare completamente questo disco"
+
+msgid "Das Startmenü"
+msgstr "Il menu Start"
+
+msgid "Tippen Sie einfach los: Die Suche findet Apps, Dateien und Einstellungen. Ihre liebsten Apps heften Sie oben an."
+msgstr "Inizi a scrivere: la ricerca trova app, file e impostazioni. Le app preferite si aggiungono in alto."
+
+msgid "Wetter"
+msgstr "Meteo"
+
+msgid "Apps, Dateien und Einstellungen suchen"
+msgstr "Cerca app, file e impostazioni"
+
+msgid "Angeheftet"
+msgstr "Aggiunte"
+
+msgid "Fenster andocken"
+msgstr "Affiancare le finestre"
+
+msgid "Ziehen Sie ein Fenster an den oberen Rand und wählen Sie eine Aufteilung. Mit den Tasten Meta und Z geht es auch ohne Maus."
+msgstr "Trascini una finestra verso il bordo superiore e scelga una disposizione. Con Meta e Z si fa anche senza mouse."
+
+msgid "Dateien"
+msgstr "File"
+
+msgid "Tausende Apps aus geprüften Quellen und von Flathub, dazu ein eigener Bereich mit den Apps von SuisseTux. Ein Klick genügt zum Installieren."
+msgstr "Migliaia di app da fonti verificate e da Flathub, più una sezione con le app di SuisseTux. Basta un clic per installare."
+
+msgid "Öffnen"
+msgstr "Apri"
+
+msgid "Installieren"
+msgstr "Installa"
+
+msgid "Entdecken"
+msgstr "Scopri"
+
+msgid "Kategorien"
+msgstr "Categorie"
+
+msgid "Installiert"
+msgstr "Installate"
+
+msgid "Updates"
+msgstr "Aggiornamenti"
+
+msgid "Quellen"
+msgstr "Fonti"
+
+msgid "Systempaket"
+msgstr "Pacchetto"
+
+msgid "Updates an einem Ort"
+msgstr "Aggiornamenti in un solo posto"
+
+msgid "System, Programme, Flatpak-Apps und Firmware finden Sie gemeinsam in Sui-Software. Wann neu gestartet wird, bestimmen Sie."
+msgstr "Sistema, programmi, app Flatpak e firmware sono riuniti in Sui-Software. Quando riavviare lo decide Lei."
+
+msgid "Alles aktualisieren"
+msgstr "Aggiorna tutto"
+
+msgid "Linux-Kernel"
+msgstr "Kernel Linux"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "Übersichtliche Einstellungen"
+msgstr "Impostazioni chiare"
+
+msgid "Neun Bereiche und eine Suche. HDR und die variable Bildrate schalten Sie unter «Bildschirm» ein, wenn Ihr Monitor sie unterstützt."
+msgstr "Nove sezioni e una ricerca. HDR e frequenza variabile si attivano in «Schermo», se il monitor li supporta."
+
+msgid "Einstellungen"
+msgstr "Impostazioni"
+
+msgid "Bildschirm"
+msgstr "Schermo"
+
+msgid "Ton"
+msgstr "Audio"
+
+msgid "Aussehen"
+msgstr "Aspetto"
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Geräte"
+msgstr "Dispositivi"
+
+msgid "Apps"
+msgstr "App"
+
+msgid "Energie"
+msgstr "Energia"
+
+msgid "Benutzer und Sicherheit"
+msgstr "Utente e sicurezza"
+
+msgid "Variable Bildrate"
+msgstr "Frequenza variabile"
+
+msgid "Ihre Daten bleiben geschützt"
+msgstr "I Suoi dati restano protetti"
+
+msgid "Fingerabdruck"
+msgstr "Impronta"
+
+msgid "freiwillig"
+msgstr "facoltativo"
+
+msgid "geht immer"
+msgstr "vale sempre"
+
+msgid "Weniger Werbung"
+msgstr "Meno pubblicità"
+
+msgid "Der Werbeschutz sperrt bekannte Adressen von Werbung und Trackern. Er ist schon eingeschaltet und lässt sich in den Einstellungen abschalten."
+msgstr "La protezione blocca gli indirizzi noti di pubblicità e tracker. È già attiva e si può disattivare nelle impostazioni."
+
+msgid "Termine und Aufgaben an einem Ort: auf diesem PC, mit Nextcloud oder mit Google. Ein Klick auf die Uhr zeigt die Übersicht."
+msgstr "Appuntamenti e attività in un solo posto: su questo PC, con Nextcloud o con Google. Un clic sull'ora mostra la panoramica."
+
+msgid "Mo"
+msgstr "Lu"
+
+msgid "Di"
+msgstr "Ma"
+
+msgid "Mi"
+msgstr "Me"
+
+msgid "Do"
+msgstr "Gi"
+
+msgid "Fr"
+msgstr "Ve"
+
+msgid "Sa"
+msgstr "Sa"
+
+msgid "So"
+msgstr "Do"
+
+msgid "Bereit für den Alltag"
+msgstr "Pronto per ogni giorno"
+
+msgid "Programme für Internet, E-Mail, Büro, Fotos und Filme sind schon installiert. Sie können sofort loslegen."
+msgstr "I programmi per Internet, e-mail, ufficio, foto e film sono già installati. Può iniziare subito."
+
+msgid "E-Mail"
+msgstr "E-mail"
+
+msgid "Büro"
+msgstr "Ufficio"
+
+msgid "Fotos"
+msgstr "Foto"
+
+msgid "Filme"
+msgstr "Film"
+
+msgid "Spielen"
+msgstr "Giocare"
+
+msgid "Steam ist schon installiert. Dank Proton laufen auch viele Spiele, die für Windows gemacht sind."
+msgstr "Steam è già installato. Grazie a Proton funzionano anche molti giochi creati per Windows."
+
+msgid "Bilder für Tag und Nacht"
+msgstr "Immagini per il giorno e la notte"
+
+msgid "Jedes Motiv gibt es für den hellen und den dunklen Stil. Sie wechseln es in den Einstellungen unter «Aussehen»."
+msgstr "Ogni motivo esiste per lo stile chiaro e per quello scuro. Si cambia nelle impostazioni, in «Aspetto»."
+
+msgid "Hell"
+msgstr "Chiaro"
+
+msgid "Dunkel"
+msgstr "Scuro"
+
+msgid "In Ihrer Sprache"
+msgstr "Nella Sua lingua"
+
+msgid "Ihre Wahl gilt vom Bootmenü bis zum Desktop. Ändern können Sie sie jederzeit in den Einstellungen unter «Datum und Sprache»."
+msgstr "La scelta vale dal menu di avvio al desktop. Si cambia in ogni momento nelle impostazioni, in «Data e lingua»."
+
+msgid "Handy verbinden"
+msgstr "Collegare il telefono"
+
+msgid "Mit KDE Connect tauschen Sie Dateien und Nachrichten zwischen Handy und PC aus. Installieren Sie die App auch auf dem Handy."
+msgstr "Con KDE Connect scambia file e messaggi tra telefono e PC. Installi l'app anche sul telefono."
+
+msgid "Ein Update macht Probleme?"
+msgstr "Un aggiornamento crea problemi?"
+
+msgid "Drücken Sie nach dem Einschalten Esc. Im Bootmenü steht neben dem neusten Kernel immer ein zweiter, älterer bereit."
+msgstr "Prema Esc dopo l'accensione. Oltre al kernel più recente, il menu di avvio ne offre sempre un secondo, precedente."
+
+msgid "mit älterem Kernel"
+msgstr "con un kernel precedente"
+
+msgid "Einstellungen des PCs (UEFI)"
+msgstr "Impostazioni del PC (UEFI)"
+
+msgid "Auswählen mit den Pfeiltasten, starten mit Enter"
+msgstr "Scegliere con le frecce, avviare con Invio"
+
+msgid "SuisseTux ist installiert"
+msgstr "SuisseTux è installato"
+
+msgid "Die Installation wurde angehalten"
+msgstr "L'installazione si è fermata"
+
+msgid "SuisseTux wird installiert"
+msgstr "Installazione di SuisseTux"
+
+msgid "Ziehen Sie den USB-Stick heraus und starten Sie den PC neu."
+msgstr "Rimuova la chiavetta USB e riavvii il PC."
+
+msgid "Ziehen Sie den USB-Stick heraus. Der PC startet gleich von selbst neu."
+msgstr "Rimuova la chiavetta USB. Il PC si riavvierà da solo tra poco."
+
+msgid "Es ist ein Fehler aufgetreten. Ihre anderen Laufwerke sind unverändert."
+msgstr "Si è verificato un errore. Gli altri dischi non sono stati modificati."
+
+msgid "Sie können den PC in dieser Zeit stehen lassen. Er startet am Ende neu."
+msgstr "Può lasciare lavorare il PC. Alla fine si riavvierà."
+
+msgid "Suchen"
+msgstr "Cerca"
+
+msgid "Der grosse Cache wird beim Start aktiviert."
+msgstr "La cache grande viene attivata all'avvio."
+
+msgid "Läuft ohne besondere Einstellungen."
+msgstr "Funziona senza impostazioni particolari."
+
+msgid "Treiber und Einstellungen für Spiele kommen mit."
+msgstr "Driver e impostazioni per i giochi inclusi."
+
+msgid "Ältere Karte: der freie Treiber wird verwendet."
+msgstr "Scheda meno recente: si usa il driver libero."
+
+msgid "Der passende Treiber ist schon enthalten."
+msgstr "Il driver adatto è già incluso."
+
+msgid "Dazu kommt eine Auslagerungsdatei mit {} GB."
+msgstr "Con un file di swap da {} GB."
+
+msgid "Genug Speicher, keine Auslagerungsdatei nötig."
+msgstr "Memoria sufficiente, nessun file di swap."
+
+msgid "Nicht möglich"
+msgstr "Non possibile"
+
+msgid "Ausgeschaltet"
+msgstr "Disattivato"
+
+msgid "Eingeschaltet"
+msgstr "Attivato"
+
+msgid "Der PC ist nicht im UEFI-Modus gestartet."
+msgstr "Il PC non è avviato in modalità UEFI."
+
+msgid "Läuft auch so. Einschalten geht jederzeit im UEFI."
+msgstr "Funziona anche così. Si può attivare in ogni momento nell'UEFI."
+
+msgid "Wird vollständig unterstützt."
+msgstr "Completamente supportato."
+
+msgid "Ist im UEFI ausgeschaltet. SuisseTux startet mit und ohne Secure Boot, Sie können es jederzeit einschalten."
+msgstr "Disattivato nell'UEFI. SuisseTux si avvia con e senza Secure Boot, si può attivare in ogni momento."
+
+msgid "Ist eingeschaltet. SuisseTux startet damit, ohne dass Sie etwas einrichten müssen."
+msgstr "Attivato. SuisseTux si avvia così, senza dover configurare nulla."
+
+msgid "Nicht verfügbar."
+msgstr "Non disponibile."
+
+msgid "{} von {} belegt"
+msgstr "{} usati su {}"
+
+msgid "{} insgesamt"
+msgstr "{} in totale"
+
+msgid "Leer"
+msgstr "Vuoto"
+
+msgid "Daten"
+msgstr "Dati"
+
+msgid "Von diesem Laufwerk läuft die Installation"
+msgstr "L'installazione è avviata da questo disco"
+
+msgid "Zu klein, nötig sind 60 GB"
+msgstr "Troppo piccolo, servono 60 GB"
+
+msgid "Schreibgeschützt"
+msgstr "Protetto da scrittura"
+
+msgid "In Gebrauch"
+msgstr "In uso"
+
+msgid "Nicht wählbar"
+msgstr "Non selezionabile"
+
+msgid "Alles auf «{}» wird gelöscht."
+msgstr "Tutto il contenuto di «{}» verrà cancellato."
+
+msgid "Netzwerkkabel"
+msgstr "Cavo di rete"
+
+msgid "Mindestens 8 Zeichen."
+msgstr "Almeno 8 caratteri."
+
+msgid "Zu lang."
+msgstr "Troppo lungo."
+
+msgid "Dieses Zeichen ist nicht erlaubt."
+msgstr "Questo carattere non è consentito."
+
+msgid "Für das Laufwerk bitte nur Buchstaben ohne Umlaute, Ziffern und Satzzeichen. Umlaute sind beim Einschalten nicht verlässlich."
+msgstr "Per il disco usi solo lettere senza accenti, cifre e punteggiatura. Gli accenti non sono affidabili all'avvio."
+
+msgid "Die Passwörter sind verschieden."
+msgstr "Le password non coincidono."
+
+msgid "Nur Kleinbuchstaben, Ziffern und Bindestrich."
+msgstr "Solo minuscole, cifre e trattino."
+
+msgid "Dieser Name ist vergeben."
+msgstr "Questo nome è già in uso."
+
+msgid "Schwach"
+msgstr "Debole"
+
+msgid "Mittel"
+msgstr "Media"
+
+msgid "Gut"
+msgstr "Buona"
+
+msgid "Sehr gut"
+msgstr "Ottima"
+
+msgid "Das Passwort stimmt nicht."
+msgstr "La password non è corretta."
+
+msgid "Die Verbindung hat nicht geklappt."
+msgstr "La connessione non è riuscita."
+
+msgid "Der Schlüssel hat nicht bestätigt. Bitte noch einmal versuchen."
+msgstr "La chiave non ha confermato. Riprovi."
+
+msgid "Der Schlüssel ist nicht mehr eingesteckt."
+msgstr "La chiave non è più inserita."
+
+msgid "Dieser Schlüssel lässt sich nicht verwenden."
+msgstr "Questa chiave non è utilizzabile."
+
+msgid "Das Einrichten hat nicht geklappt. Sie können ohne Schlüssel weitermachen."
+msgstr "La configurazione non è riuscita. Può continuare senza chiave."
+
+msgid "{0} ({1}) auf {2}"
+msgstr "{0} ({1}) su {2}"
+
+msgid "Aus"
+msgstr "Disattivata"
+
+msgid "An, mit eigenem Passwort"
+msgstr "Attiva, con password propria"
+
+msgid "An, mit dem Passwort des Kontos"
+msgstr "Attiva, con la password dell'account"
+
+msgid "Fingerabdruck, sonst Passwort"
+msgstr "Impronta, altrimenti password"
+
+msgid "PIN und Berührung, sonst Passwort"
+msgstr "PIN e tocco, altrimenti password"
+
+msgid "Berührung, sonst Passwort"
+msgstr "Tocco, altrimenti password"
+
+msgid "Ohne"
+msgstr "Senza"
+
+msgid "Laufwerk vorbereiten"
+msgstr "Preparazione del disco"
+
+msgid "Grundsystem"
+msgstr "Sistema di base"
+
+msgid "Treiber"
+msgstr "Driver"
+
+msgid "Desktop und Programme"
+msgstr "Desktop e programmi"
+
+msgid "Bootmenü"
+msgstr "Menu di avvio"
+
+msgid "Konto und Sicherheitsschlüssel"
+msgstr "Account e chiave di sicurezza"
+
+msgid "Abschlussprüfung"
+msgstr "Verifica finale"
+
+msgid "Das Laufwerk wird vorbereitet"
+msgstr "Preparazione del disco"
+
+msgid "Das Grundsystem wird installiert"
+msgstr "Installazione del sistema di base"
+
+msgid "Die Treiber werden eingerichtet"
+msgstr "Configurazione dei driver"
+
+msgid "Desktop und Programme werden installiert"
+msgstr "Installazione di desktop e programmi"
+
+msgid "Das Bootmenü wird eingerichtet"
+msgstr "Il menu di avvio viene configurato"
+
+msgid "Ihr Konto wird angelegt"
+msgstr "Creazione dell'account"
+
+msgid "Alles wird noch einmal geprüft"
+msgstr "Ultima verifica"
+
+msgid "Noch etwa eine Minute"
+msgstr "Ancora circa un minuto"
+
+msgid "Noch etwa {} Minuten"
+msgstr "Ancora circa {} minuti"
+
+msgid "Fertig nach {} Minuten"
+msgstr "Completato in {} minuti"
+
+msgid "Angehalten"
+msgstr "Interrotta"
+
+msgid "Der Installationsdienst antwortet nicht. Bitte starten Sie den PC neu."
+msgstr "Il servizio di installazione non risponde. Riavvii il PC."
+
+msgid "Die Verbindung zu den Paketservern ist abgebrochen. Prüfen Sie das Netzwerk, starten Sie den PC neu und beginnen Sie noch einmal."
+msgstr "La connessione ai server dei pacchetti si è interrotta. Controlli la rete, riavvii il PC e ricominci."
+
+msgid "Das Laufwerk liess sich nicht vorbereiten. Prüfen Sie, ob es richtig angeschlossen und nicht defekt ist."
+msgstr "Non è stato possibile preparare il disco. Controlli che sia collegato bene e non difettoso."
+
+msgid "Ein Schritt ist gescheitert. Starten Sie den PC neu und versuchen Sie es noch einmal. Unter «Einzelheiten» steht, was passiert ist."
+msgstr "Un passaggio non è riuscito. Riavvii il PC e riprovi. Nei dettagli è indicato cosa è successo."
+
+msgid "TB"
+msgstr "TB"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "Schweiz, Zürich"
+msgstr "Svizzera, Zurigo"
+
+msgid "Liechtenstein, Vaduz"
+msgstr "Liechtenstein, Vaduz"
+
+msgid "Österreich, Wien"
+msgstr "Austria, Vienna"
+
+msgid "Deutschland, Berlin"
+msgstr "Germania, Berlino"
+
+msgid "Frankreich, Paris"
+msgstr "Francia, Parigi"
+
+msgid "Italien, Rom"
+msgstr "Italia, Roma"
+
+msgid "Grossbritannien, London"
+msgstr "Regno Unito, Londra"
+
+msgid "Luxemburg"
+msgstr "Lussemburgo"
+
+msgid "USA, New York"
+msgstr "Stati Uniti, New York"
+
+msgid "Die PIN stimmt nicht. Es bleibt ein einziger Versuch, danach ist der Schlüssel gesperrt."
+msgstr "Il PIN non è corretto. Resta un solo tentativo, poi la chiave si blocca."
+
+msgid "Die PIN stimmt nicht. Noch {} Versuche, danach ist der Schlüssel gesperrt."
+msgstr "Il PIN non è corretto. Ancora {} tentativi, poi la chiave si blocca."
+
+msgid "Die PIN stimmt nicht."
+msgstr "Il PIN non è corretto."
+
+msgid "Der Schlüssel nimmt keine PIN mehr an. Ziehen Sie ihn heraus und stecken Sie ihn wieder ein, oder machen Sie ohne Schlüssel weiter."
+msgstr "La chiave non accetta più il PIN. La rimuova e la reinserisca, oppure continui senza chiave."
+
+msgid "«{}» ist leer und wird neu eingerichtet."
+msgstr "«{}» è vuoto e verrà configurato."
+
+msgid "Verschlüsselter Bereich"
+msgstr "Volume cifrato"
+
+msgid "Die PIN ist jetzt gesperrt. Der Schlüssel muss zurückgesetzt werden, bevor er wieder nutzbar ist. Machen Sie ohne Schlüssel weiter."
+msgstr "Il PIN è ora bloccato. La chiave va reimpostata prima di poterla riutilizzare. Continui senza chiave."
+
+msgid "Keine Internetverbindung. Es geht von selbst weiter, sobald sie wieder da ist."
+msgstr "Nessuna connessione a Internet. L'installazione riprenderà appena sarà ripristinata."
+
+msgid "Mit dem Finger anmelden?"
+msgstr "Accedere con il dito?"
+
+msgid "Ihr PC hat einen Fingerabdrucksensor. Ob Sie ihn verwenden, entscheiden Sie."
+msgstr "Il PC ha un lettore di impronte. Decida Lei se usarlo."
+
+msgid "Ohne Fingerabdruck"
+msgstr "Senza impronta"
+
+msgid "Sie melden sich mit dem Passwort an. Es wird nichts zusätzlich installiert."
+msgstr "Acceda con la password. Non viene installato nulla in più."
+
+msgid "Fingerabdruck einrichten"
+msgstr "Configura l’impronta"
+
+msgid "Beim Einschalten entsperren Sie das Laufwerk wie gewohnt. Danach meldet Sie der Finger am Desktop an."
+msgstr "All’accensione sblocca il disco come al solito. Poi il dito La fa accedere al desktop."
+
+msgid "Nach dem Einschalten meldet Sie der Finger am Desktop an. Für gespeicherte Passwörter kann einmal Ihr Anmeldepasswort nötig sein."
+msgstr "Dopo l’accensione il dito La fa accedere al desktop. Per le password salvate può servire una volta la password."
+
+msgid "Diesen Finger einlernen"
+msgstr "Registra questo dito"
+
+msgid "Finger einlernen"
+msgstr "Registrare il dito"
+
+msgid "Legen Sie den Finger immer wieder auf, jedes Mal ein wenig anders."
+msgstr "Appoggi il dito più volte, ogni volta in modo un po’ diverso."
+
+msgid "Ihr Finger ist eingelernt"
+msgstr "Il dito è registrato"
+
+msgid "Bei der ersten Anmeldung geben Sie noch einmal das Passwort ein. Danach genügt der Finger."
+msgstr "Al primo accesso inserisca ancora una volta la password. Poi basta il dito."
+
+msgid "Finger gewählt"
+msgstr "Dito scelto"
+
+msgid "{0} von {1} Berührungen"
+msgstr "{0} tocchi su {1}"
+
+msgid "Der Abdruck ist gespeichert."
+msgstr "L’impronta è salvata."
+
+msgid "Noch einmal versuchen"
+msgstr "Riprova"
+
+msgid "Der Finger ist mit Ihrem Konto verbunden."
+msgstr "Il dito è collegato al Suo account."
+
+msgid "Der Finger wird mit Ihrem Konto verbunden."
+msgstr "Il dito verrà collegato al Suo account."
+
+msgid "So melden Sie sich danach an"
+msgstr "Così accederà in seguito"
+
+msgid "Finger auflegen,\nder Desktop öffnet sich"
+msgstr "Appoggi il dito,\nil desktop si apre"
+
+msgid "Ihr Passwort funktioniert immer, auch ohne Sensor."
+msgstr "La password funziona sempre, anche senza lettore."
+
+msgid "Doch nicht verwenden"
+msgstr "Non usarla più"
+
+msgid "Ohne Fingerabdruck weiter"
+msgstr "Continua senza impronta"
+
+msgid "Rechter Zeigefinger"
+msgstr "Indice destro"
+
+msgid "Rechter Mittelfinger"
+msgstr "Medio destro"
+
+msgid "Rechter Daumen"
+msgstr "Pollice destro"
+
+msgid "Rechter Ringfinger"
+msgstr "Anulare destro"
+
+msgid "Rechter kleiner Finger"
+msgstr "Mignolo destro"
+
+msgid "Linker Zeigefinger"
+msgstr "Indice sinistro"
+
+msgid "Linker Mittelfinger"
+msgstr "Medio sinistro"
+
+msgid "Linker Daumen"
+msgstr "Pollice sinistro"
+
+msgid "Linker Ringfinger"
+msgstr "Anulare sinistro"
+
+msgid "Linker kleiner Finger"
+msgstr "Mignolo sinistro"
+
+msgid "Legen Sie den Finger auf den Sensor und heben Sie ihn wieder ab."
+msgstr "Appoggi il dito sul lettore e lo sollevi."
+
+msgid "Gut. Finger abheben und wieder auflegen."
+msgstr "Bene. Sollevi il dito e lo riappoggi."
+
+msgid "Jetzt etwas weiter links auflegen."
+msgstr "Ora lo appoggi un po’ più a sinistra."
+
+msgid "Jetzt etwas weiter rechts auflegen."
+msgstr "Ora lo appoggi un po’ più a destra."
+
+msgid "Jetzt mehr mit der Fingerspitze."
+msgstr "Ora più con la punta del dito."
+
+msgid "Jetzt mehr mit der unteren Hälfte."
+msgstr "Ora più con la metà inferiore."
+
+msgid "Das war zu kurz. Bitte etwas länger."
+msgstr "Troppo breve. Un po’ più a lungo, per favore."
+
+msgid "Bitte den Finger in die Mitte legen."
+msgstr "Appoggi il dito al centro."
+
+msgid "Finger abheben und noch einmal auflegen."
+msgstr "Sollevi il dito e lo riappoggi ancora una volta."
+
+msgid "Nicht lesbar. Bitte noch einmal auflegen."
+msgstr "Non leggibile. Appoggi di nuovo il dito."
+
+msgid "Der Sensor antwortet nicht mehr. Prüfen Sie den Anschluss, oder machen Sie ohne Fingerabdruck weiter."
+msgstr "Il lettore non risponde più. Controlli il collegamento o continui senza impronta."
+
+msgid "Dieser Finger ist im Sensor schon gespeichert. Bitte einen anderen Finger wählen."
+msgstr "Questo dito è già salvato nel lettore. Scelga un altro dito."
+
+msgid "Das Einlernen hat nicht geklappt. Versuchen Sie es noch einmal, oder machen Sie ohne Fingerabdruck weiter."
+msgstr "La registrazione non è riuscita. Riprovi o continui senza impronta."
+
+msgid "Anmeldung"
+msgstr "Accesso"
+
+msgid "Automatisch"
+msgstr "Automatico"
+
+msgid "Mit Passwort"
+msgstr "Con password"
+
+msgid "Anmeldung mit Fingerabdruck eingerichtet"
+msgstr "Accesso con impronta configurato"
+
+msgid "{} (verschlüsselt)"
+msgstr "{} (cifrato)"
+
+msgid "Startdateien von {}"
+msgstr "File di avvio di {}"
+
+msgid "{} Daten"
+msgstr "{} di dati"
+
+msgid "Ja, {} und alle Daten auf diesem Laufwerk löschen"
+msgstr "Sì, cancellare {} e tutti i dati di questo disco"
+
+msgid "Auf «{0}» wird gelöscht: {1}"
+msgstr "Su «{0}» verrà cancellato: {1}"
+
+msgid "Das wird endgültig gelöscht:"
+msgstr "Verrà cancellato definitivamente:"
+
+msgid "Ihr neuer Desktop"
+msgstr "Il Suo nuovo desktop"
+
+msgid "Startmenü, Suche und Ihre Apps sind sofort zur Hand, auf Wunsch auch das Wetter. Hell oder dunkel, wie es Ihnen gefällt."
+msgstr "Menu Start, ricerca e app sono subito a portata di mano, se vuole anche il meteo. Chiaro o scuro, come preferisce."
+
+msgid "Auslastung, Temperatur und Stromverbrauch auf einen Blick. Dazu sehen Sie, was in Ihrem PC steckt und welche Apps gerade laufen."
+msgstr "Utilizzo, temperatura e consumo a colpo d’occhio. Vede anche cosa contiene il PC e quali app sono in esecuzione."
+
+msgid "Eigene Apps für den Alltag"
+msgstr "App proprie per ogni giorno"
+
+msgid "Sui-Scanner macht aus Papier durchsuchbare PDF-Dateien. Sui-Calc rechnet alles vom Einkauf bis zur Währung."
+msgstr "Sui-Scanner trasforma la carta in PDF ricercabili. Sui-Calc calcola tutto, dalla spesa alle valute."
+
+msgid "Verschlüsselung, Fingerabdruck und YubiKey sind freiwillig, Ihr Passwort geht immer. Firewall und AppArmor sind schon aktiv, ein Antivirenprogramm erkennt SuisseTux von selbst."
+msgstr "Cifratura, impronta e YubiKey sono facoltativi, la password funziona sempre. Firewall e AppArmor sono già attivi e SuisseTux riconosce da solo un antivirus."
+
+msgid "Startet Ihr PC danach zweimal nicht richtig, nimmt er von selbst einen früheren Stand. Im Bootmenü wählen Sie auch jeden anderen."
+msgstr "Se dopo il PC non si avvia correttamente per due volte, riprende da solo uno stato precedente. Nel menu di avvio può scegliere anche tutti gli altri."
+
+msgid "Zurück, wenn etwas nicht klappt"
+msgstr "Tornare indietro se serve"
+
+msgid "Vor jedem Update merkt sich SuisseTux, wie das System war. Probieren Sie einen früheren Stand aus und behalten Sie ihn, wenn alles stimmt."
+msgstr "Prima di ogni aggiornamento SuisseTux memorizza com’era il sistema. Provi uno stato precedente e lo mantenga se tutto è a posto."
+
+msgid "So, wie es Ihnen gefällt"
+msgstr "Proprio come piace a Lei"
+
+msgid "Sieben Designs, Ordner in acht Farben und auf Wunsch Glas. Die Ordner passen sich dem Design an, ändern können Sie alles unter «Aussehen»."
+msgstr "Sette design, cartelle in otto colori e, se vuole, il vetro. Le cartelle seguono il design e tutto si cambia in «Aspetto»."
+
+msgid "Frühere Stände"
+msgstr "Stati precedenti"
+
+msgid "Geprüfter Stand"
+msgstr "Stato verificato"
+
+msgid "Werkzustand"
+msgstr "Stato di fabbrica"
+
+msgid "An drei Tagen geprüft"
+msgstr "Verificato per tre giorni"
+
+msgid "Bleibt immer erhalten"
+msgstr "Resta sempre"
+
+msgid "Vor einem Update"
+msgstr "Prima di un aggiornamento"
+
+msgid "Ausprobieren"
+msgstr "Prova"
+
+msgid "22.01.2027, 07:40"
+msgstr "22.01.2027, 07:40"
+
+msgid "Firewall"
+msgstr "Firewall"
+
+msgid "Firmen-WLAN mit Benutzername richten Sie nach der Installation in den Einstellungen ein. Nehmen Sie jetzt ein Netzwerkkabel oder den Hotspot Ihres Handys."
+msgstr "Una rete Wi-Fi aziendale con nome utente si configura dopo l’installazione, nelle Impostazioni. Per ora usi un cavo di rete o l’hotspot del telefono."
+
+msgid "Ich habe die Hinweise zu Nutzung und Haftung gelesen und bin vollständig damit einverstanden."
+msgstr "Ho letto le avvertenze sull’uso e sulla responsabilità e le accetto integralmente."
+
+msgid "Hinweise lesen"
+msgstr "Leggi le avvertenze"
+
+msgid "Bitte bis zum Schluss lesen. SuisseTux wird nur installiert, wenn Sie vollständig einverstanden sind."
+msgstr "Legga fino alla fine. SuisseTux viene installato solo se accetta integralmente le avvertenze."
+
+msgid "Unten geht es noch weiter."
+msgstr "Il testo continua più in basso."
+
+msgid "Nicht einverstanden"
+msgstr "Non accetto"
+
+msgid "Ich bin vollständig einverstanden"
+msgstr "Accetto integralmente"
+
+msgid "Ist eingeschaltet. Für einen Treiber dieses Computers braucht es nach der Installation eine einmalige Bestätigung. Am Schluss sehen Sie Schritt für Schritt, wie das geht."
+msgstr "È attivo. Un driver di questo computer richiede una conferma una sola volta dopo l’installazione. Alla fine vedrà come fare, passo per passo."
+
+msgid "Noch ein Schritt: Treiber freigeben"
+msgstr "Ancora un passo: autorizzare il driver"
+
+msgid "Beim nächsten Start erscheint einmal ein blauer Bildschirm auf Englisch. Das ist richtig so: Secure Boot fragt, ob es einem Treiber dieses Computers vertrauen darf. Fotografieren Sie diese Seite oder schreiben Sie den Code ab."
+msgstr "Al prossimo avvio appare una sola volta una schermata blu in inglese. È normale: Secure Boot chiede se può fidarsi di un driver di questo computer. Fotografi questa pagina o annoti il codice."
+
+msgid "Ihr Code"
+msgstr "Il Suo codice"
+
+msgid "Innert 10 Sekunden eine Taste drücken"
+msgstr "Premere un tasto entro 10 secondi"
+
+msgid "«Enroll MOK» wählen"
+msgstr "Scegliere «Enroll MOK»"
+
+msgid "«Continue» wählen"
+msgstr "Scegliere «Continue»"
+
+msgid "«Yes» wählen, dann den Code eintippen"
+msgstr "Scegliere «Yes», poi digitare il codice"
+
+msgid "«Reboot» wählen, fertig"
+msgstr "Scegliere «Reboot», finito"
+
+msgid "Wählen mit den Pfeiltasten, bestätigen mit der Eingabetaste. Den Code tippen Sie mit den Zifferntasten der oberen Reihe, ohne Umschalttaste. Er bleibt beim Tippen unsichtbar."
+msgstr "Si sposti con le frecce e confermi con Invio. Digiti il codice con i tasti numerici della fila superiore, senza il tasto Maiusc. Durante la digitazione resta invisibile."
+
+msgid "Verpasst? Kein Problem: SuisseTux startet trotzdem und zeigt Ihnen die Anleitung noch einmal."
+msgstr "Occasione persa? Nessun problema: SuisseTux si avvia comunque e mostra di nuovo le istruzioni."
+

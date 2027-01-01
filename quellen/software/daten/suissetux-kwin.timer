@@ -1,0 +1,11 @@
+[Unit]
+Description=SuisseTux: zweimal täglich nach einer neuen Fassung von KWin sehen
+
+[Timer]
+# Nicht beim Start, damit der Computer schnell bereit ist
+OnBootSec=18min
+OnUnitInactiveSec=12h
+RandomizedDelaySec=20min
+
+[Install]
+WantedBy=timers.target

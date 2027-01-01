@@ -1,0 +1,46 @@
+[Unit]
+Description=SuisseTux Werbeschutz: Sperrliste laden
+After=network-online.target nss-lookup.target
+ConditionPathExists=!/etc/suissetux/werbeschutz/aus
+ConditionKernelCommandLine=!rd.live.image
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/suissetux-werbeschutz holen
+# 75: gerade kein Netz. Das ist kein Fehler, es geht beim nächsten Mal
+SuccessExitStatus=75
+TimeoutStartSec=90
+Nice=15
+IOSchedulingClass=idle
+# Spricht mit dem Internet, darum ohne jedes Recht: eigener flüchtiger Benutzer, schreibt nur in seinen Ordner
+DynamicUser=yes
+StateDirectory=suissetux-werbeschutz
+UMask=0022
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateUsers=yes
+ProtectProc=invisible
+ProcSubset=pid
+ProtectClock=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+MemoryMax=128M
+TasksMax=16
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM

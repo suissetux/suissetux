@@ -1,0 +1,29 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# Erkennt AppArmor und Antivirenprogramme: Programm mit JSON-Ausgabe, Dienst mit Rechten (nur lesen), Wächter in der Sitzung
+RUST=$Q/schutzstand; ZT=$B/arbeit/ziel-schutzstand; F=$RUST/paket
+(export CARGO_TARGET_DIR="$ZT"; cd "$RUST"; cargo build --release --locked --quiet; still cargo test --release --locked)
+x "$ZT/release/schutzstand" "$Z/usr/lib/suissetux/schutzstand"; x "$ZT/release/schutzwaechter" "$Z/usr/lib/suissetux/schutzwaechter"; x "$ZT/release/schutzstand-dienst" "$Z/usr/libexec/suissetux/schutzstand-dienst"
+i -t "$Z/usr/share/suissetux" "$RUST/daten/schutzprogramme.toml"; mkdir -p "$Z/etc/suissetux/schutzprogramme.d"
+i -t "$Z/usr/share/dbus-1/system.d" "$F/org.suissetux.Schutzstand.conf"; i -t "$Z/usr/share/dbus-1/system-services" "$F/org.suissetux.Schutzstand.service"
+i -t "$Z/usr/share/polkit-1/actions" "$F/org.suissetux.schutzstand.policy"; i -t "$Z/usr/lib/systemd/system" "$F/suissetux-schutzstand.service"
+i -t "$Z/usr/lib/systemd/user" "$F/suissetux-schutzwaechter.service"; mkdir -p "$Z/usr/lib/systemd/user/graphical-session.target.wants" "$Z/DEBIAN"; ln -s ../suissetux-schutzwaechter.service "$Z/usr/lib/systemd/user/graphical-session.target.wants/"
+cat > "$Z/DEBIAN/postinst" <<'S'
+#!/bin/sh
+set -e
+if [ "$1" = configure ] && [ -d /run/systemd/system ]; then systemctl daemon-reload || true; systemctl try-restart suissetux-schutzstand.service || true; fi
+exit 0
+S
+cat > "$Z/DEBIAN/prerm" <<'S'
+#!/bin/sh
+set -e
+if [ "$1" = remove ] && [ -d /run/systemd/system ]; then systemctl stop suissetux-schutzstand.service || true; fi
+exit 0
+S
+cat > "$Z/DEBIAN/postrm" <<'S'
+#!/bin/sh
+set -e
+if [ -d /run/systemd/system ]; then systemctl daemon-reload || true; fi
+exit 0
+S
+paket suissetux-schutzstand "libc6 (>= 2.41), libgcc-s1, dbus-user-session, polkitd, systemd
+Recommends: apparmor, suissetux-schutz, suissetux-desktop" "SuisseTux: erkennt AppArmor und Antivirenprogramme und zeigt ihren Stand"

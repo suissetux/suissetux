@@ -1,0 +1,21 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# Schutzprofile (AppArmor) für die eigenen Programme. Welche keines haben und warum: Wissen/02. Ausschalten: sudo aa-disable <name>; eigene Zusätze in /etc/apparmor.d/local/
+RUST=; N=$(cd "$Q/schutz" && find . -maxdepth 1 -type f -printf "%f\n" | sort | tr "\n" " ")
+for n in $N; do i "$Q/schutz/$n" "$Z/etc/apparmor.d/$n"; done; i -t "$Z/etc/apparmor.d/abstractions" "$Q"/schutz/abstractions/suissetux-*
+mkdir -p "$Z/DEBIAN"
+cat > "$Z/DEBIAN/postinst" <<S
+#!/bin/sh
+set -e
+# Beim Einrichten im Installer ist AppArmor nicht erreichbar; dann lädt es die Profile beim ersten Start
+if [ "\$1" = configure ] && aa-enabled --quiet 2>/dev/null; then for n in $N; do [ -e "/etc/apparmor.d/disable/\$n" ] || apparmor_parser -r -T -W "/etc/apparmor.d/\$n" || true; done; fi
+# Erst mit dem neuen Profil darf suissetux-dateien seine Kataloge überall ablegen: danach noch einmal laufen lassen
+[ "\$1" != configure ] || dpkg-trigger --no-await /opt/suissetux-kwin 2>/dev/null || true
+exit 0
+S
+cat > "$Z/DEBIAN/prerm" <<S
+#!/bin/sh
+set -e
+if [ "\$1" = remove ] && aa-enabled --quiet 2>/dev/null; then for n in $N; do apparmor_parser -R "/etc/apparmor.d/\$n" 2>/dev/null || true; done; fi
+exit 0
+S
+paket suissetux-schutz "apparmor (>= 4.1)" "SuisseTux: Schutzprofile für die eigenen Programme"

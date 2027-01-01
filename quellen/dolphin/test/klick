@@ -1,0 +1,4 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# klick <bild.png> <gui-befehle…>: Bedienung in der VM mit Bild nach arbeit/bilder-dolphin
+cd "$(dirname "$0")/../../.."; b=$1; shift; python3 -I vm/gui.py /tmp/sxdeb-vm/rechtsklick "$@" warte=0.8 foto="arbeit/bilder-dolphin/$b"

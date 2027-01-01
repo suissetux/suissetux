@@ -1,0 +1,45 @@
+[workspace]
+resolver = "3"
+exclude = ["fremd"]
+members = ["crates/mk-core", "crates/mk-sync", "crates/mk-google", "crates/mk-daemon", "crates/mk-ui"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[workspace.dependencies]
+mk-core = { path = "crates/mk-core" }
+# Farben der Designs, gemeinsam mit dem Desktop
+designs = { path = "../quellen/designs" }
+mk-sync = { path = "crates/mk-sync" }
+mk-google = { path = "crates/mk-google" }
+anyhow = "1"
+thiserror = "2"
+chrono = { version = "0.4", features = ["serde"] }
+chrono-tz = "0.10"
+rrule = "0.14"
+rusqlite = { version = "0.44", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1"
+uuid = { version = "1", features = ["v4"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync", "net", "io-util", "signal"] }
+zbus = { version = "6", default-features = false, features = ["tokio", "proxy", "service"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "json", "query", "form", "http2", "charset"] }
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "prefer-post-quantum", "std", "tls12", "logging"] }
+quick-xml = "0.43"
+url = "2"
+tempfile = "3"
+
+# Durchsichtige Flächen und Schatten ohne Grafikbeschleunigung, siehe fremd/LIESMICH.md
+[patch.crates-io]
+softbuffer = { path = "fremd/softbuffer" }
+iced_tiny_skia = { path = "fremd/iced_tiny_skia" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true

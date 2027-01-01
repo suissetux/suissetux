@@ -1,0 +1,28 @@
+# SuisseTux: Was ein eigenes Fensterprogramm braucht: System lesen, Grafikkarte, Schriften, Symbole, eigene Einstellungen und Zwischenspeicher.
+  include <abstractions/suissetux-allgemein>
+  / r,
+  /{usr,etc,opt,var,sys}/{,**} r,
+  /{usr,opt}/** m,
+  # Grafikkarte, Fenster und Zwischenablage
+  /{dev,run,tmp}/{,**} rwkm,
+  /memfd:** rwm,
+  # Dienste der Sitzung starten ohne Schutzprofil; neue Einträge dafür legt hier niemand an
+  audit deny /run/user/*/systemd/{user,user.control,transient,generator,generator.early,generator.late}/{,**} wl,
+  @{PROC}/{,**} r,
+  owner @{PROC}/@{pid}/task/@{tid}/comm rw,
+
+  @{HOME}/ r,
+  owner @{HOME}/.{config,cache,local,local/share,local/state}/ rw,
+  owner @{HOME}/.config/{,**} r,
+  owner @{HOME}/.local/share/{applications,flatpak,fonts,icons,themes,color-schemes,vulkan,glvnd,drirc.d}/{,**} r,
+  owner @{HOME}/.{fonts,icons,themes}/{,**} r,
+  owner @{HOME}/.drirc r,
+  owner @{HOME}/.config/suissetux/{,**} rwkl,
+  owner @{HOME}/.local/share/suissetux/{,**} rwkl,
+  # Zwischenspeicher der Grafiktreiber und Schriften
+  owner @{HOME}/.cache/{,**} rwkl,
+  owner @{HOME}/.nv/{,**} rwkl,
+
+  network netlink raw,
+  unix,
+  dbus,

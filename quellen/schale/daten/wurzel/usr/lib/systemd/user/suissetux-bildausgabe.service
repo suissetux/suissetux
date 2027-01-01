@@ -1,0 +1,13 @@
+[Unit]
+Description=SuisseTux: Protokoll der Bildausgabe (~/.local/state/suissetux/bildausgabe.log)
+PartOf=graphical-session.target
+After=plasma-kwin_wayland.service
+
+[Service]
+# exec statt oneshot: Die Anmeldung wartet nicht auf das Protokoll
+Type=exec
+RemainAfterExit=yes
+ExecStart=/usr/lib/suissetux/bildausgabe anmelden
+ExecStop=/usr/lib/suissetux/bildausgabe nachtragen
+TimeoutStopSec=10
+Nice=15

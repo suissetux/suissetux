@@ -1,0 +1,70 @@
+--- a/hdrcalibrator/hdrhelper.cpp
++++ b/hdrcalibrator/hdrhelper.cpp
+@@ -86,14 +86,37 @@
+     params.referenceLuminance = referenceLuminance;
+     params.maximumLuminance = maximumLuminance;
+ 
++    window->installEventFilter(this);
++    watchSurface(window);
+     const auto waylandWindow = window->nativeInterface<QNativeInterface::Private::QWaylandWindow>();
+     if (!waylandWindow || !waylandWindow->surface()) {
+-        window->installEventFilter(this);
+         return;
+     }
+     setImageDescription(window);
+ }
+ 
++// Hiding a window destroys its wl_surface but keeps the platform window. The color management surface is inert from then on,
++// and using it (for example from a pending image description) is a fatal protocol error
++void HdrHelper::watchSurface(QQuickWindow *window)
++{
++    const auto waylandWindow = window->nativeInterface<QNativeInterface::Private::QWaylandWindow>();
++    auto &params = m_surfaces[window];
++    if (!waylandWindow || params.watched == waylandWindow) {
++        return;
++    }
++    params.watched = waylandWindow;
++    connect(waylandWindow, &QNativeInterface::Private::QWaylandWindow::surfaceDestroyed, this, [this, window]() {
++        if (const auto it = m_surfaces.find(window); it != m_surfaces.end()) {
++            it->second.surface.reset();
++        }
++    });
++    connect(waylandWindow, &QNativeInterface::Private::QWaylandWindow::surfaceCreated, this, [this, window]() {
++        if (m_surfaces.contains(window)) {
++            setImageDescription(window);
++        }
++    });
++}
++
+ void HdrHelper::setImageDescription(QQuickWindow *window)
+ {
+     auto &params = m_surfaces[window];
+@@ -131,7 +154,10 @@
+     if (event->type() == QEvent::PlatformSurface) {
+         auto surfaceEvent = static_cast<QPlatformSurfaceEvent *>(event);
+         if (surfaceEvent->surfaceEventType() == QPlatformSurfaceEvent::SurfaceCreated) {
++            watchSurface(window);
+             setImageDescription(window);
++        } else if (const auto it = m_surfaces.find(window); it != m_surfaces.end()) {
++            it->second.surface.reset();
+         }
+     }
+     return false;
+--- a/hdrcalibrator/hdrhelper.h
++++ b/hdrcalibrator/hdrhelper.h
+@@ -42,6 +42,7 @@
+ 
+ private:
+     void setImageDescription(QQuickWindow *window);
++    void watchSurface(QQuickWindow *window);
+     bool eventFilter(QObject *watched, QEvent *event) override;
+ 
+     const std::unique_ptr<ColorManagementGlobal> m_global;
+@@ -51,6 +52,7 @@
+         RenderIntent renderIntent;
+         uint32_t referenceLuminance;
+         uint32_t maximumLuminance;
++        QPointer<QObject> watched;
+     };
+     std::unordered_map<QQuickWindow *, WindowParams> m_surfaces;
+ };

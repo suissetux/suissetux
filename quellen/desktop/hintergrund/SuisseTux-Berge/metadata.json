@@ -1,0 +1,15 @@
+{
+ "KPlugin": {
+  "Authors": [
+   {
+    "Name": "SuisseTux"
+   }
+  ],
+  "Id": "SuisseTux-Berge",
+  "License": "GPL-3.0-or-later",
+  "Name": "SuisseTux Mountains",
+  "Name[de]": "SuisseTux Berge",
+  "Name[fr]": "SuisseTux Montagnes",
+  "Name[it]": "SuisseTux Montagne"
+ }
+}

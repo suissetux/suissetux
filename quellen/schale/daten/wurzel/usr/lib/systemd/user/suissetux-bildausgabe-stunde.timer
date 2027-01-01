@@ -1,0 +1,8 @@
+[Unit]
+Description=SuisseTux: stündlich Fehler der Bildausgabe nachtragen
+PartOf=graphical-session.target
+
+[Timer]
+OnActiveSec=1h
+OnUnitActiveSec=1h
+AccuracySec=5min

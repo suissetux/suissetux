@@ -1,0 +1,8 @@
+[Unit]
+Description=SuisseTux: auf einen neu eingespielten Grafiktreiber achten
+
+[Path]
+PathChanged=/var/lib/suissetux-software/treiber.json
+
+[Install]
+WantedBy=graphical-session.target

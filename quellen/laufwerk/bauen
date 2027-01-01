@@ -1,0 +1,9 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# bauen <zielordner>: übersetzt das kded-Modul. Kopf- und Bibliotheksdateien kommen aus der Bauumgebung (werkzeug/werk).
+set -euo pipefail
+hier=$(dirname "$(realpath "$0")"); Z=$(realpath -m "$1"); W=$(realpath -m "$hier/../../arbeit/laufwerk-bau"); mkdir -p "$W" "$Z"
+U=/usr; L=$U/lib/x86_64-linux-gnu; I=$U/include/x86_64-linux-gnu/qt6
+M=$(find "$U/lib/qt6" -name moc -type f | head -1); F=(-I"$I"); for m in Core Gui Widgets DBus; do F+=(-I"$I/Qt$m"); done; for m in KCoreAddons KDBusAddons KWidgetsAddons KWallet KWindowSystem Solid; do F+=(-I"$U/include/KF6/$m"); done; F+=(-I"$U/include" -I"$U/include/KF6" -I"$hier/../dolphin/qt")
+"$M" "${F[@]}" "$hier/laufwerk.cpp" -o "$W/laufwerk.moc"
+g++ -std=c++20 -O2 -fPIC -shared -Wall -Wextra -fvisibility=hidden -DQT_NO_DEBUG -DQT_PLUGIN -ffile-prefix-map="$W"=. -ffile-prefix-map="$hier"=. -ffile-prefix-map="$hier/../dolphin/qt"=. "${F[@]}" -I"$W" "$hier/laufwerk.cpp" -o "$Z/soliduiserver.so" -L"$L" -Wl,--as-needed,-rpath-link="$L",--allow-shlib-undefined,-z,relro,-z,now -l:libKF6CoreAddons.so.6 -l:libKF6DBusAddons.so.6 -l:libKF6WidgetsAddons.so.6 -l:libKF6Wallet.so.6 -l:libKF6WindowSystem.so.6 -l:libKF6Solid.so.6 -l:libQt6Widgets.so.6 -l:libQt6DBus.so.6 -l:libQt6Gui.so.6 -l:libQt6Core.so.6 -s

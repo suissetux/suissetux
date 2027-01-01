@@ -1,0 +1,23 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# werkzeug/kapsel-bauen [teile …]: übersetzt die KWin-Kapsel in einer abgeschlossenen Debian-Umgebung (nur Quellen aus arbeit/kapsel/src, kein Netz). Ohne Angabe alles, sonst nur die genannten Teile; „ab:<teil>“ baut ab dort weiter.
+# werkzeug/kapsel-bauen system: libkscreen für die Programme von Debian in der neuen Sitzung (quellen/kwin/system.sh)
+# werkzeug/kapsel-bauen nachtrag: nur unsere eigenen Module neu, nach arbeit/kapsel/nachtrag (quellen/kwin/nachtrag); die Kapsel selbst bleibt, wie sie ausgeliefert ist
+# werkzeug/kapsel-bauen packen: danach; legt den Inhalt des Pakets nach arbeit/kapsel/fertig
+# Vorher: werkzeug/kapsel holen; werkzeug/kapsel auspacken. Danach: pakete/bauen.sh suissetux-kwin
+set -euo pipefail; cd "$(dirname "$0")/.."; B=$PWD; O=/tmp/sxdeb-bau; mkdir -p -m755 $O arbeit/kapsel/ccache
+if [ "${1:-}" = system ]; then T=$O/system; L=baupakete-system; S=system.sh; shift
+  # Womit verglichen wird: die Programme von Debian, die diese Bibliothek benutzen
+  N=arbeit/kapsel/nutzer; rm -rf $N; mkdir -p $N; . werkzeug/umgebung; . werkzeug/quellen
+  for p in powerdevil libpowerdevilcore2 kscreen xdg-desktop-portal-kde; do f=$(curl -fsS "$QS/dists/trixie/main/binary-amd64/Packages.xz" -o /tmp/sxdeb-werkzeug/pk.xz -z /tmp/sxdeb-werkzeug/pk.xz; xz -dc /tmp/sxdeb-werkzeug/pk.xz | awk -v p="$p" '/^Package: /{d=($2==p)} d && /^Filename: /{print $2} d && /^SHA256: /{print $2}' | tr '\n' ' '); set -- "$@"; read -r a b <<< "$f"; [ -n "$a" ] || { echo "$p gibt es bei Debian nicht" >&2; exit 1; }; curl -fsS -o "$N/$p.deb" "$QS/$a"; echo "$b  $N/$p.deb" | sha256sum -c --quiet; done
+elif [ "${1:-}" = packen ]; then T=$O/kapsel; L=baupakete; S=packen.sh; shift; [ -d $O/system/opt/suissetux-kwin ] || { echo "zuerst: werkzeug/kapsel-bauen system" >&2; exit 1; }
+  . quellen/kwin/versionen; F=opt/suissetux-kwin/$PLASMA-$AUSGABE; werkzeug/ns bash -euc 'rm -rf "$2/$3/system"; cp -a "$1/$3/system" "$2/$3/system"' _ $O/system $T "$F"
+else T=$O/kapsel; L=baupakete; S=bauen.sh; fi; NACH=; [ "${1:-}" != nachtrag ] || { NACH=1; set -- eigen; }
+if [ ! -d $T/usr ]; then
+  . werkzeug/umgebung; . werkzeug/quellen; werkzeug/ns mkdir -p -m755 $T
+  werkzeug/baum $T "arbeit/kapsel/$L.log" --include="$(sort -u quellen/kwin/$L | paste -sd,)" trixie - "${DEBIAN[@]}"
+fi
+werkzeug/ns bash -euc 'T=$1; B=$2; S=$3; shift 3; mkdir -p $T/k $T/q $T/bau; mount --bind "$B/arbeit/kapsel" $T/k; mount --bind "$B/quellen" $T/q; mount -o remount,bind,ro $T/q; exec "$B/werkzeug/chr" $T /q/kwin/$S "$*"' _ $T "$B" $S "$@"
+if [ -n "$NACH" ]; then . quellen/kwin/versionen; F=$PLASMA-$AUSGABE
+  while read -r f p _; do case $f:$p in "$F":plugins/*) mkdir -p "arbeit/kapsel/nachtrag/$f/${p%/*}"; install -m644 "$T/opt/suissetux-kwin/$f/$p" "arbeit/kapsel/nachtrag/$f/$p"; echo "nachtrag $f/$p";; esac; done < quellen/kwin/nachtrag
+fi

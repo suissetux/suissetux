@@ -1,0 +1,22 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# meldungen <fr_CH.UTF-8> <aus.png>: löst Mitteilungen und Fehler aus (Drucken, Packen, Drehen, ESET, Nextcloud …) und legt die Bilder auf ein Blatt. Die Sitzung muss schon in dieser Sprache laufen.
+cd "$(dirname "$0")/../../.."; export SPR=$1; T=quellen/dolphin/test; P=arbeit/bilder-dolphin; A=suissetux-aktion; n=0; rm -f $P/m-*.png
+r(){ vm/s 2253 "$1" >/dev/null 2>&1; }
+m(){ n=$((n+1)); $T/u "cd ~/M; ($1) >/dev/null 2>/tmp/m.txt & sleep ${2:-1.3}"; $T/klick $(printf m-%02d.png $n); sleep 5.5; }
+r 'mount -t tmpfs -o size=40k,uid=1000 none /mnt; mkdir -p /opt/eset/eea/bin; printf "#!/bin/sh\nexit \$(cat /tmp/eset)\n" > /opt/eset/eea/bin/odscan; chmod 755 /opt/eset/eea/bin/odscan; echo 0 > /tmp/eset; chmod 666 /tmp/eset'
+$T/u 'rm -rf ~/M; mkdir ~/M; cd ~/M; cp ~/T/*.jpg a.jpg; printf "\377\330\377\341\377\377kaputt" > k.jpg; echo x > c.docx; echo x > b.txt; echo x > zu.txt; chmod 0 zu.txt; head -c 30000 /dev/urandom > /mnt/z.bin'
+m "$A pfad a.jpg"; m "$A zip a.jpg"; m "$A zip /mnt/z.bin" 1.6; m "$A zip zu.txt"; m "$A drehen k.jpg"; m "$A drehen b.txt"; m "$A pruefsumme zu.txt"; m "$A nextcloud a.jpg"
+m "$A drucken b.txt" 2.5; m "$A drucken c.docx a.jpg" 2.5; m "CUPS_SERVER=127.0.0.1:9 $A drucken b.txt" 2; m "$A neu ordner /usr"; m "$A neu txt /mnt/fehlt"
+for c in 0 50 100; do m "echo $c > /tmp/eset; $A eset a.jpg"; done
+r 'systemctl stop cups.path cups.socket cups; cp -a /etc/cups/printers.conf /root/pc; : > /etc/cups/printers.conf; systemctl start cups.socket cups'; m "$A drucken b.txt" 2; r 'systemctl stop cups.socket cups; cp -a /root/pc /etc/cups/printers.conf; systemctl start cups.path cups.socket cups'
+$T/u 'd=~/.config/suissetux; ls -R ~/.config/suissetux; f=$(ls ~/.config/suissetux/desktop.toml); cp $f /tmp/d.toml; echo "x = [" > $f; cd ~/M; suissetux-aktion hintergrund a.jpg; sleep 1.2; cp /tmp/d.toml $f'; n=$((n+1)); $T/klick $(printf m-%02d.png $n)
+r 'umount /mnt; rm -rf /opt/eset'; $T/u 'ls -A ~/M'
+python3 -I - "$P" "$2" <<'P'
+import sys,glob
+from PIL import Image
+d,a=sys.argv[1:]; b=[Image.open(f).convert("RGB").crop((1530,880,1920,1024)) for f in sorted(glob.glob(d+"/m-*.png"))]
+s=4; o=Image.new("RGB",(390*s,144*((len(b)+s-1)//s)))
+for i,x in enumerate(b): o.paste(x,(390*(i%s),144*(i//s)))
+o.save(d+"/"+a)
+P

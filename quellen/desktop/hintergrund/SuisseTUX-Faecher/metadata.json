@@ -1,0 +1,15 @@
+{
+ "KPlugin": {
+  "Authors": [
+   {
+    "Name": "SuisseTux"
+   }
+  ],
+  "Id": "SuisseTUX-Faecher",
+  "License": "GPL-3.0-or-later",
+  "Name": "SuisseTux Fan",
+  "Name[de]": "SuisseTux Fächer",
+  "Name[fr]": "SuisseTux Éventail",
+  "Name[it]": "SuisseTux Ventaglio"
+ }
+}

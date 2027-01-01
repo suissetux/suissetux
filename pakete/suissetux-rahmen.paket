@@ -1,0 +1,8 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+cp -r --no-preserve=ownership "$Q/rahmen/wurzel/." "$Z/"
+"$Q/rahmen/kwin/bauen" "$Z/usr/lib/x86_64-linux-gnu/qt6/plugins/org.kde.kdecoration3" "$Z/usr/lib/suissetux/ecken.so"
+# Verbesserte Module zu einer schon ausgelieferten Fassung von KWin unter /opt (quellen/kwin/nachtrag); die Sitzung stellt sie KWin voran.
+# Neu bauen: werkzeug/kapsel-bauen nachtrag
+while read -r f p _; do case $f:$p in \#*) continue;; *:plugins/*) n="$B/arbeit/kapsel/nachtrag/$f/$p"; [ -s "$n" ] || { echo "fehlt: $n" >&2; exit 1; }; i "$n" "$Z/usr/lib/suissetux/kwin-nachtrag/$f/$p"; strip --strip-unneeded "$Z/usr/lib/suissetux/kwin-nachtrag/$f/$p";; esac; done < "$Q/kwin/nachtrag"
+# Lädt KWin den Rahmen einmal nicht, nimmt es den von KDE (Breeze); ohne Titelleiste steht niemand da
+paket suissetux-rahmen "libkdecorations3-6, libkf6coreaddons6, libqt6gui6, libqt6dbus6, kwin-style-breeze, suissetux-boot" "SuisseTux: Fensterrahmen, hell und dunkel"

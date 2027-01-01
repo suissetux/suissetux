@@ -1,0 +1,64 @@
+// Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+import { S, Knopf, Bildknopf } from "bausteine.slint";
+import { Ring } from "ring.slint";
+import { D, Lauf, Netzlage, Fingerlage, Schluesselart, Schluessellage } from "daten.slint";
+import { Willkommen, Netzwerk, LaufwerkSeite, Konto, Fingerabdruck, Schluessel, Uebersicht, Hinweisblatt, Installation } from "seiten.slint";
+import { Texte } from "texte.slint";
+export { D, Texte }
+
+// Logo, dessen Ring sich mit jedem Schritt weiter füllt; während der Installation zeigt er den Fortschritt
+component Fortschritt inherits Rectangle { in property <float> ziel; property <float> stand: root.ziel; animate stand { duration: 900ms; easing: ease-out; } width: 230px; height: 230px;
+    accessible-role: progress-indicator; accessible-label: "SuisseTux"; accessible-value: round(root.ziel * 100); accessible-value-minimum: 0; accessible-value-maximum: 100;
+    Image { width: 100%; height: 100%; source: @image-url("bilder/logo-grund.svg"); }
+    for t in Ring.teile: Path { property <float> sicht: clamp((root.stand * 420 - t.w) / 26, 0, 1); visible: self.sicht > 0; width: 100%; height: 100%; viewbox-width: 256; viewbox-height: 256; commands: t.d; fill: t.f.mix(#35335F, self.sicht); } }   // deckend gemischt: die Stücke überlappen sich, durchscheinend gäbe es Nähte
+
+// Linke Seite: Nacht mit Logo, Schritten und Bergen. Auf breiteren Bildschirmen wächst sie mit
+component Nacht inherits Rectangle { clip: true; background: @linear-gradient(180deg, #0D0E1F 0%, #1B1A42 62%, #1B1A42 100%);
+    property <length> oben: 56px + max(0px, root.height - 1080px) * 0.35;
+    property <[string]> namen: [@tr("Willkommen"), @tr("Netzwerk"), @tr("Laufwerk"), @tr("Konto"), @tr("Sicherheitsschlüssel"), @tr("Übersicht"), @tr("Installation")];
+    Rectangle { x: (root.width - self.width) / 2; y: root.oben - 146px; width: 600px; height: 600px; background: @radial-gradient(circle, #4B46A89E 0%, #3A369047 32%, #2C287000 70.7%); }
+    Image { x: (root.width - self.width) / 2; y: root.height - self.height; width: 1000px; height: 248px; source: @image-url("bilder/berge.png"); }
+    Fortschritt { x: (root.width - self.width) / 2; y: root.oben; ziel: D.seite == 6 ? D.prozent / 100 : (D.seite + 1) / 7; }
+    HorizontalLayout { y: root.oben + 244px; height: 56px; alignment: center; accessible-role: none; Text { text: "Suisse"; font-size: 46px; font-weight: 300; letter-spacing: -0.5px; color: #F2F5FF; vertical-alignment: center; accessible-role: none; } Text { text: "Tux"; font-size: 46px; font-weight: 700; letter-spacing: -0.5px; color: #F2F5FF; vertical-alignment: center; accessible-role: none; } }
+    property <length> tiefer: D.seite == 6 ? 56px : 0px; animate tiefer { duration: 300ms; easing: ease-out; }
+    if D.seite == 6: Text { y: root.oben + 306px; width: 100%; height: 50px; horizontal-alignment: center; vertical-alignment: center; text: @tr("{} %", D.prozent); font-size: 40px; font-weight: 300; color: white; }
+    for n[i] in root.namen: z := Rectangle { property <bool> war: i < D.seite || (i == 6 && D.lauf == Lauf.fertig); property <bool> jetzt: i == D.seite && !self.war;
+        x: (root.width - self.width) / 2; y: root.oben + 322px + root.tiefer + i * 44px; width: 400px; height: 44px; border-radius: 10px; background: self.jetzt ? #FFFFFF1F : transparent; animate background { duration: 250ms; }
+        accessible-role: list-item; accessible-label: n; accessible-item-index: i; accessible-item-selected: i == D.seite;
+        if z.jetzt: Rectangle { x: 3px; width: 4px; height: 18px; border-radius: 2px; background: #A79DFF; }
+        Rectangle { x: 18px; width: 28px; height: 28px; border-radius: 14px; border-width: z.war || z.jetzt ? 0px : 2px; border-color: #6673A8; background: z.war ? #7B6BF3 : z.jetzt ? white : transparent; animate background { duration: 300ms; }
+            if z.war: Image { width: 18px; height: 18px; source: @image-url("bilder/z-haken.svg"); }
+            if !z.war: Text { text: i + 1; font-size: 14px; font-weight: 600; color: z.jetzt ? #5146D8 : #B9C3E6; accessible-role: none; } }
+        Text { x: 64px; width: parent.width - 80px; height: 100%; text: n; vertical-alignment: center; overflow: elide; font-size: 19px; font-weight: z.jetzt ? 600 : 400; color: z.jetzt ? white : z.war ? #E4E8FA : #B9C3E6; accessible-role: none; } } }
+
+export component Haupt inherits Window {
+    title: "SuisseTux"; default-font-family: "Figtree"; background: S.flaeche; preferred-width: 1920px; preferred-height: 1080px;
+    // Anderer Bildschirm oder andere Auflösung: Massstab neu bestimmen
+    callback groesse(); changed width => { groesse(); } changed height => { groesse(); }
+    property <length> links: 620px + min(380px, max(0px, root.width - 1920px) * 0.4);
+    Nacht { x: 0; y: 0; width: root.links; height: 100%; }
+
+    tag := Rectangle { x: root.links; y: 0; width: root.width - root.links; height: 100%; background: S.flaeche;
+        // Alle Seiten sind 1116 Punkte breit und stehen in der Mitte der rechten Seite
+        property <length> rand: (self.width - 1116px) / 2;
+        // Unter den Hinweisen ist nichts erreichbar, auch nicht mit der Tabulatortaste
+        property <bool> frei-legen: !(D.seite == 5 && D.hinweise-offen);
+        Rectangle { x: parent.rand; y: 76px + max(0px, root.height - 1080px) * 0.35; width: 1116px; height: 808px; visible: parent.frei-legen;
+            if D.seite == 0: Willkommen { } if D.seite == 1: Netzwerk { } if D.seite == 2: LaufwerkSeite { } if D.seite == 3 && !D.finger-offen: Konto { } if D.seite == 3 && D.finger-offen: Fingerabdruck { } if D.seite == 4: Schluessel { } if D.seite == 5: Uebersicht { } if D.seite == 6: Installation { } }
+        Rectangle { y: parent.height - 92px; height: 92px; visible: parent.frei-legen; background: white; Rectangle { y: 0; height: 1px; background: S.rand; }
+            // Die Bilder der beiden Knöpfe stehen bündig unter dem Text, darum 10 Punkte weiter aussen
+            HorizontalLayout { padding-left: tag.rand - 10px; padding-right: tag.rand; spacing: 14px;
+                HorizontalLayout { spacing: 10px; padding-top: 24px; padding-bottom: 24px;
+                    Bildknopf { bild: D.netz == Netzlage.kabel || D.netz == Netzlage.funk ? @image-url("bilder/z-netz.svg") : @image-url("bilder/z-kein-netz.svg"); text: D.netz == Netzlage.kabel || D.netz == Netzlage.funk ? @tr("Verbunden: {}", D.netz-name) : @tr("Nicht verbunden"); druck => { if (D.seite < 6) { D.seite = 1; } } }
+                    if D.seite < 6 || D.lauf != Lauf.laeuft: Bildknopf { bild: @image-url("bilder/z-aus.svg"); text: @tr("Ausschalten"); druck => { D.ausschalten(); } } }
+                Rectangle { horizontal-stretch: 1; }
+                VerticalLayout { alignment: center; HorizontalLayout { spacing: 14px;
+                    if D.seite > 0 && D.seite < 6: Knopf { text: @tr("Zurück"); frei: D.key-lage != Schluessellage.wartet && D.key-lage != Schluessellage.pin-pruefen; druck => { D.zurueck(); } }
+                    if D.seite == 3 && D.finger-offen && D.finger-lage != Fingerlage.wahl: Knopf { text: D.finger-lage == Fingerlage.fertig ? @tr("Doch nicht verwenden") : @tr("Ohne Fingerabdruck weiter"); druck => { D.finger-ohne(); } }
+                    if D.seite == 4 && D.key-lage != Schluessellage.fertig: Knopf { text: @tr("Ohne Schlüssel weiter"); frei: D.key-lage != Schluessellage.wartet && D.key-lage != Schluessellage.pin-pruefen; druck => { D.key-ohne(); } }
+                    if D.seite < 5: Knopf { haupt: true; text: @tr("Weiter"); frei: D.weiter-frei; druck => { D.weiter(); } }
+                    if D.seite == 5: Knopf { haupt: true; text: @tr("Jetzt installieren"); frei: D.bestaetigt && D.hinweise-ja && D.weiter-frei; druck => { D.weiter(); } }
+                    if D.seite == 6: Knopf { text: D.einzelheiten ? @tr("Einzelheiten ausblenden") : @tr("Einzelheiten anzeigen"); druck => { D.einzelheiten = !D.einzelheiten; } }
+                    if D.seite == 6 && D.lauf == Lauf.fertig: Knopf { haupt: true; text: D.neustart-in >= 0 ? @tr("Neu starten ({})", D.neustart-in) : @tr("Neu starten"); druck => { D.neustart(); } } } } } }
+        if D.seite == 5 && D.hinweise-offen: Hinweisblatt { x: 0; y: 0; width: 100%; height: 100%; } }
+}

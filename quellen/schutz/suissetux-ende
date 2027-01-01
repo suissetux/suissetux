@@ -1,0 +1,56 @@
+# SuisseTux: spielt beim Ausschalten oder Neustarten die offenen Updates ein. Es beauftragt nur: Pakete richtet der Dienst von Sui-Software ein,
+# Flatpak, fwupd und die AppImages des Benutzers sind eigene Programme mit eigenen Regeln und laufen darum ausserhalb dieses Profils.
+# Eigene Zusätze: /etc/apparmor.d/local/suissetux-ende
+abi <abi/4.0>,
+include <tunables/global>
+
+profile suissetux-ende /usr/libexec/suissetux/suissetux-ende flags=(attach_disconnected) {
+  include <abstractions/suissetux-helfer>
+  include <abstractions/nameservice>
+  capability dac_read_search,
+  capability kill,
+  /usr/libexec/suissetux/suissetux-ende mr,
+
+  # Andere Programme
+  /usr/bin/plymouth Ux,
+  /usr/bin/getent Ux,
+  /usr/bin/flatpak Ux,
+  /usr/bin/fwupdmgr Ux,
+  /usr/bin/{apt-cache,dpkg-query} Ux,
+  /usr/sbin/runuser Ux,
+  signal send set=(int,kill) peer=unconfined,
+  signal send set=(int,kill) peer=flatpak,
+  /dev/ptmx rw,
+  /dev/pts/* rw,
+
+  # Auftrag, Bericht und Schätzwerte
+  /run/suissetux-software/ r,
+  /run/suissetux-software/ende.json rw,
+  /var/lib/suissetux-software/{,**} r,
+  /var/lib/suissetux-software/ende.json{,.neu} rw,
+  /var/lib/dpkg/{,**} r,
+  /var/lib/{dpkg,apt/lists}/lock* rk,
+  /var/cache/apt/archives/lock rk,
+  /boot/ r,
+  /var/lib/dkms/{,**} r,
+  /var/lib/fwupd/metadata/{,**} r,
+  /var/lib/flatpak/{,**} r,
+  # Beim Ausschalten keine belanglosen Kernelmeldungen mehr auf dem Bildschirm
+  @{PROC}/sys/kernel/printk w,
+  @{sys}/class/power_supply/ r,
+  @{sys}/devices/**/power_supply/** r,
+  @{sys}/module/nvidia/version r,
+  @{sys}/fs/cgroup/{,**} r,
+  # Nur ob es dort eigene Apps gibt; ausgeführt wird alles mit den Rechten des Benutzers
+  @{HOME}/.local/share/flatpak/app/ r,
+  @{HOME}/.local/share/suissetux/appimages/ r,
+
+  dbus send bus=system peer=(name=org.freedesktop.DBus),
+  dbus receive bus=system peer=(name=org.freedesktop.DBus),
+  dbus send bus=system path=/org/suissetux/Software interface=org.suissetux.Software1 member={Planen,Ausfuehren,Stand,Abbrechen},
+  dbus receive bus=system path=/org/suissetux/Software,
+  dbus send bus=system path=/org/freedesktop/login1 interface=org.freedesktop.login1.Manager member=Inhibit,
+  dbus send bus=system path=/ interface=org.freedesktop.DBus.Properties member=Get peer=(name=org.freedesktop.fwupd),
+
+  include if exists <local/suissetux-ende>
+}

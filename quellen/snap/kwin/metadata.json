@@ -1,0 +1,24 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "SuisseTux"
+            }
+        ],
+        "Category": "Window Management",
+        "Description": "Snap windows: snap bar at the top edge, edges and corners, snap assist, snap layouts with Meta key + Z",
+        "Description[de]": "Fenster andocken: Andockleiste am oberen Rand, Ränder und Ecken, Andockhilfe, Andocklayouts mit Meta-Taste + Z",
+        "Description[fr]": "Ancrage des fenêtres : barre en haut, bords et coins, assistant et dispositions avec Méta + Z",
+        "Description[it]": "Ancoraggio delle finestre: barra in alto, bordi e angoli, assistente e layout con Meta + Z",
+        "EnabledByDefault": false,
+        "Icon": "view-split-left-right",
+        "Id": "suissetuxsnap",
+        "License": "GPL-3.0-or-later",
+        "Name": "SuisseTux Snap",
+        "Version": "0.1.0"
+    },
+    "X-Plasma-API": "declarativescript",
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-MainScript": "ui/main.qml"
+}

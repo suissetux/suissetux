@@ -1,0 +1,24 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome to SuisseTux
+Name[de]=SuisseTux-Willkommen
+Name[fr]=Bienvenue dans SuisseTux
+Name[it]=Benvenuti in SuisseTux
+GenericName=First steps
+GenericName[de]=Erste Schritte
+GenericName[fr]=Premiers pas
+GenericName[it]=Primi passi
+Comment=Tour, first steps and help for SuisseTux
+Comment[de]=Rundgang, erste Schritte und Hilfe zu SuisseTux
+Comment[fr]=Visite guidée, premiers pas et aide pour SuisseTux
+Comment[it]=Visita guidata, primi passi e aiuto per SuisseTux
+Keywords=welcome;tour;help;start;beginner;introduction;shortcuts;Windows;
+Keywords[de]=Willkommen;Rundgang;Hilfe;Start;Anfänger;Einführung;Tasten;Windows;Anleitung;
+Keywords[fr]=bienvenue;visite;aide;débutant;introduction;raccourcis;Windows;
+Keywords[it]=benvenuto;visita;aiuto;principiante;introduzione;scorciatoie;Windows;
+Exec=suissetux-willkommen
+Icon=suissetux-willkommen
+Terminal=false
+Categories=X-SuisseTux-Apps;Utility;
+StartupNotify=true
+StartupWMClass=suissetux-willkommen

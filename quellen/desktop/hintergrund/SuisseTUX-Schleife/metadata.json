@@ -1,0 +1,15 @@
+{
+ "KPlugin": {
+  "Authors": [
+   {
+    "Name": "SuisseTux"
+   }
+  ],
+  "Id": "SuisseTUX-Schleife",
+  "License": "GPL-3.0-or-later",
+  "Name": "SuisseTux Ribbon",
+  "Name[de]": "SuisseTux Schleife",
+  "Name[fr]": "SuisseTux Ruban",
+  "Name[it]": "SuisseTux Nastro"
+ }
+}

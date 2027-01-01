@@ -1,0 +1,14 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# Baut Sui-Software: bauen [check|test|build|clippy …], Ziel arbeit/ziel-software. Gleiches Vorgehen wie bau/kalender/bauen.
+set -e; H=$(cd "$(dirname "$0")" && pwd); Z=${CARGO_TARGET_DIR:-$H/../../arbeit/ziel-software}; mkdir -p "$Z/pc"
+B=$(cd "$H/../.." && pwd); . "$B/werkzeug/compiler"
+export CARGO_TARGET_DIR=$(cd "$Z" && pwd); PC=$CARGO_TARGET_DIR/pc; L=/usr/lib/x86_64-linux-gnu
+if ! pkg-config --exists xkbcommon 2>/dev/null; then
+  ln -sf "$L/libxkbcommon.so.0" "$PC/libxkbcommon.so"
+  printf 'Name: xkbcommon\nDescription: xkbcommon\nVersion: 1.5.0\nLibs: -lxkbcommon\nCflags:\n' > "$PC/xkbcommon.pc"
+fi
+# Pfade des Baurechners (Benutzername) gehören nicht ins Programm
+C=${CARGO_HOME:-$HOME/.cargo}; K=$(cd "$H/../../kalender" && pwd); U=$'\x1f'; export CFLAGS="-ffile-prefix-map=$C=/cargo"
+export CARGO_ENCODED_RUSTFLAGS="-L${U}native=$PC${U}--remap-path-prefix=$HOME=/bau${U}--remap-path-prefix=$B=/suissetux${U}--remap-path-prefix=$C=/cargo${U}--remap-path-prefix=$K=/kalender${U}--remap-path-prefix=$H=/suisoftware" PKG_CONFIG_PATH="$PC:$PKG_CONFIG_PATH"
+cd "$H"; [ $# = 0 ] && set -- build; exec nice cargo "$1" -j 8 "${@:2}"

@@ -1,0 +1,9 @@
+[Unit]
+Description=SuisseTux: auf gelöschte AppImages achten
+ConditionPathExists=!/run/live
+
+[Path]
+PathChanged=%h/AppImages
+
+[Install]
+WantedBy=graphical-session.target

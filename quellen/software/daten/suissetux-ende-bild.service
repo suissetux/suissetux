@@ -1,0 +1,16 @@
+[Unit]
+Description=SuisseTux: Anzeige für Updates beim Ausschalten oder Neustarten
+DefaultDependencies=no
+After=display-manager.service getty@tty1.service plymouth-start.service plymouth-quit.service plymouth-quit-wait.service
+ConditionKernelCommandLine=!plymouth.enable=0
+ConditionVirtualization=!container
+ConditionPathExists=/usr/sbin/plymouthd
+
+[Service]
+Type=forking
+ExecStart=/usr/sbin/plymouthd --mode=updates --attach-to-session
+ExecStartPost=-/usr/bin/plymouth show-splash
+RemainAfterExit=yes
+# Das Bild bleibt stehen, bis der Computer aus ist
+KillMode=mixed
+SendSIGKILL=no

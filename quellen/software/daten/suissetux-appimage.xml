@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AppImages gelten als Datei zum Einrichten und nicht als Programm: Ein Doppelklick fragt so immer zuerst bei Sui-Software nach -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-suissetux-appimage">
+    <comment>AppImage program</comment>
+    <comment xml:lang="de">AppImage-Programm</comment>
+    <comment xml:lang="fr">Programme AppImage</comment>
+    <comment xml:lang="it">Programma AppImage</comment>
+    <icon name="application-vnd.appimage"/>
+    <generic-icon name="application-x-executable"/>
+    <!-- Auch am Inhalt erkannt: ELF mit der Kennung „AI“ und der Bauart 1 oder 2 -->
+    <magic priority="85">
+      <match type="string" value="\177ELF" offset="0">
+        <match type="string" value="AI\001" offset="8"/>
+        <match type="string" value="AI\002" offset="8"/>
+      </match>
+    </magic>
+    <glob weight="90" pattern="*.appimage"/>
+  </mime-type>
+  <!-- Das System kennt AppImages schon, aber als ausführbares Programm. Je nach Fassung von Qt gewänne diese Art, und der Dateimanager böte „Ausführen“ an -->
+  <mime-type type="application/vnd.appimage"><glob-deleteall/><magic-deleteall/></mime-type>
+  <mime-type type="application/x-iso9660-appimage"><glob-deleteall/><magic-deleteall/></mime-type>
+</mime-info>

@@ -1,0 +1,12 @@
+# Ruft ein Programm KDE Connect, während es nicht läuft, startet es hier; sonst startet es mit der Anmeldung
+[Unit]
+Description=KDE Connect
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionPathExists=/usr/bin/kdeconnectd
+
+[Service]
+Type=dbus
+BusName=org.kde.kdeconnect
+ExecStart=/usr/bin/kdeconnectd
+Environment=LD_PRELOAD=/usr/lib/suissetux/handy/libsuihandy.so

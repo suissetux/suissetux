@@ -1,0 +1,10 @@
+# einlesen mit: . werkzeug/quellen   (nach werkzeug/umgebung). Einzige Stelle für die Paketquellen von Debian beim Bauen: Trixie samt Updates, Sicherheit und Backports.
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# Aus den Backports kommt nur, was quellen/release/apt/50-suissetux erlaubt. SPIEGEL=… nimmt einen anderen Server.
+_q="$(cd "$(dirname "${BASH_SOURCE[0]}")/../quellen/release" && pwd)"; QK=/tmp/sxdeb-werkzeug/schluessel; mkdir -p $QK; cp "$_q"/schluessel/*.gpg "$_q/apt/50-suissetux" $QK/; chmod -R go+rX $QK
+QS=${SPIEGEL:-https://deb.debian.org/debian}; QC="main contrib non-free non-free-firmware"; _s="signed-by=$QK/debian.gpg"
+DEBIAN=("deb [$_s] $QS trixie $QC" "deb [$_s] $QS trixie-updates $QC" "deb [$_s] https://security.debian.org/debian-security trixie-security $QC" "deb [$_s] $QS trixie-backports $QC")
+FREMD=("deb [signed-by=$QK/mozilla.gpg arch=amd64] https://packages.mozilla.org/apt mozilla main" "deb [signed-by=$QK/mozilla.gpg arch=amd64] https://packages.mozilla.org/apt thunderbird-deb main"
+ "deb [signed-by=$QK/onlyoffice.gpg arch=amd64] https://download.onlyoffice.com/repo/debian squeeze main" "deb [signed-by=$QK/steam.gpg arch=amd64,i386] https://repo.steampowered.com/steam/ stable steam"
+ "deb [signed-by=$QK/nvidia.gpg arch=amd64,i386] https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64/ /")
+REGELN="mkdir -p \"\$1/etc/apt/preferences.d\"; cp $QK/50-suissetux \"\$1/etc/apt/preferences.d/\""

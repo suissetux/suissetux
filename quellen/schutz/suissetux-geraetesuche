@@ -1,0 +1,14 @@
+# SuisseTux: lässt Antworten von Druckern und Scannern im eigenen Netz durch die Firewall. Kann nur iptables und ipset rufen.
+# Eigene Zusätze: /etc/apparmor.d/local/suissetux-geraetesuche
+abi <abi/4.0>,
+include <tunables/global>
+
+profile suissetux-geraetesuche /usr/lib/suissetux/geraetesuche {
+  include <abstractions/suissetux-helfer>
+  /usr/lib/suissetux/geraetesuche mr,
+  /etc/ufw/after.init r,
+  /usr/sbin/{ip6tables,iptables,ipset} Ux,
+  /usr/sbin/xtables-nft-multi Ux,
+
+  include if exists <local/suissetux-geraetesuche>
+}

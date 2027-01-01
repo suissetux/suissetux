@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [{ "Name": "SuisseTux" }],
+        "Category": "Accessibility",
+        "Description": "Meldet Spectacle, dass KWin Bildschirmfotos anbietet",
+        "EnabledByDefault": true,
+        "Id": "screenshot",
+        "License": "GPL-3.0-or-later",
+        "Name": "Bildschirmfoto"
+    },
+    "X-KDE-Ordering": 1,
+    "X-Plasma-API": "declarativescript"
+}

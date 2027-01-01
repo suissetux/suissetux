@@ -1,0 +1,141 @@
+#!/usr/bin/env -S python3 -I
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+"""werkzeug/kapsel <neues|holen|auspacken>: Quellen der KWin-Kapsel (KWin, Qt, KDE Frameworks, Wayland).
+neues      vergleicht unsere Versionen mit den Herstellern und nennt neue Sicherheitskorrekturen. Ende 10, wenn etwas zu tun ist. Ändert nichts.
+holen      lädt alles nach arbeit/kapsel/quellen und prüft Signaturen (KDE, Wayland) und Prüfsummen (Qt). Was nicht stimmt, wird gelöscht und bricht ab.
+auspacken  entpackt nach arbeit/kapsel/src, spielt die Korrekturen von Qt und unsere Patches ein.
+Danach baut werkzeug/kapsel-bauen."""
+import concurrent.futures as cf, hashlib, os, re, shutil, subprocess, sys, tarfile, urllib.request, zipfile
+B = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); Q = B + '/quellen/kwin'; A = B + '/arbeit/kapsel'; S = A + '/quellen'; P = A + '/patches'; X = A + '/src'
+V = dict(re.findall(r'^([A-Z_0-9]+)=(\S+)$', open(Q + '/versionen', encoding='utf8').read(), re.M))
+TEILE = [z.split() for z in open(Q + '/teile', encoding='utf8') if z.strip() and z[0] != '#']
+KDE = 'https://download.kde.org/stable/'; QT = 'https://download.qt.io/official_releases/qt/'; FD = 'https://gitlab.freedesktop.org/'
+ENDE = {'libdrm': 'xz', 'libei': 'gz', 'vulkan-loader': 'xz'}
+def reihe(v): return '.'.join(v.split('.')[:2])
+def holen(u, fehlt=False):
+    for i in range(4):
+        try: return urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'curl/8'}), timeout=60).read()
+        except urllib.error.HTTPError as e:
+            if e.code == 404: 
+                if fehlt: return b''
+                raise SystemExit(f'nicht vorhanden: {u}')
+            f = e
+        except Exception as e: f = e
+    raise SystemExit(f'keine Antwort: {u}: {f}')
+def quelle(art, n):
+    """(Datei, Adresse, Schlüsselbund oder None)"""
+    if art == 'deb': v = V[n.upper().replace('-', '_')]; d = f'{n}-{v}.tar.{ENDE[n]}'; return d, f'https://deb.debian.org/debian/pool/main/{n[:4] if n.startswith('lib') else n[0]}/{n}/{n}_{v}.orig.tar.{ENDE[n]}', None
+    v = {'qt': V['QT'], 'kf': V['FRAMEWORKS'], 'pl': V['PLASMA'], 'pwp': V['PLASMA_WAYLAND_PROTOCOLS'], 'fd': V['WAYLAND'] if n == 'wayland' else V['WAYLAND_PROTOCOLS']}[art]; d = f'{n}-{v}.tar.xz'
+    if art == 'qt': d = f'{n}-everywhere-src-{v}.tar.xz'; return d, f'{QT}{reihe(v)}/{v}/submodules/{d}', None
+    if art == 'fd': return d, f'{FD}wayland/{n}/-/releases/{v}/downloads/{d}', 'freedesktop.gpg'
+    return d, KDE + {'kf': f'frameworks/{reihe(v)}/', 'pl': f'plasma/{v}/', 'pwp': 'plasma-wayland-protocols/'}[art] + d, 'kde.gpg'
+def ablegen(pfad, inhalt):
+    t = pfad + '.neu'; open(t, 'wb').write(inhalt); os.replace(t, pfad)
+def pruefen(art, n):
+    d, u, bund = quelle(art, n); f = f'{S}/{d}'
+    if not os.path.exists(f): ablegen(f, holen(u))
+    if art == 'deb': gut = hashlib.sha256(open(f, 'rb').read()).hexdigest() == V[n.upper().replace('-', '_') + '_SHA256']; grund = ['Prüfsumme stimmt nicht']
+    elif bund:
+        if not os.path.exists(f + '.sig'): ablegen(f + '.sig', holen(u + '.sig'))
+        r = subprocess.run(['gpgv', '--keyring', f'{Q}/schluessel/{bund}', f + '.sig', f], capture_output=True); gut = r.returncode == 0; grund = r.stderr.decode(errors='replace').strip().splitlines()[-1:]
+    else:
+        soll = holen(u + '.sha256').split(); ist = hashlib.sha256(open(f, 'rb').read()).hexdigest(); md = dict((b, a) for a, b in re.findall(r'^([0-9a-f]{32})\s+(\S+)$', holen(u.rsplit('/', 1)[0] + '/md5sums.txt').decode(), re.M))
+        gut = bool(soll) and soll[0].decode() == ist and md.get(d) == hashlib.md5(open(f, 'rb').read()).hexdigest(); grund = ['Prüfsumme stimmt nicht']
+    if not gut:
+        for x in (f, f + '.sig'):
+            if os.path.exists(x): os.remove(x)
+    return d, gut, grund
+def cve_liste():
+    r = reihe(V['QT']); meine = {n for a, n in TEILE if a == 'qt'}
+    alle = sorted(set(re.findall(r'href="(CVE-[^"]+\.(?:diff|patch|zip))"', holen(f'{QT}{r}/').decode())))
+    return [(d, n) for d in alle for n in meine if re.search(rf'-(?:qt)?{n}-', d)]
+def befehl_holen():
+    os.makedirs(S, exist_ok=True); shutil.rmtree(P, ignore_errors=True); os.makedirs(P)
+    soll = {quelle(a, n)[0] for a, n in TEILE}
+    for f in os.listdir(S):   # ältere Fassungen
+        if f.removesuffix('.sig') not in soll: os.remove(f'{S}/{f}')
+    with cf.ThreadPoolExecutor(8) as ex:
+        erg = list(ex.map(lambda t: pruefen(*t), TEILE)); r = reihe(V['QT'])
+        for d, n in cve_liste(): os.makedirs(f'{P}/{n}', exist_ok=True); ablegen(f'{P}/{n}/{d}', holen(f'{QT}{r}/{d}'))
+    schlecht = [(d, g) for d, gut, g in erg if not gut]
+    for w, _, orte in os.walk(P):
+        for z in orte:
+            if z.endswith('.zip'):
+                with zipfile.ZipFile(f'{w}/{z}') as zf:
+                    for i in zf.infolist():
+                        if i.filename.endswith(('.diff', '.patch')) and '__MACOSX' not in i.filename: ablegen(f'{w}/{os.path.basename(i.filename)}', zf.read(i))
+                os.remove(f'{w}/{z}')
+    print(f'{len(erg)} Quellen, {len(erg) - len(schlecht)} mit gültiger Signatur oder Prüfsumme'); [print('UNGÜLTIG, gelöscht:', d, *g) for d, g in schlecht]; return 1 if schlecht else 0
+# --- Korrekturen von Qt: Manche stecken schon in der Ausgabe, darum wird jede Stelle einzeln verglichen. Testdateien zählen nicht.
+def stellen(text):
+    datei = None; h = None
+    for z in text.splitlines():
+        if z.startswith('+++ '): datei = re.sub(r'^b/', '', z[4:].split('\t')[0]); h = None; continue
+        if z.startswith(('--- a/', '--- /dev/null', 'diff ', 'index ')): h = None; continue
+        if z.startswith('@@'): h = []; yield datei, h; continue
+        if h is not None and (z[:1] in ' +-' or z == ''): h.append(z or ' ')
+def finde(zeilen, block):
+    if not block: return -1
+    k = [b.rstrip() for b in block]; t = [z.rstrip() for z in zeilen]; tr = [i for i in range(len(t) - len(k) + 1) if t[i:i + len(k)] == k]; return tr[0] if tr else -1
+def kernblock(h, weg, rand):
+    """Zeilen des Hunks ohne die Zeichen in weg, höchstens rand Zeilen Umgebung"""
+    i = [n for n, z in enumerate(h) if z[0] in '+-']; a, b = max(0, i[0] - rand), min(len(h), i[-1] + 1 + rand); return [z[1:] for z in h[a:b] if z[0] != weg]
+def korrektur(ordner, name, text):
+    """enthalten | eingespielt | unklar"""
+    stand = set(); neu = {}
+    for datei, h in list(stellen(text)):
+        if not datei or datei.startswith(('tests/', 'examples/')) or datei == '/dev/null' or not any(z[0] in '+-' for z in h): continue
+        f = f'{ordner}/{datei}'; zz = neu.get(f) or (open(f, encoding='utf8').read().split('\n') if os.path.exists(f) else None)
+        if zz is None: stand.add('fremd' if '/windows/' in datei or '/mac' in datei else 'unklar'); continue
+        plus = [z[1:].strip() for z in h if z[0] == '+' and len(z.strip()) > 6]; minus = [z[1:].strip() for z in h if z[0] == '-' and len(z.strip()) > 6]; menge = {z.strip() for z in zz}
+        for rand in (3, 2, 1):
+            if plus and finde(zz, kernblock(h, '-', rand)) >= 0: stand.add('enthalten'); break
+        else:
+            for rand in (3, 2, 1):
+                alt = kernblock(h, '+', rand); i = finde(zz, alt)
+                if i >= 0 and len([z for z in alt if z.strip()]) >= 2: zz[i:i + len(alt)] = kernblock(h, '-', rand); neu[f] = zz; stand.add('eingespielt'); break
+            else: stand.add('enthalten' if plus and all(z in menge for z in plus) and not any(z in menge and z not in plus for z in minus) else 'unklar')
+    if 'unklar' in stand: return 'unklar'
+    for f, zz in neu.items(): open(f, 'w', encoding='utf8').write('\n'.join(zz))
+    return 'eingespielt' if 'eingespielt' in stand else 'enthalten' if stand else 'nur Tests'
+def geprueft():
+    f = Q + '/korrekturen-geprueft'; return {x[1]: x[2] for x in (z.split(None, 2) for z in open(f, encoding='utf8') if z.strip() and z[0] != '#') if x[0] == V['QT']} if os.path.exists(f) else {}   # gilt nur für genau diese Fassung
+def befehl_auspacken():
+    shutil.rmtree(X, ignore_errors=True); os.makedirs(X); ordner = {}; ende = 0; bericht = []; hand = geprueft()
+    def aus(t):
+        d = quelle(*t)[0]
+        with tarfile.open(f'{S}/{d}') as tf: oben = tf.getnames()[0].split('/')[0]; tf.extractall(X, filter='tar')
+        os.rename(f'{X}/{oben}', f'{X}/{t[1]}')
+    with cf.ThreadPoolExecutor(8) as ex: list(ex.map(aus, TEILE))
+    for _, n in TEILE:
+        d = f'{P}/{n}'
+        for p in sorted(os.listdir(d), key=lambda s: [int(t) if t.isdigit() else t for t in re.split(r'(\d+)', s)]) if os.path.isdir(d) else []:
+            e = korrektur(f'{X}/{n}', p, open(f'{d}/{p}', encoding='utf8', errors='replace').read())
+            if e == 'unklar' and p in hand: e = 'von Hand geprüft: ' + hand[p].strip()
+            bericht.append(f'{n}: {p}: {e}'); ende |= e == 'unklar'
+        d = f'{Q}/patches/{n}'
+        for p in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+            r = subprocess.run(['patch', '-p1', '-N', '-F0', '-i', f'{d}/{p}'], cwd=f'{X}/{n}', capture_output=True, text=True); bericht.append(f'{n}: {p} (SuisseTux): ' + ('eingespielt' if r.returncode == 0 else 'FEHLER ' + r.stdout[-300:])); ende |= r.returncode != 0
+    open(A + '/korrekturen.txt', 'w', encoding='utf8').write('\n'.join(bericht) + '\n'); print('\n'.join(bericht)); return ende
+def neuste(u, muster, nur=None):
+    v = sorted({x for x in re.findall(muster, holen(u).decode(errors='replace')) if not nur or x.startswith(nur)}, key=lambda s: [int(t) for t in s.split('.')]); return v[-1] if v else ''
+def befehl_neues():
+    zahl = r'href="(\d+\.\d+(?:\.\d+)?)/"'; ist = V; r = []
+    with cf.ThreadPoolExecutor(8) as ex:
+        a = {'PLASMA': ex.submit(neuste, KDE + 'plasma/', zahl, reihe(V['PLASMA']) + '.'), 'PLASMA grosse Fassung': ex.submit(neuste, KDE + 'plasma/', zahl), 'QT': ex.submit(neuste, f'{QT}{reihe(V["QT"])}/', zahl, reihe(V['QT']) + '.'), 'QT grosse Fassung': ex.submit(neuste, QT, r'href="(\d+\.\d+)/"'),
+             'FRAMEWORKS': ex.submit(neuste, KDE + 'frameworks/', zahl), 'PLASMA_WAYLAND_PROTOCOLS': ex.submit(neuste, KDE + 'plasma-wayland-protocols/', r'plasma-wayland-protocols-(\d+\.\d+\.\d+)\.tar')}; cve = ex.submit(cve_liste)
+        def key(s): return [int(t) for t in s.split('.')]
+        for n, w in a.items():
+            w = w.result(); k = n.split()[0]; hier = ist[k]
+            if w and key(w)[:2 if ' ' in n or k == 'FRAMEWORKS' else 3] > key(hier)[:2 if ' ' in n or k == 'FRAMEWORKS' else 3]: r.append((n, hier, w))
+        bekannt = set(); 
+        for w, _, ff in os.walk(P): bekannt |= {re.match(r'CVE-\d+-\d+', f)[0] for f in ff if f.startswith('CVE')}
+        luecken = sorted({re.match(r'CVE-\d+-\d+', d)[0] for d, _ in cve.result()} - bekannt)
+    for n, h, w in r: print(f'{n}: {h} -> {w}')
+    if luecken: print('Neue Korrekturen von Qt:', ' '.join(luecken))
+    if not r and not luecken: print('Alles auf dem neusten Stand'); return 0
+    return 10
+if __name__ == '__main__':
+    b = {'neues': befehl_neues, 'holen': befehl_holen, 'auspacken': befehl_auspacken}.get(sys.argv[1] if len(sys.argv) > 1 else '')
+    if not b: print(__doc__); sys.exit(2)
+    sys.exit(b())

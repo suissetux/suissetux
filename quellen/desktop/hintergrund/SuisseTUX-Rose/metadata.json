@@ -1,0 +1,15 @@
+{
+ "KPlugin": {
+  "Authors": [
+   {
+    "Name": "SuisseTux"
+   }
+  ],
+  "Id": "SuisseTUX-Rose",
+  "License": "GPL-3.0-or-later",
+  "Name": "SuisseTux Rose",
+  "Name[de]": "SuisseTux Rose",
+  "Name[fr]": "SuisseTux Rose",
+  "Name[it]": "SuisseTux Rosa"
+ }
+}

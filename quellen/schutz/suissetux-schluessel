@@ -1,0 +1,21 @@
+# SuisseTux: richtet einen Sicherheitsschlüssel für das verschlüsselte Laufwerk ein oder entfernt ihn. Passwort und PIN liegen nur kurz im Arbeitsspeicher (/run).
+# Eigene Zusätze: /etc/apparmor.d/local/suissetux-schluessel
+abi <abi/4.0>,
+include <tunables/global>
+
+profile suissetux-schluessel /usr/bin/suissetux-schluessel {
+  include <abstractions/suissetux-helfer>
+  include <abstractions/suissetux-keine-shell>
+  /usr/bin/suissetux-schluessel mr,
+  /dev/** r,
+  /run/suissetux-schluessel.*/{,**} rwl,
+  # systemd nimmt Passwort und PIN nur ohne die Bereinigung von „Ux“ entgegen (secure_getenv). Das Programm leert die Umgebung dafür selbst
+  /usr/bin/systemd-cryptenroll ux,
+  /usr/bin/{fido2-token,findmnt,lsblk} Ux,
+  capability dac_override,
+  capability dac_read_search,
+  capability kill,
+  signal send set=(term, kill),
+
+  include if exists <local/suissetux-schluessel>
+}

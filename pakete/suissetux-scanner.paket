@@ -1,0 +1,21 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+RUST=$Q/scanner; ZE=$B/arbeit/ziel-scanner; F=$RUST/daten
+# Im Unterprozess: bauen setzt eigene Umgebungswerte
+(export CARGO_TARGET_DIR="$ZE"; "$RUST/bauen" build --release --locked --quiet
+ # In der Bauumgebung ist man root; das fertige Programm startet aber nur als normaler Benutzer (tests/befehle.rs)
+ rm -rf "${ZE:?}/testheim"; export LANG=de_CH.UTF-8; T=(); for t in "$RUST"/tests/*.rs; do t=$(basename "$t" .rs); [ "$t" = befehle ] || T+=(--test "$t"); done; still "$RUST/bauen" test --release --locked --lib --bins "${T[@]}"
+ if [ "$(id -u)" = 0 ]; then export CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUNNER="setpriv --reuid=1000 --regid=1000 --clear-groups" ; rm -rf "${ZE:?}/testheim"; mkdir "$ZE/testheim"; chown 1000:1000 "$ZE/testheim"; fi; still "$RUST/bauen" test --release --locked --test befehle)
+x "$ZE/release/suiscanner" "$Z/usr/bin/suiscanner"; strip "$Z/usr/bin/suiscanner"
+# Ohne diese Fassung bleibt ein Scan mit manchen Treibern stehen (src/main.rs)
+nm -D "$Z/usr/bin/suiscanner" | grep ' T pthread_setcanceltype$' > /dev/null || { echo "suiscanner: pthread_setcanceltype ist für die Treiber nicht sichtbar" >&2; exit 1; }
+# Name und Pfade des Baurechners dürfen nicht im Programm stehen
+if grep -qaF "$HOME" "$Z/usr/bin/suiscanner"; then echo "suiscanner enthält $HOME" >&2; exit 1; fi
+i -t "$Z/usr/share/applications" "$F/suiscanner.desktop"; i "$Q/grafik/aus/symbole/hicolor/scalable/apps/suiscanner.svg" "$Z/usr/share/icons/hicolor/scalable/apps/suiscanner.svg"; i "$Q/symbole/bilder/kiesel/scanner/suiscanner-128.png" "$Z/usr/share/icons/hicolor/128x128/apps/suiscanner.png"
+# Freigabe im Hintergrund; eingeschaltet wird sie erst im Programm
+i -t "$Z/usr/lib/systemd/user" "$F/suiscanner-freigabe.service"
+# Sui-Scanner beruht auf NAPS2 (GPL): Urheber, Lizenz, Vergleich mit dem Original und der ganze Quelltext liegen dem Paket bei
+D="$Z/usr/share/doc/suissetux-scanner"; i -t "$D" "$F/copyright" "$RUST/FUNKTIONEN.md"
+tar -C "$B" --sort=name --owner=0 --group=0 --numeric-owner --mtime="@$(stat -c %Y "$RUST/Cargo.lock")" -cJf "$D/quelltext.tar.xz" quellen/scanner quellen/schale/kern quellen/entfernbar quellen/designs/Cargo.toml quellen/designs/src quellen/symbole/{Cargo.toml,Cargo.lock,build.rs,src,bilder} quellen/grafik/{scanner_symbole,stil,kiesel,kiesel_dinge,kiesel_apps,bilder}.py quellen/schrift kalender/fremd/softbuffer kalender/fremd/iced_tiny_skia kalender/fremd/LIESMICH.md werkzeug/compiler
+if tar -xJOf "$D/quelltext.tar.xz" | grep -qaF "$HOME"; then echo "quelltext.tar.xz enthält $HOME" >&2; exit 1; fi
+paket suissetux-scanner "libc6 (>= 2.41), libgcc-s1, libxkbcommon0, libwayland-client0, libvulkan1, libsane1, poppler-utils, cups-client, xdg-desktop-portal, xdg-utils, wl-clipboard, dbus-user-session
+Recommends: suissetux-desktop, mesa-vulkan-drivers, sane-airscan, tesseract-ocr, tesseract-ocr-deu, tesseract-ocr-fra, tesseract-ocr-ita, tesseract-ocr-eng, avahi-daemon" "SuisseTux: Sui-Scanner, Dokumente scannen und als PDF oder Bild speichern (beruht auf NAPS2)"

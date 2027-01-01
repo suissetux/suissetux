@@ -1,0 +1,45 @@
+.TH SUICALENDAR 1 "Dezember 2026" "SuiCalendar 0.1.0" "Benutzerbefehle"
+.SH NAME
+suicalendar \- Kalender mit Aufgaben für SuisseTux
+.SH ÜBERSICHT
+.B suicalendar
+[\fIOPTION\fR] [\fIDATEI.ics\fR | \fIwebcal://…\fR]
+.SH BESCHREIBUNG
+Hauptfenster mit Woche, Monat, Tag, Stundenraster, Agenda und Aufgaben sowie die Übersicht
+über der Leiste. Läuft das Programm schon, werden die Angaben weitergereicht.
+.SH OPTIONEN
+.TP
+.B \-\-popup
+Übersicht über der Leiste ein- oder ausblenden. Mit \fB\-\-datum\fR: diesen Tag zeigen.
+.TP
+.B \-\-main
+Hauptfenster zeigen (Standard).
+.TP
+.BI \-\-datum " JJJJ-MM-TT"
+Hauptfenster bei diesem Tag öffnen.
+.TP
+.B \-\-neu
+Neuen Termin anlegen, mit \fB\-\-datum\fR an diesem Tag.
+.TP
+.B \-\-aufgabe
+Neue Aufgabe anlegen.
+.TP
+.B \-\-einstellungen
+Einstellungen öffnen.
+.TP
+.BI \-\-item " ID"
+Eintrag öffnen.
+.TP
+.B \-\-hintergrund
+Übersicht nur bereithalten (Start durch D-Bus).
+.SH UMGEBUNG
+.TP
+.B SUICALENDAR_SPRACHE
+Übersteuert die Sprache, z. B. \fIfr_CH\fR.
+.TP
+.B MK_LOG
+Protokollstufe, z. B. \fIinfo\fR oder \fIdebug\fR.
+.SH DATEIEN
+~/.config/suicalendar/einstellungen.toml, ~/.local/share/suicalendar/
+.SH SIEHE AUCH
+.BR suicalendar-dienst (1)

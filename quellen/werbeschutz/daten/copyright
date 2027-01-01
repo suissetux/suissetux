@@ -1,0 +1,14 @@
+SuisseTux Werbeschutz
+
+Programm: SuisseTux, GPL-3.0-or-later. Text: /usr/share/common-licenses/GPL-3
+Eingebaute Rust-Bibliotheken: DRITTE.txt in diesem Ordner
+
+Sperrliste: /usr/share/suissetux/werbeschutz/hosts.txt (unveränderte Kopie) und der daraus erzeugte Abschnitt in /etc/hosts
+  Name:      AdAway default blocklist
+  Urheber:   Kicelo, Dominik Schuermann und weitere, AdAway-Projekt
+             https://github.com/AdAway/adaway.github.io/commits/master
+  Quelle:    https://adaway.org/hosts.txt
+  Projekt:   https://github.com/AdAway/adaway.github.io/
+  Lizenz:    Creative Commons Attribution 3.0 (CC BY 3.0)
+             http://creativecommons.org/licenses/by/3.0/
+  Geändert:  In /etc/hosts stehen nur die Domainnamen, sortiert und mit dem Ziel 0.0.0.0. Geschützte Namen und eigene Ausnahmen fehlen.

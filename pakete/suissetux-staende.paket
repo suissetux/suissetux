@@ -1,0 +1,180 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+RUST=$Q/system
+x "$R/suissetux-staende" "$Z/usr/lib/suissetux/staende"; mkdir -p "$Z/usr/lib/systemd/system" "$Z/etc/apt/apt.conf.d" "$Z/etc/xdg/autostart" "$Z/usr/share/polkit-1/actions" "$Z/DEBIAN"
+S="$Z/usr/lib/systemd/system"
+cat > "$S/suissetux-staende-start.service" <<'X'
+[Unit]
+Description=SuisseTux: Konten eines früheren Standes abgleichen und Stände ordnen
+Documentation=file:/usr/share/doc/suissetux-staende
+DefaultDependencies=no
+ConditionPathExists=/var/lib/suissetux/staende/eingerichtet
+RequiresMountsFor=/boot /home /.snapshots /var/lib/fprint /var/lib/suissetux/startwaechter
+After=local-fs.target systemd-tmpfiles-setup.service
+# Bevor sich jemand anmelden kann: Es gelten immer die Passwörter von heute
+Before=sysinit.target systemd-user-sessions.service display-manager.service NetworkManager.service bluetooth.service accounts-daemon.service getty-pre.target shutdown.target
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/suissetux/staende start
+TimeoutStartSec=5min
+
+[Install]
+WantedBy=sysinit.target
+X
+cat > "$S/suissetux-staende-gut.service" <<'X'
+[Unit]
+Description=SuisseTux: gelungenen Start festhalten
+ConditionPathExists=/var/lib/suissetux/staende/eingerichtet
+# Der Startwächter vergleicht zuerst, danach darf das Bootmenü nachgeführt werden
+After=display-manager.service suissetux-startwaechter.service
+
+[Service]
+Type=exec
+ExecStart=/usr/lib/suissetux/staende gut
+Nice=10
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=graphical.target
+X
+cat > "$S/suissetux-staende-anwaerter.service" <<'X'
+[Unit]
+Description=SuisseTux: Stand nach dem Update festhalten
+ConditionPathExists=/var/lib/suissetux/staende/eingerichtet
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/suissetux/staende anwaerter
+Nice=10
+IOSchedulingClass=idle
+X
+cat > "$S/suissetux-staende-anwaerter.timer" <<'X'
+[Unit]
+Description=SuisseTux: kurz nach dem Update
+
+[Timer]
+OnActiveSec=3min
+RemainAfterElapse=no
+X
+cat > "$S/suissetux-staende-pruefen.service" <<'X'
+[Unit]
+Description=SuisseTux: Läuft das System gut? (Kontrollinstanz)
+ConditionPathExists=/var/lib/suissetux/staende/eingerichtet
+After=suissetux-staende-gut.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/suissetux/staende pruefen
+Nice=15
+IOSchedulingClass=idle
+X
+# Zeigt nur, wie es jetzt steht. Die Einstellungen dürfen das beim Öffnen der Seite ohne Passwort auslösen (Regel unten), es ändert nichts
+cat > "$S/suissetux-staende-ansehen.service" <<'X'
+[Unit]
+Description=SuisseTux: Zustand des Systems ansehen
+ConditionPathExists=/var/lib/suissetux/staende/eingerichtet
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/suissetux/staende ansehen
+Nice=5
+X
+# Der Neustart nach «Ausprobieren» oder «Alles löschen» scheiterte: Die Vormerkung geht ohne Passwort zurück, sonst löschte ein späterer Start
+cat > "$S/suissetux-staende-abbestellen.service" <<'X'
+[Unit]
+Description=SuisseTux: Vorgemerkten früheren Stand zurücknehmen
+ConditionPathExists=/var/lib/suissetux/staende/eingerichtet
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/suissetux/staende abbestellen
+X
+mkdir -p "$Z/usr/share/polkit-1/rules.d"; cat > "$Z/usr/share/polkit-1/rules.d/60-suissetux-staende.rules" <<'X'
+// SuisseTux: Wer vor dem PC sitzt, darf den Zustand des Systems neu ansehen lassen und einen vorgemerkten Stand zurücknehmen. Nur diese zwei Dienste, nur starten
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.systemd1.manage-units" && ["suissetux-staende-ansehen.service", "suissetux-staende-abbestellen.service"].indexOf(action.lookup("unit")) >= 0 && action.lookup("verb") == "start" && subject.local && subject.active) return polkit.Result.YES;
+});
+X
+cat > "$S/suissetux-staende-pruefen.timer" <<'X'
+[Unit]
+Description=SuisseTux: Kontrollinstanz
+
+[Timer]
+OnBootSec=15min
+OnUnitActiveSec=6h
+
+[Install]
+WantedBy=timers.target
+X
+cat > "$S/suissetux-btrfs-pruefung.service" <<'X'
+[Unit]
+Description=SuisseTux: alle Dateien auf dem Laufwerk gegen ihre Prüfsummen lesen
+ConditionPathExists=/var/lib/suissetux/staende/eingerichtet
+# Nicht im Akkubetrieb: dauert und braucht Strom
+ConditionACPower=true
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/btrfs scrub start -B -c 3 /
+# Nach einem Neustart setzt der nächste Lauf von vorne an; das Ergebnis liest die Kontrollinstanz aus den Zählern des Laufwerks
+Nice=19
+IOSchedulingClass=idle
+X
+cat > "$S/suissetux-btrfs-pruefung.timer" <<'X'
+[Unit]
+Description=SuisseTux: monatliche Prüfung des Laufwerks
+
+[Timer]
+OnCalendar=monthly
+RandomizedDelaySec=2d
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+X
+# Nur, was die Arbeit braucht: Laufwerke einhängen, Dateien schreiben, das Bootmenü bauen. Kein Netz, keine Kernelmodule, keine Fehlersuche in anderen Programmen.
+# Nichts, was einen eigenen Einhängebereich anlegt (ProtectSystem, PrivateTmp …): „start“ muss /home für das ganze System wechseln können.
+cat > "$S/hart" <<'X'
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+RestrictNamespaces=mnt
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+KeyringMode=private
+SystemCallArchitectures=native
+SystemCallFilter=@system-service @mount
+CapabilityBoundingSet=~CAP_NET_ADMIN CAP_NET_RAW CAP_NET_BIND_SERVICE CAP_NET_BROADCAST CAP_SYS_MODULE CAP_SYS_PTRACE CAP_SYS_BOOT CAP_SYS_TIME CAP_SYS_PACCT CAP_BPF CAP_PERFMON CAP_AUDIT_CONTROL CAP_AUDIT_WRITE CAP_MAC_ADMIN CAP_MAC_OVERRIDE CAP_WAKE_ALARM CAP_BLOCK_SUSPEND CAP_IPC_LOCK CAP_LEASE CAP_SYS_TTY_CONFIG
+X
+for u in suissetux-staende-start suissetux-staende-gut suissetux-staende-anwaerter suissetux-staende-pruefen suissetux-staende-ansehen suissetux-staende-abbestellen suissetux-btrfs-pruefung; do sed -i "/^ExecStart=/r $S/hart" "$S/$u.service"; done; rm "$S/hart"
+cat > "$Z/etc/apt/apt.conf.d/80suissetux-staende" <<'X'
+// SuisseTux: vor jedem grösseren Update das System festhalten. Während ein früherer Stand zur Probe läuft, sind Paketaktionen gesperrt
+DPkg::Pre-Invoke { "[ ! -x /usr/lib/suissetux/staende ] || /usr/lib/suissetux/staende darf"; };
+DPkg::Pre-Install-Pkgs { "test ! -x /usr/lib/suissetux/staende || /usr/lib/suissetux/staende vor-paketen"; };
+// Paketliste mit alter und neuer Fassung. apt sucht diese Angabe unter dem ersten Wort des Befehls, darum oben „test“ statt „[“
+DPkg::Tools::Options::test::Version "2";
+DPkg::Post-Invoke { "[ ! -x /usr/lib/suissetux/staende ] || /usr/lib/suissetux/staende nach-paketen"; };
+X
+cat > "$Z/etc/xdg/autostart/suissetux-staende.desktop" <<'X'
+[Desktop Entry]
+Type=Application
+Name=SuisseTux Wiederherstellung
+Exec=sh -c "sleep 4; ! grep -q '\\"probe\\":[0-9]' /run/suissetux/staende.json || exec suieinstellungen wiederherstellung"
+NoDisplay=true
+X
+i "$Q/system/staende/org.suissetux.staende.policy" "$Z/usr/share/polkit-1/actions/org.suissetux.staende.policy"
+cat > "$Z/DEBIAN/postinst" <<'X'
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then systemctl --quiet enable suissetux-staende-start.service suissetux-staende-gut.service suissetux-staende-pruefen.timer suissetux-btrfs-pruefung.timer || true; if [ -d /run/systemd/system ]; then systemctl daemon-reload || true; fi; fi
+exit 0
+X
+cat > "$Z/DEBIAN/prerm" <<'X'
+#!/bin/sh
+set -e
+if [ "$1" = remove ]; then systemctl --quiet disable suissetux-staende-start.service suissetux-staende-gut.service suissetux-staende-pruefen.timer suissetux-btrfs-pruefung.timer || true; fi
+exit 0
+X
+paket suissetux-staende "suissetux-boot, btrfs-progs, grub-common, util-linux, udisks2" "SuisseTux: frühere Stände, Geprüfter Stand und Werkzustand auf Btrfs"

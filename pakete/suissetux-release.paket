@@ -1,0 +1,50 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+r=$Q/release
+i "$r/os-release" "$Z/usr/lib/os-release"; i "$r/lsb-release" "$Z/etc/lsb-release"; i "$r/legal" "$Z/usr/share/suissetux/motd"
+# Lizenz mit Herkunftsvermerk und die Hinweise, denen man im Installer zustimmt
+i -t "$Z/usr/share/doc/suissetux" "$Q"/herkunft/texte/*
+i "$Q/release/copyright" "$Z/usr/share/doc/suissetux/copyright"
+ for q in mozilla steam onlyoffice; do i "$r/apt/$q.sources" "$Z/etc/apt/sources.list.d/$q.sources"; done
+i "$r/schluessel/mozilla.gpg" "$Z/usr/share/keyrings/suissetux-mozilla.gpg"; i "$r/schluessel/onlyoffice.gpg" "$Z/usr/share/keyrings/onlyoffice.gpg"; i "$r/schluessel/steam.gpg" "$Z/usr/share/keyrings/suissetux-steam.gpg"
+i "$r/apt/50-suissetux" "$Z/etc/apt/preferences.d/50-suissetux"; i "$r/apt/52suissetux-updates" "$Z/etc/apt/apt.conf.d/52suissetux-updates"
+i "$r/10-globally-managed-devices.conf" "$Z/etc/NetworkManager/conf.d/10-globally-managed-devices.conf"; i "$r/60-suissetux.conf" "$Z/usr/lib/sysctl.d/60-suissetux.conf"; i "$r/60-suissetux-laufwerke.rules" "$Z/usr/lib/udev/rules.d/60-suissetux-laufwerke.rules"; mkdir -p "$Z/usr/lib/modules-load.d"; echo ntsync > "$Z/usr/lib/modules-load.d/suissetux-ntsync.conf"
+i "$Q/Logo/SuisseTux-Symbol.svg" "$Z/usr/share/pixmaps/suissetux.svg"; i "$Q/Logo/SuisseTux-Symbol.svg" "$Z/usr/share/icons/hicolor/scalable/apps/suissetux.svg"; i -t "$Z/usr/share/suissetux/bilder" "$Q"/Logo/*.svg
+i "$r/flathub.flatpakrepo" "$Z/usr/share/flatpak/remotes.d/flathub.flatpakrepo"   # von flathub.org
+i "$r/rpcbind-lokal.conf" "$Z/usr/lib/systemd/system/rpcbind.socket.d/50-suissetux.conf"
+i "$r/resolved.conf" "$Z/usr/lib/systemd/resolved.conf.d/50-suissetux.conf"; i "$r/nfs-blkmap.conf" "$Z/usr/lib/systemd/system/nfs-blkmap.service.d/50-suissetux.conf"
+# Datenschutz: keine Telemetrie in Thunderbird und KDE-Programmen, keine Speicherabbilder auf der Platte. Firefox bleibt im Standard von Mozilla (Entscheid vom 29.12.2026)
+i "$r/mozilla/thunderbird.js" "$Z/etc/thunderbird/defaults/pref/suissetux-privat.js"; i "$r/kde-rueckmeldung.conf" "$Z/etc/xdg/KDE/UserFeedback.conf"
+i "$r/kernabbilder.conf" "$Z/usr/lib/systemd/coredump.conf.d/50-suissetux.conf"
+i "$r/ruhezustand-aus.conf" "$Z/usr/lib/systemd/sleep.conf.d/50-suissetux.conf"
+i "$r/fontconfig/50-suissetux.conf" "$Z/etc/fonts/conf.d/50-suissetux.conf"
+mkdir -p "$Z/DEBIAN"
+cat > "$Z/DEBIAN/preinst" <<'X'
+#!/bin/sh
+set -e
+# SuisseTux ist nicht Debian und soll sich nirgends so nennen. Debians Dateien bleiben daneben erhalten, etwa für Installer, die Debian verlangen
+weg() { dpkg-divert --package suissetux-release --add --rename --divert "$1.debian" "$1" >/dev/null; }
+if [ "$1" = install ] || [ "$1" = upgrade ]; then
+  weg /usr/lib/os-release
+  # Steam bringt seine Paketquelle selbst mit. Sie widerspricht unserer (anderer Ort des Schlüssels), und apt liest dann gar keine Quelle mehr: Kein einziges Update käme noch an. Darum bleibt unsere die einzige
+  mkdir -p /usr/share/suissetux; dpkg-divert --package suissetux-release --add --rename --divert /usr/share/suissetux/steam-stable.list.valve /etc/apt/sources.list.d/steam-stable.list >/dev/null
+fi
+exit 0
+X
+cat > "$Z/DEBIAN/postrm" <<'X'
+#!/bin/sh
+set -e
+her() { dpkg-divert --package suissetux-release --remove --rename --divert "$1.debian" "$1" >/dev/null; }
+if [ "$1" = remove ]; then her /usr/lib/os-release; fi
+# Erst wenn auch unsere Quelle weg ist
+if [ "$1" = purge ]; then dpkg-divert --package suissetux-release --remove --rename --divert /usr/share/suissetux/steam-stable.list.valve /etc/apt/sources.list.d/steam-stable.list >/dev/null; fi
+exit 0
+X
+cat > "$Z/DEBIAN/postinst" <<'X'
+#!/bin/sh
+set -e
+printf 'SuisseTux \\n \\l\n\n' > /etc/issue; echo SuisseTux > /etc/issue.net
+# Begrüssung in der Textanmeldung: nur die von Debian ersetzen, nie eine eigene
+if [ ! -s /etc/motd ] || grep -q 'Debian GNU/Linux system' /etc/motd; then cp /usr/share/suissetux/motd /etc/motd; fi
+exit 0
+X
+paket suissetux-release "ca-certificates" "SuisseTux: Systemname, Paketquellen und Grundeinstellungen"

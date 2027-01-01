@@ -1,0 +1,13 @@
+# SuisseTux: bindet den Speicher eines gekoppelten Handys ein. Prüft die Angaben und ruft nur sshfs auf.
+# Eigene Zusätze: /etc/apparmor.d/local/suissetux-handy-sshfs
+abi <abi/4.0>,
+include <tunables/global>
+
+profile suissetux-handy-sshfs /usr/lib/suissetux/handy/sshfs {
+  include <abstractions/suissetux-allgemein>
+  include <abstractions/base>
+  /usr/lib/suissetux/handy/sshfs mr,
+  /usr/bin/sshfs Ux,
+
+  include if exists <local/suissetux-handy-sshfs>
+}

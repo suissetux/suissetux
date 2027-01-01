@@ -1,0 +1,13 @@
+[package]
+name = "handy"
+description = "KDE Connect merkt in wenigen Sekunden, dass ein Handy weg ist, und sein Laufwerk bremst den PC nicht"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+[lib]
+name = "suihandy"
+crate-type = ["cdylib", "rlib"]
+[[bin]]
+name = "suissetux-sshfs"
+path = "src/bin/sshfs.rs"

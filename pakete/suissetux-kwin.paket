@@ -1,0 +1,59 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# Zwei Pakete: die Fassung selbst (je Fassung ein eigener Name, damit die vorherige liegen bleibt) und das Dach, das auf die neuste zeigt und den Eintrag für die Anmeldung bringt.
+# Inhalt aus werkzeug/kapsel-bauen packen. Gleicher Inhalt gibt immer dieselbe Datei
+. "$Q/kwin/versionen"; F=$PLASMA-$AUSGABE; K=$B/arbeit/kapsel/fertig/$F; V=$F; D=/opt/suissetux-kwin/$F; export SOURCE_DATE_EPOCH=1798588800
+# Nach dem Aufräumen oder aus der Übergabe-ZIP fehlt der gebaute Baum: aus dem fertigen Paket zurückholen, statt Qt und KWin neu zu bauen
+if [ ! -s "$K/inhalt.sha256" ] && [ -f "$REPO/suissetux-kwin-${F}_${F}_amd64.deb" ]; then
+  mkdir -p "$K/wurzel"; dpkg-deb -x "$REPO/suissetux-kwin-${F}_${F}_amd64.deb" "$K/wurzel"; dpkg-deb -f "$REPO/suissetux-kwin-${F}_${F}_amd64.deb" Depends | sed 's/, libcap2-bin, xwayland, kwin-wayland,.*//' > "$K/abhaengig"
+  mv "$K/wurzel/usr/share/doc/suissetux-kwin-$F/inhalt.sha256" "$K/inhalt.sha256"
+fi
+[ -s "$K/inhalt.sha256" ] || { echo "KWin $F ist nicht gebaut: werkzeug/kapsel-bauen; dann system; dann packen" >&2; exit 1; }
+(cd "$K/wurzel" && sha256sum --quiet -c "$K/inhalt.sha256") || { echo "Inhalt von KWin $F wurde verändert" >&2; exit 1; }
+cp -r --reflink=auto "$K/wurzel/." "$Z/"; i "$K/inhalt.sha256" "$Z/usr/share/doc/suissetux-kwin-$F/inhalt.sha256"; mkdir -p "$Z/DEBIAN"
+cat > "$Z/DEBIAN/postinst" <<S
+#!/bin/sh
+set -e
+D=$D
+case "\$1" in configure|abort-upgrade|abort-remove|abort-deconfigure)
+  # Wie bei Debian: Ohne dieses Recht läuft KWin auch, nur ohne Vorrang
+  setcap cap_sys_nice+ep "\$D/bin/kwin_wayland" || true
+  # Erst jetzt darf die Sitzung diese Fassung nehmen. Bricht das Einspielen vorher ab, bleibt sie unsichtbar
+  sync -f "\$D/bin/kwin_wayland" || true; : > "\$D/bereit" ;;
+esac
+exit 0
+S
+cat > "$Z/DEBIAN/prerm" <<S
+#!/bin/sh
+set -e
+rm -f $D/bereit
+exit 0
+S
+cat > "$Z/DEBIAN/postrm" <<S
+#!/bin/sh
+set -e
+if [ "\$1" = remove ] || [ "\$1" = purge ]; then rm -f $D/bereit; rmdir $D /opt/suissetux-kwin 2> /dev/null || true; fi
+exit 0
+S
+find "$Z" -exec touch -h -d "@$SOURCE_DATE_EPOCH" {} +
+# In der Paketquelle liegt nur die neuste Fassung, sonst käme eine alte ungenutzt mit auf die ISO (die vorherige behält der PC des Benutzers selbst)
+find "$REPO" -maxdepth 1 -name 'suissetux-kwin-[0-9]*.deb' ! -name "suissetux-kwin-${F}_*" -delete
+paket "suissetux-kwin-$F" "$(cat "$K/abhaengig"), libcap2-bin, xwayland, kwin-wayland, kwin-data, qml6-module-org-kde-kirigami" "SuisseTux: KWin $PLASMA, abgeschlossen unter $D"
+Z=$T/suissetux-kwin-dach; mkdir -p "$Z"
+i /dev/stdin "$Z/usr/share/wayland-sessions/suissetux-neu.desktop" <<'S'
+[Desktop Entry]
+Type=Application
+Name=SuisseTux
+Comment=SuisseTux Desktop
+Comment[de]=Desktop von SuisseTux
+Comment[fr]=Bureau de SuisseTux
+Comment[it]=Desktop di SuisseTux
+Exec=/usr/bin/suissetux-sitzung neu
+TryExec=/usr/bin/suissetux-sitzung
+DesktopNames=SuisseTux;KDE
+S
+i /dev/stdin "$Z/etc/apt/apt.conf.d/53suissetux-kwin" <<'S'
+// Frühere Fassungen von KWin räumt Sui-Software auf: Die vorherige bleibt immer liegen
+APT::NeverAutoRemove { "^suissetux-kwin-[0-9]"; };
+S
+mkdir -p "$Z/DEBIAN"; find "$Z" -exec touch -h -d "@$SOURCE_DATE_EPOCH" {} +
+paket suissetux-kwin "suissetux-kwin-$F (= $F), suissetux-desktop" "SuisseTux: neustes KWin als zusätzliche Sitzung"

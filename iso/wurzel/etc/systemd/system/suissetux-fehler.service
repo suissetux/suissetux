@@ -1,0 +1,9 @@
+[Unit]
+Description=Meldung, wenn die Oberfläche des Installers nicht startet
+[Service]
+Type=oneshot
+StandardOutput=tty
+TTYPath=/dev/tty1
+ExecStartPre=-/usr/bin/plymouth quit
+ExecStart=/usr/bin/bash -c 'chvt 1; printf "\\033[2J\\033[H"; journalctl -b -u suissetux-installer -n 25 --no-pager -o cat; echo; echo "Die Oberfläche des Installers startet auf dieser Grafikkarte nicht. Bitte neu starten und im Startmenü (nomodeset) wählen."; echo "The installer cannot start on this graphics card. Please restart and choose (nomodeset) in the boot menu."; sleep 3'
+ExecStartPost=/usr/bin/systemctl --no-block start getty@tty1.service

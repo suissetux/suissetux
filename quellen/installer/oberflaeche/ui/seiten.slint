@@ -1,0 +1,305 @@
+// Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+import { S, T, Halbfett, Klein, Knopf, Schalter, Radio, Punkt, Kasten, Eingabe, Auswahl, Kreisel, Hinweis, Systemschild, Systembilder } from "bausteine.slint";
+import { Abdruck } from "abdruck.slint";
+import { D, Netzlage, Fingerlage, Schluesselart, Schluessellage, Lauf, Platte, Phase } from "daten.slint";
+import { ListView, ScrollView } from "std-widgets.slint";
+import { Diaschau } from "diaschau.slint";
+
+component Seite inherits Rectangle { in property <string> titel; in property <string> unter; property <bool> da; init => { self.da = true; }
+    x: 0; y: 0; width: 1116px; height: 808px; opacity: root.da ? 1 : 0; animate opacity { duration: 220ms; easing: ease-out; }
+    Text { x: 0; y: 0; width: 100%; text: root.titel; font-size: 42px; font-weight: 600; letter-spacing: -0.5px; color: S.text; }
+    Text { x: 0; y: 60px; width: 100%; text: root.unter; font-size: 21px; color: S.grau; }
+    Rectangle { y: 123px; height: parent.height - 123px; @children } }
+
+component Teil inherits Rectangle { in property <image> bild; in property <string> titel; in property <string> wert; in property <string> text; background: white; border-width: 1px; border-color: S.rand; border-radius: 10px;
+    Image { x: 20px; y: 26px; width: 52px; height: 52px; source: root.bild; }
+    Klein { x: 20px; y: 92px; text: root.titel; } Halbfett { x: 20px; y: 116px; width: parent.width - 32px; text: root.wert; overflow: elide; }
+    Text { x: 20px; y: 150px; width: parent.width - 36px; text: root.text; font-size: 17px; color: S.grau; wrap: word-wrap; } }
+
+export component Willkommen inherits Seite { titel: @tr("Willkommen bei SuisseTux"); unter: @tr("Sprache, Region und Tastatur sind voreingestellt. Passen Sie an, was nicht stimmt.");
+    Rectangle { 
+        Auswahl { x: 0; y: 0; width: 550px; bild: @image-url("bilder/sprache.svg"); titel: @tr("Sprache"); wert: D.sprachen[D.sprache]; werte: D.sprachen; index: D.sprache; gewaehlt(i, w) => { D.sprache = i; D.sprache-neu(i); } }
+        Auswahl { x: 566px; y: 0; width: 550px; bild: @image-url("bilder/region.svg"); titel: @tr("Region und Zeitzone"); wert: D.zone; werte: D.zonen; suche: true; suchen(t) => { D.zone-suchen(t); } gewaehlt(i, w) => { D.zone-neu(w); } }
+        Auswahl { x: 0; y: 114px; width: 550px; bild: @image-url("bilder/tastatur.svg"); titel: @tr("Tastatur"); wert: D.tastaturen[D.tastatur]; werte: D.tastaturen; index: D.tastatur; gewaehlt(i, w) => { D.tastatur = i; D.tastatur-neu(i); } }
+        Auswahl { x: 566px; y: 114px; width: 550px; bild: @image-url("bilder/lineal.svg"); titel: @tr("Masseinheiten"); wert: self.werte[D.masse]; werte: [@tr("Metrisch, Celsius, A4"), @tr("US-Masse, Fahrenheit, Letter")]; index: D.masse; gewaehlt(i, w) => { D.masse = i; } }
+        Rectangle { y: 228px; height: 58px; Eingabe { hinweis: @tr("Tastatur hier ausprobieren, zum Beispiel ü é ç @ €"); } }
+        Halbfett { x: 0; y: 326px; text: @tr("Ihr PC wird passend eingerichtet"); font-size: 24px; }
+        HorizontalLayout { y: 373px; height: 226px; spacing: 16px;
+            Teil { bild: @image-url("bilder/cpu.svg"); titel: @tr("Prozessor"); wert: D.cpu; text: D.cpu-info; } Teil { bild: @image-url("bilder/grafik.svg"); titel: @tr("Grafik"); wert: D.gpu; text: D.gpu-info; }
+            Teil { bild: @image-url("bilder/ram.svg"); titel: @tr("Arbeitsspeicher"); wert: D.ram; text: D.ram-info; } Teil { bild: @image-url("bilder/schild.svg"); titel: "Secure Boot"; wert: D.boot; text: D.boot-info; } }
+    } }
+
+export component Netzwerk inherits Seite { titel: D.netz == Netzlage.kabel || D.netz == Netzlage.funk ? @tr("Mit dem Internet verbunden") : @tr("Internetverbindung herstellen"); unter: @tr("SuisseTux lädt immer die neusten Pakete direkt herunter. Dafür braucht es das Internet.");
+    if D.netz == Netzlage.kabel || (D.netz == Netzlage.funk && D.funknetze.length == 0): Rectangle { y: 0; height: 330px; background: white; border-width: 1px; border-color: S.rand; border-radius: 10px;
+        Rectangle { x: 1px; y: 1px; width: 420px; height: 328px; background: #E7E6FD; border-top-left-radius: 9px; border-bottom-left-radius: 9px; Image { source: @image-url("bilder/kabel.svg"); width: 336px; height: 210px; x: 0; } }
+        Image { x: 474px; y: 90px; width: 48px; height: 48px; source: @image-url("bilder/gut.svg"); }
+        Halbfett { x: 542px; y: 90px; text: D.netz-name; font-size: 26px; width: 540px; overflow: elide; } T { x: 542px; y: 126px; text: @tr("Die Verbindung steht."); color: S.grau; }
+        T { x: 474px; y: 184px; width: 590px; text: @tr("Heruntergeladen werden rund 3 GB. Je nach Anschluss dauert das wenige Minuten bis eine Stunde."); color: S.grau; wrap: word-wrap; } }
+    if D.netz == Netzlage.suche: HorizontalLayout { x: 0; y: 20px; height: 40px; spacing: 18px; alignment: start; Kreisel { g: 36px; } T { text: @tr("Verbindung wird gesucht …"); vertical-alignment: center; } }
+    if D.netz == Netzlage.kein-geraet || (D.netz == Netzlage.getrennt && D.funknetze.length == 0): VerticalLayout { y: 0; alignment: start; spacing: 24px; Hinweis { titel: @tr("Keine Verbindung gefunden."); text: @tr("Stecken Sie ein Netzwerkkabel ein. Die Verbindung wird dann von selbst erkannt."); } HorizontalLayout { alignment: start; Knopf { text: @tr("Erneut suchen"); druck => { D.netz-neu(); } } } }
+    if D.netz != Netzlage.kabel && D.funknetze.length > 0: Rectangle { y: 0; background: white; border-width: 1px; border-color: S.rand; border-radius: 10px; height: 560px; clip: true;
+        ListView { x: 8px; y: 8px; width: parent.width - 16px; height: parent.height - 16px;
+            for n[i] in D.funknetze: z := Rectangle { property <bool> auf: D.funk-wahl == i && !n.verbunden; height: self.auf ? (n.firma ? 158px : n.gesichert ? 176px : 146px) : 68px; animate height { duration: 160ms; easing: ease-out; } clip: true; border-radius: 6px; background: self.auf ? #F5F4FE : zt.has-hover ? #FAFAFE : transparent;
+                accessible-role: list-item; accessible-label: n.ssid;
+                zf := FocusScope { focus-on-click: false; y: 0; height: 68px; key-pressed(e) => { if (e.text == " " || e.text == Key.Return) { D.funk-wahl = i; D.funk-passwort = ""; return accept; } return reject; } }
+                Rectangle { x: 2px; y: 2px; width: parent.width - 4px; height: 64px; border-radius: 6px; border-width: zf.has-focus ? 2px : 0px; border-color: S.text; }
+                zt := TouchArea { y: 0; height: 68px; mouse-cursor: pointer; clicked => { D.funk-wahl = i; D.funk-passwort = ""; } }
+                Image { x: 20px; y: 20px; width: 28px; height: 28px; source: n.staerke > 75 ? @image-url("bilder/funk-4.svg") : n.staerke > 50 ? @image-url("bilder/funk-3.svg") : n.staerke > 25 ? @image-url("bilder/funk-2.svg") : @image-url("bilder/funk-1.svg"); }
+                Halbfett { x: 68px; y: 0; height: 68px; vertical-alignment: center; text: n.ssid; font-weight: n.verbunden || z.auf ? 600 : 400; width: 640px; overflow: elide; }
+                if n.verbunden: Text { x: parent.width - 340px; width: 260px; y: 0; height: 68px; vertical-alignment: center; horizontal-alignment: right; text: @tr("Verbunden"); font-size: 18px; font-weight: 600; color: S.gruen-text; }
+                if n.gesichert: Image { x: parent.width - 54px; y: 22px; width: 24px; source: @image-url("bilder/z-schloss-klein.svg"); }
+                if z.auf: Rectangle { x: 68px; y: 74px; height: 100px; width: parent.width - 100px;
+                    if n.firma: T { x: 0; y: -4px; width: parent.width - 20px; text: @tr("Firmen-WLAN mit Benutzername richten Sie nach der Installation in den Einstellungen ein. Nehmen Sie jetzt ein Netzwerkkabel oder den Hotspot Ihres Handys."); wrap: word-wrap; color: S.grau; }
+                    if n.gesichert && !n.firma: fw := Eingabe { x: 0; y: 0; width: 560px; hinweis: @tr("WLAN-Passwort"); geheim: true; wert <=> D.funk-passwort; fehler: D.funk-fehler; frei: !D.funk-laeuft; fertig => { D.funk-verbinden(); } init => { self.fokus(); } }
+                    if !n.firma: Knopf { x: n.gesichert ? 578px : 0px; y: 5px; width: self.preferred-width; haupt: true; text: D.funk-laeuft ? @tr("Verbinde …") : @tr("Verbinden"); frei: !D.funk-laeuft && (!n.gesichert || D.funk-passwort != ""); druck => { D.funk-verbinden(); } } } } } } }
+
+component Plattenbild inherits Rectangle { in property <int> art; width: 108px; height: 60px;
+    if art == 0: Image { source: @image-url("bilder/ssd-blau.svg"); width: 104px; height: 52px; } if art == 1: Image { source: @image-url("bilder/ssd-grau.svg"); width: 104px; height: 52px; }
+    if art == 2: Image { source: @image-url("bilder/platte.svg"); width: 60px; height: 60px; } if art == 3: Image { source: @image-url("bilder/usb.svg"); width: 60px; height: 60px; } if art == 4: Image { source: @image-url("bilder/extern.svg"); width: 60px; height: 60px; } }
+component Wahlkarte inherits Rectangle { in property <bool> an; in property <bool> frei: true; in property <string> titel; in property <string> text; callback druck();
+    accessible-role: radio-button; accessible-label: root.titel; accessible-checked: root.an; accessible-enabled: root.frei; accessible-action-default => { if (root.frei) { root.druck(); } }
+    height: l.preferred-height; border-radius: 10px; border-width: root.an ? 2px : 1px; border-color: root.an ? S.blau : S.rand; background: root.an ? #F8F7FF : t.has-hover && root.frei ? #FBFBFF : white; animate border-color { duration: S.kurz; }
+    Punkt { x: 26px; y: 24px; an: root.an; opacity: root.frei ? 1 : 0.4; }
+    l := VerticalLayout { padding-left: 70px; padding-right: 26px; padding-top: 20px; padding-bottom: 20px; spacing: 4px; Halbfett { text: root.titel; font-size: 22px; color: root.frei ? S.text : S.leise; } T { text: root.text; wrap: word-wrap; color: S.grau; } }
+    f := FocusScope { focus-on-click: false; enabled: root.frei; key-pressed(e) => { if (e.text == " ") { root.druck(); return accept; } return reject; } }
+    t := TouchArea { enabled: root.frei; mouse-cursor: root.frei ? pointer : default; clicked => { root.druck(); } }
+    if f.has-focus: Rectangle { x: 5px; y: 5px; width: parent.width - 10px; height: parent.height - 10px; border-radius: 6px; border-width: 2px; border-color: S.text; } }
+
+export component LaufwerkSeite inherits Seite { titel: @tr("Wo soll SuisseTux installiert werden?"); unter: @tr("Das gewählte Laufwerk wird vollständig verwendet. Alle anderen bleiben unberührt.");
+    if D.platten.length == 0: VerticalLayout { alignment: start; spacing: 24px; Hinweis { titel: @tr("Kein geeignetes Laufwerk gefunden."); text: @tr("SuisseTux braucht ein Laufwerk mit mindestens 60 GB."); } HorizontalLayout { alignment: start; Knopf { text: @tr("Erneut suchen"); druck => { D.platten-suchen(); } } } }
+    if D.platten.length > 0: Rectangle { y: 0; height: 520px; ListView { width: parent.width + 14px; x: 0;
+        for p[i] in D.platten: r := Rectangle { property <bool> an: D.platte == i; height: (self.an ? 366px : 102px) + 14px; animate height { duration: 200ms; easing: ease-out; } width: 1116px;
+            accessible-role: radio-button; accessible-label: p.name; accessible-checked: self.an; accessible-action-default => { if (p.waehlbar) { D.platte = i; D.platte-neu(i); } }
+            Rectangle { x: 0; y: 0; width: 100%; height: parent.height - 14px; border-radius: 10px; border-width: r.an ? 2px : 1px; border-color: r.an ? S.blau : S.rand; background: r.an ? #F8F7FF : pt.has-hover && p.waehlbar ? #FBFBFF : white; opacity: p.waehlbar ? 1 : 0.55; clip: true;
+                if p.waehlbar: Punkt { x: 26px; y: 39px; an: r.an; }
+                Plattenbild { x: 72px; y: 21px; art: p.art; }
+                Halbfett { x: 202px; y: p.systeme.length > 0 ? 17px : 26px; width: 560px; text: p.name; font-size: 21px; overflow: elide; } if p.systeme.length == 0: Klein { x: 202px; y: 54px; width: 560px; text: p.info; overflow: elide; }
+                if p.systeme.length > 0: Rectangle { x: 202px; y: 51px; width: p.anteil > 0 ? 606px : parent.width - 228px; height: 34px; clip: true; HorizontalLayout { x: 0; width: min(self.preferred-width, parent.width); height: 34px; spacing: 8px; alignment: start; for f in p.systeme: Systemschild { fund: f; klein: p.systeme.length > 2; weg: r.an; bleibt: D.platte >= 0 && !r.an; } } }
+                Klein { x: parent.width - 296px; y: p.anteil <= 0 && p.systeme.length > 2 ? 20px : 32px; text: p.belegt; }
+                if p.anteil > 0 || p.systeme.length == 0: Rectangle { x: parent.width - 296px; y: 62px; width: 270px; height: 8px; border-radius: 4px; background: #E2E4F2; Rectangle { x: 0; width: parent.width * clamp(p.anteil, 0, 1); border-radius: 4px; background: r.an ? S.rot : S.linie; } }
+                if r.an: Rectangle { y: 102px; height: 264px; Rectangle { x: 26px; y: 0; width: parent.width - 52px; height: 1px; background: S.rand; }
+                    Klein { x: 26px; y: 150px; text: @tr("So wird das Laufwerk aufgeteilt"); }
+                    Rectangle { x: 26px; y: 180px; width: D.dateisystem == 0 ? 92px : 58px; animate width { duration: 250ms; easing: ease-out; } height: 34px; border-radius: 5px; background: #F2A51F; }
+                    Rectangle { property <length> v: D.dateisystem == 0 ? 122px : 88px; animate v { duration: 250ms; easing: ease-out; } x: self.v; y: 180px; property <bool> da; init => { self.da = true; } width: self.da ? parent.width - self.v - 26px : 58px; animate width { duration: 450ms; easing: ease-out; } height: 34px; border-radius: 5px; background: S.blau; }
+                    HorizontalLayout { x: 26px; y: 224px; height: 28px; alignment: start; spacing: 12px; 
+                        VerticalLayout { alignment: center; Rectangle { width: 14px; height: 14px; border-radius: 4px; background: #F2A51F; } } T { text: @tr("Start"); font-weight: 600; font-size: 18px; } T { text: D.dateisystem == 0 ? @tr("9 GB für Startdateien, auch von früheren Ständen") : @tr("4 GB für Kernel und Startdateien"); font-size: 18px; color: S.grau; }
+                        Rectangle { width: 20px; } VerticalLayout { alignment: center; Rectangle { width: 14px; height: 14px; border-radius: 4px; background: S.blau; } } T { text: @tr("System und Daten"); font-weight: 600; font-size: 18px; } T { text: @tr("{0} GB, {1}", p.gb - (D.dateisystem == 0 ? 9 : 4), D.dateisystem == 0 ? "Btrfs" : "ext4"); font-size: 18px; color: S.grau; } } }
+                pt := TouchArea { enabled: p.waehlbar; mouse-cursor: p.waehlbar ? pointer : default; clicked => { D.platte = i; D.platte-neu(i); } }
+                pf := FocusScope { focus-on-click: false; focus-on-tab-navigation: p.waehlbar; enabled: p.waehlbar; key-pressed(e) => { if (e.text == " ") { D.platte = i; D.platte-neu(i); return accept; } return reject; } }
+                // Liegt über der Klickfläche der ganzen Karte, sonst käme kein Klick an
+                if r.an: Wahlkarte { x: 26px; y: 118px; width: 526px; an: D.dateisystem == 0; titel: @tr("Btrfs, mit Wiederherstellung"); text: @tr("Empfohlen. Klappt nach einem Update etwas nicht, starten Sie einen früheren Stand."); druck => { D.dateisystem = 0; D.dateisystem-neu(); } }
+                if r.an: Wahlkarte { x: 564px; y: 118px; width: 526px; an: D.dateisystem == 1; titel: @tr("ext4, schlicht"); text: @tr("Bewährt und ohne frühere Stände. Das System sichern Sie mit Timeshift."); druck => { D.dateisystem = 1; D.dateisystem-neu(); } }
+                if pf.has-focus: Rectangle { x: 5px; y: 5px; width: parent.width - 10px; height: parent.height - 10px; border-radius: 6px; border-width: 2px; border-color: S.text; } } } } }
+    if D.platte >= 0 && D.platten[D.platte].warnung != "": Hinweis { x: 0; y: 536px; width: 100%; ernst: D.platten[D.platte].systeme.length > 0; titel: D.platten[D.platte].warnung; text: @tr("Das geschieht erst, wenn Sie die Übersicht bestätigen."); } }
+
+export component Konto inherits Seite { titel: @tr("Ihr Konto"); unter: @tr("Mit diesem Konto melden Sie sich an und verwalten den PC.");
+    nf := Eingabe { x: 0; y: 0; width: 628px; titel: @tr("Ihr Name"); wert <=> D.name; fehler: D.fehler-name; neu => { D.name-neu(); } }
+    Eingabe { x: 0; y: 113px; width: 305px; titel: @tr("Benutzername"); wert <=> D.benutzer; fehler: D.fehler-benutzer; neu => { D.benutzer-neu(); } }
+    Eingabe { x: 323px; y: 113px; width: 305px; titel: @tr("Name des PCs"); wert <=> D.rechner; fehler: D.fehler-rechner; neu => { D.konto-neu(); } }
+    Eingabe { x: 0; y: 227px; width: 628px; titel: @tr("Passwort"); geheim: true; wert <=> D.pw1; neu => { D.konto-neu(); } }
+    Rectangle { x: 0; y: 326px; width: 628px; height: 24px;
+        if D.fehler-pw1 != "": Text { x: 0; text: D.fehler-pw1; font-size: 16px; color: S.rot; }
+        if D.fehler-pw1 == "": Rectangle { for i in 4: Rectangle { x: i * 125px; width: 119px; height: 6px; border-radius: 3px; background: i < D.guete ? (D.guete < 2 ? S.rot : D.guete < 3 ? #F2A51F : S.gruen) : #E2E4F2; animate background { duration: 200ms; } }
+            Text { x: 500px; width: 128px; text: D.guete-text; font-size: 17px; color: D.guete < 2 ? S.rot : D.guete < 3 ? #8A5A00 : S.gruen-text; horizontal-alignment: right; } } }
+    Eingabe { x: 0; y: 378px; width: 628px; titel: @tr("Passwort wiederholen"); geheim: true; wert <=> D.pw2; fehler: D.fehler-pw2; neu => { D.konto-neu(); } }
+    if !D.finger-gilt: Schalter { x: 0; y: 502px; width: 628px; text: @tr("Beim Start automatisch anmelden"); an <=> D.autologin; }
+    if D.finger-gilt: HorizontalLayout { x: 0; y: 497px; height: 44px; spacing: 16px; alignment: start; Image { source: @image-url("bilder/finger.svg"); width: 44px; } T { text: @tr("Anmeldung mit Fingerabdruck eingerichtet"); font-size: 20px; vertical-alignment: center; } }
+    Rectangle { x: 676px; y: 0; width: 440px; height: D.verschluesseln ? (D.gleiches ? 526px : 690px) : 330px; animate height { duration: 180ms; easing: ease-out; } background: white; border-width: 1px; border-color: S.rand; border-radius: 10px; clip: true;
+        Image { x: 33px; y: 32px; width: 176px; height: 88px; source: @image-url("bilder/ssd-blau.svg"); } if D.verschluesseln: Image { x: 151px; y: 65px; width: 84px; height: 84px; source: @image-url("bilder/schloss.svg"); }
+        Schalter { x: 33px; y: 172px; width: 380px; text: @tr("Laufwerk verschlüsseln"); staerke: 600; an <=> D.verschluesseln; neu => { D.konto-neu(); } }
+        T { x: 33px; y: 218px; width: 374px; wrap: word-wrap; color: S.grau; text: D.verschluesseln ? @tr("Geht der PC verloren, bleiben Ihre Daten unlesbar. Beim Einschalten geben Sie zuerst das Passwort ein.") : @tr("Ohne Verschlüsselung kann jeder die Daten lesen, der das Laufwerk in die Hand bekommt."); }
+        if D.verschluesseln: Rectangle { 
+            Radio { x: 33px; y: 318px; width: 380px; text: @tr("Gleiches Passwort wie das Konto"); an: D.gleiches; druck => { D.gleiches = true; D.konto-neu(); } }
+            Radio { x: 33px; y: 363px; width: 380px; text: @tr("Eigenes Passwort für das Laufwerk"); an: !D.gleiches; druck => { D.gleiches = false; D.konto-neu(); } }
+            if !D.gleiches: Rectangle { 
+                Eingabe { x: 33px; y: 408px; width: 374px; hinweis: @tr("Passwort des Laufwerks"); geheim: true; wert <=> D.lw1; fehler: D.fehler-lw1; neu => { D.konto-neu(); } }
+                Eingabe { x: 33px; y: 494px; width: 374px; hinweis: @tr("Wiederholen"); geheim: true; wert <=> D.lw2; fehler: D.fehler-lw2; neu => { D.konto-neu(); } } }
+            Rectangle { x: 33px; y: D.gleiches ? 418px : 584px; width: 374px; height: 1px; background: S.rand; }
+            Text { x: 33px; y: D.gleiches ? 438px : 602px; width: 374px; wrap: word-wrap; font-size: 17px; color: D.gleiches && D.fehler-lw1 != "" ? S.rot : S.grau; text: D.gleiches && D.fehler-lw1 != "" ? D.fehler-lw1 : @tr("Bewahren Sie das Passwort sicher auf. Ohne Passwort lassen sich die Daten nicht retten."); } } }
+    init => { if (D.name == "") { nf.fokus(); } } }
+
+component Stufe inherits Rectangle { in property <int> nr; in property <string> titel; in property <string> text; in property <int> stand; in property <bool> letzte;   // stand 0 offen, 1 jetzt, 2 fertig
+    height: l.preferred-height; if !root.letzte: Rectangle { x: 19px; y: 40px; width: 2px; height: parent.height - 40px; background: S.feldrand; }
+    Rectangle { x: 0; y: 0; width: 40px; height: 40px; border-radius: 20px; border-width: root.stand == 0 ? 2px : 0px; border-color: #A9AFCC; background: root.stand == 2 ? S.gruen : root.stand == 1 ? S.blau : S.flaeche; animate background { duration: 250ms; }
+        if root.stand == 2: Image { source: @image-url("bilder/z-haken.svg"); width: 24px; } if root.stand != 2: Text { text: root.nr; font-size: 18px; font-weight: 600; color: root.stand == 1 ? white : S.leise; } }
+    l := VerticalLayout { padding-left: 62px; padding-bottom: 26px; spacing: 2px; Halbfett { text: root.titel; font-size: root.stand == 1 ? 26px : 21px; min-height: 40px; vertical-alignment: center; color: root.stand == 0 ? S.leise : S.text; }
+        if root.text != "": T { text: root.text; wrap: word-wrap; color: root.stand == 1 ? S.text : S.leise; } VerticalLayout { padding-top: root.stand == 1 ? 12px : 0px; @children } } }
+
+// Freiwillig: Finger für die Anmeldung am Desktop einlernen. Der Abdruck füllt sich mit jeder Berührung von innen nach aussen.
+export component Fingerabdruck inherits Seite {
+    property <bool> fertig: D.finger-lage == Fingerlage.fertig; property <bool> laeuft: D.finger-lage == Fingerlage.laeuft; property <bool> offen: D.finger-lage == Fingerlage.wahl;
+    titel: root.fertig ? @tr("Ihr Finger ist eingelernt") : root.laeuft ? @tr("Finger einlernen") : @tr("Mit dem Finger anmelden?");
+    unter: root.fertig ? @tr("Bei der ersten Anmeldung geben Sie noch einmal das Passwort ein. Danach genügt der Finger.") : root.laeuft ? @tr("Legen Sie den Finger immer wieder auf, jedes Mal ein wenig anders.") : @tr("Ihr PC hat einen Fingerabdrucksensor. Ob Sie ihn verwenden, entscheiden Sie.");
+    b := Rectangle { x: 0; y: 24px; width: 430px; height: 512px;
+        property <float> anteil: root.fertig ? 1 : root.laeuft && D.finger-von > 0 ? D.finger-nr / D.finger-von : 0; property <float> ring: self.anteil; animate ring { duration: 450ms; easing: ease-out; }
+        property <int> voll: round(self.anteil * Abdruck.linien.length); property <float> puls: root.laeuft ? (1 + sin(mod(animation-tick(), 1.6s) / 1.6s * 360deg)) / 2 : 0;
+        Image { source: @image-url("bilder/sensor.svg"); width: 430px; height: 512px; }
+        if root.laeuft || root.fertig: Path { width: 430px; height: 512px; viewbox-width: 470; viewbox-height: 560; stroke: #D9D6F7; stroke-width: 9px; MoveTo { x: 235; y: 75; } ArcTo { radius-x: 205; radius-y: 205; x: 234.9; y: 75; sweep: true; large-arc: true; } }
+        Path { visible: b.ring > 0.004; width: 430px; height: 512px; viewbox-width: 470; viewbox-height: 560; stroke: S.gruen; stroke-width: 9px; stroke-line-cap: round;
+            property <angle> e: min(b.ring, 0.9995) * 360deg; property <bool> weit: b.ring > 0.5;
+            MoveTo { x: 235; y: 75; } ArcTo { radius-x: 205; radius-y: 205; x: 235 + 205 * sin(e); y: 280 - 205 * cos(e); sweep: true; large-arc: weit; } }
+        for l[i] in Abdruck.linien: Path { commands: l.d; width: 430px; height: 512px; viewbox-width: 470; viewbox-height: 560; stroke: l.f; stroke-width: 4.9px; stroke-line-cap: round;
+            opacity: i < b.voll ? 1 : root.laeuft && i < b.voll + 2 ? b.puls * 0.55 : 0; }
+        if root.fertig: Image { source: @image-url("bilder/sensor-gut.svg"); width: 430px; height: 512px; } }
+    VerticalLayout { x: 494px; y: 0; width: 622px; alignment: start;
+        if root.offen: VerticalLayout { spacing: 16px; padding-bottom: 16px;
+            Wahlkarte { an: !D.finger-mit; titel: @tr("Ohne Fingerabdruck"); text: @tr("Sie melden sich mit dem Passwort an. Es wird nichts zusätzlich installiert."); druck => { D.finger-mit = false; D.finger-wahl-neu(); } }
+            Wahlkarte { an: D.finger-mit; titel: @tr("Fingerabdruck einrichten"); text: D.verschluesseln ? @tr("Beim Einschalten entsperren Sie das Laufwerk wie gewohnt. Danach meldet Sie der Finger am Desktop an.") : @tr("Nach dem Einschalten meldet Sie der Finger am Desktop an. Für gespeicherte Passwörter kann einmal Ihr Anmeldepasswort nötig sein."); druck => { D.finger-mit = true; D.finger-wahl-neu(); } }
+            if D.finger-mit: Auswahl { bild: @image-url("bilder/finger.svg"); titel: @tr("Diesen Finger einlernen"); wert: D.finger-namen[D.finger-wahl]; werte: D.finger-namen; index: D.finger-wahl; gewaehlt(i, w) => { D.finger-wahl = i; } } }
+        if !root.offen: VerticalLayout {
+            Stufe { nr: 1; titel: @tr("Finger gewählt"); text: D.finger-namen[D.finger-wahl]; stand: 2; }
+            if D.finger-lage != Fingerlage.fehler: Stufe { nr: 2; titel: @tr("{0} von {1} Berührungen", root.fertig ? D.finger-von : D.finger-nr, D.finger-von); text: root.fertig ? @tr("Der Abdruck ist gespeichert.") : D.finger-hinweis; stand: root.fertig ? 2 : 1; }
+            if D.finger-lage == Fingerlage.fehler: VerticalLayout { padding-bottom: 26px; spacing: 18px; Hinweis { text: D.finger-fehler; } HorizontalLayout { alignment: start; Knopf { haupt: true; text: @tr("Noch einmal versuchen"); druck => { D.finger-einlernen(); } } } }
+            Stufe { nr: 3; titel: @tr("Fertig"); text: root.fertig ? @tr("Der Finger ist mit Ihrem Konto verbunden.") : @tr("Der Finger wird mit Ihrem Konto verbunden."); stand: root.fertig ? 2 : 0; letzte: true; } }
+        if D.finger-mit || !root.offen: Rectangle { height: 188px; background: white; border-width: 1px; border-color: S.rand; border-radius: 10px;
+            Halbfett { x: 28px; y: 26px; text: @tr("So melden Sie sich danach an"); font-size: 19px; }
+            HorizontalLayout { x: 28px; y: 68px; height: 54px; spacing: 14px; alignment: start; Image { source: @image-url("bilder/finger.svg"); width: 48px; } Text { text: @tr("Finger auflegen,\nder Desktop öffnet sich"); font-size: 18px; color: S.text; vertical-alignment: center; }
+                Rectangle { width: 12px; } Text { text: @tr("sonst"); font-size: 18px; color: S.leise; vertical-alignment: center; } Rectangle { width: 12px; } Image { source: @image-url("bilder/passwort.svg"); width: 48px; } Text { text: @tr("Passwort\neingeben"); font-size: 18px; color: S.text; vertical-alignment: center; } }
+            Text { x: 28px; y: 138px; text: @tr("Ihr Passwort funktioniert immer, auch ohne Sensor."); font-size: 18px; font-weight: 600; color: S.gruen-text; } } } }
+
+export component Schluessel inherits Seite {
+    property <bool> da: D.key-art == Schluesselart.finger || D.key-art == Schluesselart.pin || D.key-art == Schluesselart.beruehren; property <bool> bio: D.key-art == Schluesselart.finger;
+    property <bool> fertig: D.key-lage == Schluessellage.fertig; property <bool> wartet: D.key-lage == Schluessellage.wartet;
+    titel: root.fertig ? @tr("Der Sicherheitsschlüssel ist bereit") : @tr("Mit dem YubiKey entsperren");
+    unter: root.bio ? @tr("Ein Schlüssel mit Fingerabdruck ist eingesteckt. Wenn Sie möchten, öffnet künftig Ihr Finger das Laufwerk.") : root.da ? @tr("Ein Sicherheitsschlüssel ist eingesteckt. Wenn Sie möchten, öffnet er künftig das Laufwerk.") : @tr("Freiwillig: Ein YubiKey oder anderer FIDO2-Schlüssel kann das Laufwerk öffnen.");
+    Rectangle { x: 0; y: 24px; width: 430px; height: 512px;
+        Image { source: @image-url("bilder/schluessel.svg"); width: 430px; height: 512px; opacity: root.da || root.fertig ? 1 : 0.45; animate opacity { duration: 300ms; } }
+        // Abdruck füllt sich Linie um Linie, solange auf den Finger gewartet wird
+        property <float> takt: root.wartet ? mod(animation-tick(), 2.6s) / 2.6s : 0;
+        for b[i] in [@image-url("bilder/abdruck-0.svg"), @image-url("bilder/abdruck-1.svg"), @image-url("bilder/abdruck-2.svg"), @image-url("bilder/abdruck-3.svg")]: Image { source: b; width: 430px; height: 512px; opacity: root.fertig ? 1 : root.wartet ? clamp((parent.takt - i * 0.16) * 7, 0, 1) * clamp((1 - parent.takt) * 6, 0, 1) : 0; }
+        property <float> ring: root.fertig ? 1 : root.wartet ? 0.72 : 0; animate ring { duration: root.fertig ? 350ms : 900ms; easing: ease-in-out; }
+        property <angle> dreh: root.fertig ? 0deg : root.wartet ? mod(animation-tick(), 2.6s) / 2.6s * 360deg : 0deg;
+        Path { visible: parent.ring > 0.01; x: 0; y: 0; width: 430px; height: 512px; viewbox-width: 470; viewbox-height: 560; stroke: #35C27C; stroke-width: 8.5px; stroke-line-cap: round;
+            property <bool> weit: parent.ring > 0.5; property <angle> a: 14deg + parent.dreh; property <angle> e: self.a + min(parent.ring, 0.9995) * 360deg;
+            MoveTo { x: 235.97 + 84 * sin(a); y: 284.12 - 84 * cos(a); } ArcTo { radius-x: 84; radius-y: 84; x: 235.97 + 84 * sin(e); y: 284.12 - 84 * cos(e); sweep: true; large-arc: weit; } } }
+    if root.da || root.fertig: VerticalLayout { x: 494px; y: 0; width: 622px; alignment: start;
+        if D.key-pin: Stufe { nr: 1; titel: root.fertig || root.wartet ? @tr("PIN bestätigt") : @tr("PIN eingeben"); text: root.fertig || root.wartet ? (root.bio ? @tr("Die Einrichtung verlangt sie einmal, der Start danach nicht.") : "") : @tr("Die PIN Ihres Schlüssels, nicht das Passwort des PCs."); stand: root.fertig || root.wartet ? 2 : 1;
+            if !root.fertig && !root.wartet: HorizontalLayout { height: 58px; spacing: 14px; Eingabe { hinweis: "PIN"; geheim: true; wert <=> D.pin; frei: D.key-lage != Schluessellage.pin-pruefen; fertig => { D.key-einrichten(); } init => { self.fokus(); } } VerticalLayout { alignment: center; Knopf { haupt: true; text: D.key-lage == Schluessellage.pin-pruefen ? @tr("Prüfe …") : @tr("Bestätigen"); frei: D.pin != "" && D.key-lage != Schluessellage.pin-pruefen; druck => { D.key-einrichten(); } } } } }
+        if !D.key-pin && !root.fertig && !root.wartet: Stufe { nr: 1; titel: @tr("Schlüssel einrichten"); text: @tr("Der Schlüssel hat keine PIN. Zum Entsperren genügt künftig eine Berührung."); stand: 1; HorizontalLayout { alignment: start; Knopf { haupt: true; text: @tr("Einrichten"); frei: D.key-lage != Schluessellage.pin-pruefen; druck => { D.key-einrichten(); } } } }
+        Stufe { nr: 2; titel: root.bio ? @tr("Finger auflegen") : @tr("Schlüssel berühren"); text: root.bio ? @tr("Legen Sie einen Finger auf, den Ihr Schlüssel bereits kennt. Das kann zweimal nötig sein.") : @tr("Berühren Sie den Schlüssel, sobald er blinkt. Das kann zweimal nötig sein."); stand: root.fertig ? 2 : root.wartet ? 1 : 0; }
+        Stufe { nr: 3; titel: @tr("Fertig"); text: @tr("Der Schlüssel ist mit dem Laufwerk verbunden."); stand: root.fertig ? 2 : 0; letzte: true; }
+        if D.key-fehler != "": VerticalLayout { padding-bottom: 14px; Hinweis { text: D.key-fehler; } }
+        if D.key-fehler == "": Rectangle { height: 188px; background: white; border-width: 1px; border-color: S.rand; border-radius: 10px;
+            Halbfett { x: 28px; y: 26px; text: @tr("So starten Sie danach"); font-size: 19px; }
+            HorizontalLayout { x: 28px; y: 68px; height: 54px; spacing: 14px; alignment: start; Image { source: root.bio ? @image-url("bilder/finger.svg") : @image-url("bilder/schild.svg"); width: 48px; } Text { text: root.bio ? @tr("Finger auflegen,\nbis zu 3 Versuche") : D.key-pin ? @tr("PIN eingeben,\nSchlüssel berühren") : @tr("Schlüssel\nberühren"); font-size: 18px; color: S.text; vertical-alignment: center; }
+                Rectangle { width: 12px; } Text { text: @tr("sonst"); font-size: 18px; color: S.leise; vertical-alignment: center; } Rectangle { width: 12px; } Image { source: @image-url("bilder/passwort.svg"); width: 48px; } Text { text: @tr("Passwort\neingeben"); font-size: 18px; color: S.text; vertical-alignment: center; } }
+            Text { x: 28px; y: 138px; text: @tr("Ihr Passwort funktioniert immer, auch ohne Schlüssel."); font-size: 18px; font-weight: 600; color: S.gruen-text; } } }
+    if !root.da && !root.fertig: VerticalLayout { x: 494px; y: 24px; width: 622px; alignment: start; spacing: 22px;
+        if D.key-art == Schluesselart.keiner: Halbfett { text: @tr("Schlüssel jetzt einstecken"); font-size: 26px; }
+        if D.key-art == Schluesselart.keiner: T { text: @tr("Er wird von selbst erkannt. Haben Sie keinen, klicken Sie auf «Ohne Schlüssel weiter». Nachträglich lässt er sich nur im Terminal einrichten."); wrap: word-wrap; color: S.grau; }
+        if D.key-art == Schluesselart.finger-leer: Hinweis { titel: @tr("Auf dem Schlüssel ist noch kein Fingerabdruck gespeichert."); text: @tr("Speichern Sie zuerst einen mit dem Programm des Herstellers, oder machen Sie ohne Schlüssel weiter."); }
+        if D.key-art == Schluesselart.ungeeignet: Hinweis { titel: @tr("Dieser Schlüssel kann kein Laufwerk entsperren."); text: @tr("Es braucht einen FIDO2-Schlüssel mit der Funktion hmac-secret."); }
+        if D.key-art == Schluesselart.mehrere: Hinweis { titel: @tr("Es sind mehrere Schlüssel eingesteckt."); text: @tr("Bitte lassen Sie nur einen stecken."); } } }
+
+component Zeile inherits Rectangle { in property <image> bild; in property <string> titel; in property <string> wert; height: 72px; property <length> r: 0px; Image { x: 24px; width: 40px; height: 40px; source: root.bild; }
+    Klein { x: 88px; y: 13px; text: root.titel; } Halbfett { x: 88px; y: 34px; width: parent.width - 110px; text: root.wert; overflow: elide; } }
+component Trenner inherits Rectangle { height: 1px; Rectangle { x: 24px; width: parent.width - 48px; background: S.rand; } }
+// Zustimmung zu den Hinweisen. Ankreuzen öffnet zuerst den Text; der Haken erscheint nur, wenn dort zugestimmt wurde
+component Zustimmung inherits Rectangle {
+    background: white; border-width: D.hinweise-ja ? 1px : 2px; border-color: D.hinweise-ja ? #A9D8BF : S.blau; border-radius: 10px; animate border-color { duration: S.kurz; }
+    function um() { if (D.hinweise-ja) { D.hinweise-ja = false; } else { D.hinweise-offen = true; } }
+    Image { x: 26px; width: 48px; height: 48px; source: @image-url("bilder/hinweise.svg"); }
+    feld := Rectangle { x: 104px; width: parent.width - 104px - 26px - lesen.width - 24px; height: 100%;
+        accessible-role: checkbox; accessible-label: satz.text; accessible-checkable: true; accessible-checked: D.hinweise-ja; accessible-action-default => { root.um(); }
+        Rectangle { x: 0; width: 26px; height: 26px; border-radius: 5px; border-width: D.hinweise-ja ? 0px : 2px; border-color: S.linie; background: D.hinweise-ja ? S.blau : white; if D.hinweise-ja: Image { source: @image-url("bilder/z-haken.svg"); width: 20px; height: 20px; }
+            Rectangle { x: -4px; y: -4px; width: 34px; height: 34px; border-radius: 9px; border-width: f.has-focus ? 2px : 0px; border-color: S.text; } }
+        satz := Text { x: 42px; width: parent.width - 42px; height: 100%; text: @tr("Ich habe die Hinweise zu Nutzung und Haftung gelesen und bin vollständig damit einverstanden."); font-size: 19px; font-weight: 600; color: S.text; vertical-alignment: center; wrap: word-wrap; }
+        f := FocusScope { focus-on-click: false; key-pressed(e) => { if (e.text == " " || e.text == Key.Return) { root.um(); return accept; } return reject; } }
+        TouchArea { mouse-cursor: pointer; clicked => { root.um(); } } }
+    lesen := Knopf { x: parent.width - self.width - 26px; width: self.preferred-width; text: @tr("Hinweise lesen"); druck => { D.hinweise-offen = true; } } }
+
+// Der ganze Text über dem Fenster des Installers. Nichts ist vorausgewählt; „einverstanden“ geht erst, wenn man bis zum Schluss geblättert hat
+export component Hinweisblatt inherits Rectangle { background: S.flaeche; property <length> l: (self.width - 1116px) / 2;
+    property <bool> gelesen: D.hinweise-ja || D.hinweise-ende; property <bool> da; init => { self.da = true; tasten.focus(); } opacity: root.da ? 1 : 0; animate opacity { duration: 180ms; easing: ease-out; }
+    TouchArea { }   // nichts darunter ist erreichbar
+    function rollen(d: length) { sv.content-y = max(min(0px, sv.visible-height - sv.content-height), min(0px, sv.content-y + d)); }
+    Text { x: root.l; y: 56px; width: 1116px; text: D.hinweise-titel; font-size: 38px; font-weight: 600; letter-spacing: -0.5px; color: S.text; overflow: elide; }
+    Text { x: root.l; y: 110px; width: 1116px; text: @tr("Bitte bis zum Schluss lesen. SuisseTux wird nur installiert, wenn Sie vollständig einverstanden sind."); font-size: 20px; color: S.grau; overflow: elide; }
+    tasten := FocusScope { x: root.l; y: 160px; width: 1116px; height: root.height - 160px - 92px - 28px; focus-on-click: true;
+        key-pressed(e) => {
+            if (e.text == Key.DownArrow) { root.rollen(-60px); return accept; } if (e.text == Key.UpArrow) { root.rollen(60px); return accept; }
+            if (e.text == Key.PageDown || e.text == " ") { root.rollen(-600px); return accept; } if (e.text == Key.PageUp) { root.rollen(600px); return accept; }
+            if (e.text == Key.End) { root.rollen(-99999px); return accept; } if (e.text == Key.Home) { root.rollen(99999px); return accept; }
+            if (e.text == Key.Escape) { D.hinweise-offen = false; return accept; } return reject; }
+        Rectangle { background: white; border-width: tasten.has-focus ? 2px : 1px; border-color: tasten.has-focus ? S.blau : S.rand; border-radius: 10px; clip: true;
+            sv := ScrollView { x: 4px; y: 4px; width: parent.width - 8px; height: parent.height - 8px; content-width: self.visible-width; content-height: text.preferred-height;
+                scrolled => { if (self.content-y <= self.visible-height - self.content-height + 12px) { root.gelesen = true; } }
+                changed content-y => { if (self.content-y <= self.visible-height - self.content-height + 12px) { root.gelesen = true; } }
+                text := VerticalLayout { width: sv.visible-width; padding-left: 30px; padding-right: 40px; padding-top: 22px; padding-bottom: 26px; spacing: 20px; alignment: start;
+                    for a in D.hinweise: VerticalLayout { spacing: 6px; Halbfett { text: a.titel; font-size: 21px; wrap: word-wrap; } T { text: a.text; font-size: 18px; color: #2A3150; wrap: word-wrap; } } } } } }
+    Rectangle { y: root.height - 92px; height: 92px; background: white; Rectangle { y: 0; height: 1px; background: S.rand; }
+        HorizontalLayout { padding-left: root.l; padding-right: root.l; spacing: 14px;
+            Text { horizontal-stretch: 1; text: root.gelesen ? "" : @tr("Unten geht es noch weiter."); font-size: 18px; color: S.grau; vertical-alignment: center; overflow: elide; }
+            VerticalLayout { alignment: center; HorizontalLayout { spacing: 14px;
+                Knopf { text: @tr("Nicht einverstanden"); druck => { D.hinweise-ja = false; D.hinweise-offen = false; } }
+                Knopf { haupt: true; text: @tr("Ich bin vollständig einverstanden"); frei: root.gelesen; druck => { D.hinweise-ja = true; D.hinweise-offen = false; } } } } } } }
+
+export component Uebersicht inherits Seite { titel: @tr("Alles bereit?"); unter: @tr("Prüfen Sie die Angaben. Mit «Zurück» können Sie noch alles ändern.");
+    Rectangle { x: 0; y: 0; width: 100%; height: 270px; background: white; border-width: 1px; border-color: S.rand; border-radius: 10px;
+        HorizontalLayout { VerticalLayout { alignment: center; width: 558px;
+            Zeile { bild: @image-url("bilder/platte.svg"); titel: @tr("Laufwerk"); wert: D.ue-platte; } Trenner { } Zeile { bild: @image-url("bilder/konto.svg"); titel: @tr("Konto"); wert: D.ue-konto; } Trenner { } Zeile { bild: @image-url("bilder/sprache.svg"); titel: @tr("Sprache und Zeitzone"); wert: D.ue-region; } }
+          VerticalLayout { alignment: center; width: 558px;
+            Zeile { bild: @image-url("bilder/schloss.svg"); titel: @tr("Verschlüsselung"); wert: D.ue-schutz; } Trenner { } Zeile { bild: @image-url("bilder/finger.svg"); titel: @tr("Sicherheitsschlüssel"); wert: D.ue-schluessel; } Trenner { } Zeile { bild: @image-url("bilder/passwort.svg"); titel: @tr("Anmeldung"); wert: D.ue-anmeldung; } } } }
+    Rectangle { x: 0; y: 284px; width: 100%; height: 106px; background: white; border-width: 1px; border-color: S.rand; border-radius: 10px; Image { x: 26px; width: 52px; height: 52px; source: @image-url("bilder/schild.svg"); }
+        Halbfett { x: 104px; y: 18px; text: "Secure Boot"; }
+        T { x: 104px; y: 48px; width: 980px; text: D.sb-text; color: S.grau; wrap: word-wrap; font-size: 18px; } }
+    Rectangle { x: 0; y: 404px; width: 100%; height: 146px; background: #FDECEA; border-width: 1px; border-color: #D9635C; border-radius: 10px; Image { x: 26px; width: 48px; height: 48px; source: @image-url("bilder/warnung.svg"); }
+        if D.platte >= 0 && D.platten[D.platte].weg.length > 0: Halbfett { x: 104px; y: 18px; width: 980px; text: @tr("Das wird endgültig gelöscht:"); color: #9C2622; }
+        if D.platte >= 0 && D.platten[D.platte].weg.length > 0: HorizontalLayout { x: 104px; y: 50px; width: min(self.preferred-width, parent.width - 130px); height: 34px; spacing: 8px; alignment: start; for f in D.platten[D.platte].weg: Systemschild { fund: f; klein: D.platten[D.platte].weg.length > 4; weg: true; } }
+        if D.platte >= 0 && D.platten[D.platte].weg.length == 0: Halbfett { x: 104px; y: 24px; width: 980px; text: @tr("«{}» ist leer und wird neu eingerichtet.", D.platten[D.platte].name); overflow: elide; }
+        if D.platte >= 0 && D.platten[D.platte].weg.length == 0: T { x: 104px; y: 54px; text: @tr("Das lässt sich nicht rückgängig machen."); }
+        Kasten { x: 104px; y: 100px; width: 980px; text: D.platte < 0 ? "" : D.platten[D.platte].bestaetigung; an <=> D.bestaetigt; } }
+    Zustimmung { x: 0; y: 564px; width: 100%; height: 88px; } }
+
+component Phasenzeile inherits Rectangle { in property <Phase> p; in property <bool> letzte; height: 62px; if !root.letzte: Rectangle { y: parent.height - 1px; height: 1px; background: #E6E8F3; }
+    if p.stand == 0: Rectangle { x: 0; width: 28px; height: 28px; border-radius: 14px; border-width: 2px; border-color: #A9AFCC; } if p.stand == 1: Kreisel { x: 0; }
+    if p.stand >= 2: Rectangle { x: 0; width: 28px; height: 28px; border-radius: 14px; background: p.stand == 2 ? S.gruen : S.rot; Image { width: 20px; height: 20px; source: p.stand == 2 ? @image-url("bilder/z-haken.svg") : @image-url("bilder/z-kreuz.svg"); } }
+    Halbfett { x: 46px; width: p.zusatz == "" ? 540px : 338px; overflow: elide; text: p.name; font-weight: p.stand == 1 ? 600 : 400; color: p.stand == 0 ? S.leise : S.text; vertical-alignment: center; height: 100%; }
+    Text { x: parent.width - 220px; width: 220px; text: p.zusatz; font-size: 17px; color: S.grau; horizontal-alignment: right; vertical-alignment: center; height: 100%; overflow: elide; } }
+// ext4 mit anderen Systemen im PC: Das Bootmenü bleibt unsichtbar, darum steht hier der Weg dorthin
+component Escweg inherits Rectangle { background: white; border-width: 1px; border-color: S.rand; border-radius: 10px;
+    // So hoch wie der Inhalt: ein System braucht wenig Platz, ab fünf rollt die Liste
+    property <length> liste: 52px * min(D.andere.length, 4); property <length> satz: 0px; height: D.andere.length == 1 ? 124px + satz + 32px : 128px + liste + satz + 32px;
+    Rectangle { x: 32px; y: 30px; width: 86px; height: 64px; border-radius: 10px; background: #C6CBE2; Rectangle { x: 0; y: 0; width: 86px; height: 57px; border-radius: 10px; background: S.flaeche; border-width: 1px; border-color: S.feldrand; Text { text: "Esc"; font-size: 24px; font-weight: 600; color: S.text; } } }
+    if D.andere.length == 1: Image { x: 142px; y: 34px; width: 52px; height: 52px; image-fit: contain; source: Systembilder.bild(D.andere[0].art); }
+    if D.andere.length == 1: T { x: 32px; y: 124px; width: parent.width - 64px; init => { root.satz = self.preferred-height; } changed preferred-height => { root.satz = self.preferred-height; } font-size: 21px; wrap: word-wrap; text: @tr("Auf diesem Computer ist auch {} installiert. Um es zu starten, drücken Sie die Esc-Taste, sobald das Startbild erscheint.", D.andere[0].name); }
+    if D.andere.length > 1: T { x: 142px; y: 30px; width: parent.width - 174px; height: 64px; vertical-alignment: center; wrap: word-wrap; text: @tr("Auf diesem Computer sind noch weitere Systeme installiert:"); }
+    if D.andere.length > 1: ListView { x: 32px; y: 112px; width: parent.width - 48px; height: root.liste; for f in D.andere: Rectangle { height: 52px; accessible-role: list-item; accessible-label: f.name; Image { x: 0; width: 34px; height: 34px; image-fit: contain; source: Systembilder.bild(f.art); } Halbfett { x: 50px; width: parent.width - 66px; height: 100%; vertical-alignment: center; text: f.name; overflow: elide; } } }
+    if D.andere.length > 1: T { x: 32px; y: 128px + root.liste; width: parent.width - 64px; init => { root.satz = self.preferred-height; } changed preferred-height => { root.satz = self.preferred-height; } wrap: word-wrap; color: S.grau; text: @tr("Um eines davon zu starten, drücken Sie die Esc-Taste, sobald das Startbild erscheint. Wählen Sie es dann im Menü aus."); } }
+
+// Secure Boot mit NVIDIA-Karte oder Ryzen X3D: So sieht der blaue Bildschirm beim nächsten Start aus, Schritt für Schritt
+component Blauschirm inherits Rectangle { in property <int> nr; in property <string> satz; in property <string> kopf; in property <[string]> punkte; in property <int> wahl: -1; in property <string> mitte;
+    Rectangle { x: 0; y: 0; width: 28px; height: 28px; border-radius: 14px; background: S.blau; Text { text: root.nr; color: white; font-size: 17px; font-weight: 700; } }
+    T { x: 38px; y: 0; width: parent.width - 38px; height: 50px; text: root.satz; font-size: 18px; wrap: word-wrap; vertical-alignment: top; }
+    Rectangle { x: 0; y: 58px; width: 100%; height: 146px; border-radius: 8px; background: #0B2C8C; border-width: 1px; border-color: #08206A;
+        Text { x: 0; y: 14px; width: 100%; horizontal-alignment: center; text: root.kopf; color: white; font-size: 14px; font-weight: 600; overflow: elide; }
+        if root.mitte != "": Text { x: 8px; y: 40px; width: parent.width - 16px; height: 90px; horizontal-alignment: center; vertical-alignment: center; text: root.mitte; color: white; font-size: 15px; wrap: word-wrap; }
+        for p[i] in root.punkte: Rectangle { x: 18px; y: 42px + i * 24px; width: parent.width - 36px; height: 22px; background: i == root.wahl ? white : transparent; border-radius: 3px; Text { text: p; font-size: 14px; font-weight: i == root.wahl ? 700 : 400; color: i == root.wahl ? #0B2C8C : #C9D6FF; } } } }
+component Freigabe inherits Rectangle { background: white; border-width: 1px; border-color: S.rand; border-radius: 10px;
+    Halbfett { x: 28px; y: 18px; font-size: 23px; text: @tr("Noch ein Schritt: Treiber freigeben"); }
+    T { x: 28px; y: 54px; width: 670px; height: 78px; font-size: 18px; color: S.grau; wrap: word-wrap; text: @tr("Beim nächsten Start erscheint einmal ein blauer Bildschirm auf Englisch. Das ist richtig so: Secure Boot fragt, ob es einem Treiber dieses Computers vertrauen darf. Fotografieren Sie diese Seite oder schreiben Sie den Code ab."); }
+    Rectangle { x: parent.width - 388px; y: 18px; width: 360px; height: 114px; border-radius: 10px; background: #EFEEFD; border-width: 1px; border-color: #CFCBF7; accessible-role: text; accessible-label: D.freigabe-code;
+        T { x: 0; y: 10px; width: 100%; horizontal-alignment: center; font-size: 17px; color: S.grau; text: @tr("Ihr Code"); }
+        Text { x: 0; y: 34px; width: 100%; height: 70px; horizontal-alignment: center; vertical-alignment: center; text: D.freigabe-code; font-size: 52px; font-weight: 700; letter-spacing: 6px; color: S.text; } }
+    HorizontalLayout { x: 28px; y: 150px; width: parent.width - 56px; height: 206px; spacing: 16px;
+        Blauschirm { horizontal-stretch: 1; nr: 1; satz: @tr("Innert 10 Sekunden eine Taste drücken"); kopf: "Shim UEFI key management"; mitte: "Press any key to perform MOK management"; }
+        Blauschirm { horizontal-stretch: 1; nr: 2; satz: @tr("«Enroll MOK» wählen"); kopf: "Perform MOK management"; punkte: ["Continue boot", "Enroll MOK", "Enroll key from disk", "Enroll hash from disk"]; wahl: 1; }
+        Blauschirm { horizontal-stretch: 1; nr: 3; satz: @tr("«Continue» wählen"); kopf: "[Enroll MOK]"; punkte: ["View key 0", "Continue"]; wahl: 1; }
+        Blauschirm { horizontal-stretch: 1; nr: 4; satz: @tr("«Yes» wählen, dann den Code eintippen"); kopf: "Enroll the key(s)?"; punkte: ["No", "Yes", "", "Password: _"]; wahl: 1; }
+        Blauschirm { horizontal-stretch: 1; nr: 5; satz: @tr("«Reboot» wählen, fertig"); kopf: "Perform MOK management"; punkte: ["Reboot", "Enroll key from disk", "Enroll hash from disk"]; wahl: 0; } }
+    T { x: 28px; y: 374px; width: parent.width - 56px; font-size: 18px; wrap: word-wrap; text: @tr("Wählen mit den Pfeiltasten, bestätigen mit der Eingabetaste. Den Code tippen Sie mit den Zifferntasten der oberen Reihe, ohne Umschalttaste. Er bleibt beim Tippen unsichtbar."); }
+    if D.freigabe-nochmals: T { x: 28px; y: 428px; width: parent.width - 56px; font-size: 18px; color: S.grau; overflow: elide; text: @tr("Verpasst? Kein Problem: SuisseTux startet trotzdem und zeigt Ihnen die Anleitung noch einmal."); } }
+
+export component Installation inherits Seite {
+    titel: D.lauf == Lauf.fertig ? @tr("SuisseTux ist installiert") : D.lauf == Lauf.fehler ? @tr("Die Installation wurde angehalten") : @tr("SuisseTux wird installiert");
+    unter: D.lauf == Lauf.fertig ? (D.neustart-in >= 0 ? @tr("Ziehen Sie den USB-Stick heraus. Der PC startet gleich von selbst neu.") : @tr("Ziehen Sie den USB-Stick heraus und starten Sie den PC neu.")) : D.lauf == Lauf.fehler ? @tr("Es ist ein Fehler aufgetreten. Ihre anderen Laufwerke sind unverändert.") : @tr("Sie können den PC in dieser Zeit stehen lassen. Er startet am Ende neu.");
+    VerticalLayout { x: 0; y: 0; width: 100%; height: 64px; spacing: 2px; alignment: start; if D.lauf-titel != "": Halbfett { text: D.lauf-titel; font-size: 24px; overflow: elide; } T { text: D.netz-warten ? @tr("Keine Internetverbindung. Es geht von selbst weiter, sobald sie wieder da ist.") : D.lauf-zusatz; overflow: elide; color: D.netz-warten ? #8A5200 : S.grau; font-weight: D.netz-warten ? 600 : 400; } }
+    property <bool> freigabe: D.lauf == Lauf.fertig && D.freigabe-code != "";
+    if !D.einzelheiten && root.freigabe: Freigabe { x: 0; y: 96px; width: 100%; height: 470px; }
+    if !D.einzelheiten && !root.freigabe: VerticalLayout { x: 0; y: 96px; width: 608px; alignment: start; for p[i] in D.phasen: Phasenzeile { p: p; letzte: i == D.phasen.length - 1; } }
+    if !D.einzelheiten && !root.freigabe && D.lauf == Lauf.fertig && D.andere.length > 0: Escweg { x: 656px; y: 96px; width: 460px; }
+    if !D.einzelheiten && (D.lauf == Lauf.laeuft || (D.lauf == Lauf.fertig && !root.freigabe && D.andere.length == 0)): Diaschau { x: 656px; y: 96px; width: 460px; height: 470px; }
+    if !D.einzelheiten && D.lauf == Lauf.fehler: Rectangle { x: 656px; y: 96px; width: 460px; height: 434px; background: white; border-width: 1px; border-color: S.rand; border-radius: 10px; Image { x: 32px; y: 32px; width: 64px; height: 64px; source: @image-url("bilder/fehler.svg"); }
+        T { x: 32px; y: 118px; width: 396px; height: 290px; text: D.lauf-fehler; wrap: word-wrap; overflow: elide; } }
+    if D.einzelheiten: Rectangle { x: 0; y: 96px; width: 100%; height: 560px; background: #14152F; border-radius: 10px; clip: true; lv := ListView { x: 16px; y: 12px; width: parent.width - 24px; height: parent.height - 24px; for z in D.zeilen: Text { text: z; color: #D9DCF0; font-size: 15px; height: 22px; overflow: elide; width: lv.visible-width; } }
+        property <length> bisher; Timer { interval: 300ms; running: true; triggered => { if (lv.content-height != bisher) { bisher = lv.content-height; if (lv.content-height > lv.visible-height) { lv.content-y = lv.visible-height - lv.content-height; } } } } } }

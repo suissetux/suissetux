@@ -1,0 +1,10 @@
+[package]
+name = "suissetux-portal"
+description = "SuisseTux: Bildschirm freigeben mit dem Portal von Debian und dem neuen KWin"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+[lib]
+name = "suissetux_portal"
+crate-type = ["cdylib", "rlib"]

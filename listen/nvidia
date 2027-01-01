@@ -1,0 +1,2 @@
+# Treiber direkt von NVIDIA. Die Kernelmodule entstehen auf dem Computer selbst (dkms), darum die Kopfdateien des Kernels
+linux-headers-amd64 nvidia-open nvidia-driver-libs:i386 nvidia-vaapi-driver suissetux-video

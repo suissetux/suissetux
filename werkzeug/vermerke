@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""werkzeug/vermerke [--setzen] [ordner]: Steht in jeder eigenen Quelldatei der Herkunftsvermerk nach LIZENZ-ZUSATZ.md?
+Ohne --setzen wird nur geprüft (Rückgabe 1, wenn einer fehlt), mit --setzen ergänzt. Fremdes bleibt unberührt: Ordner in FREMD und Dateien mit anderer Lizenz oder fremden Urhebern."""
+import os, re, sys
+B = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); setzen = '--setzen' in sys.argv; a = [x for x in sys.argv[1:] if x != '--setzen']; W = os.path.abspath(a[0]) if a else B
+URSPRUNG = 'Original: SuisseTux, https://github.com/suissetux/suissetux'
+TEXT = URSPRUNG + ' · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.'
+ORDNER = ('quellen', 'kalender', 'werkzeug', 'pakete', 'iso')
+# cs9711: libfprint und OpenCV; fremd: angepasste Bibliotheken; aus, target, wurzel: Erzeugtes und Entpacktes
+FREMD = {'cs9711', 'fremd', 'target', 'wurzel', 'aus', '.git', '__pycache__', 'node_modules', 'patches', 'versionen', 'docs'}
+ART = {'.rs': '//', '.slint': '//', '.qml': '//', '.js': '//', '.cpp': '//', '.h': '//', '.py': '#', '.sh': '#', '.paket': '#'}
+fehlt = []; gesetzt = fremd = gut = 0
+for o in ORDNER:
+    for ort, unter, dateien in os.walk(os.path.join(W, o)):
+        unter[:] = sorted(d for d in unter if d not in FREMD)
+        for n in sorted(dateien):
+            p = os.path.join(ort, n)
+            if os.path.islink(p): continue
+            z = ART.get(os.path.splitext(n)[1])
+            if z is None:
+                if '.' in n: continue
+                with open(p, 'rb') as f: k = f.read(64)
+                if not k.startswith(b'#!'): continue
+                z = '#'
+            t = open(p, encoding='utf-8').read(); kopf = t[:3000]
+            if URSPRUNG in kopf: gut += 1; continue
+            # Eigene Zusätze zu KDE stehen unter dessen Lizenz (LGPL, GPL-2.0-or-later); dort gilt unser Zusatz nicht
+            spdx = re.search(r'SPDX-License-Identifier:\s*([\w.+-]+)', kopf)
+            if spdx and spdx[1] != 'GPL-3.0-or-later': fremd += 1; continue
+            if not setzen: fehlt.append(os.path.relpath(p, W)); continue
+            x = TEXT + (' Beruht auf NAPS2, siehe daten/copyright.' if '/scanner/src/' in p else '')
+            zeile = f'{z} {x}\n'; zeilen = t.splitlines(keepends=True); i = 1 if zeilen and zeilen[0].startswith('#!') and not zeilen[0].startswith('#![') else 0
+            # „.pragma library“ muss in QML-Skripten die erste Zeile bleiben
+            if i < len(zeilen) and (zeilen[i].startswith('.pragma') or re.match(r'#.*coding[:=]', zeilen[i]) or zeilen[i].startswith('@charset')): i += 1
+            if i and not zeilen[i - 1].endswith('\n'): zeilen[i - 1] += '\n'
+            m = os.stat(p); zeilen.insert(i, zeile); neu = p + '.neu'
+            with open(neu, 'w', encoding='utf-8') as f: f.write(''.join(zeilen))
+            # Austauschen statt überschreiben: Ein Skript, das gerade läuft, liest seine alte Fassung zu Ende
+            os.chmod(neu, m.st_mode); os.replace(neu, p); gesetzt += 1
+print(f'Herkunftsvermerk: {gut + gesetzt} Dateien, davon {gesetzt} neu; {fremd} unter eigener Lizenz von KDE, {len(fehlt)} ohne'); print('\n'.join(fehlt[:40]), end='\n' if fehlt else ''); sys.exit(bool(fehlt))

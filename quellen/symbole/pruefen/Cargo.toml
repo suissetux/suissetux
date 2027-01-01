@@ -1,0 +1,13 @@
+[package]
+name = "symbole-pruefen"
+description = "SuisseTux: prüft beide Symbolsätze vor dem Paketbau"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+[workspace]
+[dependencies]
+resvg = { version = "0.51", default-features = false }
+symbole = { path = "..", features = ["alle"] }
+[profile.release]
+debug = 0

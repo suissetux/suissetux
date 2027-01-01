@@ -1,0 +1,27 @@
+// Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+//! Alle Seiten zeichnen und bedienen, ohne etwas am PC zu ändern. Bilder mit BILDER=<Ordner>; andere Sprachen über LC_ALL.
+use iced::Size; use iced_test::Simulator; use kern::einstellungen::Lage;
+use std::{path::PathBuf, sync::Once}; use willkommen::{app::{App, Freigabe, Message, Programm}, inhalt::{Lektion, PROGRAMME, SCHRITTE, Seite}, stand::Stand, stil::{self, Farben}, symbolbild, texte};
+fn vor() { static E: Once = Once::new(); E.call_once(|| { // SAFETY: vor dem ersten Zeichnen, die anderen Tests warten hier
+    unsafe { std::env::set_var("ICED_TEST_BACKEND", "tiny-skia") } let o = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../schrift"); let mut z = iced::advanced::graphics::text::font_system().write().unwrap(); for n in ["Figtree-Regular", "Figtree-Medium", "Figtree-SemiBold", "Figtree-Bold"] { z.load_font(std::fs::read(o.join(format!("{n}.ttf"))).unwrap().into()) } }) }
+fn app(s: Seite, dunkel: bool) -> App { vor(); let mut a = App::neu(s, Stand::default(), true); a.f = Farben::neu(dunkel); a.dunkel = dunkel; a.text = 1.0; a.btrfs = true; a.stunde = 10; a.lage = Lage::Mitte; a.schwebend = false; a.apps = PROGRAMME.iter().map(|(id, t)| Programm { id: id.to_string(), name: id.rsplit('.').next().unwrap().to_string(), symbol: id.to_string(), datei: format!("/usr/share/applications/{id}.desktop").into(), text: t }).collect(); a }
+fn sim(a: &App) -> Simulator<'_, Message> { Simulator::with_size(iced::Settings { default_font: stil::schrift(), ..Default::default() }, Size::new(a.breite, a.hoehe), a.view()) }
+fn klick(a: &mut App, was: &str) { let m: Vec<Message> = { let mut u = sim(a); u.click(was).unwrap_or_else(|e| panic!("{was}: {e}")); u.into_messages().collect() }; assert!(!m.is_empty(), "„{was}“ tut nichts"); for m in m { let _ = a.update(m); } }
+fn bild(a: &App, name: &str) { let mut u = sim(a); let b = u.snapshot(&a.thema()).unwrap(); if let Some(o) = std::env::var_os("BILDER").map(PathBuf::from) { std::fs::create_dir_all(&o).unwrap(); let _ = std::fs::remove_file(o.join(format!("{name}-tiny-skia.png"))); assert!(b.matches_image(o.join(format!("{name}.png"))).unwrap()) } }
+
+#[test] fn alle_seiten() {
+    for dunkel in [false, true] { let h = if dunkel { "dunkel" } else { "hell" }; for s in Seite::ALLE { let mut a = app(s, dunkel); if s == Seite::Programme { let v: Vec<_> = a.apps.iter().map(|p| a.wunsch(p)).collect(); let _ = a.update(Message::Symbole(v.into_iter().map(|w| { let b = symbolbild::bild(&w); (w, b) }).collect())); } bild(&a, &format!("{h}-{}", s.kennung())); (a.breite, a.hoehe) = (860.0, 620.0); bild(&a, &format!("{h}-klein-{}", s.kennung())) }
+        for l in Lektion::ALLE { let mut a = app(Seite::Rundgang, dunkel); a.lektion = l; bild(&a, &format!("{h}-lektion-{l:?}")) } for u in [6, 19, 23] { let mut a = app(Seite::Start, dunkel); a.stunde = u; bild(&a, &format!("{h}-start-{u}")) } let mut a = app(Seite::Grafik, dunkel); a.freigabe = Freigabe::Code("20481632".into()); bild(&a, &format!("{h}-grafik-code")); let mut a = app(Seite::Sicherheit, dunkel); a.btrfs = false; bild(&a, &format!("{h}-ohne-btrfs")) }
+    for f in [Freigabe::Laeuft, Freigabe::Schon, Freigabe::Fehler] { let mut a = app(Seite::Grafik, false); a.freigabe = f; bild(&a, "grafik-stand") }
+    let f = texte::FEHLT.lock().unwrap(); assert!(f.is_empty(), "ohne Übersetzung: {f:?}");
+}
+#[test] fn einrichten() {
+    let mut a = app(Seite::Einrichten, false); a.hoehe = 1500.0; for s in &SCHRITTE { klick(&mut a, texte::t(s.knopf)) } assert_eq!(a.anzahl(), SCHRITTE.len()); assert!(a.konfetti.is_some(), "zur Feier fliegt Konfetti"); for (s, g) in SCHRITTE.iter().zip(&a.getan) { assert_eq!(&s.was.join(" "), g) }
+    let _ = a.update(Message::Haken(0)); assert_eq!(a.anzahl(), SCHRITTE.len() - 1); a.getan.clear(); klick(&mut a, texte::t("Dunkel")); klick(&mut a, texte::t("Links")); klick(&mut a, texte::t("Schwebend")); assert_eq!(a.getan, ["suieinstellungen --setzen dunkel", "suieinstellungen --setzen leiste-links", "suieinstellungen --setzen leiste-schwebend"]); assert!(a.dunkel && a.schwebend && a.lage == Lage::Links)
+}
+#[test] fn bedienen() {
+    let mut a = app(Seite::Start, false); klick(&mut a, texte::t("Bei jeder Anmeldung zeigen")); assert!(!a.stand.beim_anmelden); klick(&mut a, texte::t("Bei jeder Anmeldung zeigen")); assert!(a.stand.beim_anmelden); klick(&mut a, texte::t("Rundgang starten")); assert_eq!(a.seite, Seite::Rundgang); klick(&mut a, texte::t("Zwischenablage")); assert_eq!(a.lektion, Lektion::Ablage);
+    for s in [Seite::Programme, Seite::Umsteigen, Seite::Sicherheit, Seite::Hilfe] { klick(&mut a, texte::t("Weiter")); assert_eq!(a.seite, s) } klick(&mut a, texte::t("Fertig")); klick(&mut a, texte::t("Über")); assert_eq!(a.getan, ["fertig", "ueber suissetux-willkommen"]);
+    // Ohne Freigabe fehlt deren Seite, der Anfang ist die Begrüssung
+    a.mit_freigabe = false; assert_eq!(a.seiten()[0], Seite::Start); let mut g = app(Seite::Grafik, false); klick(&mut g, texte::t("Freigabe vorbereiten")); assert_eq!(g.freigabe, Freigabe::Laeuft); let _ = g.update(Message::Freigabe(Ok(Some("12345678".into())))); klick(&mut g, texte::t("Jetzt neu starten")); assert_eq!(g.getan, ["freigeben", "systemctl reboot"]); let mut g = app(Seite::Grafik, false); klick(&mut g, texte::t("Nicht mehr erinnern")); assert!(g.stand.grafik_nie && g.seite == Seite::Start)
+}

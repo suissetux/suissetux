@@ -1,0 +1,22 @@
+[Desktop Entry]
+Type=Application
+Name=Sui-Scanner
+GenericName=Scanner
+GenericName[de]=Scanner
+GenericName[fr]=Numérisation
+GenericName[it]=Scansione
+Comment=Scan documents and save them as PDF or images
+Comment[de]=Dokumente scannen und als PDF oder Bild speichern
+Comment[fr]=Numériser des documents et les enregistrer en PDF ou en images
+Comment[it]=Scansionare documenti e salvarli come PDF o immagini
+Keywords=scan;scanner;document;PDF;OCR;photo;SANE;AirScan;
+Keywords[de]=Scannen;Scanner;Einscannen;Dokument;PDF;Texterkennung;OCR;Foto;Einzug;
+Keywords[fr]=numériser;scanner;document;PDF;reconnaissance de texte;OCR;photo;
+Keywords[it]=scansione;scanner;scansionare;documento;PDF;riconoscimento testo;OCR;foto;
+Exec=suiscanner %F
+Icon=suiscanner
+Terminal=false
+Categories=X-SuisseTux-Apps;Office;Graphics;Scanning;OCR;
+MimeType=application/pdf;image/jpeg;image/png;image/tiff;image/bmp;
+StartupNotify=true
+StartupWMClass=suiscanner

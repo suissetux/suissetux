@@ -1,0 +1,17 @@
+// SuisseTux: Sicherheitsupdates und Browser/Mail von Mozilla kommen von selbst, alles Übrige zeigt der Update-Bereich an.
+// Aus den Backports kommt nur, was 50-suissetux nennt (Kernel, Firmware, Grafik, Ton); alles andere bleibt bei Trixie.
+#clear Unattended-Upgrade::Allowed-Origins;
+#clear Unattended-Upgrade::Origins-Pattern;
+Unattended-Upgrade::Origins-Pattern {
+  "origin=Debian,codename=trixie-security";
+  "origin=Debian,codename=trixie";
+  "origin=Debian,codename=trixie-updates";
+  "origin=Debian Backports,codename=trixie-backports";
+  "origin=namespaces/moz-fx-productdelivery-pr-38b5/repositories/mozilla,codename=mozilla";
+  "origin=thunderbird-deb,codename=thunderbird-deb";
+};
+Unattended-Upgrade::Remove-Unused-Kernel-Packages "true";
+Unattended-Upgrade::Automatic-Reboot "false";
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+APT::Periodic::AutocleanInterval "7";

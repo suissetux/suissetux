@@ -1,0 +1,5 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# innerhalb von ns: werkzeug/chr <baum> <befehl …>
+R=$1; shift; mount --rbind /dev $R/dev 2>/dev/null; mount -t proc proc $R/proc; mount --rbind /sys $R/sys; mount -t tmpfs tmpfs $R/run; [ $NETZ ] && { mkdir -p $R/run/systemd/resolve; cat /etc/resolv.conf > /tmp/.rc.$$; cp /tmp/.rc.$$ $R/run/systemd/resolve/stub-resolv.conf; rm /tmp/.rc.$$; }
+exec chroot $R /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin HOME=/root LC_ALL=C.UTF-8 "$@"

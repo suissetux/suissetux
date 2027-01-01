@@ -1,0 +1,37 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+RUST=$Q/systeminfo; ZS=$B/arbeit/ziel-systeminfo; F=$RUST/paket
+# Im Unterprozess: bauen setzt eigene Umgebungswerte
+(export CARGO_TARGET_DIR="$ZS"; "$RUST/bauen" build --release --locked --quiet && LANG=de_CH.UTF-8 still "$RUST/bauen" test --release --locked)
+x "$ZS/release/suisysteminfo" "$Z/usr/bin/suisysteminfo"; x "$ZS/release/suisysteminfo-dienst" "$Z/usr/libexec/suissetux/suisysteminfo-dienst"; strip "$Z/usr/bin/suisysteminfo" "$Z/usr/libexec/suissetux/suisysteminfo-dienst"
+# Name und Pfade des Baurechners dürfen nicht im Programm stehen
+for w in "$HOME" "$(basename "$(dirname "$B")")"; do if grep -qaF "$w" "$Z/usr/bin/suisysteminfo" "$Z/usr/libexec/suissetux/suisysteminfo-dienst"; then echo "suissetux-systeminfo enthält „$w“" >&2; exit 1; fi; done
+i -t "$Z/usr/share/applications" "$F/suisysteminfo.desktop"; i "$Q/grafik/aus/symbole/hicolor/scalable/apps/suisysteminfo.svg" "$Z/usr/share/icons/hicolor/scalable/apps/suisysteminfo.svg"
+# Kleiner Dienst für Speichermodule und Stromverbrauch; er startet erst, wenn die App ihn über D-Bus fragt
+i -t "$Z/usr/share/dbus-1/system.d" "$F/org.suissetux.Systeminfo.conf"; i -t "$Z/usr/share/dbus-1/system-services" "$F/org.suissetux.Systeminfo.service"
+i -t "$Z/usr/share/polkit-1/actions" "$F/org.suissetux.systeminfo.policy"; i -t "$Z/usr/lib/systemd/system" "$F/suisysteminfo-dienst.service"
+# Logos nur, wenn der Hersteller es erlaubt; ohne Datei zeigt die App den Namen
+i -t "$Z/usr/share/suisysteminfo/logos" "$RUST/logos/logos.json"
+python3 -I -c 'import json, sys; [print(l["datei"]) for l in json.load(open(sys.argv[1])) if l["vorhanden"] and l["darf_mitgeliefert_werden"]]' "$RUST/logos/logos.json" | while read -r l; do i -t "$Z/usr/share/suisysteminfo/logos" "$RUST/logos/$l"; done
+i -t "$Z/usr/share/doc/suissetux-systeminfo" "$F/copyright"
+mkdir -p "$Z/DEBIAN"
+cat > "$Z/DEBIAN/postinst" <<'S'
+#!/bin/sh
+set -e
+if [ "$1" = configure ] && [ -d /run/systemd/system ]; then systemctl daemon-reload || true; systemctl try-restart suisysteminfo-dienst.service || true; fi
+exit 0
+S
+cat > "$Z/DEBIAN/prerm" <<'S'
+#!/bin/sh
+set -e
+if [ "$1" = remove ] && [ -d /run/systemd/system ]; then systemctl stop suisysteminfo-dienst.service || true; fi
+exit 0
+S
+cat > "$Z/DEBIAN/postrm" <<'S'
+#!/bin/sh
+set -e
+if [ -d /run/systemd/system ]; then systemctl daemon-reload || true; fi
+exit 0
+S
+# pci.ids und usb.ids nennen Geräte beim Namen, distro-info-data die Debian-Basis
+paket suissetux-systeminfo "libc6 (>= 2.41), libgcc-s1, libxkbcommon0, libwayland-client0, libvulkan1, dbus-user-session, polkitd, pci.ids, usb.ids, distro-info-data, mesa-utils, kmod, udisks2
+Recommends: suissetux-desktop, mesa-vulkan-drivers, network-manager, bluez, fwupd, suissetux-software, fonts-noto-core" "SuisseTux: Sui-Systeminfo, Hardware, Messwerte und laufende Programme"

@@ -1,0 +1,6 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# werkzeug/symbole-pruefen: prüft beide Symbolsätze, alle Ordnerfarben und ob die Programme sie auch benutzen. Bricht beim kleinsten Fehler ab; läuft auch im Paketbau
+set -euo pipefail; B=$(cd "$(dirname "$0")/.." && pwd); export CARGO_TARGET_DIR=${CARGO_TARGET_DIR:-$B/arbeit/ziel-symbole}
+cargo build --release --quiet --locked --manifest-path "$B/quellen/symbole/pruefen/Cargo.toml"
+exec "$CARGO_TARGET_DIR/release/symbole-pruefen" "$B"

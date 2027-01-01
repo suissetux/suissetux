@@ -1,0 +1,33 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# werkzeug/online [ordner]: stellt die Online-Paketquelle zusammen (Vorgabe arbeit/online): alle eigenen Pakete aus arbeit/repo, dazu das geprüfte KWin. Hochgeladen wird hier nichts.
+# Ein Paket kommt nur neu dazu, wenn sich sein Inhalt geändert hat; sonst lüde jeder PC bei jedem Bau alles nochmals. Alte Fassungen fallen weg.
+# UNGEPRUEFT=1 wie bei werkzeug/kapsel-ausliefern, nur für Versuche in der Test-VM. SPDX: GPL-3.0-or-later
+set -euo pipefail; cd "$(dirname "$0")/.."; B=$PWD; Z=${1:-$B/arbeit/online}; mkdir -p "$Z"; Z=$(cd "$Z" && pwd); R=${QUELLE:-$B/arbeit/repo}
+exec 8> "$B/arbeit/online.sperre"; flock 8; T=$(mktemp -d); trap 'rm -rf "${T:?}"' EXIT
+# Nicht online: der Installer (nur auf der ISO) und die Designs (338 MB, ändern sich kaum, Lizenzangabe der Bilder offen; sie liegen auf jeder ISO)
+NICHT='^suissetux-(installer|designs|kwin.*)$'
+# Alles, was ein Paket ausmacht, ausser Nummer und Zeiten
+inhalt() { local t; t=$(mktemp -d -p "$T"); dpkg-deb -R "$1" "$t"; sed -i '/^\(Version\|Installed-Size\):/d' "$t/DEBIAN/control"; (cd "$t"; find . -type f -printf '%m %p\0' | sort -z | tr '\0' '\n'; find . -type l -printf '%p %l\n' | sort; find . -type f -print0 | sort -z | xargs -0 sha256sum) | sha256sum | cut -c1-64; rm -rf "${t:?}"; }
+nr() { dpkg-deb -f "$1" Version; }
+neuste() { ls "$1/$2"_*_amd64.deb 2> /dev/null | sort -V | tail -n 1 || true; }
+neu=0; for d in "$R"/*.deb; do
+  n=$(dpkg-deb -f "$d" Package); [[ $n =~ $NICHT ]] && continue; [[ $n == suissetux-* || $n == suicalendar ]] || continue
+  a=$(neuste "$Z" "$n")
+  if [ -n "$a" ]; then
+    cmp -s "$d" "$a" && continue
+    dpkg --compare-versions "$(nr "$d")" gt "$(nr "$a")" || { echo "$n: $(nr "$d") ist nicht neuer als $(nr "$a") in der Quelle" >&2; exit 1; }
+    [ "$(inhalt "$d")" = "$(inhalt "$a")" ] && continue
+  fi
+  cp "$d" "$Z/$(basename "$d").teil"; mv "$Z/$(basename "$d").teil" "$Z/$(basename "$d")"; echo "neu: $n $(nr "$d")"; neu=$((neu + 1))
+done
+# Je Paket bleibt nur die neuste Fassung. Sui-Software liest vor jedem Update die Liste neu, und GitHub tauscht die ganze Seite auf einmal aus
+for d in "$Z"/*.deb; do n=$(basename "$d"); n=${n%%_*}; [[ $n =~ $NICHT ]] && continue; [ "$d" = "$(neuste "$Z" "$n")" ] || { rm -f "${d:?}"; echo "alt entfernt: $(basename "$d")"; }; done
+# Jede Abhängigkeit unter eigenen Paketen muss online oder auf der ISO vorhanden sein
+for d in "$Z"/*.deb; do dpkg-deb -f "$d" Depends | tr ',|' '\n\n' | sed 's/^ *//; s/[ (].*//' | grep -E '^(suissetux-|suicalendar)' || true; done | sort -u | while read -r x; do [ -n "$(neuste "$R" "$x")" ] || { echo "Abhängigkeit fehlt: $x" >&2; exit 1; }; done
+werkzeug/kapsel-ausliefern "$Z"
+# Grenzen von GitHub: 100 MiB je Datei, 1 GB für die ganze Seite
+g=$(find "$Z" -type f -size +95M); [ -z "$g" ] || { echo "Zu gross für GitHub: $g" >&2; exit 1; }
+s=$(du -sm --exclude=.git "$Z" | cut -f1); [ "$s" -lt 900 ] || { echo "Die Quelle ist mit $s MB zu gross" >&2; exit 1; }
+if grep -rlaE -e '^-----BEGIN ([A-Z]+ )*PRIVATE KEY( BLOCK)?-----' "$Z" | grep .; then echo "Abbruch: privater Schlüssel gefunden" >&2; exit 1; fi
+echo "Online-Quelle: $Z, $s MB, $(ls "$Z"/*.deb | wc -l) Pakete, davon neu: $neu"

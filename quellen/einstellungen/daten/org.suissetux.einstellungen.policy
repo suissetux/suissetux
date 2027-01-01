@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN" "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>SuisseTux</vendor>
+  <icon_name>suieinstellungen</icon_name>
+  <action id="org.suissetux.einstellungen.fingerabdruck">
+    <description>Set up or remove fingerprint sign-in</description>
+    <description xml:lang="de">Anmeldung mit Fingerabdruck einrichten oder entfernen</description>
+    <description xml:lang="fr">Configurer ou supprimer la connexion par empreinte</description>
+    <description xml:lang="it">Configurare o rimuovere l’accesso con impronta</description>
+    <message>Please confirm with your password that fingerprint sign-in may be changed</message>
+    <message xml:lang="de">Bitte bestätigen Sie mit Ihrem Passwort, dass die Anmeldung mit Fingerabdruck geändert werden darf</message>
+    <message xml:lang="fr">Confirmez avec votre mot de passe la modification de la connexion par empreinte</message>
+    <message xml:lang="it">Confermi con la Sua password la modifica dell’accesso con impronta</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/suissetux-fingerabdruck</annotate>
+  </action>
+  <action id="org.suissetux.einstellungen.finger-einrichten">
+    <description>Set up or remove fingerprint sign-in</description>
+    <description xml:lang="de">Anmeldung mit Fingerabdruck einrichten oder entfernen</description>
+    <description xml:lang="fr">Configurer ou supprimer la connexion par empreinte</description>
+    <description xml:lang="it">Configurare o rimuovere l’accesso con impronta</description>
+    <message>Please confirm with your password that fingerprint sign-in may be changed</message>
+    <message xml:lang="de">Bitte bestätigen Sie mit Ihrem Passwort, dass die Anmeldung mit Fingerabdruck geändert werden darf</message>
+    <message xml:lang="fr">Confirmez avec votre mot de passe la modification de la connexion par empreinte</message>
+    <message xml:lang="it">Confermi con la Sua password la modifica dell’accesso con impronta</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/suissetux/finger-einrichten</annotate>
+  </action>
+  <action id="org.suissetux.einstellungen.sprache">
+    <description>Change the system language</description>
+    <description xml:lang="de">Sprache des Systems wechseln</description>
+    <description xml:lang="fr">Changer la langue du système</description>
+    <description xml:lang="it">Cambiare la lingua del sistema</description>
+    <message>Please confirm with your password that the language may be changed for the whole system</message>
+    <message xml:lang="de">Bitte bestätigen Sie mit Ihrem Passwort, dass die Sprache für das ganze System umgestellt werden darf</message>
+    <message xml:lang="fr">Confirmez avec votre mot de passe le changement de langue pour tout le système</message>
+    <message xml:lang="it">Confermi con la Sua password il cambio di lingua per tutto il sistema</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/suissetux/sprache-umstellen</annotate>
+  </action>
+  <!-- Nur lesen: Regeln und wartende Programme, für den, der am PC sitzt -->
+  <action id="org.suissetux.einstellungen.firewall-stand">
+    <description>Show the firewall rules</description>
+    <description xml:lang="de">Regeln der Firewall anzeigen</description>
+    <description xml:lang="fr">Afficher les règles du pare-feu</description>
+    <description xml:lang="it">Mostrare le regole del firewall</description>
+    <message>Please confirm with your password that the firewall rules may be shown</message>
+    <message xml:lang="de">Bitte bestätigen Sie mit Ihrem Passwort, dass die Regeln der Firewall angezeigt werden dürfen</message>
+    <message xml:lang="fr">Confirmez avec votre mot de passe l’affichage des règles du pare-feu</message>
+    <message xml:lang="it">Confermi con la Sua password la visualizzazione delle regole del firewall</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>yes</allow_active></defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/suissetux/firewall-stand</annotate>
+  </action>
+  <action id="org.suissetux.einstellungen.firewall">
+    <description>Change the firewall</description>
+    <description xml:lang="de">Firewall ändern</description>
+    <description xml:lang="fr">Modifier le pare-feu</description>
+    <description xml:lang="it">Modificare il firewall</description>
+    <message>Please confirm with your password that the firewall may be changed</message>
+    <message xml:lang="de">Bitte bestätigen Sie mit Ihrem Passwort, dass die Firewall geändert werden darf</message>
+    <message xml:lang="fr">Confirmez avec votre mot de passe la modification du pare-feu</message>
+    <message xml:lang="it">Confermi con la Sua password la modifica del firewall</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin_keep</allow_active></defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/suissetux/firewall</annotate>
+  </action>
+  <action id="org.suissetux.einstellungen.benutzer">
+    <description>Add, change or remove users</description>
+    <description xml:lang="de">Benutzer anlegen, ändern oder entfernen</description>
+    <description xml:lang="fr">Ajouter, modifier ou supprimer des utilisateurs</description>
+    <description xml:lang="it">Aggiungere, modificare o rimuovere utenti</description>
+    <message>Please confirm with your password that users may be changed</message>
+    <message xml:lang="de">Bitte bestätigen Sie mit Ihrem Passwort, dass Benutzer geändert werden dürfen</message>
+    <message xml:lang="fr">Confirmez avec votre mot de passe la modification des utilisateurs</message>
+    <message xml:lang="it">Confermi con la Sua password la modifica degli utenti</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/suissetux/benutzer</annotate>
+  </action>
+  <!-- Ohne Passwort: nur das eigene Bild für den Anmeldebildschirm und die Liste, wer ein eigenes Laufwerkspasswort hat -->
+  <action id="org.suissetux.einstellungen.benutzer-eigen">
+    <description>Change your own picture</description>
+    <description xml:lang="de">Eigenes Benutzerbild ändern</description>
+    <description xml:lang="fr">Changer sa propre image</description>
+    <description xml:lang="it">Cambiare la propria immagine</description>
+    <message>Your picture for the sign-in screen is being changed</message>
+    <message xml:lang="de">Ihr Bild für den Anmeldebildschirm wird geändert</message>
+    <message xml:lang="fr">Votre image pour l’écran de connexion est modifiée</message>
+    <message xml:lang="it">La Sua immagine per la schermata di accesso viene cambiata</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>yes</allow_active></defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/suissetux/benutzer-eigen</annotate>
+  </action>
+  <action id="org.suissetux.einstellungen.numlock">
+    <description>Turn Num Lock on or off at startup</description>
+    <description xml:lang="de">Ziffernblock beim Start ein- oder ausschalten</description>
+    <description xml:lang="fr">Activer ou désactiver le pavé numérique au démarrage</description>
+    <description xml:lang="it">Attivare o disattivare il tastierino numerico all’avvio</description>
+    <message>Please confirm with your password that Num Lock at startup may be changed</message>
+    <message xml:lang="de">Bitte bestätigen Sie mit Ihrem Passwort, dass der Ziffernblock beim Start geändert werden darf</message>
+    <message xml:lang="fr">Confirmez avec votre mot de passe la modification du pavé numérique au démarrage</message>
+    <message xml:lang="it">Confermi con la Sua password la modifica del tastierino numerico all’avvio</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin_keep</allow_active></defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/suissetux/numlock</annotate>
+  </action>
+</policyconfig>

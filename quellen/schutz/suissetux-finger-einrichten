@@ -1,0 +1,19 @@
+# SuisseTux: nimmt das Einlernen eines Fingers aus den Einstellungen entgegen und reicht es weiter.
+# Eigene Zusätze: /etc/apparmor.d/local/suissetux-finger-einrichten
+abi <abi/4.0>,
+include <tunables/global>
+
+profile suissetux-finger-einrichten /usr/lib/suissetux/finger-einrichten {
+  include <abstractions/suissetux-helfer>
+  /usr/lib/suissetux/finger-einrichten mr,
+  /usr/lib/udev/hwdb.d/{,**} r,
+  /var/lib/dpkg/{,**} r,
+  @{sys}/bus/usb/devices/ r,
+  @{sys}/devices/{,**} r,
+  /usr/bin/suissetux-fingerabdruck PUx,
+  /usr/bin/{apt-get,systemd-run,dpkg-query,nmcli} Ux,
+  capability dac_override,
+  capability dac_read_search,
+
+  include if exists <local/suissetux-finger-einrichten>
+}

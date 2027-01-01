@@ -1,0 +1,16 @@
+{
+    "KPlugin": {
+        "Category": "Accessibility",
+        "Description": "Contrast and gamma for SDR content while HDR is on",
+        "Description[de]": "Kontrast und Gamma normaler Inhalte bei eingeschaltetem HDR",
+        "Description[fr]": "Contraste et gamma des contenus normaux lorsque le HDR est activé",
+        "Description[it]": "Contrasto e gamma dei contenuti normali con HDR attivo",
+        "EnabledByDefault": false,
+        "License": "GPL",
+        "Name": "SuisseTux Contrast and Gamma",
+        "Name[de]": "SuisseTux Kontrast und Gamma",
+        "Name[fr]": "SuisseTux Contraste et gamma",
+        "Name[it]": "SuisseTux Contrasto e gamma"
+    },
+    "X-KDE-Ordering": 98
+}

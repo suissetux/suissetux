@@ -1,0 +1,14 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# Läuft nur, wenn jemand in Sui-Scanner unter „Scanner freigeben“ den Hintergrunddienst einschaltet
+[Unit]
+Description=Sui-Scanner Freigabe
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/suiscanner server
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

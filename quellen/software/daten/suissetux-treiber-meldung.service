@@ -1,0 +1,6 @@
+[Unit]
+Description=SuisseTux: neuen Grafiktreiber melden
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/suissetux/suissetux-treiber melden

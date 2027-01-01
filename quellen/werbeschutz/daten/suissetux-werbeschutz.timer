@@ -1,0 +1,13 @@
+[Unit]
+Description=SuisseTux Werbeschutz: täglich die neuste Sperrliste
+ConditionKernelCommandLine=!rd.live.image
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+# Zusätzlich nach jedem Start: War beim täglichen Lauf kein Netz da, geht es hier. Unverändert ist das nur eine kurze Nachfrage
+OnBootSec=10min
+RandomizedDelaySec=20min
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,18 @@
+# SuisseTux: prüft vor dem Anmeldebildschirm, ob eine Grafikkarte mit Treiber da ist, und legt sonst eine Erklärung für die Textanmeldung ab.
+# Eigene Zusätze: /etc/apparmor.d/local/suissetux-bildbereit
+abi <abi/4.0>,
+include <tunables/global>
+
+profile suissetux-bildbereit /usr/lib/suissetux/bildbereit flags=(attach_disconnected) {
+  include <abstractions/suissetux-helfer>
+  /usr/lib/suissetux/bildbereit mr,
+  @{PROC}/cmdline r,
+  @{sys}/class/drm/ r,
+  /etc/default/locale r,
+  /etc/locale.conf r,
+  @{run}/issue.d/ rw,
+  @{run}/suissetux-ohnebild rw,
+  @{run}/issue.d/50-suissetux.issue rw,
+
+  include if exists <local/suissetux-bildbereit>
+}

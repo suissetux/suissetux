@@ -1,0 +1,3 @@
+# SuisseTux: Wie bei Windows 11 öffnet Dolphin nur, was gewünscht ist, nicht dazu die Reiter vom letzten Mal
+[General]
+RememberOpenedTabs=false

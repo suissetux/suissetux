@@ -1,0 +1,4 @@
+{
+    "KPlugin": { "Id": "org.suissetux.rahmen", "Name": "SuisseTux", "Description": "Fensterrahmen von SuisseTux", "License": "GPL-3.0-or-later" },
+    "org.kde.kdecoration3": { "blur": false, "kcmodule": false }
+}

@@ -1,0 +1,19 @@
+# SuisseTux: gibt die Textkonsole frei, sobald das Startbild steht. Liest nur, was der Kernel über Bildschirm und Konsole sagt.
+# Eigene Zusätze: /etc/apparmor.d/local/suissetux-konsole
+abi <abi/4.0>,
+include <tunables/global>
+
+profile suissetux-konsole /usr/lib/suissetux/konsole flags=(attach_disconnected) {
+  include <abstractions/suissetux-helfer>
+  capability sys_tty_config,
+  /usr/lib/suissetux/konsole mr,
+  @{PROC}/cmdline r,
+  @{run}/plymouth/pid r,
+  /dev/tty0 r,
+  /dev/fb[0-9]* r,
+  @{sys}/class/graphics/ r,
+  @{sys}/class/vtconsole/ r,
+  @{sys}/devices/virtual/vtconsole/** r,
+
+  include if exists <local/suissetux-konsole>
+}

@@ -1,0 +1,5 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# u <befehl>: als Benutzer test in der Sitzung der VM „rechtsklick“; SPR=fr_CH.UTF-8 für eine andere Sprache
+cd "$(dirname "$0")/../../.."
+printf '%s\n' "$*" | vm/s 2253 "cat > /tmp/u.sh; chmod 755 /tmp/u.sh; cd /home/test; runuser -u test -- env XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus HOME=/home/test WAYLAND_DISPLAY=wayland-0 LANG=${SPR:-de_CH.UTF-8} XDG_CURRENT_DESKTOP=SuisseTux:KDE bash /tmp/u.sh"

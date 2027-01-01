@@ -1,0 +1,7 @@
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained.css");
+/* SuisseTux: Fenster mit eigenem Rahmen haben an allen vier Ecken dieselbe Rundung wie unser Fensterrahmen (10 Punkte) */
+decoration, .csd decoration { border-radius: 10px; }
+.maximized decoration, .fullscreen decoration, .tiled decoration, .solid-csd decoration { border-radius: 0; }
+/* Der Grund beginnt unter der Kopfleiste: oben rund gäbe dort zwei dunkle Ecken */
+window.csd:not(.maximized):not(.fullscreen):not(.tiled) { border-radius: 0 0 10px 10px; }
+window.csd:not(.maximized):not(.fullscreen):not(.tiled) .titlebar:not(.selection-mode), window.csd:not(.maximized):not(.fullscreen):not(.tiled) headerbar { border-top-left-radius: 10px; border-top-right-radius: 10px; }

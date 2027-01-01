@@ -1,0 +1,12 @@
+[package]
+name = "auffrischen"
+description = "SuisseTux: „Aktualisieren“ mit F5 und mit der rechten Maustaste, gleich in allen eigenen Apps"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+[workspace]
+[dependencies]
+iced = { version = "0.14", default-features = false, features = ["tiny-skia", "wayland", "tokio", "canvas", "advanced"] }
+[dev-dependencies]
+iced_test = "0.14"

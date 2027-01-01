@@ -1,0 +1,50 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+RUST=$Q/software; ZW=$B/arbeit/ziel-software; F=$RUST/daten
+# Im Unterprozess: bauen setzt eigene Umgebungswerte
+(export CARGO_TARGET_DIR="$ZW"; "$RUST/bauen" build --release --locked --quiet && "$RUST/bauen" test --release --locked --quiet > /dev/null)
+x "$ZW/release/suisoftware" "$Z/usr/bin/suisoftware"; x "$ZW/release/suisoftware-dienst" "$Z/usr/libexec/suissetux/suisoftware-dienst"
+x "$ZW/release/suissetux-appimage" "$Z/usr/libexec/suissetux/suissetux-appimage"; x "$ZW/release/suissetux-treiber" "$Z/usr/libexec/suissetux/suissetux-treiber"; x "$ZW/release/suissetux-kwin" "$Z/usr/libexec/suissetux/suissetux-kwin"; x "$ZW/release/suissetux-ende" "$Z/usr/libexec/suissetux/suissetux-ende"
+if grep -qaF "$HOME" "$Z/usr/bin/suisoftware" "$Z/usr/libexec/suissetux/"*; then echo "suissetux-software enthält $HOME" >&2; exit 1; fi
+i -t "$Z/usr/share/applications" "$F/suisoftware.desktop"; i "$Q/grafik/aus/symbole/hicolor/scalable/apps/suisoftware.svg" "$Z/usr/share/icons/hicolor/scalable/apps/suisoftware.svg"
+i -t "$Z/usr/share/dbus-1/system.d" "$F/org.suissetux.Software.conf"; i -t "$Z/usr/share/dbus-1/system-services" "$F/org.suissetux.Software.service"
+i -t "$Z/usr/share/polkit-1/actions" "$F/org.suissetux.software.policy"; i -t "$Z/usr/lib/systemd/system" "$F/suisoftware-dienst.service" "$F/suissetux-treiber.service" "$F/suissetux-treiber.timer" "$F/suissetux-kwin.service" "$F/suissetux-kwin.timer" "$F/suissetux-ende@.service" "$F/suissetux-ende-bild.service"
+# Meldung „Neuer Grafiktreiber“ in der Sitzung
+i -t "$Z/usr/lib/systemd/user" "$F/suissetux-treiber-meldung.path" "$F/suissetux-treiber-meldung.service"
+W=$Z/usr/lib/systemd/user; mkdir -p "$W/graphical-session.target.wants" "$W/timers.target.wants"; ln -s ../suissetux-treiber-meldung.path "$W/graphical-session.target.wants/"
+# AppImages: täglich erneuern, gelöschte austragen, Doppelklick öffnet Sui-Software
+i -t "$W" "$F/suissetux-appimage.service" "$F/suissetux-appimage.timer" "$F/suissetux-appimage-ordner.path" "$F/suissetux-appimage-ordner.service"
+ln -s ../suissetux-appimage.timer "$W/timers.target.wants/"; ln -s ../suissetux-appimage-ordner.path "$W/graphical-session.target.wants/"; i -t "$Z/usr/share/mime/packages" "$F/suissetux-appimage.xml"
+# Öffentlicher Schlüssel von Anthropic. Die Paketquelle selbst entsteht erst, wenn jemand Claude installiert.
+i -t "$Z/usr/share/suissetux/software" "$F/claude.asc" "$F/quelle"
+# Öffentlicher Schlüssel von SuisseTux für neue Fassungen aus dem Internet. Die Quelle entsteht erst, wenn in „quelle“ eine Adresse steht
+gpg --homedir "$B/geheim/gnupg" --batch --export > "$Z/usr/share/suissetux/software/suissetux.gpg"; [ -s "$Z/usr/share/suissetux/software/suissetux.gpg" ]
+mkdir -p "$Z/DEBIAN"
+cat > "$Z/DEBIAN/postinst" <<'S'
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+  systemctl --quiet enable suissetux-treiber.timer suissetux-kwin.timer || true
+  if [ -d /run/systemd/system ]; then systemctl daemon-reload || true; systemctl restart suissetux-treiber.timer suissetux-kwin.timer || true; fi
+fi
+exit 0
+S
+cat > "$Z/DEBIAN/prerm" <<'S'
+#!/bin/sh
+set -e
+if [ "$1" = remove ]; then
+  if [ -d /run/systemd/system ]; then systemctl stop suissetux-treiber.timer suissetux-treiber.service suissetux-kwin.timer suissetux-kwin.service || true; fi
+  systemctl --quiet disable suissetux-treiber.timer suissetux-kwin.timer || true
+fi
+exit 0
+S
+cat > "$Z/DEBIAN/postrm" <<'S'
+#!/bin/sh
+set -e
+if [ -d /run/systemd/system ]; then systemctl daemon-reload || true; fi
+if [ "$1" = remove ] || [ "$1" = purge ]; then rm -f /etc/apt/sources.list.d/suissetux-online.sources /etc/apt/preferences.d/suissetux-online; fi
+if [ "$1" = purge ]; then rm -rf /var/lib/suissetux-software; fi
+exit 0
+S
+# appstream und apt-config-icons-large liefern Beschreibungen und grosse Symbole der Systempakete
+paket suissetux-software "libc6 (>= 2.41), libgcc-s1, libxkbcommon0, libwayland-client0, libwayland-egl1, libegl1, dbus-user-session, polkitd, suissetux-release, flatpak, libfuse2t64, fuse3, gpg, gpgv, shared-mime-info, appstream, apt-config-icons, apt-config-icons-large, xdg-utils
+Recommends: fwupd, polkit-kde-agent-1, xdg-desktop-portal, mesa-vulkan-drivers, fonts-noto-core" "SuisseTux: Sui-Software, Apps finden, installieren und aktualisieren"

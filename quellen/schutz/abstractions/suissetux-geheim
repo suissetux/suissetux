@@ -1,0 +1,20 @@
+# SuisseTux: Orte, die unsere Apps nie anfassen: Schlüssel, Passwörter, Browser, Post und alles, was bei der Anmeldung von selbst startet.
+# Ein Verbot gilt immer, auch wenn das Profil sonst viel erlaubt.
+  include <abstractions/private-files-strict>
+
+  audit deny @{HOME}/.{password-store,kube,docker,azure}/{,**} mrwkl,
+  audit deny @{HOME}/.{netrc,git-credentials,pgpass} mrwkl,
+  audit deny @{HOME}/.config/{gh,rclone,keepassxc,KeePassXC,Bitwarden,1Password,Signal}/{,**} mrwkl,
+  audit deny @{HOME}/.config/{mozilla,thunderbird}/{,**} mrwkl,
+  audit deny @{HOME}/.config/{google-chrome*,BraveSoftware,microsoft-edge*,vivaldi*,opera*}/{,**} mrwkl,
+  audit deny @{HOME}/.local/share/keyrings/{,**} mrwkl,
+  audit deny @{HOME}/.var/app/{,**} mrwkl,
+  audit deny @{HOME}/.local/bin/{,**} wl,
+  audit deny @{HOME}/.config/{environment.d,plasma-workspace}/{,**} wl,
+  # Dienste der Sitzung starten ohne Schutzprofil; neue Einträge dafür legt keine dieser Apps an
+  audit deny @{HOME}/.config/systemd/{,**} wl,
+  audit deny @{HOME}/.local/share/{systemd,dbus-1}/{,**} wl,
+  audit deny /run/user/*/systemd/{user,user.control,transient,generator,generator.early,generator.late}/{,**} wl,
+  # Passwort- und Verwalterfragen gehören nicht in diese Programme
+  audit deny /{,usr/}{,local/}{,s}bin/{sudo,su,pkexec,run0,doas} x,
+  audit deny /usr/lib/{cargo/bin/,polkit-1/}** x,

@@ -1,0 +1,8 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# sprache <fr_CH.UTF-8> [neuer Name des Vorlagenordners]: stellt die VM um wie die Einstellungen, meldet neu an und zeigt die Vorlagen
+cd "$(dirname "$0")/../../.."
+vm/s 2253 "update-locale LANG=$1 LC_MEASUREMENT=$1 LC_PAPER=$1; d=/home/test/.config/user-dirs.dirs; systemctl stop sddm; sleep 3
+if [ -n '$2' ]; then a=\$(sed -n 's/^XDG_TEMPLATES_DIR=\"\$HOME\/\(.*\)\"/\1/p' \$d); mv -T \"/home/test/\$a\" '/home/test/$2'; sed -i 's|^XDG_TEMPLATES_DIR=.*|XDG_TEMPLATES_DIR=\"\$HOME/$2\"|' \$d; fi
+systemctl start sddm; sleep 12; a=\$(sed -n 's/^XDG_TEMPLATES_DIR=\"\$HOME\/\(.*\)\"/\1/p' \$d); echo \"Ordner: \$a\"; cd \"/home/test/\$a\" && ls -A
+L=/opt/onlyoffice/desktopeditors/converter/empty; for f in *.docx *.xlsx *.pptx; do for s in de-DE fr-FR it-IT en-GB en-US; do cmp -s \"\$f\" \$L/\$s/new.\${f##*.} && echo \"  \$f = \$s\"; done; done; tr '\n' ' ' < /home/test/.local/state/suissetux/vorlagen; echo"

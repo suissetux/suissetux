@@ -1,0 +1,55 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+i -t "$Z/usr/share/sddm/themes/suissetux" "$Q"/anmeldung/suissetux/*
+mkdir -p "$Z/usr/lib/sddm/sddm.conf.d" "$Z/DEBIAN"
+cat > "$Z/usr/lib/sddm/sddm.conf.d/50-suissetux.conf" <<'X'
+# SuisseTux: Anmeldebildschirm unter Wayland. Eigene Änderungen gehören nach /etc/sddm.conf.d
+[General]
+DisplayServer=wayland
+GreeterEnvironment=QT_WAYLAND_SHELL_INTEGRATION=layer-shell
+[Theme]
+Current=suissetux
+CursorTheme=suissetux-zeiger
+CursorSize=24
+Font=Figtree
+[Wayland]
+CompositorCommand=kwin_wayland --drm --no-lockscreen --no-global-shortcuts --locale1
+X
+# Ohne Treiber für die Grafikkarte (nomodeset, ganz neue Karte) kann kein Anmeldebildschirm erscheinen: Dann kommt die Textanmeldung mit einer Erklärung statt eines schwarzen Bildes.
+# Das Programm liegt in diesem Paket, damit es nie fehlt, wenn die Regel da ist
+x "$R/bildbereit" "$Z/usr/lib/suissetux/bildbereit"; mkdir -p "$Z/usr/lib/systemd/system/sddm.service.d"
+cat > "$Z/usr/lib/systemd/system/sddm.service.d/50-suissetux.conf" <<'X'
+[Unit]
+Wants=suissetux-ohnebild.service suissetux-spaetbild.service
+[Service]
+ExecCondition=/usr/lib/suissetux/bildbereit
+X
+cat > "$Z/usr/lib/systemd/system/suissetux-ohnebild.service" <<'X'
+[Unit]
+Description=SuisseTux: Textanmeldung, wenn kein Grafiktreiber da ist
+After=sddm.service plymouth-start.service
+
+[Service]
+Type=oneshot
+ExecCondition=/usr/lib/suissetux/bildbereit --fehlt
+ExecStart=-/usr/bin/plymouth quit
+ExecStart=-/usr/bin/chvt 1
+ExecStart=/usr/bin/systemctl --no-block restart getty@tty1.service
+X
+# Meldet sich die Karte erst nach der Wartezeit, kommt der Anmeldebildschirm doch noch: gleich nach sddm und jedes Mal, wenn eine Karte erscheint
+cat > "$Z/usr/lib/systemd/system/suissetux-spaetbild.service" <<'X'
+[Unit]
+Description=SuisseTux: Anmeldebildschirm nachholen, wenn die Grafikkarte erst jetzt da ist
+ConditionPathExists=/run/suissetux-ohnebild
+After=sddm.service suissetux-ohnebild.service
+
+[Service]
+Type=oneshot
+ExecCondition=/usr/lib/suissetux/bildbereit --spaet
+ExecStart=/usr/bin/systemctl --no-block restart display-manager.service
+X
+mkdir -p "$Z/usr/lib/udev/rules.d"; cat > "$Z/usr/lib/udev/rules.d/62-suissetux-spaetbild.rules" <<'X'
+# SuisseTux: Eine Grafikkarte erscheint. Der Dienst tut nur etwas, wenn der Anmeldebildschirm vorher weggelassen wurde
+ACTION=="add", SUBSYSTEM=="drm", KERNEL=="card[0-9]*", ENV{DEVTYPE}=="drm_minor", TAG+="systemd", ENV{SYSTEMD_WANTS}+="suissetux-spaetbild.service"
+X
+# login: Debian 13 installiert es nicht mehr von selbst. Ohne das Programm nimmt keine Textkonsole eine Anmeldung an
+paket suissetux-anmeldung "suissetux-boot, login, sddm (>= 0.21), kwin-wayland, layer-shell-qt, qml6-module-qtquick, qml6-module-qtquick-window, qml6-module-qtquick-effects, libqt6svg6, qt6-svg-plugins, suissetux-zeiger" "SuisseTux: Anmeldebildschirm"

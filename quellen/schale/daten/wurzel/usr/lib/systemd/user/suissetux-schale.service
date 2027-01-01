@@ -1,0 +1,20 @@
+[Unit]
+Description=SuisseTux-Desktop: Taskleiste, Startmenü und Mitteilungen
+PartOf=graphical-session.target
+After=plasma-kwin_wayland.service graphical-session-pre.target
+Before=graphical-session.target
+Requisite=plasma-kwin_wayland.service
+# Immer wieder starten: Ohne Leiste liesse sich nichts bedienen. Fenster gehören KWin und bleiben offen.
+StartLimitIntervalSec=0
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/suissetux-schale
+Restart=always
+RestartSec=200ms
+RestartSteps=6
+RestartMaxDelaySec=10s
+TimeoutStartSec=20s
+TimeoutStopSec=3s
+Slice=session.slice
+OOMScoreAdjust=-100

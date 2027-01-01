@@ -1,0 +1,4 @@
+# SuisseTux Werbeschutz: Diese Seiten werden nie gesperrt.
+# Ein Name je Zeile, er gilt auch für alle Unterdomains. Beispiel:
+#   beispiel.ch
+# Danach im Terminal: sudo suissetux-werbeschutz aktualisieren

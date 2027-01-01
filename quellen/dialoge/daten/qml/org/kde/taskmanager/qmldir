@@ -1,0 +1,3 @@
+module org.kde.taskmanager
+ScreencastingRequest 0.1 ScreencastingRequest.qml
+ScreencastingRequest 1.0 ScreencastingRequest.qml

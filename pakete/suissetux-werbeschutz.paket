@@ -1,0 +1,42 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+RUST=$Q/werbeschutz; ZS=$B/arbeit/ziel-werbeschutz; F=$RUST/daten
+(cd "$RUST" && CARGO_TARGET_DIR="$ZS" cargo build --release --locked --quiet && CARGO_TARGET_DIR="$ZS" cargo test --release --locked --quiet > /dev/null)
+x "$ZS/release/suissetux-werbeschutz" "$Z/usr/bin/suissetux-werbeschutz"; if grep -qaF "$HOME" "$Z/usr/bin/suissetux-werbeschutz"; then echo "suissetux-werbeschutz enthält $HOME" >&2; exit 1; fi
+# Kopie der Liste, damit der Schutz ab der ersten Minute ohne Internet wirkt (CC BY 3.0, unverändert samt Kopfzeilen)
+i "$F/adaway-hosts.txt" "$Z/usr/share/suissetux/werbeschutz/hosts.txt"; i "$F/copyright" "$Z/usr/share/doc/suissetux-werbeschutz/copyright"
+i "$F/ausnahmen" "$Z/etc/suissetux/werbeschutz/ausnahmen"; i -t "$Z/usr/share/polkit-1/actions" "$F/org.suissetux.werbeschutz.policy"
+i -t "$Z/usr/lib/systemd/system" "$F/suissetux-werbeschutz.service" "$F/suissetux-werbeschutz-holen.service" "$F/suissetux-werbeschutz.timer"
+mkdir -p "$Z/DEBIAN"
+cat > "$Z/DEBIAN/postinst" <<'S'
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+  systemctl --quiet enable suissetux-werbeschutz.timer || true
+  # Wirkt sofort mit der mitgelieferten Liste; wer ausgeschaltet hat, bleibt ausgeschaltet. Ein Fehler hier hält keine Aktualisierung auf
+  /usr/bin/suissetux-werbeschutz anwenden || true
+  if [ -d /run/systemd/system ]; then systemctl daemon-reload || true; systemctl restart suissetux-werbeschutz.timer || true; fi
+fi
+exit 0
+S
+cat > "$Z/DEBIAN/prerm" <<'S'
+#!/bin/sh
+set -e
+if [ "$1" = remove ]; then
+  if [ -d /run/systemd/system ]; then systemctl stop suissetux-werbeschutz.timer suissetux-werbeschutz.service suissetux-werbeschutz-holen.service || true; fi
+  systemctl --quiet disable suissetux-werbeschutz.timer || true
+  /usr/bin/suissetux-werbeschutz austragen || true
+fi
+exit 0
+S
+cat > "$Z/DEBIAN/postrm" <<'S'
+#!/bin/sh
+set -e
+if [ -d /run/systemd/system ]; then systemctl daemon-reload || true; fi
+if [ "$1" = purge ]; then
+  rm -f /etc/suissetux/werbeschutz/aus /var/lib/systemd/timers/stamp-suissetux-werbeschutz.timer
+  rm -rf /var/lib/suissetux/werbeschutz /var/lib/private/suissetux-werbeschutz /var/lib/suissetux-werbeschutz
+  rmdir --ignore-fail-on-non-empty /etc/suissetux/werbeschutz 2>/dev/null || true
+fi
+exit 0
+S
+paket suissetux-werbeschutz "libc6 (>= 2.41), libgcc-s1, systemd, polkitd, pkexec" "SuisseTux: sperrt Werbung und Tracker mit einer täglich erneuerten Liste"

@@ -1,0 +1,7 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# werkzeug/iso-ablegen <nummer>: legt arbeit/suissetux.iso als ../ISO/SuisseTux-<heute>-<nummer>-Debian.iso ab, mit Prüfsumme und Unterschrift, und prüft beides nach. Ersetzt nie eine vorhandene ISO
+set -euo pipefail; cd "$(dirname "$0")/.."; n=${1:?Nummer}; werkzeug/iso-pakete arbeit/suissetux.iso; . werkzeug/compiler; G=$PWD/geheim/gnupg
+d="SuisseTux-$(date +%Y.%m.%d)-$n-Debian.iso"; Z=$(realpath ../ISO); ! ls "$Z"/*-"$n"-Debian.iso > /dev/null 2>&1 || { echo "Nummer $n gibt es schon" >&2; exit 1; }
+cp arbeit/suissetux.iso "$Z/$d"; cmp arbeit/suissetux.iso "$Z/$d"; cd "$Z"; sha256sum "$d" > "$d.sha256"; gpg --homedir "$G" --batch --yes --armor --detach-sign -o "$d.sha256.asc" "$d.sha256"
+sha256sum -c "$d.sha256"; gpgv --keyring "$Z/SuisseTux-Schluessel.gpg" "$d.sha256.asc" "$d.sha256"; ls -l "$d"; cat "$d.sha256"

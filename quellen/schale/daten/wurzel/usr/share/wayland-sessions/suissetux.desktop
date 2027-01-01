@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=SuisseTux (Ersatz)
+Name[fr]=SuisseTux (secours)
+Name[it]=SuisseTux (riserva)
+Name[en]=SuisseTux (backup)
+Comment=SuisseTux Desktop
+Comment[de]=Desktop von SuisseTux
+Comment[fr]=Bureau de SuisseTux
+Comment[it]=Desktop di SuisseTux
+Exec=/usr/bin/suissetux-sitzung
+TryExec=/usr/bin/suissetux-sitzung
+DesktopNames=SuisseTux;KDE

@@ -1,0 +1,36 @@
+[Unit]
+Description=SuisseTux: Fingerabdruck vor der Anmeldung
+ConditionPathExists=/etc/suissetux/fingerabdruck.conf
+After=dbus.socket plymouth-start.service systemd-user-sessions.service
+Before=plymouth-quit.service plymouth-quit-wait.service sddm.service display-manager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/suissetux/fingerabdruck-anmelden
+TimeoutStartSec=120
+RuntimeDirectory=suissetux-finger
+RuntimeDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=-/var/lib/fprint
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectKernelLogs=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+MemoryDenyWriteExecute=yes
+# Kein Speicherabbild: Darin könnte das Anmeldepasswort stehen
+LimitCORE=0
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX
+LockPersonality=yes
+CapabilityBoundingSet=CAP_DAC_OVERRIDE CAP_KILL CAP_SYS_TTY_CONFIG
+SystemCallArchitectures=native
+SystemCallFilter=@system-service

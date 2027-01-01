@@ -1,0 +1,8 @@
+[org.gnome.desktop.wm.preferences]
+button-layout=':minimize,maximize,close'
+
+[org.gnome.desktop.interface]
+gtk-theme='SuisseTux'
+icon-theme='suissetux'
+font-name='Figtree 10'
+monospace-font-name='Monaspace Neon Var 10'

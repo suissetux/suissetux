@@ -1,0 +1,24 @@
+[Unit]
+Description=SuisseTux: abgeschlossenes KWin aktuell halten
+Documentation=man:apt-get(8)
+Wants=network-online.target
+After=network-online.target
+# Nie im Live-System des Installationsmediums
+ConditionPathExists=!/usr/bin/suissetux-installd
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/suissetux/suissetux-kwin pruefen
+StateDirectory=suissetux-software
+# Eingespielt wird im Dienst von Sui-Software; hier wird nur nachgesehen und gefragt
+ProtectSystem=full
+PrivateTmp=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictRealtime=yes
+LockPersonality=yes
+Nice=15
+IOSchedulingClass=idle
+TimeoutStartSec=2h

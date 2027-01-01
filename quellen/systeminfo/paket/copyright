@@ -1,0 +1,28 @@
+Sui-Systeminfo
+
+Zeigt Hardware, Messwerte und laufende Programme. Für SuisseTux im Dezember 2026 in Rust geschrieben,
+mit eigener Oberfläche und eigenen Symbolen.
+
+Lizenz von Sui-Systeminfo
+  Copyright 2026 SuisseTux
+  GNU General Public License, Version 3 oder (nach Wahl) jede neuere (GPL-3.0-or-later).
+
+  Dieses Programm ist freie Software. Es wird in der Hoffnung verbreitet, dass es nützlich ist, aber
+  OHNE JEDE GEWÄHR, auch ohne die Gewähr der Marktreife oder der Eignung für einen bestimmten Zweck.
+
+  Voller Text: /usr/share/common-licenses/GPL-3
+
+Marken
+  Namen von Herstellern und Produkten gehören ihren Inhabern. Sie zeigen nur, welches Gerät erkannt
+  wurde. Keiner dieser Hersteller hat mit Sui-Systeminfo etwas zu tun oder unterstützt es. Statt
+  ihrer Logos steht der Name da.
+
+Logos
+  In /usr/share/suisysteminfo/logos liegen nur Logos, die ihre Inhaber dafür freigegeben haben:
+  Debian: „Open Use Logo“, Copyright 1999 Software in the Public Interest, Inc.
+          LGPL-3.0-or-later oder CC-BY-SA-3.0 (https://www.debian.org/logos/)
+  KDE:    Logo von KDE, LGPL (https://kde.org/stuff/clipart)
+
+NVIDIA
+  Messwerte von NVIDIA-Karten liest die App über libnvidia-ml.so.1 aus dem installierten Treiber. Die
+  Bibliothek selbst ist nicht enthalten.

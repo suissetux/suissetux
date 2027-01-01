@@ -1,0 +1,41 @@
+# SuisseTux: Sui-Calendar, Fenster und Hintergrunddienst. Darf Kalenderdateien überall lesen und speichern, aber nicht an Schlüssel, Browser und Post.
+# Die Zugangsdaten zu Online-Kalendern holt es nur über den Passwortspeicher des Desktops, nie aus dessen Dateien.
+# Eigene Zusätze: /etc/apparmor.d/local/suicalendar
+abi <abi/4.0>,
+include <tunables/global>
+
+profile suicalendar /usr/bin/suicalendar{,-dienst} {
+  include <abstractions/suissetux-geheim>
+  # Was hier liegt, startet der Desktop später ohne Profil
+  audit deny @{HOME}/.local/share/{applications,flatpak}/{,**} wl,
+
+  / r,
+  /** rwkl,
+  /{usr,opt,dev,run,tmp}/** m,
+  /memfd:** rwm,
+
+  # Eigenes Fenster und kleine Helfer, sie behalten dieses Profil
+  /usr/bin/suicalendar ix,
+  /usr/bin/suicalendar-dienst ix,
+  /usr/bin/busctl ix,
+  /usr/bin/fc-list ix,
+  /usr/bin/gsettings ix,
+  /usr/bin/xdg-user-dir ix,
+  # Links öffnet das Portal des Desktops, sonst wäre der Browser mit eingesperrt
+  # „Über SuiCalendar“; läuft mit seinem eigenen Profil
+  /usr/bin/suidialog Px,
+
+  network inet,
+  network inet6,
+  network netlink raw,
+  unix,
+  dbus,
+  # Über den Dienstverwalter der Sitzung liesse sich ein Programm ohne Schutzprofil starten
+  deny dbus send bus=session path=/org/freedesktop/systemd1{,/**},
+  signal receive,
+  # Sui-Systeminfo zeigt laufende Programme samt Auslastung
+  ptrace (readby) peer={suisysteminfo,suissetux-firewall-stand,suissetux-schutzstand,suidialog},
+  signal send peer=@{profile_name},
+
+  include if exists <local/suicalendar>
+}

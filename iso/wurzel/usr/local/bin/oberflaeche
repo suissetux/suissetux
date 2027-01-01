@@ -1,0 +1,20 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# Startet die Oberfläche des Installers. Scheitert die Grafikkarte, zeichnet der Prozessor. Ohne Grafiktreiber (nomodeset, ganz neue Karte) steht ein
+# einfacher Bildschirm bereit (suissetux-bild.service), und die Oberfläche läuft darin.
+c=/usr/share/suissetux-installer/sway.conf
+export XCURSOR_THEME=suissetux-zeiger-installer XCURSOR_SIZE=25
+if systemctl -q is-active suissetux-bild.service; then
+  for _ in {1..50}; do [[ -S /tmp/.X11-unix/X9 ]] && break; sleep .2; done
+  IFS=, read -r b h < /sys/class/graphics/fb0/virtual_size; k=$(mktemp); { cat $c; echo "output X11-1 mode --custom ${b:-1024}x${h:-768}"; } > "$k"
+  echo "Oberfläche ohne Grafiktreiber, $b x $h"; export DISPLAY=:9 WLR_BACKENDS=x11 WLR_RENDERER=pixman LIBGL_ALWAYS_SOFTWARE=1
+  for versuch in 1 2 3; do t=$SECONDS; /usr/bin/sway -c "$k" && exit 0; ((SECONDS-t>30)) && exit 1; sleep 1; done; exit 3
+fi
+# Rechnet nur der Prozessor (grafik-probe endet mit 10), gleich so anfangen: Mit GL zeigte sway halb gezeichnete Bilder und liesse sie stehen
+# Die Antwort steht schon bereit (suissetux-probe.service), damit es hier nicht dunkel bleibt; sonst jetzt nachsehen
+stufen="karte prozessor"; p=$(cat /run/suissetux-grafik 2> /dev/null); [[ $p == 0 || $p == 10 ]] || { timeout 8 /usr/local/bin/grafik-probe; p=$?; }; ((p == 10)) && stufen=prozessor
+for stufe in $stufen; do
+  if [[ $stufe == prozessor ]]; then echo "Oberfläche ohne Grafikbeschleunigung"; export WLR_RENDERER=pixman WLR_NO_HARDWARE_CURSORS=1 WLR_DRM_NO_MODIFIERS=1 LIBGL_ALWAYS_SOFTWARE=1; fi
+  for versuch in 1 2; do t=$SECONDS; /usr/bin/sway -c $c && exit 0; ((SECONDS-t>30)) && exit 1; sleep 1; done
+done
+exit 3

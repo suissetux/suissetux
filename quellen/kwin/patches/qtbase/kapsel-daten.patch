@@ -1,0 +1,16 @@
+SuisseTux: Programme der Kapsel finden ihre Daten (Effekte, Übersetzungen, QML) zuerst in der Kapsel. Über XDG_DATA_DIRS ginge das auch,
+der Wert würde aber an jedes gestartete Programm weitergegeben. Dieses soll nur das System sehen.
+--- a/src/corelib/io/qstandardpaths_unix.cpp
++++ b/src/corelib/io/qstandardpaths_unix.cpp
+@@ -396,6 +396,11 @@ static QStringList xdgDataDirs()
+     QStringList dirs = dirsList(xdgDataDirsEnv);
+     if (dirs.isEmpty())
+         dirs = QStringList{u"/usr/local/share"_s, u"/usr/share"_s};
++#ifdef SUISSETUX_KAPSEL_DATEN
++    const QString kapsel = QStringLiteral(SUISSETUX_KAPSEL_DATEN);
++    dirs.removeAll(kapsel);
++    dirs.prepend(kapsel);
++#endif
+ 
+     return dirs;
+ }

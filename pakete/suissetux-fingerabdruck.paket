@@ -1,0 +1,62 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+RUST=$Q/finger; f=$RUST; R0=$B/arbeit/ziel-finger/release
+(cd "$f" && CARGO_TARGET_DIR=$B/arbeit/ziel-finger cargo build --release --quiet && CARGO_TARGET_DIR=$B/arbeit/ziel-finger cargo test --release --quiet > /dev/null)
+i "$R0/libpam_suissetux_finger.so" "$Z/usr/lib/x86_64-linux-gnu/security/pam_suissetux_finger.so"
+x "$R0/fingerabdruck-anmelden" "$Z/usr/lib/suissetux/fingerabdruck-anmelden"; x "$R0/fingerabdruck-versiegeln" "$Z/usr/lib/suissetux/fingerabdruck-versiegeln"; x "$R0/suissetux-fingerabdruck" "$Z/usr/bin/suissetux-fingerabdruck"; x "$R0/fingerabdruck-sperre" "$Z/usr/lib/suissetux/fingerabdruck-sperre"
+# Finger am Sperrbildschirm: geht der Vorgabe von KDE in /usr/lib/pam.d vor
+i "$f/system/kde-fingerprint.pam" "$Z/etc/pam.d/kde-fingerprint"
+u=$Z/usr/lib/systemd/system; i "$f/system/suissetux-fingerabdruck.service" "$u/suissetux-fingerabdruck.service"; mkdir -p "$u/graphical.target.wants"; ln -s ../suissetux-fingerabdruck.service "$u/graphical.target.wants/suissetux-fingerabdruck.service"
+# SDDM liest diese Einstellung nur, wenn der Startdienst den Finger erkannt hat; sonst zeigt der Verweis ins Leere
+mkdir -p "$Z/usr/lib/sddm/sddm.conf.d"; ln -s /run/suissetux-finger/anmeldung.conf "$Z/usr/lib/sddm/sddm.conf.d/90-fingerabdruck.conf"
+for d in sddm sddm-autologin; do i "$f/system/$d.pam" "$Z/usr/share/suissetux/finger/pam/$d"; done
+mkdir -p "$Z/DEBIAN"
+# Die PAM-Dateien gehören dem Paket sddm. Mit der Umleitung legt dpkg dessen Fassung (auch jede künftige) als *.distrib daneben, unsere bleibt in Kraft.
+cat > "$Z/DEBIAN/preinst" <<'X'
+#!/bin/sh
+set -e
+if [ "$1" = install ] || [ "$1" = upgrade ]; then
+  for d in sddm sddm-autologin; do p=/etc/pam.d/$d
+    [ "$(dpkg-divert --listpackage $p)" = suissetux-fingerabdruck ] && continue
+    # kopieren statt umbenennen: Es gibt nie einen Augenblick ohne gültige Anmeldedatei
+    if [ -e $p ]; then cp -p $p $p.distrib; fi
+    dpkg-divert --quiet --package suissetux-fingerabdruck --no-rename --divert $p.distrib --add $p
+  done
+fi
+exit 0
+X
+cat > "$Z/DEBIAN/postinst" <<'X'
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+  for d in sddm sddm-autologin; do p=/etc/pam.d/$d; von=/usr/share/suissetux/finger/pam/$d
+    # Wer ohne Finger automatisch angemeldet wird, bleibt es: Unsere strenge Datei gilt erst, sobald ein Finger eingerichtet ist
+    if [ $d = sddm-autologin ] && [ -e $p.distrib ] && [ ! -e /etc/suissetux/fingerabdruck.conf ] && grep -qs '^User=.' /etc/sddm.conf.d/10-anmeldung.conf; then von=$p.distrib; fi
+    install -m644 -o root -g root $von $p.neu; mv -f $p.neu $p; done
+fi
+if [ -d /run/systemd/system ]; then systemctl daemon-reload || true; fi
+exit 0
+X
+cat > "$Z/DEBIAN/prerm" <<'X'
+#!/bin/sh
+set -e
+# Finger und versiegeltes Passwort bleiben nicht zurück; die Anmeldung mit Passwort ist davon unberührt
+if [ "$1" = remove ]; then suissetux-fingerabdruck entfernen > /dev/null 2>&1 || true; fi
+exit 0
+X
+cat > "$Z/DEBIAN/postrm" <<'X'
+#!/bin/sh
+set -e
+if [ "$1" = remove ] || [ "$1" = abort-install ] || [ "$1" = disappear ]; then
+  for d in sddm sddm-autologin; do p=/etc/pam.d/$d
+    [ "$(dpkg-divert --listpackage $p)" = suissetux-fingerabdruck ] || continue
+    # zurück zur Datei des Pakets sddm, in einem Schritt; ist sddm nicht mehr da, bleibt auch von uns nichts
+    if [ -e $p.distrib ]; then mv -f $p.distrib $p; else rm -f $p; fi
+    dpkg-divert --quiet --package suissetux-fingerabdruck --no-rename --divert $p.distrib --remove $p
+  done
+fi
+if [ -d /run/systemd/system ]; then systemctl daemon-reload || true; fi
+exit 0
+X
+# libpam-fprintd: Rückfall für den Sperrbildschirm, falls jemand /etc/pam.d/kde-fingerprint entfernt. Sein Profil für die übrigen Anmeldungen (sudo …) bleibt aus, so wie es Debian vorgibt.
+# Pre-Depends: sddm muss fertig eingerichtet sein, bevor umgeleitet wird. Sonst verliert dpkg bei gemeinsamer Installation dessen PAM-Dateien.
+paket suissetux-fingerabdruck "fprintd, libpam-fprintd, dbus, systemd, util-linux, libpam-runtime, libpam-modules, libpam0g, libgcc-s1, libc6 (>= 2.41), libtss2-esys-3.0.2-0t64, libtss2-mu-4.0.1-0t64, libtss2-rc0t64, libtss2-tcti-device0t64"$'\nPre-Depends: sddm' "SuisseTux: Anmeldung am Desktop mit Fingerabdruck, Passwort als Ausweg"

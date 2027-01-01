@@ -1,0 +1,50 @@
+[package]
+name = "schutzstand"
+description = "SuisseTux: AppArmor und Antivirenprogramme erkennen, nur lesend"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+[workspace]
+
+[lib]
+name = "schutzstand"
+
+# Gibt den Stand als JSON aus: für die Kontrollinstanz und zum Nachsehen
+[[bin]]
+name = "schutzstand"
+required-features = ["bus"]
+
+# Liest als root, was sonst niemand sehen darf; startet über D-Bus
+[[bin]]
+name = "schutzstand-dienst"
+required-features = ["bus"]
+
+# Läuft in der Sitzung und meldet einmal, wenn ein Schutz ausfällt
+[[bin]]
+name = "schutzwaechter"
+required-features = ["waechter"]
+
+[features]
+default = ["bus", "waechter"]
+# Fragen über den Systembus; ohne dies bleibt nur das reine Lesen von Dateien
+bus = ["dep:zbus", "dep:tokio", "dep:futures-lite"]
+waechter = ["bus"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1"
+rustix = { version = "1", features = ["process", "fs"] }
+zbus = { version = "5", default-features = false, features = ["tokio"], optional = true }
+tokio = { version = "1", features = ["rt", "macros", "time", "sync"], optional = true }
+futures-lite = { version = "2", optional = true }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+# Liest als root fremde Angaben aus /proc: Ein Rechenüberlauf bricht ab, statt still falsch weiterzurechnen
+overflow-checks = true

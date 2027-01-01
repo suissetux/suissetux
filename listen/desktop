@@ -1,0 +1,8 @@
+kwin-wayland kwin-style-breeze kwin-addons libkscreen-bin kscreen sddm xwayland qt6-wayland qml6-module-org-kde-layershell liblayershellqtinterface6
+xdg-desktop-portal xdg-desktop-portal-kde xdg-desktop-portal-gtk libvulkan1 mesa-vulkan-drivers libglib2.0-bin gsettings-desktop-schemas dconf-gsettings-backend polkit-kde-agent-1 kwallet6 libpam-kwallet5 libqca-qt6-plugins kwalletmanager powerdevil kglobalacceld libkscreenlocker6 plasma-integration breeze kf6-breeze-icon-theme hicolor-icon-theme libmtp-runtime
+konsole dolphin dolphin-plugins ark kate gwenview okular okular-extra-backends kde-spectacle filelight krita krita-l10n
+kio-extras kio-fuse kio-admin kdenetwork-filesharing kdeconnect kdegraphics-thumbnailers ffmpegthumbs kimageformat6-plugins qt6-image-formats-plugins qt6-virtualkeyboard-plugin kde-cli-tools kdialog qt6-translations-l10n
+gnome-disk-utility timeshift thunderbird thunderbird-l10n-de firefox firefox-l10n-de onlyoffice-desktopeditors
+xdg-user-dirs xdg-utils pkexec wl-clipboard x11-xserver-utils xsettingsd sonnet6-plugins at-spi2-core ddcutil brightnessctl playerctl power-profiles-daemon switcheroo-control pinentry-qt media-player-info upower udisks2 colord fwupd bolt
+qt6-svg-plugins
+kwin-common kwin-data milou kded6 dbus-user-session qml6-module-qtquick-effects

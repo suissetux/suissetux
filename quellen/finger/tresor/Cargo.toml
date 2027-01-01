@@ -1,0 +1,10 @@
+[package]
+name = "tresor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Passwort versiegeln und öffnen, für PAM-Modul und Versiegelungsprogramm"
+[dependencies]
+gemein.workspace = true
+libc.workspace = true
+zeroize.workspace = true

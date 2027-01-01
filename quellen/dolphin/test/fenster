@@ -1,0 +1,23 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# fenster <fr_CH.UTF-8> <kürzel> [Abstand des Knopfs „Teilen“]: Dialoge (Prüfsumme, ZIP-Passwort), Druckfehler, Untermenüs, Ordner- und Papierkorbmenü ansehen; Bilder <kürzel>-*.png. Die Sitzung muss schon in dieser Sprache laufen, ~/M kommt aus „meldungen“.
+cd "$(dirname "$0")/../../.."; export SPR=$1; k=$2; x=$((429+${3:-222})); T=quellen/dolphin/test; A=suissetux-aktion
+$T/u "cd ~/M; rm -rf o; mkdir o; CUPS_SERVER=127.0.0.1:9 $A drucken b.txt; true"; $T/klick $k-druck.png; sleep 5
+$T/u "cd ~/M; $A pruefsumme a.jpg >/dev/null 2>&1 & sleep 2"; $T/klick $k-summe.png; $T/klick x.png tasten=esc
+$T/u "cd ~/M; $A zip-passwort a.jpg >/dev/null 2>&1 & sleep 2"; $T/klick $k-pass.png; $T/klick x.png tasten=esc
+$T/neu /home/test/M; $T/klick $k-ordner.png rechts=291,135 warte=.6; $T/klick x.png tasten=esc
+$T/klick $k-teilen.png rechts=429,135 warte=.6 zeiger=$((x-4)),168 klick=$x,170 warte=.7; $T/klick x.png tasten=esc tasten=esc
+$T/klick $k-pack.png rechts=429,135 warte=.6 zeiger=480,402 zeiger=480,408 warte=.7; $T/klick x.png tasten=esc tasten=esc
+$T/u 'kioclient move ~/M/c.docx trash:/ >/dev/null 2>&1'; $T/neu trash:/
+$T/klick $k-korb1.png rechts=291,135 warte=.6; $T/klick x.png tasten=esc; $T/klick $k-korb2.png rechts=1300,600 warte=.6; $T/klick x.png tasten=esc
+python3 -I - $k <<'P'
+import sys
+from PIL import Image
+k=sys.argv[1]; p="arbeit/bilder-dolphin/"; d={'druck':(1530,880,1920,1024),'summe':(560,340,1360,740),'pass':(560,340,1360,740),'ordner':(215,90,900,640),'teilen':(215,90,900,640),'pack':(215,90,900,640),'korb1':(215,90,900,640),'korb2':(1235,560,1920,960)}
+o=Image.new('RGB',(2060,1500),'grey'); x=y=h=0
+for n,c in d.items():
+    i=Image.open(f'{p}{k}-{n}.png').convert('RGB').crop(c)
+    if x+i.width>2060: x=0; y+=h; h=0
+    o.paste(i,(x,y)); x+=i.width; h=max(h,i.height)
+o.save(f'{p}fenster-{k}.png')
+P

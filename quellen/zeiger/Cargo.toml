@@ -1,0 +1,12 @@
+[package]
+name = "suissetux-zeiger"
+version = "1.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+description = "Zeichnet die Mauszeiger von SuisseTux"
+
+[workspace]
+
+[dependencies]
+resvg = { version = "0.51", default-features = false }

@@ -1,0 +1,234 @@
+// SuisseTux – Startbild: Landschaft, Logo mit Ring, Passwortabfrage, Updates, Ausschalten.  SPDX-License-Identifier: GPL-3.0-or-later
+B = Window.GetWidth(); H = Window.GetHeight(); X0 = Window.GetX(); Y0 = Window.GetY();
+s = H / 1080; if (B / 1920 < s) s = B / 1920; if (s < 0.6) s = 0.6;
+// Nachthimmel von #0D0E1F bis zum Bergkamm heller; weiter unten macht ihn berge.png wieder dunkler. GRUB zeigt vorher dasselbe Bild (system/boot/src/startbild.rs, gleiche Rechnung)
+Window.SetBackgroundTopColor(0.051, 0.055, 0.122); Window.SetBackgroundBottomColor(0.122, 0.114, 0.298);
+
+fun bild(datei, breite, hoehe) { return Image(datei).Scale(Math.Int(breite), Math.Int(hoehe)); }
+fun setze(sprite, y, z) { i = sprite.GetImage(); sprite.SetPosition(X0 + Math.Int((B - i.GetWidth()) / 2), Y0 + Math.Int(y), z); }
+fun enthaelt(text, teil) {
+  n = String(text).Length(); m = String(teil).Length();
+  for (a = 0; a + m <= n; a++) if (String(text).SubString(a, a + m) == teil) return 1;
+  return 0;
+}
+fun klemm(x) { if (x < 0) return 0; if (x > 1) return 1; return x; }
+fun weich(x) { x = 1 - klemm(x); return 1 - x * x * x; }
+
+// --- erzeugt von grafik/boot.py ---
+stuecke = 30; kamm_h = 380; kamm_n = 160;
+lage_x[0] = 264; lage_y[0] = 48; lage_b[0] = 72; lage_h[0] = 24; lage_x[1] = 312; lage_y[1] = 48; lage_b[1] = 72; lage_h[1] = 36; lage_x[2] = 372; lage_y[2] = 60; lage_b[2] = 60; lage_h[2] = 48; lage_x[3] = 408; lage_y[3] = 84; lage_b[3] = 72; lage_h[3] = 60;
+lage_x[4] = 444; lage_y[4] = 120; lage_b[4] = 60; lage_h[4] = 72; lage_x[5] = 468; lage_y[5] = 168; lage_b[5] = 60; lage_h[5] = 72; lage_x[6] = 492; lage_y[6] = 228; lage_b[6] = 36; lage_h[6] = 72; lage_x[7] = 480; lage_y[7] = 276; lage_b[7] = 48; lage_h[7] = 84;
+lage_x[8] = 456; lage_y[8] = 336; lage_b[8] = 72; lage_h[8] = 72; lage_x[9] = 432; lage_y[9] = 384; lage_b[9] = 72; lage_h[9] = 72; lage_x[10] = 396; lage_y[10] = 420; lage_b[10] = 72; lage_h[10] = 72; lage_x[11] = 348; lage_y[11] = 456; lage_b[11] = 72; lage_h[11] = 60;
+lage_x[12] = 300; lage_y[12] = 480; lage_b[12] = 72; lage_h[12] = 60; lage_x[13] = 240; lage_y[13] = 480; lage_b[13] = 84; lage_h[13] = 60; lage_x[14] = 192; lage_y[14] = 468; lage_b[14] = 72; lage_h[14] = 72; lage_x[15] = 132; lage_y[15] = 456; lage_b[15] = 84; lage_h[15] = 72;
+lage_x[16] = 96; lage_y[16] = 420; lage_b[16] = 84; lage_h[16] = 84; lage_x[17] = 48; lage_y[17] = 384; lage_b[17] = 96; lage_h[17] = 84; lage_x[18] = 24; lage_y[18] = 348; lage_b[18] = 84; lage_h[18] = 84; lage_x[19] = 12; lage_y[19] = 300; lage_b[19] = 72; lage_h[19] = 84;
+lage_x[20] = 12; lage_y[20] = 252; lage_b[20] = 60; lage_h[20] = 72; lage_x[21] = 12; lage_y[21] = 192; lage_b[21] = 60; lage_h[21] = 84; lage_x[22] = 12; lage_y[22] = 144; lage_b[22] = 84; lage_h[22] = 84; lage_x[23] = 36; lage_y[23] = 96; lage_b[23] = 84; lage_h[23] = 84;
+lage_x[24] = 72; lage_y[24] = 48; lage_b[24] = 84; lage_h[24] = 84; lage_x[25] = 120; lage_y[25] = 24; lage_b[25] = 72; lage_h[25] = 72; lage_x[26] = 168; lage_y[26] = 0; lage_b[26] = 84; lage_h[26] = 72; lage_x[27] = 228; lage_y[27] = 0; lage_b[27] = 72; lage_h[27] = 60;
+lage_x[28] = 288; lage_y[28] = 0; lage_b[28] = 72; lage_h[28] = 48; lage_x[29] = 336; lage_y[29] = 24; lage_b[29] = 72; lage_h[29] = 36;
+kamm[0] = 268.5; kamm[1] = 273.0; kamm[2] = 277.5; kamm[3] = 278.0; kamm[4] = 279.5; kamm[5] = 285.8; kamm[6] = 294.0; kamm[7] = 302.8; kamm[8] = 311.3; kamm[9] = 319.2;
+kamm[10] = 326.0; kamm[11] = 323.2; kamm[12] = 314.5; kamm[13] = 306.3; kamm[14] = 297.5; kamm[15] = 286.3; kamm[16] = 273.7; kamm[17] = 261.5; kamm[18] = 249.5; kamm[19] = 237.3;
+kamm[20] = 224.7; kamm[21] = 211.5; kamm[22] = 198.2; kamm[23] = 184.7; kamm[24] = 171.3; kamm[25] = 157.8; kamm[26] = 143.7; kamm[27] = 126.5; kamm[28] = 108.5; kamm[29] = 94.5;
+kamm[30] = 82.7; kamm[31] = 71.2; kamm[32] = 55.8; kamm[33] = 37.2; kamm[34] = 22.2; kamm[35] = 14.3; kamm[36] = 18.5; kamm[37] = 27.8; kamm[38] = 39.7; kamm[39] = 50.3;
+kamm[40] = 59.8; kamm[41] = 68.7; kamm[42] = 77.8; kamm[43] = 88.5; kamm[44] = 100.2; kamm[45] = 113.0; kamm[46] = 125.2; kamm[47] = 137.0; kamm[48] = 149.5; kamm[49] = 161.8;
+kamm[50] = 173.0; kamm[51] = 178.3; kamm[52] = 171.8; kamm[53] = 162.2; kamm[54] = 151.2; kamm[55] = 138.0; kamm[56] = 124.7; kamm[57] = 112.5; kamm[58] = 102.5; kamm[59] = 94.2;
+kamm[60] = 86.0; kamm[61] = 77.8; kamm[62] = 72.7; kamm[63] = 79.3; kamm[64] = 90.0; kamm[65] = 101.7; kamm[66] = 113.7; kamm[67] = 123.5; kamm[68] = 132.2; kamm[69] = 139.8;
+kamm[70] = 147.5; kamm[71] = 155.3; kamm[72] = 163.0; kamm[73] = 170.7; kamm[74] = 177.3; kamm[75] = 182.8; kamm[76] = 187.2; kamm[77] = 194.8; kamm[78] = 206.0; kamm[79] = 214.3;
+kamm[80] = 221.8; kamm[81] = 233.5; kamm[82] = 244.0; kamm[83] = 249.7; kamm[84] = 246.8; kamm[85] = 238.0; kamm[86] = 229.0; kamm[87] = 220.2; kamm[88] = 211.8; kamm[89] = 201.7;
+kamm[90] = 189.8; kamm[91] = 187.0; kamm[92] = 197.2; kamm[93] = 208.0; kamm[94] = 217.3; kamm[95] = 225.2; kamm[96] = 233.5; kamm[97] = 242.7; kamm[98] = 250.2; kamm[99] = 256.0;
+kamm[100] = 261.0; kamm[101] = 268.0; kamm[102] = 278.5; kamm[103] = 282.0; kamm[104] = 275.3; kamm[105] = 270.7; kamm[106] = 267.0; kamm[107] = 260.3; kamm[108] = 251.8; kamm[109] = 242.5;
+kamm[110] = 235.0; kamm[111] = 228.3; kamm[112] = 219.8; kamm[113] = 211.0; kamm[114] = 203.2; kamm[115] = 196.7; kamm[116] = 191.5; kamm[117] = 188.5; kamm[118] = 185.7; kamm[119] = 179.2;
+kamm[120] = 172.5; kamm[121] = 167.8; kamm[122] = 161.3; kamm[123] = 155.0; kamm[124] = 161.5; kamm[125] = 172.8; kamm[126] = 178.8; kamm[127] = 184.0; kamm[128] = 190.7; kamm[129] = 201.0;
+kamm[130] = 214.3; kamm[131] = 227.0; kamm[132] = 237.3; kamm[133] = 234.8; kamm[134] = 222.8; kamm[135] = 212.7; kamm[136] = 206.7; kamm[137] = 203.0; kamm[138] = 196.5; kamm[139] = 189.8;
+kamm[140] = 194.0; kamm[141] = 204.8; kamm[142] = 214.5; kamm[143] = 227.8; kamm[144] = 242.5; kamm[145] = 254.5; kamm[146] = 265.8; kamm[147] = 278.5; kamm[148] = 286.8; kamm[149] = 284.2;
+kamm[150] = 278.5; kamm[151] = 271.0; kamm[152] = 260.5; kamm[153] = 250.7; kamm[154] = 242.7; kamm[155] = 235.2; kamm[156] = 228.3; kamm[157] = 223.8; kamm[158] = 228.0; kamm[159] = 239.8;
+kamm[160] = 247.8;
+// --- Ende erzeugt ---
+
+modus = Plymouth.GetMode(); updates = modus == "updates"; ende = 0; if (modus == "shutdown" || modus == "reboot") ende = 1;
+
+// Landschaft: Schein am Himmel, darunter die Berge. Der Kamm liegt etwas höher, wenn er den Fortschritt der Updates zeigt
+kamm_y = 0.655; schein_y = 360; schein_d = 1242; if (updates) { kamm_y = 0.60; schein_y = 280; schein_d = 966; }
+schein = Sprite(bild("schein.png", schein_d * s, schein_d * s)); setze(schein, schein_y * s - schein_d * s / 2, -100);
+mass = B / 2560; if (H * (1 - kamm_y) / 785 > mass) mass = H * (1 - kamm_y) / 785;
+berg_x = X0 + Math.Int((B - 2560 * mass) / 2); berg_y = H * kamm_y - 9 * mass;
+berge = Sprite(bild("berge.png", 2560 * mass, 800 * mass)); berge.SetPosition(berg_x, Y0 + Math.Int(berg_y), -99);
+
+// Logo: Der Ring zeichnet sich, der Pinguin tritt hervor, der Name erscheint; danach läuft ein Licht um den Ring, bis der Anmeldebildschirm übernimmt.
+// Wird etwas gefragt, rückt das Logo samt Name nach oben und macht Platz. Der Ring besteht aus Stücken mit eigener Deckkraft.
+ring = Array(); licht = Array(); logo_roh = Image("logo.png"); zug_roh = Image("schriftzug.png"); takte = 0; zeit = 0; oben = 0; oben_soll = 0; ruhig = 0; licht_zeit = 0; fertig = 0; name_da = 0;
+logo = Sprite(); logo.SetOpacity(0); bahn = Sprite(); bahn.SetOpacity(0); pinguin = Sprite(); pinguin.SetOpacity(0); zug = Sprite(); zug.SetOpacity(0);
+for (i = 0; i < stuecke; i++) { ring[i] = Sprite(); ring[i].SetOpacity(0); licht[i] = Sprite(); licht[i].SetOpacity(0); }
+// Stücke für einen Durchmesser und eine Mitte bereitlegen
+fun legen(sprites, name, d, my, z) {
+  f = d * s / 540; x = X0 + B / 2 - 270 * f; y = Y0 + my * s - 270 * f;
+  for (i = 0; i < stuecke; i++) { sprites[i].SetImage(bild(name + i + ".png", lage_b[i] * f, lage_h[i] * f)); sprites[i].SetPosition(Math.Int(x + lage_x[i] * f), Math.Int(y + lage_y[i] * f), z); }
+}
+fun ganz(sprite, bild_roh, d, my, z) { sprite.SetImage(bild_roh.Scale(Math.Int(d * s), Math.Int(d * s))); setze(sprite, my * s - d * s / 2, z); }
+fun ring_zeigen(t) { for (i = 0; i < stuecke; i++) ring[i].SetOpacity(klemm((t * 420 - 1 - i * 13) / 28)); }
+fun licht_zeigen(w, staerke) { for (i = 0; i < stuecke; i++) { d = w - 1 - i * 13; if (d > 0 && d < 70) { a = Math.Sin(d / 70 * 3.1416); licht[i].SetOpacity(staerke * a * a); } else licht[i].SetOpacity(0); } }
+// Grosse Lage (o = 0) oder kleine, wenn etwas gefragt wird (o = 1)
+fun name_legen(o) { zug.SetImage(zug_roh.Scale(Math.Int((400 - 73 * o) * s), Math.Int((90 - 16 * o) * s))); setze(zug, (495 - 116 * o) * s, 10); }
+fun aufbauen(d, my) {
+  global.logo_d = d; global.logo_y = my; ganz(bahn, Image("bahn.png"), d, my, 9); ganz(pinguin, Image("pinguin.png"), d, my, 10); ganz(logo, logo_roh, d, my, 10); legen(licht, "licht", d, my, 12); if (!updates) legen(ring, "ring", d, my, 11);
+}
+if (updates) aufbauen(200, 215); else aufbauen(270, 330); name_legen(0);
+
+fun runde() {   // Licht läuft um: 1,9 s je Runde
+  if (global.ruhig) { if (global.licht_zeit > 0) { global.licht_zeit = 0; licht_zeigen(-99, 0); } return; }
+  global.licht_zeit += 0.02; if (global.licht_zeit > 1.9) global.licht_zeit = 0.02; licht_zeigen(global.licht_zeit / 1.9 * 470, 0.5);
+}
+fun name_zeigen() { if (global.name_da < 1) { global.name_da = klemm(global.name_da + 0.03); zug.SetOpacity(weich(global.name_da)); } }
+fun start() {
+  if (!global.fertig) {
+    // Kommt die erste Frage sofort, entsteht das Logo gleich an seinem Platz darüber. Kommt sie mittendrin, geht der Rest viermal so schnell, und dann rückt es hinauf
+    if (global.oben < global.oben_soll && global.zeit < 0.2) { global.oben = 1; aufbauen(210, 250); name_legen(1); }
+    global.zeit += 0.02; if (global.oben < global.oben_soll) global.zeit += 0.06;
+    z = global.zeit; u = 1 - klemm((z - 0.1) / 1.35); ring_zeigen(1 - u * u); bahn.SetOpacity(klemm(z / 0.4));
+    p = weich((z - 0.7) / 0.9); pinguin.SetOpacity(p); setze(pinguin, (global.logo_y - global.logo_d / 2 + (1 - p) * 14) * s, 10); if (z > 1 && global.oben == global.oben_soll) name_zeigen();
+    if (z > 1.85) { global.fertig = 1; logo.SetOpacity(1); ring_zeigen(0); pinguin.SetOpacity(0); bahn.SetOpacity(0); }
+    return;
+  }
+  if (global.oben < global.oben_soll) {
+    global.oben = klemm(global.oben + 0.055); o = weich(global.oben); ganz(logo, logo_roh, 270 - 60 * o, 330 - 80 * o, 10); name_legen(o); licht_zeigen(-99, 0); if (global.oben == 1) legen(licht, "licht", 210, 250, 12);
+    return;
+  }
+  name_zeigen(); runde();
+}
+fun zeichne() { global.takte++; start(); if (global.wartet && !global.offen) zeichen.SetOpacity(0.78 + 0.22 * Math.Sin(global.takte * 0.05)); }
+Plymouth.SetRefreshFunction(zeichne);
+
+meldung = Sprite(); zusatz = Sprite(); zeichen = Sprite(); wartet = 0; steht = 0; grund_text = "";
+
+// Passwortabfrage
+yf = 560 * s; fw = 420 * s; fh = 58 * s;
+feld = Sprite(bild("feld.png", fw, fh)); setze(feld, yf, 20); feld.SetOpacity(0);
+titel = Sprite(); hinweis = Sprite(); punkt = bild("punkt.png", 12 * s, 12 * s); offen = 0; versuche = 0;
+platz = Math.Int((fw - 40 * s) / (20 * s));
+for (i = 0; i < platz; i++) { punkte[i] = Sprite(punkt); punkte[i].SetOpacity(0); }
+fun schrift(sprite, text, g, r, gr, b, y) { sprite.SetImage(Image.Text(text, r, gr, b, 1, "Figtree " + Math.Int(g * s))); setze(sprite, y, 30); sprite.SetOpacity(1); }
+fun schreibe(sprite, name, y) { sprite.SetImage(bild("text-" + name + ".png", 840 * s, 36 * s)); setze(sprite, y, 30); sprite.SetOpacity(1); }
+// an: nichts wird gefragt, das Licht läuft. Sonst steht das Logo oben und hält still
+fun fortschritt(an) { global.ruhig = 1 - an; if (!an) global.oben_soll = 1; }
+
+fun passwort(frage, anzahl) {
+  if (!global.offen) {
+    global.offen = 1; fortschritt(0); feld.SetOpacity(1);
+    if (enthaelt(frage, "PIN oder Passwort")) schreibe(titel, "pin-passwort", yf - 52 * s);
+    else if (enthaelt(frage, "PIN")) schreibe(titel, "pin", yf - 52 * s); else schreibe(titel, "passwort", yf - 52 * s);
+    meldung.SetOpacity(0); zusatz.SetOpacity(0); zeichen.SetOpacity(0); global.wartet = 0; global.steht = 0;
+    warum = ""; if (global.versuche > 0) warum = "falsch";
+    if (enthaelt(frage, "gesperrt")) warum = "sperre-pin";
+    if (global.grund_text != "") { warum = global.grund_text; global.grund_text = ""; }
+    if (warum != "") schreibe(hinweis, warum, yf + fh + 14 * s);
+    global.versuche++;
+  }
+  if (anzahl > platz) anzahl = platz;
+  for (i = 0; i < platz; i++) {
+    if (i < anzahl) {
+      punkte[i].SetPosition(X0 + Math.Int(B / 2 - anzahl * 10 * s + i * 20 * s + 4 * s), Y0 + Math.Int(yf + (fh - 12 * s) / 2), 31); punkte[i].SetOpacity(1);
+    } else punkte[i].SetOpacity(0);
+  }
+}
+// Plymouth ruft das nicht nur nach einer Eingabe auf, sondern auch, wenn die richtige Grafik übernimmt und das Bild neu aufgebaut wird.
+// Eine Aufforderung, die gerade gilt, muss dann stehen bleiben, sonst weiss niemand, was zu tun ist.
+fun normal() {
+  if (global.steht && !global.offen) return;
+  global.steht = 0; global.offen = 0; meldung.SetOpacity(0); feld.SetOpacity(0); titel.SetOpacity(0); hinweis.SetOpacity(0); fortschritt(1);
+  for (i = 0; i < platz; i++) punkte[i].SetOpacity(0);
+}
+Plymouth.SetDisplayPasswordFunction(passwort);
+Plymouth.SetDisplayNormalFunction(normal);
+
+// Meldungen. Texte mit Umlauten stehen hier: Plymouth zerlegt Umlaute, wenn man Zeichenketten teilt.
+finger_bild = bild("finger.png", 84 * s, 84 * s); schluessel_bild = bild("schluessel.png", 84 * s, 84 * s); yz = 500 * s; y1 = 616 * s; y2 = 656 * s;
+fun melde_aus(text) { meldung.SetOpacity(0); zusatz.SetOpacity(0); zeichen.SetOpacity(0); if (global.wartet && !global.offen) fortschritt(1); global.wartet = 0; global.steht = 0; }
+fun melde(text) {
+  if (enthaelt(text, "(Enter = Passwort)")) {
+    global.wartet = 1; global.steht = 1; fortschritt(0);
+    unten = "enter"; haupt = "beruehren"; symbol = schluessel_bild;
+    if (enthaelt(text, "Versuch")) {
+      haupt = "finger"; symbol = finger_bild; unten = "versuch1";
+      if (enthaelt(text, "Sensor")) haupt = "sensor";
+      if (enthaelt(text, "Versuch 2")) unten = "versuch2";
+      if (enthaelt(text, "Versuch 3")) unten = "versuch3";
+      if (enthaelt(text, "schon gezaehlt")) { if (unten == "versuch2") unten = "noch2"; else unten = "noch1"; }
+      if (enthaelt(text, "abheben")) haupt = "abheben";
+    }
+    zeichen.SetImage(symbol); setze(zeichen, yz, 30); zeichen.SetOpacity(1);
+    schreibe(meldung, haupt, y1); schreibe(zusatz, unten, y2);
+    return;
+  }
+  if (enthaelt(text, "SuisseTux: Medium fehlt")) {   // vom Installationsmedium
+    global.oben_soll = 1; meldung.SetImage(bild("medium-fehlt.png", 840 * s, 120 * s)); setze(meldung, 520 * s, 30); meldung.SetOpacity(1); global.steht = 1; return;
+  }
+  if (enthaelt(text, "(PIN richtig)")) {
+    global.wartet = 1; global.steht = 1; fortschritt(0); zeichen.SetImage(schluessel_bild); setze(zeichen, yz, 30); zeichen.SetOpacity(1);
+    schreibe(meldung, "beruehren", y1); if (enthaelt(text, "ohne Finger")) zusatz.SetOpacity(0); else schreibe(zusatz, "pin-richtig", y2); return;
+  }
+  if (enthaelt(text, "(gewaehlt)")) { global.grund_text = ""; global.versuche = 0; melde_aus(""); return; }   // selbst gewählt, kein Fehler
+  if (enthaelt(text, "bitte Passwort verwenden")) {
+    global.grund_text = "grund-finger";
+    if (enthaelt(text, "gesperrt")) global.grund_text = "grund-gesperrt";
+    if (enthaelt(text, "PIN")) global.grund_text = "grund-pin";
+    if (enthaelt(text, "fremd")) global.grund_text = "grund-fremd";
+    melde_aus(""); return;
+  }
+  if (enthaelt(text, "security token")) {   // Meldung von systemd selbst
+    if (global.wartet || global.offen) return;
+    global.wartet = 1; global.steht = 1; fortschritt(0); zeichen.SetImage(schluessel_bild); setze(zeichen, yz, 30); zeichen.SetOpacity(1);
+    schreibe(meldung, "beruehren", y1); return;
+  }
+  melde_aus(""); schrift(meldung, text, 15, 0.95, 0.96, 1, H * 0.90); global.steht = 1;
+}
+Plymouth.SetMessageFunction(melde); Plymouth.SetHideMessageFunction(melde_aus);
+
+// Ausschalten und Neustarten: Der Ring läuft zurück, der Pinguin geht. Dauert es länger, läuft das Licht weiter um die leere Bahn: Man sieht, dass noch gearbeitet wird
+if (ende) {
+  was = Sprite(); name = "aus"; if (modus == "reboot") name = "neustart"; was.SetImage(bild("text-" + name + ".png", 700 * s, 45 * s)); setze(was, 529 * s, 30); was.SetOpacity(0); ring_zeigen(1); pinguin.SetOpacity(1); bahn.SetOpacity(1);
+  fun gehen() {
+    global.zeit += 0.02; z = global.zeit; was.SetOpacity(klemm(z / 0.3)); if (z < 2.9) { ring_zeigen(1 - weich((z - 0.3) / 1.7)); pinguin.SetOpacity(1 - weich((z - 1.1) / 1)); } else runde();
+  }
+  Plymouth.SetRefreshFunction(gehen);
+}
+
+// Updates beim Ausschalten oder Neustarten (suissetux-ende): Die Linie des Bergkamms leuchtet von links nach rechts auf, dazu Prozent, was gerade geschieht und wie lange es noch dauert.
+// Die Texte kommen fertig übersetzt und tragen vorne eine Nummer: sx1 Titel, sx2 Schritt, sx3 Restzeit, sx4 Hinweis ganz unten. Was systemd sonst meldet, zählt nicht.
+if (updates) {
+  logo.SetOpacity(1); kb = 2560 * mass; kx = berg_x; ky = Y0 + Math.Int(berg_y - 20 * mass); kh = Math.Int(kamm_h * mass); felder = 40;
+  spur = Sprite(bild("kamm-grund.png", kb, kh)); spur.SetPosition(kx, ky, -90); voll = bild("kamm.png", kb, kh);
+  for (i = 0; i < felder; i++) { a = Math.Int(kb * i / felder); kante[i] = a; teil[i] = Sprite(); teil[i].SetPosition(kx + a, ky, -89); } kante[felder] = Math.Int(kb);
+  spitze_bild = bild("punkt.png", 17 * s, 17 * s); spitze = Sprite(spitze_bild); spitze.SetOpacity(0); belegt = 0; breit = -1; soll = 0; ist = 0; prozent = -1; schritt = "";
+  u_titel = Sprite(); u_schritt = Sprite(); u_rest = Sprite(); u_unten = Sprite();
+  fun schreibe_mitte(sprite, text, art, g, r, gr, b, y) { sprite.SetImage(Image.Text(text, r, gr, b, 1, "Figtree " + art + Math.Int(g * s))); setze(sprite, y, 30); sprite.SetOpacity(1); }
+  fun zeile() { t = global.schritt; if (global.prozent >= 0) { if (t != "") t = global.prozent + " %  ·  " + t; else t = global.prozent + " %"; } if (t == "") u_schritt.SetOpacity(0); else schreibe_mitte(u_schritt, t, "", 17, 1, 1, 1, 430 * s); }
+  fun fuellen() {
+    global.takte++;
+    // Gleitet zum neuen Wert, statt zu springen
+    if (global.ist < global.soll) { global.ist += (global.soll - global.ist) * 0.06 + 0.0002; if (global.ist > global.soll) global.ist = global.soll; }
+    w = Math.Int(X0 - kx + B * global.ist); if (global.ist <= 0) w = 0;   // der sichtbare Teil beginnt am Rand des Bildschirms
+    if (w != global.breit && w > 0) {
+      global.breit = w;
+      while (global.belegt < felder && kante[global.belegt + 1] <= w) { i = global.belegt; teil[i].SetImage(voll.Crop(kante[i], 0, kante[i + 1] - kante[i], kh)); global.belegt++; }
+      if (global.belegt < felder && w > kante[global.belegt]) { i = global.belegt; teil[i].SetImage(voll.Crop(kante[i], 0, w - kante[i], kh)); }
+      k = w / kb * kamm_n; j = Math.Int(k); if (j > kamm_n - 1) j = kamm_n - 1; y = kamm[j] + (kamm[j + 1] - kamm[j]) * (k - j);
+      spitze.SetPosition(kx + w - Math.Int(spitze_bild.GetWidth() / 2), Y0 + Math.Int(berg_y + y * mass - spitze_bild.GetHeight() / 2), -88);
+    }
+    // Auch wenn ein Schritt länger dauert, sieht man, dass es weitergeht: Der Punkt atmet, das Licht läuft um den Ring
+    if (w > 0) spitze.SetOpacity(0.8 + 0.2 * Math.Sin(global.takte * 0.07)); runde();
+  }
+  Plymouth.SetRefreshFunction(fuellen);
+  fun anteil(p) { global.soll = p / 100; if (Math.Int(p) != global.prozent) { global.prozent = Math.Int(p); zeile(); } }
+  Plymouth.SetSystemUpdateFunction(anteil);
+  fun angabe(text) {
+    n = String(text).Length(); if (n < 3) return;
+    art = String(text).SubString(0, 3); if (n > 3) t = String(text).SubString(3, n); else t = "";
+    if (art == "sx2") { global.schritt = t; zeile(); return; }
+    if (art == "sx1") sprite = u_titel; else if (art == "sx3") sprite = u_rest; else if (art == "sx4") sprite = u_unten; else return;
+    if (t == "") { sprite.SetOpacity(0); return; }
+    if (art == "sx1") schreibe_mitte(sprite, t, "Semi-Bold ", 25.5, 1, 1, 1, 370 * s);
+    if (art == "sx3") schreibe_mitte(sprite, t, "", 15, 0.68, 0.725, 0.875, 470 * s);
+    if (art == "sx4") schreibe_mitte(sprite, t, "", 15, 0.79, 0.824, 0.95, H * 0.912);
+  }
+  Plymouth.SetUpdateStatusFunction(angabe);
+  fun nichts() { } fun nichts_text(text) { }
+  Plymouth.SetDisplayNormalFunction(nichts); Plymouth.SetMessageFunction(nichts_text); Plymouth.SetHideMessageFunction(nichts_text);
+}

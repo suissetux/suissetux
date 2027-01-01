@@ -1,0 +1,12 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: SuiCalendar
+
+Files: *
+Copyright: 2026 SuisseTux
+License: GPL-3.0-or-later
+ Dieses Programm ist freie Software: Sie können es unter den Bedingungen der
+ GNU General Public License, Version 3 oder neuer, weitergeben und/oder
+ verändern. Den vollständigen Text finden Sie unter
+ /usr/share/common-licenses/GPL-3.
+ .
+ Die Lizenzen der eingebauten Rust-Bibliotheken stehen in DRITTE.txt.

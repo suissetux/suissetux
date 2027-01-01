@@ -1,0 +1,232 @@
+// Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+// Diaschau während der Installation: zuerst drei Höhepunkte mit echten Aufnahmen, dann die Wiederherstellung (nur Btrfs) und das Aussehen, danach kleine, gezeichnete Ansichten des fertigen Systems.
+// Jede Aussage hier muss auf dem installierten System stimmen. Freiwilliges nie als vorinstalliert zeigen.
+// Die Wörter in den Ansichten sind dieselben wie in Schale, Einstellungen und Sui-Software; die Symbole stammen aus quellen/symbole/bilder.
+import { S, T, Halbfett } from "bausteine.slint";
+import { D } from "daten.slint";
+
+global F { out property <color> tinte: #1B1B1F; out property <color> matt: #555963; out property <color> linie: #E1E3E8; out property <color> grund: #F7F8FA; out property <color> akzent: #0B5FCC; out property <color> sanft: #E3EDFB; }
+component K inherits Text { color: F.tinte; font-size: 12px; vertical-alignment: center; overflow: elide; }
+component Karte inherits Rectangle { background: white; border-radius: 9px; border-width: 1px; border-color: F.linie; }
+component Taste inherits Rectangle { in property <string> text; in property <bool> voll: true; width: k.preferred-width + 18px; height: 22px; border-radius: 6px; background: root.voll ? F.akzent : white; border-width: root.voll ? 0px : 1px; border-color: #C9CDD6;
+    k := Text { text: root.text; font-size: 11px; font-weight: 600; color: root.voll ? white : F.tinte; } }
+component Marke inherits Rectangle { in property <string> text; in property <color> farbe: F.akzent; in property <color> flaeche: #E3EDFB; width: m.preferred-width + 12px; height: 16px; border-radius: 4px; background: root.flaeche;
+    m := Text { text: root.text; font-size: 10px; font-weight: 600; color: root.farbe; } }
+component Wippe inherits Rectangle { in property <bool> an: true; width: 32px; height: 18px; border-radius: 9px; background: an ? F.akzent : white; border-width: an ? 0px : 1px; border-color: #7D8CA0; Rectangle { x: root.an ? 17px : 3px; width: 12px; height: 12px; border-radius: 6px; background: root.an ? white : #5A6778; } }
+component Schatten inherits Rectangle { for i in 5: Rectangle { x: -i * 1px; y: 2px - i * 1px + 2px; width: parent.width + i * 2px; height: parent.height + i * 2px; border-radius: 9px + i * 1px; background: #16202E0B; } }
+// Fenster mit Titelleiste, alle vier Ecken gleich rund
+component Fenster inherits Rectangle { in property <image> bild; in property <string> name; in property <length> kopf: 24px; background: F.grund; border-radius: 9px; border-width: 1px; border-color: #C9D2DE; clip: true;
+    @children
+    Rectangle { x: 1px; y: 1px; width: parent.width - 2px; height: root.kopf; background: white; border-top-left-radius: 8px; border-top-right-radius: 8px;
+        Image { x: 8px; width: 14px; height: 14px; source: root.bild; } K { x: 28px; width: parent.width - 90px; height: 100%; text: root.name; font-size: 11px; font-weight: 600; }
+        Rectangle { x: parent.width - 54px; width: 8px; height: 1px; background: F.matt; } Rectangle { x: parent.width - 36px; width: 8px; height: 8px; border-width: 1px; border-color: F.matt; border-radius: 1px; } Image { x: parent.width - 20px; width: 12px; height: 12px; source: @image-url("bilder/dia/l-zu.svg"); }
+        Rectangle { y: parent.height - 1px; height: 1px; background: F.linie; } } }
+component Leiste inherits Rectangle { in property <int> offen: -1; x: 0; y: 204px; width: 100%; height: 32px; background: white; Rectangle { y: 0; height: 1px; background: F.linie; }
+    property <[image]> apps: [@image-url("bilder/dia/start.svg"), @image-url("bilder/dia/set.svg"), @image-url("bilder/dia/store.svg"), @image-url("bilder/dia/files.svg"), @image-url("bilder/dia/web.svg"), @image-url("bilder/dia/org.kde.konsole.svg")];
+    for a[i] in root.apps: Image { x: (parent.width - 6 * 28px + 8px) / 2 + i * 28px; y: 6px; width: 20px; height: 20px; source: a; }
+    if root.offen >= 0: Rectangle { x: (parent.width - 6 * 28px + 8px) / 2 + root.offen * 28px + 5px; y: 28px; width: 10px; height: 2px; border-radius: 1px; background: F.akzent; }
+    Image { x: parent.width - 86px; width: 14px; height: 14px; source: @image-url("bilder/dia/l-netz.svg"); } Image { x: parent.width - 66px; width: 14px; height: 14px; source: @image-url("bilder/dia/l-laut.svg"); }
+    K { x: parent.width - 44px; width: 36px; height: 100%; text: "09:41"; font-size: 11px; horizontal-alignment: right; } }
+
+component BildStart inherits Rectangle { background: @linear-gradient(160deg, #BFDDF7 0%, #E6F2FC 60%, #F4F8FC 100%);
+    Karte { x: 8px; y: 14px; width: 82px; height: 118px; Image { y: 14px; width: 40px; height: 40px; source: @image-url("bilder/dia/wetter-heiter.svg"); } Text { y: 58px; text: "18°"; font-size: 22px; font-weight: 600; color: F.tinte; } K { y: 88px; width: 74px; height: 16px; text: @tr("Wetter"); color: F.matt; horizontal-alignment: center; } }
+    Karte { x: 98px; y: 14px; width: 262px; height: 182px;
+        Rectangle { x: 12px; y: 12px; width: parent.width - 24px; height: 28px; border-radius: 6px; background: F.grund; border-width: 1px; border-color: F.linie; clip: true; Rectangle { y: parent.height - 2px; height: 2px; background: F.akzent; }
+            Image { x: 8px; width: 14px; height: 14px; source: @image-url("bilder/dia/l-suche.svg"); } K { x: 28px; width: parent.width - 34px; height: 26px; text: @tr("Apps, Dateien und Einstellungen suchen"); font-size: 11px; color: F.matt; } }
+        K { x: 14px; y: 48px; height: 18px; text: @tr("Angeheftet"); font-weight: 600; }
+        property <[image]> apps: [@image-url("bilder/dia/web.svg"), @image-url("bilder/dia/files.svg"), @image-url("bilder/dia/mail.svg"), @image-url("bilder/dia/cal.svg"), @image-url("bilder/dia/store.svg"), @image-url("bilder/dia/set.svg"), @image-url("bilder/dia/org.kde.kate.svg"), @image-url("bilder/dia/org.kde.konsole.svg"), @image-url("bilder/dia/photos.svg"), @image-url("bilder/dia/org.kde.okular.svg")];
+        for a[i] in apps: Image { x: 18px + mod(i, 5) * 48px; y: 76px + floor(i / 5) * 50px; width: 32px; height: 32px; source: a; } }
+    Leiste { offen: 0; } }
+
+component Aufteilung inherits Rectangle { in property <[{x: float, y: float, b: float, h: float}]> teile; in property <int> an: -1; width: 62px; height: 36px;
+    for e[i] in root.teile: Rectangle { x: e.x * parent.width + 1px; y: e.y * parent.height + 1px; width: e.b * parent.width - 2px; height: e.h * parent.height - 2px; border-radius: 3px; background: i == root.an ? F.akzent : #E9ECF1; border-width: i == root.an ? 0px : 1px; border-color: #C9CDD6; } }
+component BildAndocken inherits Rectangle { background: @linear-gradient(200deg, #D9CFF7 0%, #EFEAFD 60%, #F9F7FF 100%);
+    Rectangle { x: 8px; y: 8px; width: parent.width / 2 - 12px; height: parent.height - 48px; border-radius: 8px; background: #0B5FCC38; border-width: 2px; border-color: #0B5FCCB0; }
+    Rectangle { x: 66px; y: 0px; width: 326px; height: 60px; border-bottom-left-radius: 10px; border-bottom-right-radius: 10px; background: white; border-width: 1px; border-color: #C9D2DE;
+        Aufteilung { x: 18px; y: 12px; an: 0; teile: [{ x: 0, y: 0, b: 0.5, h: 1 }, { x: 0.5, y: 0, b: 0.5, h: 1 }]; }
+        Aufteilung { x: 94px; y: 12px; teile: [{ x: 0, y: 0, b: 0.67, h: 1 }, { x: 0.67, y: 0, b: 0.33, h: 1 }]; }
+        Aufteilung { x: 170px; y: 12px; teile: [{ x: 0, y: 0, b: 0.5, h: 1 }, { x: 0.5, y: 0, b: 0.5, h: 0.5 }, { x: 0.5, y: 0.5, b: 0.5, h: 0.5 }]; }
+        Aufteilung { x: 246px; y: 12px; teile: [{ x: 0, y: 0, b: 0.5, h: 0.5 }, { x: 0.5, y: 0, b: 0.5, h: 0.5 }, { x: 0, y: 0.5, b: 0.5, h: 0.5 }, { x: 0.5, y: 0.5, b: 0.5, h: 0.5 }]; } }
+    Fenster { x: 172px; y: 78px; width: 210px; height: 112px; bild: @image-url("bilder/dia/files.svg"); name: @tr("Dateien"); property <[image]> d: [@image-url("bilder/dia/photos.svg"), @image-url("bilder/dia/note.svg"), @image-url("bilder/dia/video.svg"), @image-url("bilder/dia/org.kde.okular.svg")]; for a[i] in d: Image { x: 20px + i * 46px; y: 50px; width: 32px; height: 32px; source: a; } }
+    Leiste { offen: 2; } }
+
+component Ladenzeile inherits Karte { in property <image> bild; in property <string> name; in property <string> marke; in property <color> mf: F.akzent; in property <color> mg: #E3EDFB; in property <bool> da; height: 48px;
+    Image { x: 12px; width: 28px; height: 28px; source: root.bild; }
+    K { x: 52px; y: 6px; height: 17px; width: 120px; text: root.name; font-weight: 600; } Marke { x: 52px; y: 25px; text: root.marke; farbe: root.mf; flaeche: root.mg; }
+    Taste { x: parent.width - self.width - 12px; text: root.da ? @tr("Öffnen") : @tr("Installieren"); voll: !root.da; } }
+component Nav inherits Rectangle { in property <[{t: string, b: image}]> teile; in property <int> an; x: 1px; y: 25px; width: 116px; height: 173px; background: white; border-bottom-left-radius: 8px; Rectangle { x: parent.width - 1px; width: 1px; background: F.linie; }
+    for e[i] in root.teile: Rectangle { x: 6px; y: 8px + i * 27px; width: 104px; height: 24px; border-radius: 6px; background: i == root.an ? F.sanft : transparent; Image { x: 7px; width: 13px; height: 13px; source: e.b; } K { x: 26px; width: parent.width - 28px; height: 100%; text: e.t; font-size: 11px; font-weight: i == root.an ? 600 : 400; } } }
+component Ladennav inherits Nav { teile: [{ t: @tr("Entdecken"), b: @image-url("bilder/dia/l-stern.svg") }, { t: @tr("Kategorien"), b: @image-url("bilder/dia/l-kacheln.svg") }, { t: "SuisseTux", b: @image-url("bilder/dia/l-logo.svg") }, { t: @tr("Installiert"), b: @image-url("bilder/dia/l-haken.svg") }, { t: @tr("Updates"), b: @image-url("bilder/dia/l-hoch.svg") }, { t: @tr("Quellen"), b: @image-url("bilder/dia/l-schild.svg") }]; }
+component BildLaden inherits Rectangle { background: @linear-gradient(150deg, #FFD9B8 0%, #FFEEDD 60%, #FFF8F1 100%);
+    Fenster { x: 24px; y: 18px; width: 410px; height: 200px; bild: @image-url("bilder/dia/store.svg"); name: "Sui-Software"; Ladennav { an: 0; }
+        Ladenzeile { x: 128px; y: 34px; width: 270px; bild: @image-url("bilder/dia/cloud.svg"); name: "Nextcloud"; marke: @tr("Systempaket"); }
+        Ladenzeile { x: 128px; y: 88px; width: 270px; bild: @image-url("bilder/dia/nachricht.svg"); name: "Signal"; marke: "Flatpak"; mf: #6D28D9; mg: #EFE8FD; }
+        Ladenzeile { x: 128px; y: 142px; width: 270px; bild: @image-url("bilder/dia/cal.svg"); name: "SuiCalendar"; marke: "SuisseTux"; mf: #B3261E; mg: #FBE9E7; da: true; } } }
+component BildUpdates inherits Rectangle { background: @linear-gradient(170deg, #BDEBE6 0%, #E1F7F4 60%, #F3FCFB 100%);
+    Fenster { x: 24px; y: 18px; width: 410px; height: 200px; bild: @image-url("bilder/dia/store.svg"); name: "Sui-Software"; Ladennav { an: 4; }
+        K { x: 130px; y: 33px; width: 120px; height: 24px; text: @tr("Updates"); font-size: 15px; font-weight: 600; } Taste { x: parent.width - self.width - 12px; y: 34px; text: @tr("Alles aktualisieren"); }
+        Karte { x: 128px; y: 66px; width: 270px; height: 124px;
+            for e[i] in [{ n: @tr("Linux-Kernel"), b: @image-url("bilder/dia/kernel.svg"), m: @tr("System"), f: #0B5FCC, g: #E3EDFB }, { n: "Firefox", b: @image-url("bilder/dia/web.svg"), m: @tr("Systempaket"), f: #0B5FCC, g: #E3EDFB }, { n: "SuiCalendar", b: @image-url("bilder/dia/cal.svg"), m: "SuisseTux", f: #B3261E, g: #FBE9E7 }, { n: "Signal", b: @image-url("bilder/dia/nachricht.svg"), m: "Flatpak", f: #6D28D9, g: #EFE8FD }]: Rectangle { y: i * 31px; height: 31px;
+                if i > 0: Rectangle { y: 0; height: 1px; background: F.linie; }
+                Image { x: 12px; width: 20px; height: 20px; source: e.b; }
+                K { x: 42px; width: 130px; height: 100%; text: e.n; font-weight: 600; } Marke { x: parent.width - self.width - 12px; text: e.m; farbe: e.f; flaeche: e.g; } } } } }
+
+component BildEinstellungen inherits Rectangle { background: @linear-gradient(140deg, #FBD0DE 0%, #FDE8EF 60%, #FFF6F9 100%);
+    Fenster { x: 24px; y: 12px; width: 410px; height: 212px; bild: @image-url("bilder/dia/set.svg"); name: @tr("Einstellungen");
+        Rectangle { x: 1px; y: 25px; width: 146px; height: parent.height - 26px; background: white; border-bottom-left-radius: 8px; Rectangle { x: parent.width - 1px; width: 1px; background: F.linie; }
+            for e[i] in [{ t: @tr("Bildschirm"), b: @image-url("bilder/dia/e-bildschirm.svg") }, { t: @tr("Ton"), b: @image-url("bilder/dia/e-ton.svg") }, { t: @tr("Aussehen"), b: @image-url("bilder/dia/e-aussehen.svg") }, { t: @tr("Internet"), b: @image-url("bilder/dia/e-internet.svg") }, { t: @tr("Geräte"), b: @image-url("bilder/dia/e-geraete.svg") }, { t: @tr("Apps"), b: @image-url("bilder/dia/e-apps.svg") }, { t: @tr("Energie"), b: @image-url("bilder/dia/e-energie.svg") }, { t: @tr("Benutzer und Sicherheit"), b: @image-url("bilder/dia/e-sicherheit.svg") }, { t: @tr("System"), b: @image-url("bilder/dia/e-system.svg") }]:
+                Rectangle { x: 5px; y: 3px + i * 20px; width: 136px; height: 19px; border-radius: 5px; background: i == 0 ? F.sanft : transparent; Image { x: 5px; width: 15px; height: 15px; source: e.b; } K { x: 26px; width: 108px; height: 100%; text: e.t; font-size: 10px; font-weight: i == 0 ? 600 : 400; } } }
+        K { x: 160px; y: 34px; width: 230px; height: 24px; text: @tr("Bildschirm"); font-size: 15px; font-weight: 600; }
+        Karte { x: 158px; y: 66px; width: 240px; height: 82px; K { x: 14px; y: 0; height: 41px; width: 160px; text: "HDR"; font-weight: 600; } Wippe { x: parent.width - 46px; y: 11.5px; } Rectangle { y: 41px; height: 1px; background: F.linie; }
+            K { x: 14px; y: 41px; height: 41px; width: 140px; text: @tr("Variable Bildrate"); font-weight: 600; } K { x: 150px; y: 41px; height: 41px; width: 76px; horizontal-alignment: right; font-size: 11px; text: @tr("Automatisch"); color: F.matt; } } } }
+
+component Schutz inherits Karte { in property <image> bild; in property <string> name; in property <string> zusatz; in property <bool> immer; width: 124px; height: 142px; border-radius: 12px; border-width: root.immer ? 2px : 1px; border-color: root.immer ? #1E9E63 : F.linie;
+    Image { y: 18px; width: 52px; height: 52px; source: root.bild; } Text { y: 80px; width: 116px; text: root.name; font-size: 13px; font-weight: 600; color: F.tinte; horizontal-alignment: center; overflow: elide; }
+    Text { y: 102px; width: 112px; text: root.zusatz; font-size: 12px; color: root.immer ? #12734A : F.matt; horizontal-alignment: center; overflow: elide; } }
+component BildSicherheit inherits Rectangle { background: @linear-gradient(160deg, #C4E3F3 0%, #E3F3FA 60%, #F6FBFD 100%);
+    Schutz { x: 25px; y: 24px; bild: @image-url("bilder/finger.svg"); name: @tr("Fingerabdruck"); zusatz: @tr("freiwillig"); }
+    Schutz { x: 167px; y: 24px; bild: @image-url("bilder/schluessel.svg"); name: "YubiKey"; zusatz: @tr("freiwillig"); }
+    Schutz { x: 309px; y: 24px; bild: @image-url("bilder/passwort.svg"); name: @tr("Passwort"); zusatz: @tr("geht immer"); immer: true; }
+    HorizontalLayout { y: 184px; height: 32px; width: 100%; alignment: center; spacing: 10px;
+        for n in [@tr("Firewall"), "AppArmor"]: Rectangle { width: sn.preferred-width + 42px; border-radius: 16px; background: white; border-width: 1px; border-color: F.linie; Image { x: 10px; width: 15px; height: 15px; source: @image-url("bilder/gut.svg"); } sn := K { x: 31px; width: self.preferred-width; height: 100%; text: n; font-weight: 600; } } } }
+
+component BildWerbung inherits Rectangle { background: @linear-gradient(200deg, #FFE59A 0%, #FFF3CF 60%, #FFFBEF 100%);
+    Fenster { x: 40px; y: 20px; width: 344px; height: 196px; bild: @image-url("bilder/dia/web.svg"); name: "Firefox";
+        Rectangle { x: 16px; y: 40px; width: 200px; height: 82px; border-radius: 5px; clip: true; Image { width: 100%; height: 100%; image-fit: cover; source: @image-url("bilder/dia/stroemung-hell.jpg"); } }
+        for b[i] in [200px, 184px, 196px, 120px]: Rectangle { x: 16px; y: 134px + i * 13px; width: b; height: 6px; border-radius: 3px; background: #CBD3DE; }
+        for i in 2: Rectangle { x: 230px; y: i == 0 ? 40px : 116px; width: 98px; height: 66px; Path { width: 100%; height: 100%; viewbox-width: 98; viewbox-height: 66; stroke: #B6BECA; stroke-width: 1.5px; commands: "M5 1H93A4 4 0 0 1 97 5V61A4 4 0 0 1 93 65H5A4 4 0 0 1 1 61V5A4 4 0 0 1 5 1Z"; } Image { width: 26px; height: 26px; source: @image-url("bilder/dia/l-sperre.svg"); } } }
+    Rectangle { x: 352px; y: 142px; width: 80px; height: 80px; border-radius: 40px; background: #0E7490; border-width: 4px; border-color: white; Image { width: 46px; height: 46px; source: @image-url("bilder/dia/l-schutz-gross.svg"); } } }
+
+component BildKalender inherits Rectangle { background: @linear-gradient(150deg, #F9C9C4 0%, #FDE6E3 60%, #FFF7F6 100%);
+    Fenster { x: 24px; y: 14px; width: 410px; height: 208px; bild: @image-url("bilder/dia/cal.svg"); name: "SuiCalendar";
+        property <[string]> tage: [@tr("Mo"), @tr("Di"), @tr("Mi"), @tr("Do"), @tr("Fr"), @tr("Sa"), @tr("So")];
+        for t[i] in tage: K { x: 12px + i * 55.4px; y: 28px; width: 50px; height: 18px; text: t; font-size: 11px; color: F.matt; horizontal-alignment: center; }
+        for i in 21: Karte { x: 12px + mod(i, 7) * 55.4px; y: 48px + floor(i / 7) * 52px; width: 52px; height: 48px; border-radius: 5px;
+            if i == 9: Rectangle { x: 4px; y: 4px; width: 20px; height: 15px; border-radius: 7.5px; background: F.akzent; }
+            K { x: 4px; y: 4px; width: 20px; height: 15px; horizontal-alignment: center; text: i + 7; font-size: 11px; font-weight: 600; color: i == 9 ? white : F.tinte; } }
+        for e in [{ i: 0, b: 1, f: #ECE9F9, s: #7C6BD6, t: "17:00" }, { i: 3, b: 2, f: #DFF1EA, s: #1E9E72, t: "" }, { i: 9, b: 1, f: #E1ECFA, s: #3B86DC, t: "14:00" }, { i: 11, b: 1, f: #DFF1EA, s: #1E9E72, t: "19:00" }, { i: 15, b: 3, f: #E1ECFA, s: #3B86DC, t: "" }, { i: 20, b: 1, f: #ECE9F9, s: #7C6BD6, t: "10:30" }]:
+            Rectangle { x: 16px + mod(e.i, 7) * 55.4px; y: 72px + floor(e.i / 7) * 52px; width: e.b * 55.4px - 11px; height: 17px; border-radius: 4px; background: e.f; clip: true; Rectangle { x: 0; width: 3px; background: e.s; } K { x: 7px; height: 100%; text: e.t; font-size: 10px; } } } }
+
+component Programm inherits Karte { in property <image> bild; in property <string> wofuer; in property <string> name; width: 130px; height: 92px; border-radius: 11px;
+    Image { y: 10px; width: 34px; height: 34px; source: root.bild; } Text { y: 49px; width: 122px; text: root.wofuer; font-size: 13px; font-weight: 600; color: F.tinte; horizontal-alignment: center; overflow: elide; } Text { y: 68px; width: 122px; text: root.name; font-size: 12px; color: F.matt; horizontal-alignment: center; overflow: elide; } }
+component BildAlltag inherits Rectangle { background: @linear-gradient(170deg, #C9D6FA 0%, #E6ECFD 60%, #F6F8FF 100%);
+    Programm { x: 24px; y: 20px; bild: @image-url("bilder/dia/web.svg"); wofuer: @tr("Internet"); name: "Firefox"; } Programm { x: 164px; y: 20px; bild: @image-url("bilder/dia/mail.svg"); wofuer: @tr("E-Mail"); name: "Thunderbird"; } Programm { x: 304px; y: 20px; bild: @image-url("bilder/dia/buero.svg"); wofuer: @tr("Büro"); name: "ONLYOFFICE"; }
+    Programm { x: 24px; y: 124px; bild: @image-url("bilder/dia/photos.svg"); wofuer: @tr("Fotos"); name: "Gwenview"; } Programm { x: 164px; y: 124px; bild: @image-url("bilder/dia/video.svg"); wofuer: @tr("Filme"); name: "VLC"; } Programm { x: 304px; y: 124px; bild: @image-url("bilder/dia/org.kde.okular.svg"); wofuer: "PDF"; name: "Okular"; } }
+
+component BildSpiele inherits Rectangle { background: @linear-gradient(150deg, #5B2BD0 0%, #2F6FD0 55%, #28B6D8 100%);
+    for e in [{ x: 30px, y: 30px, g: 14px }, { x: 88px, y: 176px, g: 22px }, { x: 372px, y: 34px, g: 24px }, { x: 416px, y: 142px, g: 12px }, { x: 58px, y: 96px, g: 10px }, { x: 350px, y: 190px, g: 14px }]: Rectangle { x: e.x; y: e.y; width: e.g; height: e.g; border-radius: e.g / 4; background: #FFFFFF38; }
+    Rectangle { y: 26px; width: 128px; height: 128px; border-radius: 7px; background: #FFFFFF; Image { width: 92px; height: 92px; source: @image-url("bilder/dia/spiele.svg"); } }
+    HorizontalLayout { y: 172px; width: 100%; height: 34px; alignment: center; spacing: 12px; for t in ["Steam", "Proton"]: Rectangle { width: st.preferred-width + 34px; border-radius: 17px; background: #FFFFFF2E; border-width: 1px; border-color: #FFFFFF80; st := Text { text: t; color: white; font-size: 16px; font-weight: 600; } } } }
+
+component Motiv inherits Rectangle { in property <image> bild; in property <string> name; in property <bool> nacht; width: 229px; height: 118px; clip: true; Image { width: 100%; height: 100%; source: root.bild; image-fit: cover; }
+    Rectangle { x: 10px; y: parent.height - 32px; width: mt.preferred-width + 20px; height: 22px; border-radius: 11px; background: root.nacht ? #101B2CD0 : #FFFFFFE0; mt := Text { text: root.name; font-size: 12px; font-weight: 600; color: root.nacht ? white : F.tinte; } } }
+component BildHintergrund inherits Rectangle { background: white;
+    Motiv { x: 0; y: 0; bild: @image-url("bilder/dia/berge-hell.jpg"); name: @tr("Hell"); } Motiv { x: 229px; y: 0; bild: @image-url("bilder/dia/berge-dunkel.jpg"); name: @tr("Dunkel"); nacht: true; }
+    Motiv { x: 0; y: 118px; bild: @image-url("bilder/dia/stroemung-hell.jpg"); name: @tr("Hell"); } Motiv { x: 229px; y: 118px; bild: @image-url("bilder/dia/stroemung-dunkel.jpg"); name: @tr("Dunkel"); nacht: true; }
+    Rectangle { x: 228px; width: 2px; background: white; } Rectangle { y: 117px; height: 2px; background: white; } }
+
+component Blase inherits Rectangle { in property <string> gruss; in property <string> sprache; in property <color> farbe; width: 180px; height: 82px; border-radius: 18px; background: farbe; Text { y: 14px; text: root.gruss; font-size: 26px; font-weight: 600; color: white; } Text { y: 50px; text: root.sprache; font-size: 14px; color: white; } }
+component BildSprachen inherits Rectangle { background: @linear-gradient(160deg, #CDEFD8 0%, #E8F8ED 60%, #F7FDF9 100%);
+    Blase { x: 38px; y: 26px; gruss: "Grüezi"; sprache: "Deutsch"; farbe: #1769DE; } Blase { x: 240px; y: 26px; gruss: "Bonjour"; sprache: "Français"; farbe: #B5246B; }
+    Blase { x: 38px; y: 128px; gruss: "Buongiorno"; sprache: "Italiano"; farbe: #C2410C; } Blase { x: 240px; y: 128px; gruss: "Hello"; sprache: "English"; farbe: #5B2BD0; } }
+
+component BildHandy inherits Rectangle { background: @linear-gradient(200deg, #BFE6FA 0%, #E2F4FD 60%, #F5FBFF 100%);
+    Rectangle { x: 60px; y: 30px; width: 96px; height: 178px; border-radius: 16px; background: #16202E; Rectangle { width: 86px; height: 168px; border-radius: 12px; clip: true; Image { width: 100%; height: 100%; image-fit: cover; source: @image-url("bilder/dia/stroemung-hell.jpg"); } Rectangle { width: 52px; height: 52px; border-radius: 13px; background: white; Image { width: 38px; height: 38px; source: @image-url("bilder/dia/kdeconnect.svg"); } } } }
+    for i in 3: Rectangle { x: 172px + i * 16px; y: 114px; width: 8px; height: 8px; border-radius: 4px; background: S.blau; opacity: 0.4 + i * 0.3; }
+    Rectangle { x: 228px; y: 44px; width: 190px; height: 122px; border-radius: 9px; background: #16202E; Rectangle { width: 180px; height: 112px; border-radius: 5px; clip: true; Image { width: 100%; height: 100%; image-fit: cover; source: @image-url("bilder/dia/berge-hell.jpg"); }
+        Karte { x: 86px; y: 10px; width: 84px; height: 34px; Image { x: 6px; width: 20px; height: 20px; source: @image-url("bilder/dia/photos.svg"); } K { x: 32px; width: 48px; height: 100%; text: @tr("Fotos"); font-size: 11px; font-weight: 600; } } } }
+    Rectangle { x: 306px; y: 166px; width: 34px; height: 18px; background: #45536A; } Rectangle { x: 280px; y: 184px; width: 86px; height: 7px; border-radius: 3px; background: #45536A; } }
+
+// Das Bootmenü: Himmel, Berge, Logo und Name sind ein Bild (highlights.py), die Einträge zeichnet die Oberfläche in der gewählten Sprache
+component Booteintrag inherits Rectangle { in property <string> text; in property <string> fett; in property <bool> an; x: 7px; width: 316px; height: 28px; border-radius: 6px; background: root.an ? #8C80FF42 : transparent; if root.an: Rectangle { x: 0; width: 2px; height: 12px; border-radius: 1px; background: #A79DFF; }
+    HorizontalLayout { padding-left: 14px; spacing: 4px; alignment: start; if root.fett != "": Text { text: root.fett; color: white; font-size: 14px; font-weight: 600; vertical-alignment: center; } Text { text: root.text; color: white; font-size: 14px; vertical-alignment: center; } } }
+component BildBoot inherits Rectangle { in property <bool> staende; Image { width: 100%; height: 100%; source: @image-url("bilder/dia/bootmenue.jpg"); image-fit: cover; }
+    Rectangle { x: 64px; y: 104px; width: 330px; height: 98px; border-radius: 9px; background: #0D0E1F9E; border-width: 1px; border-color: #FFFFFF21;
+        if root.staende: Rectangle { Booteintrag { y: 7px; fett: "SuisseTux"; } Booteintrag { y: 35px; fett: "SuisseTux"; text: @tr("mit älterem Kernel"); } Booteintrag { y: 63px; text: @tr("Frühere Stände"); an: true; } }
+        if !root.staende: Rectangle { Booteintrag { y: 7px; fett: "SuisseTux"; } Booteintrag { y: 35px; fett: "SuisseTux"; text: @tr("mit älterem Kernel"); an: true; } Booteintrag { y: 63px; text: @tr("Einstellungen des PCs (UEFI)"); } } }
+    Text { y: 211px; text: @tr("Auswählen mit den Pfeiltasten, starten mit Enter"); font-size: 11px; color: #E4E8FA; } }
+
+// Frühere Stände, wie sie in den Einstellungen unter „Wiederherstellung“ stehen (nur mit Btrfs)
+component Standzeile inherits Rectangle { in property <image> bild; in property <string> name; in property <string> zusatz; in property <bool> an; height: 46px; background: root.an ? #F2F7FE : transparent;
+    Image { x: 14px; width: 20px; height: 20px; source: root.bild; } K { x: 46px; y: 6px; height: 18px; width: 200px; text: root.name; font-size: 13px; font-weight: 600; } K { x: 46px; y: 24px; height: 15px; width: 200px; text: root.zusatz; font-size: 11px; color: F.matt; }
+    Taste { x: parent.width - self.width - 14px; text: @tr("Ausprobieren"); voll: root.an; } }
+component BildStaende inherits Rectangle { background: @linear-gradient(160deg, #B9E8C9 0%, #DDF4E5 55%, #F5FCF7 100%);
+    Schatten { x: 34px; y: 16px; width: 390px; height: 204px; }
+    Fenster { x: 34px; y: 16px; width: 390px; height: 204px; bild: @image-url("bilder/dia/set.svg"); name: @tr("Einstellungen");
+        K { x: 18px; y: 28px; width: 300px; height: 28px; text: @tr("Frühere Stände"); font-size: 15px; font-weight: 600; }
+        Karte { x: 14px; y: 58px; width: 362px; height: 138px; clip: true;
+            Standzeile { x: 1px; y: 1px; width: parent.width - 2px; height: 45px; bild: @image-url("bilder/dia/l-geprueft.svg"); name: @tr("Geprüfter Stand"); zusatz: @tr("An drei Tagen geprüft"); }
+            Standzeile { x: 1px; y: 46px; width: parent.width - 2px; bild: @image-url("bilder/dia/l-uhr.svg"); name: @tr("22.01.2027, 07:40"); zusatz: @tr("Vor einem Update"); an: true; }
+            Standzeile { x: 1px; y: 92px; width: parent.width - 2px; height: 45px; bild: @image-url("bilder/dia/l-schloss.svg"); name: @tr("Werkzustand"); zusatz: @tr("Bleibt immer erhalten"); }
+            Rectangle { y: 46px; height: 1px; background: F.linie; } Rectangle { y: 92px; height: 1px; background: F.linie; } } } }
+
+// Ordner in den acht Farben auf einem Fenster aus Glas (dasselbe Hintergrundbild, weichgezeichnet), darunter die Farben der sieben Designs
+component BildFarben inherits Rectangle { Image { width: 100%; height: 100%; source: @image-url("bilder/dia/berge-hell.jpg"); image-fit: cover; }
+    Schatten { x: 44px; y: 20px; width: 370px; height: 196px; }
+    Rectangle { x: 44px; y: 20px; width: 370px; height: 196px; border-radius: 14px; clip: true;
+        Image { x: -44px; y: -20px; width: 458px; height: 236px; source: @image-url("bilder/dia/berge-glas.jpg"); image-fit: cover; } Rectangle { background: #FFFFFF8C; }
+        property <[image]> ordner: [@image-url("bilder/dia/ordner-blau.svg"), @image-url("bilder/dia/ordner-tuerkis.svg"), @image-url("bilder/dia/ordner-smaragd.svg"), @image-url("bilder/dia/ordner-gelb.svg"), @image-url("bilder/dia/ordner-indigo.svg"), @image-url("bilder/dia/ordner-rose.svg"), @image-url("bilder/dia/ordner-kupfer.svg"), @image-url("bilder/dia/ordner-graphit.svg")];
+        for o[i] in ordner: Image { x: 29px + mod(i, 4) * 84px; y: 8px + floor(i / 4) * 70px; width: 60px; height: 60px; source: o; }
+        property <[color]> farben: [#0B5FCC, #4B45D6, #0B7A55, #BE1F5B, #B04A0C, #2F3840, #00708F];
+        for f[i] in farben: Rectangle { x: 83px + i * 30px; y: 157px; width: 24px; height: 24px; border-radius: 12px; background: f; border-width: 2px; border-color: white; if i == 0: Image { width: 13px; height: 13px; source: @image-url("bilder/z-haken.svg"); } } }
+    Rectangle { x: 44px; y: 20px; width: 370px; height: 196px; border-radius: 14px; border-width: 1px; border-color: #FFFFFFD0; } }
+
+// ---- Die drei Höhepunkte am Anfang: echte Aufnahmen in der gewählten Sprache (erzeugt von highlights.py)
+global Aufnahmen { out property <[image]> tisch: [@image-url("bilder/dia/h-tisch-de.jpg"), @image-url("bilder/dia/h-tisch-fr.jpg"), @image-url("bilder/dia/h-tisch-it.jpg"), @image-url("bilder/dia/h-tisch-en.jpg")];
+    out property <[image]> info: [@image-url("bilder/dia/h-info-de.jpg"), @image-url("bilder/dia/h-info-fr.jpg"), @image-url("bilder/dia/h-info-it.jpg"), @image-url("bilder/dia/h-info-en.jpg")];
+    out property <[image]> karte: [@image-url("bilder/dia/h-karte-de.jpg"), @image-url("bilder/dia/h-karte-fr.jpg"), @image-url("bilder/dia/h-karte-it.jpg"), @image-url("bilder/dia/h-karte-en.jpg")];
+    out property <[image]> scan: [@image-url("bilder/dia/h-scan-de.jpg"), @image-url("bilder/dia/h-scan-fr.jpg"), @image-url("bilder/dia/h-scan-it.jpg"), @image-url("bilder/dia/h-scan-en.jpg")];
+    out property <[image]> calc: [@image-url("bilder/dia/h-calc-de.jpg"), @image-url("bilder/dia/h-calc-fr.jpg"), @image-url("bilder/dia/h-calc-it.jpg"), @image-url("bilder/dia/h-calc-en.jpg")]; }
+component BildTisch inherits Rectangle { Image { width: 100%; height: 100%; source: Aufnahmen.tisch[D.bildsprache]; image-fit: cover; } }
+component BildInfo inherits Rectangle { background: @linear-gradient(150deg, #7CC4F2 0%, #C9E6FA 60%, #EEF7FD 100%);
+    Schatten { x: 22px; y: 18px; width: 334px; height: 260px; }
+    Fenster { x: 22px; y: 18px; width: 334px; height: 260px; bild: @image-url("bilder/dia/info.svg"); name: "Sui-Systeminfo"; Image { x: 1px; y: 24px; width: 332px; height: 234px; source: Aufnahmen.info[D.bildsprache]; } }
+    Schatten { x: 220px; y: 38px; width: 216px; height: 190px; }
+    Rectangle { x: 220px; y: 38px; width: 216px; height: 190px; border-radius: 9px; background: white; clip: true; Image { width: 100%; height: 100%; source: Aufnahmen.karte[D.bildsprache]; } }
+    Rectangle { x: 220px; y: 38px; width: 216px; height: 190px; border-radius: 9px; border-width: 1px; border-color: #B9C7D8; } }
+component BildApps inherits Rectangle { background: @linear-gradient(160deg, #FFC98A 0%, #FFE3C2 55%, #FFF6EA 100%);
+    Schatten { x: 20px; y: 16px; width: 318px; height: 222px; }
+    Fenster { x: 20px; y: 16px; width: 318px; height: 222px; bild: @image-url("bilder/dia/scan.svg"); name: "Sui-Scanner"; Image { x: 1px; y: 24px; width: 316px; height: 196px; source: Aufnahmen.scan[D.bildsprache]; } }
+    Schatten { x: 318px; y: 46px; width: 120px; height: 180px; }
+    Rectangle { x: 318px; y: 46px; width: 120px; height: 180px; border-radius: 9px; background: white; clip: true; Image { width: 100%; height: 100%; source: Aufnahmen.calc[D.bildsprache]; } }
+    Rectangle { x: 318px; y: 46px; width: 120px; height: 180px; border-radius: 9px; border-width: 1px; border-color: #CDB79C; } }
+
+// Überblendet; Unsichtbares wird nicht gezeichnet
+component Blende inherits Rectangle { in property <bool> an; opacity: an ? 1 : 0; visible: self.opacity > 0; animate opacity { duration: 400ms; } }
+
+export component Diaschau inherits Rectangle { background: white; border-width: 1px; border-color: S.rand; border-radius: 10px; clip: true;
+    property <int> stelle: D.dia; property <bool> btrfs: D.dateisystem == 0;
+    // Reihenfolge der Seiten; „Zurück, wenn etwas nicht klappt“ (17) gibt es nur mit Btrfs
+    property <[int]> folge: root.btrfs ? [0, 1, 2, 17, 18, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] : [0, 1, 2, 18, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
+    property <int> nr: root.folge[root.stelle];
+    property <[{t: string, x: string}]> texte: [
+        { t: @tr("Ihr neuer Desktop"), x: @tr("Startmenü, Suche und Ihre Apps sind sofort zur Hand, auf Wunsch auch das Wetter. Hell oder dunkel, wie es Ihnen gefällt.") },
+        { t: "Sui-Systeminfo", x: @tr("Auslastung, Temperatur und Stromverbrauch auf einen Blick. Dazu sehen Sie, was in Ihrem PC steckt und welche Apps gerade laufen.") },
+        { t: @tr("Eigene Apps für den Alltag"), x: @tr("Sui-Scanner macht aus Papier durchsuchbare PDF-Dateien. Sui-Calc rechnet alles vom Einkauf bis zur Währung.") },
+        { t: @tr("Das Startmenü"), x: @tr("Tippen Sie einfach los: Die Suche findet Apps, Dateien und Einstellungen. Ihre liebsten Apps heften Sie oben an.") },
+        { t: @tr("Fenster andocken"), x: @tr("Ziehen Sie ein Fenster an den oberen Rand und wählen Sie eine Aufteilung. Mit den Tasten Meta und Z geht es auch ohne Maus.") },
+        { t: "Sui-Software", x: @tr("Tausende Apps aus geprüften Quellen und von Flathub, dazu ein eigener Bereich mit den Apps von SuisseTux. Ein Klick genügt zum Installieren.") },
+        { t: @tr("Updates an einem Ort"), x: @tr("System, Programme, Flatpak-Apps und Firmware finden Sie gemeinsam in Sui-Software. Wann neu gestartet wird, bestimmen Sie.") },
+        { t: @tr("Übersichtliche Einstellungen"), x: @tr("Neun Bereiche und eine Suche. HDR und die variable Bildrate schalten Sie unter «Bildschirm» ein, wenn Ihr Monitor sie unterstützt.") },
+        { t: @tr("Ihre Daten bleiben geschützt"), x: @tr("Verschlüsselung, Fingerabdruck und YubiKey sind freiwillig, Ihr Passwort geht immer. Firewall und AppArmor sind schon aktiv, ein Antivirenprogramm erkennt SuisseTux von selbst.") },
+        { t: @tr("Weniger Werbung"), x: @tr("Der Werbeschutz sperrt bekannte Adressen von Werbung und Trackern. Er ist schon eingeschaltet und lässt sich in den Einstellungen abschalten.") },
+        { t: "SuiCalendar", x: @tr("Termine und Aufgaben an einem Ort: auf diesem PC, mit Nextcloud oder mit Google. Ein Klick auf die Uhr zeigt die Übersicht.") },
+        { t: @tr("Bereit für den Alltag"), x: @tr("Programme für Internet, E-Mail, Büro, Fotos und Filme sind schon installiert. Sie können sofort loslegen.") },
+        { t: @tr("Spielen"), x: @tr("Steam ist schon installiert. Dank Proton laufen auch viele Spiele, die für Windows gemacht sind.") },
+        { t: @tr("Bilder für Tag und Nacht"), x: @tr("Jedes Motiv gibt es für den hellen und den dunklen Stil. Sie wechseln es in den Einstellungen unter «Aussehen».") },
+        { t: @tr("In Ihrer Sprache"), x: @tr("Ihre Wahl gilt vom Bootmenü bis zum Desktop. Ändern können Sie sie jederzeit in den Einstellungen unter «Datum und Sprache».") },
+        { t: @tr("Handy verbinden"), x: @tr("Mit KDE Connect tauschen Sie Dateien und Nachrichten zwischen Handy und PC aus. Installieren Sie die App auch auf dem Handy.") },
+        { t: @tr("Ein Update macht Probleme?"), x: root.btrfs ? @tr("Startet Ihr PC danach zweimal nicht richtig, nimmt er von selbst einen früheren Stand. Im Bootmenü wählen Sie auch jeden anderen.") : @tr("Drücken Sie nach dem Einschalten Esc. Im Bootmenü steht neben dem neusten Kernel immer ein zweiter, älterer bereit.") },
+        { t: @tr("Zurück, wenn etwas nicht klappt"), x: @tr("Vor jedem Update merkt sich SuisseTux, wie das System war. Probieren Sie einen früheren Stand aus und behalten Sie ihn, wenn alles stimmt.") },
+        { t: @tr("So, wie es Ihnen gefällt"), x: @tr("Sieben Designs, Ordner in acht Farben und auf Wunsch Glas. Die Ordner passen sich dem Design an, ändern können Sie alles unter «Aussehen».") } ];
+    Timer { interval: 12s; running: !D.dia-fest; triggered => { root.stelle = mod(root.stelle + 1, root.folge.length); } }
+    Rectangle { x: 1px; y: 1px; width: parent.width - 2px; height: 236px; border-top-left-radius: 9px; border-top-right-radius: 9px; clip: true;
+        Blende { an: root.nr == 0; BildTisch { } } Blende { an: root.nr == 1; BildInfo { } } Blende { an: root.nr == 2; BildApps { } }
+        Blende { an: root.nr == 3; BildStart { } } Blende { an: root.nr == 4; BildAndocken { } } Blende { an: root.nr == 5; BildLaden { } } Blende { an: root.nr == 6; BildUpdates { } } Blende { an: root.nr == 7; BildEinstellungen { } }
+        Blende { an: root.nr == 8; BildSicherheit { } } Blende { an: root.nr == 9; BildWerbung { } } Blende { an: root.nr == 10; BildKalender { } } Blende { an: root.nr == 11; BildAlltag { } } Blende { an: root.nr == 12; BildSpiele { } }
+        Blende { an: root.nr == 13; BildHintergrund { } } Blende { an: root.nr == 14; BildSprachen { } } Blende { an: root.nr == 15; BildHandy { } } Blende { an: root.nr == 16; BildBoot { staende: root.btrfs; } }
+        Blende { an: root.nr == 17; BildStaende { } } Blende { an: root.nr == 18; BildFarben { } } Rectangle { y: parent.height - 1px; height: 1px; background: #16202E1A; } }
+    for t[i] in root.texte: Blende { an: root.nr == i; Halbfett { x: 32px; y: 258px; width: parent.width - 64px; text: t.t; font-size: 23px; overflow: elide; } T { x: 32px; y: 296px; width: parent.width - 64px; text: t.x; wrap: word-wrap; color: S.grau; } }
+    for s[i] in root.folge: Rectangle { x: 32px + i * 20px + (i > root.stelle ? 16px : 0px); y: 434px; width: i == root.stelle ? 36px : 20px; height: 24px; animate width, x { duration: 200ms; }
+        accessible-role: button; accessible-label: root.texte[s].t; accessible-action-default => { root.stelle = i; }
+        Rectangle { width: parent.width - 11px; height: 9px; border-radius: 5px; background: i == root.stelle ? S.blau : pt.has-hover ? #9AA1C4 : #CDD2E8; } pt := TouchArea { mouse-cursor: pointer; clicked => { root.stelle = i; } } } }

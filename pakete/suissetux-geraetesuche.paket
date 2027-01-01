@@ -1,0 +1,31 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# Scanner und Drucker im Netzwerk trotz Firewall finden: ufw ruft das Programm über seine vorgesehene Stelle after.init auf. Debians Datei ist dort leer und bleibt daneben erhalten
+RUST=$Q/system
+x "$R/suissetux-geraetesuche" "$Z/usr/lib/suissetux/geraetesuche"; mkdir -p "$Z/etc/ufw"; ln -s /usr/lib/suissetux/geraetesuche "$Z/etc/ufw/after.init"
+mkdir -p "$Z/DEBIAN"
+cat > "$Z/DEBIAN/preinst" <<'X'
+#!/bin/sh
+set -e
+if [ "$1" = install ] || [ "$1" = upgrade ]; then dpkg-divert --package suissetux-geraetesuche --add --rename --divert /etc/ufw/after.init.debian /etc/ufw/after.init >/dev/null; fi
+exit 0
+X
+cat > "$Z/DEBIAN/postinst" <<'X'
+#!/bin/sh
+set -e
+# Läuft die Firewall schon, gilt es sofort; beim Einrichten im Installer erst ab dem ersten Start
+if [ "$1" = configure ] && [ -d /run/systemd/system ] && systemctl is-active --quiet ufw.service; then /usr/lib/suissetux/geraetesuche start || true; fi
+exit 0
+X
+cat > "$Z/DEBIAN/prerm" <<'X'
+#!/bin/sh
+set -e
+if [ "$1" = remove ]; then /usr/lib/suissetux/geraetesuche stop || true; fi
+exit 0
+X
+cat > "$Z/DEBIAN/postrm" <<'X'
+#!/bin/sh
+set -e
+if [ "$1" = remove ]; then dpkg-divert --package suissetux-geraetesuche --remove --rename --divert /etc/ufw/after.init.debian /etc/ufw/after.init >/dev/null; fi
+exit 0
+X
+paket suissetux-geraetesuche "ufw, ipset, iptables, libc6" "SuisseTux: Scanner und Drucker im Netzwerk trotz Firewall finden"

@@ -1,0 +1,13 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+RUST=$Q/willkommen; ZE=$B/arbeit/ziel-willkommen; F=$RUST/daten
+# Im Unterprozess: bauen setzt eigene Umgebungswerte
+(export CARGO_TARGET_DIR="$ZE"; "$RUST/bauen" build --release --locked --quiet && LANG=de_CH.UTF-8 still "$RUST/bauen" test --release --locked)
+x "$ZE/release/suissetux-willkommen" "$Z/usr/bin/suissetux-willkommen"; strip "$Z/usr/bin/suissetux-willkommen"
+# Name und Pfade des Baurechners dürfen nicht im Programm stehen
+for w in "$HOME" "$(basename "$(dirname "$B")")"; do if grep -qaF "$w" "$Z/usr/bin/suissetux-willkommen"; then echo "suissetux-willkommen enthält „$w“" >&2; exit 1; fi; done
+i -t "$Z/usr/share/applications" "$F/suissetux-willkommen.desktop"; i "$Q/symbole/bilder/kiesel/schale/willkommen-128.png" "$Z/usr/share/icons/hicolor/128x128/apps/suissetux-willkommen.png"
+# Begrüssung nach der Anmeldung; der Schalter im Fenster gilt je Benutzer
+i -t "$Z/etc/xdg/autostart" "$F/autostart/suissetux-willkommen.desktop"; mkdir -p "$Z/DEBIAN"; echo /etc/xdg/autostart/suissetux-willkommen.desktop > "$Z/DEBIAN/conffiles"
+i -t "$Z/usr/share/doc/suissetux-willkommen" "$F/copyright"
+paket suissetux-willkommen "libc6 (>= 2.41), libgcc-s1, libxkbcommon0, libwayland-client0, libvulkan1
+Recommends: suissetux-desktop, suissetux-einstellungen, mesa-vulkan-drivers, fonts-noto-core" "SuisseTux: Begrüssung, Rundgang und erste Schritte"

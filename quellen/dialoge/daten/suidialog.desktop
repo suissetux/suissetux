@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=Mitteilung
+Name[de]=Mitteilung
+Name[fr]=Message
+Name[it]=Messaggio
+Name[en]=Message
+Comment=Fragen, Hinweise und Passwortabfrage von SuisseTux
+Comment[fr]=Questions, messages et demande de mot de passe de SuisseTux
+Comment[it]=Domande, messaggi e richiesta della password di SuisseTux
+Comment[en]=Questions, messages and password prompt of SuisseTux
+Exec=/usr/bin/suidialog zenity --info
+Icon=suidialog
+NoDisplay=true
+StartupNotify=false
+StartupWMClass=suidialog

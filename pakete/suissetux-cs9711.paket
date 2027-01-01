@@ -1,0 +1,21 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# Treiber für den Fingerabdrucksensor Chipsailing CS9711 (USB 2541:0236): libfprint 1.94.100 von archeYR/libfprint-CS9711 (c97404a) mit eigenen Korrekturen.
+# Liegt in einem eigenen Ordner. Nur fprintd benutzt sie und nur mit diesem Sensor; libfprint-2-2 von Debian bleibt unberührt.
+RUST=$Q/finger; c=$B/arbeit/cs9711; l=/usr/lib/suissetux-cs9711
+if [ ! -f "$c/libfprint-2.so.2" ] || [ -n "$(find "$Q/cs9711" "$Q/finger/cs9711-bauen.sh" -newer "$c/libfprint-2.so.2" -type f | head -1)" ]; then "$Q/finger/cs9711-bauen.sh" "$c"; fi
+(cd "$Q/finger" && CARGO_TARGET_DIR=$B/arbeit/ziel-finger cargo build --release --quiet)
+i "$c/libfprint-2.so.2" "$Z$l/libfprint-2.so.2"; x "$B/arbeit/ziel-finger/release/fprintd-start" "$Z$l/fprintd-start"
+i "$Q/finger/system/50-cs9711.conf" "$Z/usr/lib/systemd/system/fprintd.service.d/50-cs9711.conf"
+i "$Q/finger/system/61-cs9711.rules" "$Z/usr/lib/udev/rules.d/61-cs9711.rules"
+d=$Z/usr/share/doc/suissetux-cs9711; i "$Q/cs9711/libfprint/COPYING" "$d/COPYING.LGPL-2.1"; i "$Q/cs9711/opencv/copyright" "$d/opencv-copyright"; i "$Q/cs9711/opencv/HERKUNFT.md" "$d/HERKUNFT.md"; cat "$Q/cs9711/cs9711-mint27-fixes.patch" "$Q/cs9711/cs9711-standby.patch" > "$d/aenderungen.patch"; chmod 644 "$d/aenderungen.patch"
+printf 'Treiber (libfprint-2.so.2): LGPL-2.1-or-later, Text in COPYING.LGPL-2.1; Quelle github.com/archeYR/libfprint-CS9711 (c97404a), eigene Korrekturen in aenderungen.patch.\nDarin fest eingebaut: OpenCV 4.10 (Apache-2.0 und BSD-3-Clause), siehe opencv-copyright und /usr/share/common-licenses/Apache-2.0.\nfprintd-start: SuisseTux, GPL-3.0-or-later, Text: /usr/share/common-licenses/GPL-3\n' > "$d/copyright"
+mkdir -p "$Z/DEBIAN"
+for s in postinst postrm; do cat > "$Z/DEBIAN/$s" <<'X'
+#!/bin/sh
+set -e
+# fprintd wählt den Treiber beim Start; es startet bei Bedarf von selbst wieder
+if [ -d /run/systemd/system ]; then systemctl daemon-reload || true; udevadm control --reload 2>/dev/null || true; udevadm trigger --subsystem-match=usb --attr-match=idVendor=2541 2>/dev/null || true; systemctl stop fprintd.service 2>/dev/null || true; fi
+exit 0
+X
+done
+paket suissetux-cs9711 "fprintd, $(cat "$c/abhaengig")" "SuisseTux: Treiber für den Fingerabdrucksensor CS9711"

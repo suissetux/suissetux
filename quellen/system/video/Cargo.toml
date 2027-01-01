@@ -1,0 +1,6 @@
+[package]
+name = "suissetux-video"
+description = "Videobeschleunigung für Chrome, Brave, Edge und andere Chromium-Browser mit NVIDIA-Karten"
+version.workspace = true
+edition.workspace = true
+license.workspace = true

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN" "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>SuisseTux</vendor>
+  <action id="org.suissetux.nvidia.freigeben">
+    <description>Allow the graphics driver for Secure Boot</description>
+    <description xml:lang="de">Grafiktreiber für Secure Boot freigeben</description>
+    <description xml:lang="fr">Autoriser le pilote graphique pour Secure Boot</description>
+    <description xml:lang="it">Autorizzare il driver grafico per Secure Boot</description>
+    <message>Authentication is required to allow the graphics driver for Secure Boot</message>
+    <message xml:lang="de">Zum Freigeben des Grafiktreibers braucht es Ihr Passwort</message>
+    <message xml:lang="fr">Votre mot de passe est nécessaire pour autoriser le pilote graphique</message>
+    <message xml:lang="it">Per autorizzare il driver grafico serve la Sua password</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/suissetux/nvidia</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">freigeben</annotate>
+  </action>
+</policyconfig>

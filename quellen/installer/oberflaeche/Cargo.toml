@@ -1,0 +1,26 @@
+[package]
+name = "suissetux-installer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "SuisseTux: Oberfläche des Installers"
+publish.workspace = true
+
+[dependencies]
+herkunft = { path = "../../herkunft" }
+slint = { version = "1.19", default-features = false, features = ["std", "compat-1-2", "backend-winit-wayland", "renderer-femtovg"] }
+serde.workspace = true
+serde_json.workspace = true
+zeroize.workspace = true
+
+protokoll = { path = "../protokoll" }
+
+[features]
+# Beispieldaten ohne Dienst, nur für Bilder und Tests der Oberfläche
+beispiel = []
+
+[build-dependencies]
+slint-build = "1.19"
+
+
+[lints]

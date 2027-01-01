@@ -1,0 +1,17 @@
+# Einzige Stelle für alle Versionen der KWin-Kapsel. werkzeug/kapsel liest sie; werkzeug/kapsel neues vergleicht sie mit den Herstellern.
+PLASMA=6.8.4
+FRAMEWORKS=6.33.0
+QT=6.12.1
+WAYLAND=1.26.0
+WAYLAND_PROTOCOLS=1.49
+PLASMA_WAYLAND_PROTOCOLS=1.23.0
+# KWin 6.8 verlangt neuere Fassungen, als Trixie hat. Quelle ist das Archiv von Debian; die Prüfsummen stammen aus dessen signierter Liste (Sources von sid)
+LIBDRM=2.4.134
+LIBDRM_SHA256=ac5e74d157830eb8bee44c6a6bf3ad49774ef0dd2a72bdad74a8f20308b52a95
+LIBEI=1.6.0
+LIBEI_SHA256=8c9f0352f6390fb5d7d04d8ed41552883299fb2f8f99d1454a73c2664c0d043e
+# Nur die Kopfdateien, sie werden zum Bauen gebraucht; zur Laufzeit gilt das libvulkan von Debian
+VULKAN_LOADER=1.4.363.0
+VULKAN_LOADER_SHA256=2e31548f8328deb7aaf2d4a7f2e1a0a56c394660aeb6665c5dd7dfbab8d67997
+# Ausgabe: Bei gleicher Plasma-Version hochzählen (Sicherheitskorrektur, eigene Teile neu). Bei neuer Plasma-Version wieder 1.
+AUSGABE=3

@@ -1,0 +1,15 @@
+{
+    "KDE-KIO-Protocols": {
+        "arbeitsplatz": {
+            "Class": ":local",
+            "Icon": "computer",
+            "defaultMimetype": "inode/directory",
+            "exec": "kf6/kio/arbeitsplatz",
+            "input": "none",
+            "listing": ["Name", "Type", "Size"],
+            "output": "filesystem",
+            "protocol": "arbeitsplatz",
+            "reading": true
+        }
+    }
+}

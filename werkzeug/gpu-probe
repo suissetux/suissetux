@@ -1,0 +1,19 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# werkzeug/gpu-probe <befehl …>: führt etwas in einem Debian-Baum (/tmp/sxdeb-gpu/w) unter echtem KWin auf der echten Grafikkarte des PC aus, ohne sichtbares Fenster.
+# Umgebung: BREITE HOEHE SKALA (Vorgabe 2560 1080 2: logische Punkte, also 5120x2160), TEIL=<ordner> liegt im Baum unter /probe. XKWIN=weitere Schalter. Der Befehl läuft als bash-Text in der Sitzung.
+set -e; B=$(cd "$(dirname "$0")/.." && pwd); W=/tmp/sxdeb-gpu/w; [ -d $W/usr ] || { echo "Baum fehlt: siehe werkzeug/gpu-probe-bauen"; exit 1; }
+if [ "$1" != innen ]; then export TEIL=${TEIL:-/tmp/sxdeb-gpu/probe}; mkdir -p "$TEIL"; exec "$B/werkzeug/ns" "$B/werkzeug/gpu-probe" innen "$@"; fi
+shift; mount --bind $W $W; for d in dev sys; do mount --rbind /$d $W/$d; done; mount -t proc proc $W/proc; mount -t tmpfs tmpfs $W/run; mount -t tmpfs tmpfs $W/tmp; mkdir -m 1777 $W/tmp/.X11-unix; mkdir -p $W/probe; mount --bind "$TEIL" $W/probe
+for e in $EINHAENGEN; do z=$W/run/ein/${e%%=*}; mkdir -p "$z"; mount --rbind "${e#*=}" "$z"; done # EINHAENGEN="name=/pfad …" liegt unter /run/ein/name
+cat > $W/run/los <<'I'
+export XDG_RUNTIME_DIR=/run/p HOME=${HEIM:-/run/heim} LANG=de_CH.UTF-8; mkdir -p $XDG_RUNTIME_DIR $HOME/.config; chmod 700 $XDG_RUNTIME_DIR
+kwin_wayland --virtual --no-lockscreen --width $BREITE --height $HOEHE --scale $SKALA --socket probe $XKWIN 2> ${KWINLOG:-/probe/kwin.log} & k=$!
+for i in {1..100}; do [ -S $XDG_RUNTIME_DIR/probe ] && break; sleep .1; done; sleep 1; export WAYLAND_DISPLAY=probe QT_QPA_PLATFORM=wayland XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=KDE KWINPID=$k
+bash -c "$BEFEHL"; r=$?; kill $k; wait $k 2>/dev/null; exit $r
+I
+# pivot_root statt chroot und eigene Benutzernummer 1000: Nur so können Browser ihre Schutzhülle aufbauen wie auf einem echten System
+cat > $W/run/anfang <<'I'
+umount -l /run/alt; exec unshare --user --map-user=1000 --map-group=1000 /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin KWINLOG="$KWINLOG" BREITE=$BREITE HOEHE=$HOEHE SKALA=$SKALA XKWIN="$XKWIN" HEIM="$HEIM" BEFEHL="$BEFEHL" ${UMG} dbus-run-session -- bash /run/los
+I
+mkdir -p $W/run/alt; export KWINLOG BREITE=${BREITE:-2560} HOEHE=${HOEHE:-1080} SKALA=${SKALA:-2} XKWIN HEIM BEFEHL="$*" UMG; cd $W; busybox pivot_root . run/alt; cd /; exec /usr/bin/bash /run/anfang

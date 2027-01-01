@@ -1,0 +1,16 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# bauen <zielordner für den Rahmen> <zieldatei für die Ecken>: übersetzt den Fensterrahmen und die runden Ecken für Apps mit eigener Titelleiste.
+# Kopf- und Bibliotheksdateien kommen aus der Bauumgebung (werkzeug/werk).
+set -euo pipefail
+hier=$(dirname "$(realpath "$0")"); Z=$(realpath -m "$1"); E=$(realpath -m "$2"); W=$(realpath -m "$hier/../../../arbeit/rahmen-bau"); mkdir -p "$W" "$Z" "$(dirname "$E")"
+U=/usr; L=$U/lib/x86_64-linux-gnu; I=$U/include/x86_64-linux-gnu/qt6
+R=$(sed -n 's/.*KWIN_PLUGIN_VERSION_STRING "\([0-9]*\.[0-9]*\)\..*/\1/p' "$U/include/kwin/config-kwin.h"); [ -n "$R" ]
+M=$(find "$U/lib/qt6" -name moc -type f | head -1); F=(-I"$I"); for m in Core Gui DBus Widgets Qml Quick Network OpenGL; do F+=(-I"$I/Qt$m"); done; F+=(-I"$U/include" -I"$U/include/KDecoration3" -I"$U/include/kdecoration3" -I"$U/include/KF6/KCoreAddons" -I"$U/include/KF6/KConfig" -I"$U/include/KF6/KConfigCore" -I"$U/include/KF6/KConfigGui" -I"$U/include/KF6/KWindowSystem" -I"$U/include/KF6" -I"$U/include/libdrm")
+# KWin 6.3 von Debian dient nur der Notfall-Sitzung: dort ohne Rundung und Randlinie. Alles Übrige bringt das neuere KWin in der Kapsel mit
+ALT=(); grep -qr "class .*BorderRadius" "$U/include/KDecoration3" || ALT=(-DOHNE_RUNDUNG)
+G=(-std=c++23 -O2 -fPIC -shared -Wall -Wextra -fvisibility=hidden -DQT_NO_DEBUG -ffile-prefix-map="$W"=. -ffile-prefix-map="$hier"=. "${F[@]}" -I"$W" -L"$L" -Wl,--no-undefined,--as-needed,-rpath-link="$L",-z,relro,-z,now)
+"$M" "${F[@]}" "$hier/rahmen.cpp" -o "$W/rahmen.moc"; [ ${#ALT[@]} -gt 0 ] || "$M" "${F[@]}" -I"$U/include/kwin" "$hier/ecken.cpp" -o "$W/ecken.moc"
+g++ "${G[@]}" "${ALT[@]}" -DQT_PLUGIN -DKWIN_REIHE="\"$R\"" "$hier/rahmen.cpp" -o "$Z/org.suissetux.rahmen.so" -l:libkdecorations3.so.6 -l:libKF6CoreAddons.so.6 -l:libQt6DBus.so.6 -l:libQt6Gui.so.6 -l:libQt6Core.so.6 -s & a=$!
+[ ${#ALT[@]} -gt 0 ] || g++ "${G[@]}" -isystem "$U/include/kwin" "$hier/ecken.cpp" -o "$E" -l:libkwin.so.6 -l:libkdecorations3.so.6 -l:libwayland-server.so.0 -l:libxcb.so.1 -l:libQt6Gui.so.6 -l:libQt6Core.so.6 -s & b=$!
+wait $a; wait $b

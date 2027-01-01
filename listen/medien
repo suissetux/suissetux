@@ -1,0 +1,9 @@
+alsa-ucm-conf alsa-topology-conf alsa-utils pipewire pipewire-alsa pipewire-pulse pipewire-jack wireplumber rtkit libspa-0.2-bluetooth libspa-0.2-libcamera libasound2-plugins
+gstreamer1.0-pipewire gstreamer1.0-libav gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-vaapi ffmpeg vlc vlc-plugin-base vlc-plugin-video-output vlc-plugin-pipewire vlc-l10n libavcodec-extra libdvdnav4
+fonts-noto-core fonts-noto-cjk fonts-noto-color-emoji fonts-liberation fonts-adobe-sourcesans3 fonts-crosextra-carlito fonts-crosextra-caladea
+cups cups-client cups-filters cups-pk-helper system-config-printer-udev ipp-usb printer-driver-all sane-utils sane-airscan hplip
+# printer-driver-all ist nur eine Hülle: Ohne Empfehlungen kommt kein einziger Treiber mit, darum stehen sie hier einzeln
+printer-driver-brlaser printer-driver-c2050 printer-driver-c2esp printer-driver-cjet printer-driver-dymo printer-driver-escpr printer-driver-foo2zjs printer-driver-fujixerox printer-driver-gutenprint printer-driver-hpcups printer-driver-indexbraille printer-driver-m2300w printer-driver-min12xxw printer-driver-oki printer-driver-pnm2ppa printer-driver-postscript-hp printer-driver-ptouch printer-driver-pxljr printer-driver-sag-gdi printer-driver-splix foomatic-db-compressed-ppds openprinting-ppds
+tesseract-ocr tesseract-ocr-deu tesseract-ocr-fra tesseract-ocr-ita tesseract-ocr-eng poppler-utils speech-dispatcher espeak-ng hunspell-de-ch hunspell-en-us
+ntfs-3g exfatprogs btrfs-progs xfsprogs f2fs-tools udftools nfs-common cifs-utils sshfs fuse3 davfs2 mtp-tools ifuse usbmuxd
+flatpak

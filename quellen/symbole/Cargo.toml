@@ -1,0 +1,22 @@
+[package]
+name = "symbole"
+description = "SuisseTux: Symbolsätze und Ordnerfarben, für Desktop und alle eigenen Programme"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+build = "build.rs"
+[workspace]
+[features]
+# Jedes Programm baut nur die Bilder ein, die es braucht
+schale = []
+systeminfo = []
+scanner = []
+rechner = []
+dialoge = []
+einstellungen = []
+kalender = []
+# Rückfall für die wichtigsten Namen des Symbolthemas (Ordner, Papierkorb, Dateitypen, Laufwerke)
+thema = []
+alle = ["schale", "systeminfo", "scanner", "rechner", "dialoge", "einstellungen", "kalender", "thema"]
+[dependencies]

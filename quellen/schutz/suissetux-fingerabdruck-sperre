@@ -1,0 +1,21 @@
+# SuisseTux: prüft den Finger am Sperrbildschirm. Das Passwort geht daneben immer.
+# Eigene Zusätze: /etc/apparmor.d/local/suissetux-fingerabdruck-sperre
+abi <abi/4.0>,
+include <tunables/global>
+
+profile suissetux-fingerabdruck-sperre /usr/lib/suissetux/fingerabdruck-sperre flags=(attach_disconnected) {
+  include <abstractions/suissetux-allgemein>
+  include <abstractions/base>
+  include <abstractions/consoles>
+  /usr/lib/suissetux/fingerabdruck-sperre mr,
+  /etc/{passwd,group,nsswitch.conf,machine-id} r,
+  @{PROC}/{,**} r,
+  @{sys}/bus/usb/devices/ r,
+  @{sys}/devices/{,**} r,
+  owner /run/user/@{uid}/suissetux-finger-ende* rwl,
+  /run/dbus/system_bus_socket rw,
+  unix,
+  dbus bus=system,
+
+  include if exists <local/suissetux-fingerabdruck-sperre>
+}

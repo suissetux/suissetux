@@ -1,0 +1,11 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+RUST=$Q/rechner; ZE=$B/arbeit/ziel-rechner; F=$RUST/daten
+# Im Unterprozess: bauen setzt eigene Umgebungswerte
+(export CARGO_TARGET_DIR="$ZE"; "$RUST/bauen" build --release --locked --quiet && LANG=de_CH.UTF-8 still "$RUST/bauen" test --release --locked)
+x "$ZE/release/suicalc" "$Z/usr/bin/suicalc"; strip "$Z/usr/bin/suicalc"
+# Name und Pfade des Baurechners dürfen nicht im Programm stehen
+for w in "$HOME" "$(basename "$(dirname "$B")")"; do if grep -qaF "$w" "$Z/usr/bin/suicalc"; then echo "suicalc enthält „$w“" >&2; exit 1; fi; done
+i -t "$Z/usr/share/applications" "$F/suicalc.desktop"; i "$Q/grafik/aus/symbole/hicolor/scalable/apps/suicalc.svg" "$Z/usr/share/icons/hicolor/scalable/apps/suicalc.svg"; i "$Q/symbole/bilder/kiesel/rechner/suicalc-128.png" "$Z/usr/share/icons/hicolor/128x128/apps/suicalc.png"
+i -t "$Z/usr/share/doc/suissetux-rechner" "$F/copyright"
+paket suissetux-rechner "libc6 (>= 2.41), libgcc-s1, libxkbcommon0, libwayland-client0, libvulkan1
+Recommends: suissetux-desktop, mesa-vulkan-drivers, fonts-noto-core" "SuisseTux: Sui-Calc, Taschenrechner mit Grafik, Programmierer, Umrechnern und Währungen"

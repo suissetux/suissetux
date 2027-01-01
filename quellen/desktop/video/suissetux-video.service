@@ -1,0 +1,7 @@
+[Unit]
+Description=Videobeschleunigung für Browser von Flathub
+PartOf=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/suissetux/video konto

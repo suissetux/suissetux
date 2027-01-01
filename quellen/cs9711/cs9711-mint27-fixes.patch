@@ -1,0 +1,394 @@
+diff -ru orig/libfprint/drivers/cs9711/cs9711.c libfprint/libfprint/drivers/cs9711/cs9711.c
+--- orig/libfprint/drivers/cs9711/cs9711.c	2026-12-22 06:27:07.178728697 +0100
++++ libfprint/libfprint/drivers/cs9711/cs9711.c	2026-12-22 06:27:07.377382521 +0100
+@@ -24,6 +24,8 @@
+ 
+ #include "drivers_api.h"
+ #include "cs9711.h"
++#include "sigfm/sigfm.h"
++#include <math.h>
+ 
+ G_DEFINE_TYPE (FpDeviceCs9711, fpi_device_cs9711, FP_TYPE_IMAGE_DEVICE)
+ 
+@@ -31,7 +33,17 @@
+ #define CS9711_SENSOR_HEIGHT 236
+ 
+ #define CS9711_DEFAULT_WAIT_TIMEOUT 300
+-#define CS9711_DEFAULT_RESET_SLEEP  250
++#define CS9711_DEFAULT_RESET_SLEEP  750
++#define CS9711_MAX_SCAN_RETRIES     3
++#define CS9711_MAX_INIT_DRAINS      4
++
++/* Empty-frame filter, measured on real hardware (2026-12-21): after the
++ * device was idle the first scan often returns instantly with a stale,
++ * featureless frame (sd 2.4, 0 keypoints) which then fails matching.
++ * Real finger frames: sd 47..99, keypoints 56..166. */
++#define CS9711_BLANK_MAX_SD         15.0
++#define CS9711_BLANK_MIN_KEYPOINTS  20
++#define CS9711_MAX_BLANK_FRAMES     20
+ 
+ #define CS9711_SEND_ENDPOINT    0x01
+ #define CS9711_RECEIVE_ENDPOINT 0x81
+@@ -110,7 +122,9 @@
+   transfer->short_is_error = short_is_error;
+   transfer->ssm = ssm;
+   fpi_usb_transfer_fill_bulk (transfer, CS9711_RECEIVE_ENDPOINT, length);
+-  fpi_usb_transfer_submit (transfer, timeout_in_ms, NULL, callback, user_data);
++  fpi_usb_transfer_submit (transfer, timeout_in_ms,
++                           FPI_DEVICE_CS9711 (dev)->cancellable,
++                           callback, user_data);
+ }
+ 
+ /************************** INIT SSM *************************************/
+@@ -133,8 +147,22 @@
+     }
+   else
+     {
+-      fp_dbg ("Read %lu of requested %lu", transfer->length, transfer->actual_length);
+-      if (transfer->actual_length != CS9711_FP_CMD_LEN_1)
++      fp_dbg ("Read %lu of requested %lu", transfer->actual_length, transfer->length);
++      FpDeviceCs9711 *self = FPI_DEVICE_CS9711 (dev);
++
++      if (transfer->actual_length != CS9711_FP_CMD_LEN_1 &&
++          self->init_drains < CS9711_MAX_INIT_DRAINS)
++        {
++          /* Leftover image data from an aborted scan is still queued in the
++           * sensor (seen as 8000/24 byte reads). Discard it and read again. */
++          self->init_drains++;
++          fp_warn ("Init: discarding %lu bytes of stale data (%u/%u)",
++                   transfer->actual_length, self->init_drains, CS9711_MAX_INIT_DRAINS);
++          usb_read_in (dev, transfer->ssm, CS9711_FP_CMD_LEN_1, FALSE,
++                       CS9711_DEFAULT_WAIT_TIMEOUT, m_init_read_cb_check_expected,
++                       user_data_is_ignore_mismatch_if_non_null);
++        }
++      else if (transfer->actual_length != CS9711_FP_CMD_LEN_1)
+         {
+           fp_err ("Error; expected %lu bytes but got %lu, failing", (gsize)CS9711_FP_CMD_LEN_1, transfer->actual_length);
+           error = g_error_new (FP_DEVICE_ERROR, FP_DEVICE_ERROR_PROTO,
+@@ -296,6 +324,47 @@
+     }
+ }
+ 
++/* TRUE if the captured frame carries no usable fingerprint */
++static gboolean
++m_scan_frame_is_blank (FpDeviceCs9711 *self)
++{
++  const gsize n = CS9711_FRAME_SIZE;
++  double sum = 0, sq = 0, sd;
++  SigfmImgInfo *info;
++  int kp = 0;
++
++  for (gsize i = 0; i < n; i++)
++    {
++      double v = self->image_buffer[i];
++      sum += v;
++      sq += v * v;
++    }
++  sd = sqrt (MAX (0.0, sq / n - (sum / n) * (sum / n)));
++
++  if (sd >= CS9711_BLANK_MAX_SD)
++    {
++      /* Same pixel layout as m_scan_submit_image */
++      g_autofree guint8 *pix = g_malloc (CS9711_WIDTH * CS9711_HEIGHT);
++
++      for (gsize y = 0; y < CS9711_SENSOR_HEIGHT; y++)
++        for (gsize x = 0; x < CS9711_SENSOR_WIDTH; x++)
++          pix[(y / 2) * CS9711_WIDTH + x * 2 + y % 2] =
++            self->image_buffer[y * CS9711_SENSOR_WIDTH + x];
++
++      info = sigfm_extract (pix, CS9711_WIDTH, CS9711_HEIGHT);
++      if (info)
++        {
++          kp = sigfm_keypoints_count (info);
++          sigfm_free_info (info);
++        }
++    }
++
++  fp_dbg ("Frame quality: wait_ms=%" G_GINT64_FORMAT " mean=%.1f sd=%.1f keypoints=%d",
++          (g_get_monotonic_time () - self->scan_sent_us) / 1000, sum / n, sd, kp);
++
++  return sd < CS9711_BLANK_MAX_SD || kp < CS9711_BLANK_MIN_KEYPOINTS;
++}
++
+ static int
+ m_scan_submit_image (FpiSsm        *ssm,
+                      FpImageDevice *dev)
+@@ -316,6 +385,7 @@
+ 
+   img->flags = FPI_IMAGE_PARTIAL;
+ 
++
+   fpi_image_device_image_captured (dev, img);
+ 
+   return 0;
+@@ -335,8 +405,15 @@
+       break;
+ 
+     case M_SCAN_INIT_READ:
++      if (FPI_DEVICE_CS9711 (_dev)->deactivating)
++        {
++          fpi_ssm_mark_failed (ssm, g_error_new_literal (G_IO_ERROR, G_IO_ERROR_CANCELLED,
++                                                         "Deactivation requested"));
++          break;
++        }
+       usb_read_in (_dev, ssm, CS9711_FP_RECV_LEN_1, FALSE, 0, m_scan_read_cb_bulk, M_SCAN_READ_CB_BULK_UD_FIRST_BLOCK);
+       usb_send_out_sync (_dev, CS9711_FP_CMD_TYPE_SCAN, &error);
++      FPI_DEVICE_CS9711 (_dev)->scan_sent_us = g_get_monotonic_time ();
+       fpi_image_device_report_finger_status (image_device, TRUE);
+       m_util_fail_if_error_or_next (ssm, error);
+       break;
+@@ -355,6 +432,26 @@
+       break;
+ 
+     case M_SCAN_IMAGE_COMPLETE:
++      {
++        FpDeviceCs9711 *self = FPI_DEVICE_CS9711 (_dev);
++
++        if (m_scan_frame_is_blank (self))
++          {
++            if (++self->blank_frames > CS9711_MAX_BLANK_FRAMES)
++              {
++                self->blank_frames = 0;
++                fpi_ssm_mark_failed (ssm, g_error_new_literal (FP_DEVICE_ERROR,
++                                                               FP_DEVICE_ERROR_DATA_INVALID,
++                                                               "Sensor keeps returning empty frames"));
++                break;
++              }
++            fp_dbg ("Discarding empty frame (%u), rescanning", self->blank_frames);
++            /* Sensor was already reset in M_SCAN_SEND_POST_SCAN */
++            fpi_ssm_jump_to_state (ssm, M_SCAN_INIT_SLEEP);
++            break;
++          }
++        self->blank_frames = 0;
++      }
+       m_scan_submit_image (ssm, image_device);
+       fpi_image_device_report_finger_status (image_device, FALSE);
+       fpi_ssm_mark_completed (ssm);
+@@ -365,14 +462,84 @@
+     }
+ }
+ 
++static void m_scan_start (FpDeviceCs9711 *self);
++
++/* Scan SSM finished: complete a pending deactivation, retry transient
++ * protocol hiccups, or report real errors instead of dropping them. */
++static void
++m_scan_complete (FpiSsm *ssm, FpDevice *dev, GError *error)
++{
++  FpDeviceCs9711 *self = FPI_DEVICE_CS9711 (dev);
++  FpImageDevice *image_device = FP_IMAGE_DEVICE (dev);
++
++  self->scan_ssm = NULL;
++
++  if (self->deactivating)
++    {
++      g_clear_error (&error);
++      self->deactivating = FALSE;
++      g_clear_object (&self->cancellable);
++      fpi_image_device_deactivate_complete (image_device, NULL);
++      return;
++    }
++
++  if (!error)
++    {
++      self->scan_retries = 0;
++      return;
++    }
++
++  if (g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
++    {
++      g_error_free (error);
++      return;
++    }
++
++  if ((g_error_matches (error, FP_DEVICE_ERROR, FP_DEVICE_ERROR_DATA_INVALID) ||
++       g_error_matches (error, FP_DEVICE_ERROR, FP_DEVICE_ERROR_PROTO)) &&
++      self->scan_retries < CS9711_MAX_SCAN_RETRIES)
++    {
++      GError *reset_error = NULL;
++
++      self->scan_retries++;
++      fp_warn ("Scan failed (%s), resetting sensor and retrying (%u/%u)",
++               error->message, self->scan_retries, CS9711_MAX_SCAN_RETRIES);
++      g_error_free (error);
++      usb_send_out_sync (dev, CS9711_FP_CMD_TYPE_RESET, &reset_error);
++      g_clear_error (&reset_error);
++      m_scan_start (self);
++      return;
++    }
++
++  self->scan_retries = 0;
++  fpi_image_device_report_finger_status (image_device, FALSE);
++  fpi_image_device_session_error (image_device, error);
++}
++
++static void
++m_scan_start (FpDeviceCs9711 *self)
++{
++  g_return_if_fail (self->scan_ssm == NULL);
++  self->scan_ssm = fpi_ssm_new (FP_DEVICE (self), m_scan_state, M_SCAN_STATE_COUNT);
++  fpi_ssm_start (self->scan_ssm, m_scan_complete);
++}
++
+ /************************** ImageDevice impl. *************************************/
+ 
+ /* Activate device */
+ static void
+ dev_activate (FpImageDevice *dev)
+ {
++  FpDeviceCs9711 *self = FPI_DEVICE_CS9711 (dev);
+   FpiSsm *ssm;
+ 
++  g_clear_object (&self->cancellable);
++  self->cancellable = g_cancellable_new ();
++  self->deactivating = FALSE;
++  self->scan_retries = 0;
++  self->blank_frames = 0;
++  self->init_drains = 0;
++
+   /* Start init ssm */
+   ssm = fpi_ssm_new (FP_DEVICE (dev), m_init_state, M_INIT_STATE_COUNT);
+   fpi_ssm_start (ssm, m_init_complete);
+@@ -382,20 +549,36 @@
+ static void
+ dev_deactivate (FpImageDevice *dev)
+ {
++  FpDeviceCs9711 *self = FPI_DEVICE_CS9711 (dev);
++
++  if (self->scan_ssm)
++    {
++      /* Completed from m_scan_complete once the pending read is cancelled */
++      self->deactivating = TRUE;
++      g_cancellable_cancel (self->cancellable);
++      return;
++    }
++
++  g_clear_object (&self->cancellable);
+   fpi_image_device_deactivate_complete (dev, NULL);
+ }
+ 
+ static void
+ dev_change_state (FpImageDevice *dev, FpiImageDeviceState state)
+ {
+-  FpiSsm *ssm_loop;
++  FpDeviceCs9711 *self = FPI_DEVICE_CS9711 (dev);
+ 
+   if (state != FPI_IMAGE_DEVICE_STATE_AWAIT_FINGER_ON)
+     return;
+ 
++  if (self->scan_ssm)
++    {
++      fp_dbg ("Scan already running, not starting another one");
++      return;
++    }
++
+   /* Start a capture operation. */
+-  ssm_loop = fpi_ssm_new (FP_DEVICE (dev), m_scan_state, M_SCAN_STATE_COUNT);
+-  fpi_ssm_start (ssm_loop, NULL);
++  m_scan_start (self);
+ }
+ 
+ static void
+@@ -405,7 +588,8 @@
+   GError *error = NULL;
+ 
+   /* Claim usb interface */
+-  g_usb_device_claim_interface (fpi_device_get_usb_device (FP_DEVICE (dev)), 0, 0, &error);
++  if (!g_usb_device_claim_interface (fpi_device_get_usb_device (FP_DEVICE (dev)), 0, 0, &error))
++    fp_warn ("Could not claim USB interface: %s", error ? error->message : "unknown");
+ 
+   /* Initialize private structure */
+   memset(self->image_buffer, 0, CS9711_FRAME_SIZE);
+@@ -440,11 +624,22 @@
+ }
+ 
+ static void
++fpi_device_cs9711_finalize (GObject *object)
++{
++  FpDeviceCs9711 *self = FPI_DEVICE_CS9711 (object);
++
++  g_clear_object (&self->cancellable);
++  G_OBJECT_CLASS (fpi_device_cs9711_parent_class)->finalize (object);
++}
++
++static void
+ fpi_device_cs9711_class_init (FpDeviceCs9711Class *klass)
+ {
+   FpDeviceClass *dev_class = FP_DEVICE_CLASS (klass);
+   FpImageDeviceClass *img_class = FP_IMAGE_DEVICE_CLASS (klass);
+ 
++  G_OBJECT_CLASS (klass)->finalize = fpi_device_cs9711_finalize;
++
+   g_assert ((CS9711_FRAME_SIZE) == (CS9711_FP_RECV_LEN_1 + CS9711_FP_RECV_LEN_2));
+ 
+   dev_class->id = "cs9711";
+@@ -452,7 +647,7 @@
+   dev_class->type = FP_DEVICE_TYPE_USB;
+   dev_class->id_table = id_table;
+   dev_class->scan_type = FP_SCAN_TYPE_PRESS;
+-  dev_class->nr_enroll_stages = 15;
++  dev_class->nr_enroll_stages = 20;
+ 
+   img_class->algorithm = FPI_PRINT_SIGFM;
+   img_class->img_open = dev_open;
+@@ -465,6 +660,13 @@
+   //      it changes with a better implementation in the future
+   // img_class->bz3_threshold = 24;
+ 
++  /* SIGFM match threshold, measured on real hardware (2026-12-21):
++   * impostor fingers scored 0 in 300/300 comparisons, misplaced genuine
++   * touches scored <= 17, accepted genuine touches 176..5301.
++   * The libfprint default (40) is a bozorth3 value; 80 keeps >4x margin
++   * above noise and >2x below the weakest genuine match. */
++  img_class->score_threshold = 80;
++
+   img_class->img_width = CS9711_WIDTH;
+   img_class->img_height = CS9711_HEIGHT;
+ }
+diff -ru orig/libfprint/drivers/cs9711/cs9711.h libfprint/libfprint/drivers/cs9711/cs9711.h
+--- orig/libfprint/drivers/cs9711/cs9711.h	2026-12-22 06:27:07.179119188 +0100
++++ libfprint/libfprint/drivers/cs9711/cs9711.h	2026-12-22 06:27:07.377948411 +0100
+@@ -35,6 +35,16 @@
+   FpImageDevice parent;
+ 
+   unsigned char image_buffer[CS9711_FRAME_SIZE];
++
++  /* Scan lifecycle (fix: in-flight reads were not cancellable and scan
++   * errors were silently dropped, which could wedge fprintd) */
++  GCancellable *cancellable;
++  FpiSsm       *scan_ssm;
++  gboolean      deactivating;
++  guint         scan_retries;
++  gint64        scan_sent_us;
++  guint         blank_frames;
++  guint         init_drains;    /* stale data discarded during init */   /* consecutive empty frames discarded */
+ };
+ 
+ G_DECLARE_FINAL_TYPE (FpDeviceCs9711, fpi_device_cs9711, FPI, DEVICE_CS9711, FpImageDevice)
+--- orig/libfprint/sigfm/meson.build	2026-12-22 06:27:07.147224088 +0100
++++ libfprint/libfprint/sigfm/meson.build	2026-12-22 06:27:07.342219384 +0100
+@@ -2,7 +2,13 @@
+ sigfm_sources = ['sigfm.cpp']
+ 
+ opencv = dependency('opencv4', 'opencv5', required: true)
+-doctest = dependency('doctest', required: true)
++doctest = dependency('doctest', required: false)
++if not doctest.found()
++  # Debian/Ubuntu ship doctest without a .pc file; it is header-only
++  if meson.get_compiler('cpp').has_header('doctest/doctest.h')
++    doctest = declare_dependency()
++  endif
++endif
+ 
+ libsigfm = static_library('sigfm',
+         sigfm_sources,
+--- orig/libfprint/fpi-device.c	2026-12-22 06:27:07.112466063 +0100
++++ libfprint/libfprint/fpi-device.c	2026-12-22 06:27:07.305438071 +0100
+@@ -2271,6 +2271,7 @@
+   else
+     {
+       if (match && print && fpi_print_get_type (print) != FPI_PRINT_NBIS &&
++          fpi_print_get_type (print) != FPI_PRINT_SIGFM &&
+           !g_ptr_array_find_with_equal_func (data->gallery, print,
+                                              (GEqualFunc) fp_print_equal, NULL))
+         {

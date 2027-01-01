@@ -1,0 +1,12 @@
+[package]
+name = "sperre"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Nimmt am Sperrbildschirm den Finger an, auch nach dem Standby"
+[[bin]]
+name = "fingerabdruck-sperre"
+path = "src/main.rs"
+[dependencies]
+libc.workspace = true
+zbus = { version = "5", default-features = false, features = ["blocking-api", "async-io"] }

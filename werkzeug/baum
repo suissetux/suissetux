@@ -1,0 +1,8 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# werkzeug/baum <ordner> <protokoll> <angaben für mmdebstrap …>: legt einen Debian-Baum in <ordner> an (Rechte und Besitzer stimmen, ohne root auf dem PC).
+# Mit newuidmap entsteht er hier im Namensraum, sonst gleich in der Bau-VM; <ordner> liegt dann dort und ist nur über werkzeug/ns erreichbar.
+set -euo pipefail; D=$(cd "$(dirname "$0")" && pwd); T=$1; L=$(realpath -m "$2"); shift 2; . "$D/umgebung"; . "$D/quellen"
+A=(--variant=apt --aptopt='APT::Install-Recommends "false"' --aptopt='Acquire::Languages "none"' "--setup-hook=$REGELN" --dpkgopt='path-exclude=/usr/share/man/*' "${@:1:$#}")
+if command -v newuidmap > /dev/null; then (mmdebstrap --mode=unshare "${A[@]}" 2> "$L") | "$D/ns" tar -C "$T" --numeric-owner --exclude='./dev/*' -xpf -
+else NETZ=1 "$D/ns" bash -c 'set -eo pipefail; t=$1; l=$2; shift 2; mkdir -p -m755 "$t"; mmdebstrap --mode=root "$@" 2> "$l" | tar -C "$t" --numeric-owner --exclude="./dev/*" -xpf -' _ "$T" "$L" "${A[@]}"; fi

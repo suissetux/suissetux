@@ -1,0 +1,25 @@
+Avvertenze sull’uso e sulla responsabilità
+# Un progetto amatoriale libero
+SuisseTux è un progetto amatoriale. Nasce nel tempo libero, non costa nulla e non persegue scopi commerciali. Dietro SuisseTux non c’è alcuna azienda. Non esiste alcun diritto ad assistenza, correzioni, aggiornamenti o alla prosecuzione del progetto.
+# Nessun legame con aziende
+SuisseTux non appartiene ad alcuna azienda e non collabora con nessuna. Ciò vale anche per Microsoft, Apple, Google, NVIDIA, AMD, Intel e tutti gli altri produttori il cui nome compare nel sistema. Nessuna di queste aziende ha verificato, raccomandato o sostenuto SuisseTux.
+SuisseTux si basa su software libero e su pacchetti di Debian, ma non è Debian e non fa parte del progetto Debian. Tutti i nomi e i marchi appartengono ai rispettivi titolari. Servono solo a indicare dispositivi, programmi e sistemi.
+# Uso a proprio rischio
+Lei usa SuisseTux a proprio rischio. Lo riceve così com’è, senza alcuna garanzia: né di assenza di errori, sicurezza o disponibilità, né di idoneità a uno scopo particolare o di funzionamento con i Suoi dispositivi.
+SuisseTux è sviluppato con cura e in buona fede. Tuttavia errare è umano, e ogni software contiene errori. SuisseTux non è pensato per impieghi in cui un errore può mettere in pericolo delle persone o causare gravi danni, per esempio in medicina, nei trasporti o nel comando di impianti.
+# Nessuna responsabilità
+Nei limiti consentiti dalla legge, né il progetto SuisseTux né le persone che lo sviluppano o vi contribuiscono rispondono, nemmeno personalmente o nominativamente. Ciò vale per danni diretti e indiretti di ogni genere, per esempio dati persi o danneggiati, danni ai dispositivi, interruzioni, falle di sicurezza, mancato guadagno, danni conseguenti e pretese di terzi. Vale indipendentemente dal fondamento giuridico.
+Un errore non è un’intenzione: da errori, interruzioni o danni non si può dedurre un’intenzione dannosa. Resta salva la responsabilità prevista obbligatoriamente dalla legge. Se un punto di queste avvertenze non è valido, gli altri restano applicabili.
+# La Sua responsabilità
+Della Sua sicurezza, della protezione dei Suoi dati personali e dei Suoi dati è responsabile Lei.
+• L’installazione cancella l’unità scelta. L’operazione non si può annullare.
+• Faccia una copia dei Suoi dati prima dell’installazione e poi regolarmente, al di fuori di questo PC. Gli stati precedenti del sistema non sostituiscono una copia di sicurezza.
+• Conservi le Sue password in un luogo sicuro. Senza password o chiave di sicurezza configurata, i dati cifrati sono persi. Nessuno può recuperarli, nemmeno noi: non esiste alcuna porta di servizio.
+• Installi gli aggiornamenti e rispetti le leggi del Suo Paese.
+# Protezione dei dati
+I programmi di SuisseTux non raccolgono e non inviano dati di utilizzo. Quando si scaricano programmi e aggiornamenti, i relativi server vedono il Suo indirizzo IP, come per ogni accesso a Internet. Quali dati trattano i programmi e i servizi di altri fornitori lo stabiliscono questi fornitori.
+# Programmi di altri fornitori
+Il sistema comprende programmi e driver di altri fornitori, alcuni dei quali non sono software libero. Per essi valgono le licenze e le condizioni di questi fornitori.
+# Software libero con indicazione dell’origine
+I programmi propri di SuisseTux sono software libero sotto la GNU General Public License, versione 3 o successiva. Lei può usarli, distribuirli, modificarli e ricavarne versioni proprie.
+La condizione è che l’indicazione della fonte originale SuisseTux (github.com/suissetux/suissetux) sia sempre mantenuta e che le versioni modificate siano indicate come tali. Chi rimuove l’indicazione perde questi diritti.

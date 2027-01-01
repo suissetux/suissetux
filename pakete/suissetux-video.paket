@@ -1,0 +1,40 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# Videobeschleunigung im Browser für NVIDIA-Karten. Der Installer nimmt das Paket nur mit dem NVIDIA-Treiber; AMD und Intel brauchen nichts davon. Messungen: Wissen/03-Desktop-und-Grafik.md
+RUST=$Q/system
+x "$R/suissetux-video" "$Z/usr/lib/suissetux/video"
+i -t "$Z/usr/lib/systemd/user" "$Q/desktop/video/suissetux-video.service"; mkdir -p "$Z/usr/lib/systemd/user/graphical-session.target.wants"; ln -s ../suissetux-video.service "$Z/usr/lib/systemd/user/graphical-session.target.wants/"
+# Kernelmodul von NVIDIA: Freigabe bei Secure Boot, Ausweichen auf nouveau und die Paketquelle
+x "$R/nvidia" "$Z/usr/lib/suissetux/nvidia"; i "$Q/release/apt/nvidia.sources" "$Z/etc/apt/sources.list.d/nvidia.sources"; i "$Q/release/schluessel/nvidia.gpg" "$Z/usr/share/keyrings/suissetux-nvidia.gpg"
+i -t "$Z/usr/lib/systemd/system" "$Q/system/video/suissetux-nvidia.service"; mkdir -p "$Z/usr/lib/systemd/system/graphical.target.wants"; ln -s ../suissetux-nvidia.service "$Z/usr/lib/systemd/system/graphical.target.wants/"
+i "$Q/system/video/org.suissetux.nvidia.policy" "$Z/usr/share/polkit-1/actions/org.suissetux.nvidia.policy"
+x "$Q/system/video/dkms-autoinstaller" "$Z/usr/lib/suissetux/dkms-autoinstaller"
+mkdir -p "$Z/DEBIAN"; printf 'interest-noawait /usr/share/applications\ninterest-noawait /usr/lib/firmware/nvidia\n' > "$Z/DEBIAN/triggers"
+cat > "$Z/DEBIAN/postinst" <<'S'
+#!/bin/sh
+set -e
+# auch als Auslöser: Sobald ein Browser dazukommt, sich ändert oder geht, stimmt der Startmenü-Eintrag wieder
+case "$1" in configure|triggered) /usr/lib/suissetux/video einrichten || true ;; esac
+# Neuer Grafiktreiber: Er gehört auch ins Startabbild, sonst lädt der nächste Start noch den alten. Ausgelöst wird das erst, wenn die Module gebaut sind
+case "$*" in triggered*/usr/lib/firmware/nvidia*) if [ -d /run/systemd/system ]; then dpkg-trigger --no-await update-initramfs || true; update-grub > /dev/null 2>&1 || true; fi ;; esac
+exit 0
+S
+cat > "$Z/DEBIAN/preinst" <<'S'
+#!/bin/sh
+set -e
+# Lässt sich das Modul für einen neuen Kernel nicht bauen, darf daran kein Update hängen bleiben: Der bisherige Kernel bleibt dann die Vorgabe
+if [ "$1" = install ] || [ "$1" = upgrade ]; then mkdir -p /usr/lib/dkms; for n in dkms_autoinstaller common.postinst; do dpkg-divert --package suissetux-video --add --rename --divert "/usr/lib/dkms/$n.debian" "/usr/lib/dkms/$n" > /dev/null; ln -sf /usr/lib/suissetux/dkms-autoinstaller "/usr/lib/dkms/$n"; done; fi
+exit 0
+S
+cat > "$Z/DEBIAN/postrm" <<'S'
+#!/bin/sh
+set -e
+if [ "$1" = remove ]; then for n in dkms_autoinstaller common.postinst; do rm -f "/usr/lib/dkms/$n"; dpkg-divert --package suissetux-video --remove --rename --divert "/usr/lib/dkms/$n.debian" "/usr/lib/dkms/$n" > /dev/null; done; fi
+exit 0
+S
+cat > "$Z/DEBIAN/prerm" <<'S'
+#!/bin/sh
+set -e
+if [ "$1" = remove ]; then grep -lsx 'X-SuisseTux-Video=true' /usr/local/share/applications/*.desktop | while read -r d; do rm -f "$d"; done; fi
+exit 0
+S
+paket suissetux-video "nvidia-vaapi-driver (>= 0.0.18), dkms, mokutil, openssl, libva2, libc6" "SuisseTux: Kernelmodul, Freigabe bei Secure Boot und Videobeschleunigung für NVIDIA-Karten"

@@ -1,0 +1,5 @@
+{
+    "KPlugin": { "Name": "SuisseTux: Passwort für Laufwerke", "License": "LGPL-2.0-only" },
+    "X-KDE-Kded-autoload": false,
+    "X-KDE-Kded-load-on-demand": true
+}

@@ -1,0 +1,4 @@
+Öffentliche Schlüssel der Hersteller. Neue Schlüssel nur von Hand und nur nach einem zweiten, unabhängigen Beleg aufnehmen.
+kde.gpg          B3CB3665…928CAEFC (Bhushan Shah, auch in Debians kwin), FCAB0BE4…1F7D0A18 (sein neuer Schlüssel, vom alten beglaubigt), 90A968AC…A6D4AAC1 (Nicolas Fella, auch in Debians kf6-kio)
+freedesktop.gpg  34FF9526…E88F5E48 (Simon Ser, auch in Debians wayland)
+Qt unterschreibt seine Quellen nicht. Dort zählen TLS zu download.qt.io, md5sums.txt und die dort genannte SHA-256.

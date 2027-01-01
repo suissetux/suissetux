@@ -1,0 +1,5 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+RUST=$Q/klang
+# Klänge werden bei jedem Bau gerechnet, es gibt keine Aufnahmen
+(cd "$RUST" && export CARGO_TARGET_DIR="$B/arbeit/ziel-klang" && cargo build --release --locked --quiet && still cargo test --release --locked --quiet && mkdir -p "$Z/usr/share/sounds/suissetux" && "$CARGO_TARGET_DIR/release/suissetux-klang" "$Z/usr/share/sounds/suissetux")
+paket suissetux-klang "pipewire-bin, wireplumber" "SuisseTux: Systemklänge"

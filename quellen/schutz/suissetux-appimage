@@ -1,0 +1,20 @@
+# SuisseTux: hält AppImages aktuell. Lädt nur vom Original-Ort und liest fremde Dateien, darum darf es ausser AppImages, ihren Startern und Symbolen nichts ändern.
+# Eigene Zusätze: /etc/apparmor.d/local/suissetux-appimage
+abi <abi/4.0>,
+include <tunables/global>
+
+profile suissetux-appimage /usr/libexec/suissetux/suissetux-appimage {
+  include <abstractions/suissetux-schluesselorte>
+  include <abstractions/suissetux-keine-shell>
+  include <abstractions/suissetux-fenster>
+  include <abstractions/suissetux-appimages>
+
+  owner /** r,
+  # Nimmt gelöschte AppImages aus Startmenü und Taskleiste. „ix“: Der Dienst läuft mit NoNewPrivileges
+  /usr/bin/suissetux-schale ix,
+
+  network inet,
+  network inet6,
+
+  include if exists <local/suissetux-appimage>
+}

@@ -1,0 +1,13 @@
+# einlesen mit: . werkzeug/virtuell   (nach werkzeug/umgebung). Fehlen QEMU und OVMF auf dem PC, kommen sie aus den Paketen von Debian: nur entpackt nach arbeit/virtuell, nichts wird installiert.
+OVMF=/usr/share/OVMF; QL=()
+if ! command -v qemu-system-x86_64 > /dev/null || [ ! -d $OVMF ]; then
+  _v="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/arbeit/virtuell"
+  if [ ! -e "$_v/fertig" ]; then
+    rm -rf "$_v"; mkdir -p "$_v/deb" "$_v/bin"
+    (cd "$_v/deb"; for p in $(env -u LD_LIBRARY_PATH apt-cache depends --recurse --no-recommends --no-suggests --no-conflicts --no-breaks --no-replaces --no-enhances qemu-system-x86 qemu-system-modules-opengl qemu-system-modules-spice qemu-utils ovmf | grep '^[a-z]' | grep -v ':' | sort -u); do case $p in qemu*|ovmf|seabios|ipxe-qemu) echo $p;; *) dpkg -s "$p" 2> /dev/null | grep -q '^Status: install ok installed' || echo $p;; esac; done | xargs env -u LD_LIBRARY_PATH apt-get download > /dev/null)
+    for d in "$_v"/deb/*.deb; do dpkg -x "$d" "$_v"; done; rm -rf "$_v/deb"; touch "$_v/fertig"
+  fi
+  # Kurzer Pfad ohne Leerzeichen für QEMU
+  ln -sfn "$_v" /tmp/sxdeb-virtuell; _v=/tmp/sxdeb-virtuell; OVMF=$_v/usr/share/OVMF; QL=(-L $_v/usr/share/qemu -L $_v/usr/share/seabios -L $_v/usr/lib/ipxe/qemu)
+  export QEMU_MODULE_DIR=$_v/usr/lib/x86_64-linux-gnu/qemu PATH="$PATH:$_v/usr/bin" LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$_v/usr/lib/x86_64-linux-gnu"
+fi

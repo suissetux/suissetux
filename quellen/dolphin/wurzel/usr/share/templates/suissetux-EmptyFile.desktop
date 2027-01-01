@@ -1,0 +1,6 @@
+# Ersetzt den gleichnamigen Eintrag von KDE unter „Neu“, damit dort nur die Vorlagen von SuisseTux stehen
+[Desktop Entry]
+Type=Link
+Name=EmptyFile
+URL=.source/EmptyFile
+NoDisplay=true

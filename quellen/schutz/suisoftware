@@ -1,0 +1,35 @@
+# SuisseTux: Sui-Software, das Fenster. Lädt Kataloge und Bilder aus dem Netz und liest fremde Pakete, darum ist es vom Rest des persönlichen Ordners getrennt.
+# Installieren darf es nicht selbst: Das macht der Dienst nach einer Passwortabfrage.
+# Eigene Zusätze: /etc/apparmor.d/local/suisoftware
+abi <abi/4.0>,
+include <tunables/global>
+
+profile suisoftware /usr/bin/suisoftware {
+  include <abstractions/suissetux-schluesselorte>
+  include <abstractions/suissetux-keine-shell>
+  include <abstractions/suissetux-fenster>
+  include <abstractions/suissetux-appimages>
+
+  # Paketdateien (.deb, .flatpakref, .AppImage) liegen, wo der Benutzer sie hinlegt
+  owner /** r,
+  /{media,mnt,srv}/{,**} r,
+  owner @{HOME}/**.[aA][pP][pP][iI][mM][aA][gG][eE] rw,
+  # Auswahl der KWin-Fassung (quellen/kwinwahl): Merkbuch, Zwischendatei und Sperre
+  owner @{HOME}/.local/state/suissetux/ rw,
+  owner @{HOME}/.local/state/suissetux/kwin.{json,json.neu,sperre} rwkl,
+  # Startet installierte Programme und AppImages; sie laufen ohne dieses Profil
+  /usr/{,local/}{bin,games}/* PUx,
+  /usr/lib/apt/apt-helper PUx,
+  /opt/** PUx,
+  /var/lib/flatpak/exports/bin/* PUx,
+  owner /**.[aA][pP][pP][iI][mM][aA][gG][eE] PUx,
+
+  # «Abbrechen»: Flatpak trägt ein eigenes Kennzeichen, andere Werkzeuge keines
+  signal send set=(int, term, kill) peer=flatpak,
+  signal send set=(int, term, kill) peer=unconfined,
+
+  network inet,
+  network inet6,
+
+  include if exists <local/suisoftware>
+}

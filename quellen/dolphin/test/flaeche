@@ -1,0 +1,19 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# flaeche <fr_CH.UTF-8> <kürzel>: freie Fläche mit allen Untermenüs, neues Dokument und neuer Ordner, Verknüpfung; Blatt flaeche-<kürzel>.png
+cd "$(dirname "$0")/../../.."; export SPR=$1; k=$2; T=quellen/dolphin/test; $T/u 'rm -rf ~/N; mkdir ~/N; echo x > ~/N/b.txt'; $T/neu /home/test/N; n=0
+for y in 624 658 701; do n=$((n+1)); $T/klick $k-f$n.png rechts=1300,600 warte=.5 zeiger=1345,$((y-6)) zeiger=1345,$y warte=.6; $T/klick x.png tasten=esc tasten=esc; done
+$T/klick $k-f4.png rechts=1300,600 warte=.5 zeiger=1345,695 zeiger=1345,701 warte=.6 zeiger=1640,765 zeiger=1660,769 klick=1660,769 warte=1.5; $T/klick x.png tasten=ret warte=1
+$T/klick $k-f5.png rechts=1300,600 warte=.5 zeiger=1345,695 zeiger=1345,701 warte=.6 zeiger=1640,699 zeiger=1660,701 klick=1660,701 warte=1.5; $T/klick x.png tasten=ret warte=1
+$T/u 'suissetux-aktion verknuepfen ~/N/b.txt; suissetux-aktion neu xlsx ~/N; suissetux-aktion neu pptx ~/N; suissetux-aktion neu txt ~/N; suissetux-aktion zip ~/N/*.docx; ls -A ~/N'; $T/klick $k-f6.png warte=1
+python3 -I - $k <<'P'
+import sys
+from PIL import Image
+k=sys.argv[1]; p="arbeit/bilder-dolphin/"; d=[(1290,590,1860,900)]*3+[(700,400,1220,630)]*2+[(0,40,1300,640)]
+o=Image.new('RGB',(1710,1150),'grey'); x=y=h=0
+for n,c in enumerate(d,1):
+    i=Image.open(f'{p}{k}-f{n}.png').convert('RGB').crop(c)
+    if x+i.width>1710: x=0; y+=h; h=0
+    o.paste(i,(x,y)); x+=i.width; h=max(h,i.height)
+o.save(f'{p}flaeche-{k}.png')
+P

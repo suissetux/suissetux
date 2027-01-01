@@ -1,0 +1,25 @@
+Teil von SuisseTux
+Quelltext: https://github.com/suissetux/suissetux
+
+Herkunft und Lizenz
+  Original: SuisseTux, https://github.com/suissetux/suissetux
+  Copyright © 2026 SuisseTux
+
+  Freie Software: Sie dürfen sie unter den Bedingungen der GNU General Public License der Free Software
+  Foundation, Version 3 oder nach Ihrer Wahl jeder neueren, weitergeben und verändern (GPL-3.0-or-later),
+  ergänzt durch Zusatzbedingungen nach Ziffer 7. Die wichtigste: Der Vermerk auf die Originalquelle oben
+  bleibt in jeder Kopie erhalten, verändert oder nicht, und veränderte Fassungen sind als solche
+  gekennzeichnet. Wer ihn entfernt, verliert das Recht, das Programm zu kopieren, zu verändern oder
+  weiterzugeben (Ziffer 8). Das gilt für alles, woran SuisseTux die Urheberrechte hält; Teile anderer
+  Urheber behalten ihre eigenen Lizenzen.
+
+  Es wird in der Hoffnung verbreitet, dass es nützlich ist, aber OHNE JEDE GEWÄHR, auch ohne die Gewähr
+  der Marktreife oder der Eignung für einen bestimmten Zweck.
+
+  This is free software under the GNU GPL, version 3 or later, with additional terms under section 7: the
+  notice naming the original source above must be preserved in every copy, and changed versions must be
+  marked as such. There is NO WARRANTY.
+
+  Zusatzbedingungen: /usr/share/doc/suissetux/LIZENZ-ZUSATZ.md
+  Voller Text:       /usr/share/common-licenses/GPL-3
+  Die Lizenzen eingebauter Bibliotheken stehen, falls vorhanden, in DRITTE.txt neben dieser Datei.

@@ -1,0 +1,5 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# bauen-aktion: prüft und übersetzt suissetux-aktion nach arbeit/ziel-dolphin
+set -e; H=$(cd "$(dirname "$0")" && pwd); B=$(cd "$H/../.." && pwd); . "$B/werkzeug/rustpfade"; export CARGO_TARGET_DIR="$B/arbeit/ziel-dolphin"; cd "$H/aktion"
+LANG=de_CH.UTF-8 LANGUAGE= LC_ALL= nice cargo test -j 8 --quiet; nice cargo build --release -j 8 --quiet

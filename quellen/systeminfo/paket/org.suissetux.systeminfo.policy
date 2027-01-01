@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN" "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>SuisseTux</vendor>
+  <icon_name>suisysteminfo</icon_name>
+  <!-- Nur lesen, ohne Seriennummern: kein Passwort für die Person am Computer, für alle anderen nichts -->
+  <action id="org.suissetux.systeminfo.lesen">
+    <description>Read memory modules and power draw</description>
+    <description xml:lang="de">Speichermodule und Stromverbrauch lesen</description>
+    <description xml:lang="fr">Lire les modules de mémoire et la consommation</description>
+    <description xml:lang="it">Leggere i moduli di memoria e il consumo</description>
+    <message>Only the person at this computer may read this information</message>
+    <message xml:lang="de">Diese Angaben darf nur lesen, wer an diesem Computer angemeldet ist</message>
+    <message xml:lang="fr">Seule la personne connectée à cet ordinateur peut lire ces informations</message>
+    <message xml:lang="it">Solo chi ha effettuato l’accesso a questo computer può leggere queste informazioni</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>yes</allow_active></defaults>
+  </action>
+</policyconfig>

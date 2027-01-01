@@ -1,0 +1,56 @@
+// Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+// Alle Sätze, die Rust zusammensetzt, stehen hier, damit sie mit der Sprache wechseln
+export global Texte {
+    pure public function cpu-info(x3d: bool) -> string { return x3d ? @tr("Der grosse Cache wird beim Start aktiviert.") : @tr("Läuft ohne besondere Einstellungen."); }
+    // 0 keine NVIDIA, 1 aktueller Treiber, 2 ältere Karte
+    pure public function gpu-info(art: int) -> string { return art == 1 ? @tr("Treiber und Einstellungen für Spiele kommen mit.") : art == 2 ? @tr("Ältere Karte: der freie Treiber wird verwendet.") : @tr("Der passende Treiber ist schon enthalten."); }
+    pure public function ram-info(gb: int) -> string { return gb > 0 ? @tr("Dazu kommt eine Auslagerungsdatei mit {} GB.", gb) : @tr("Genug Speicher, keine Auslagerungsdatei nötig."); }
+    // 0 kein UEFI, 1 aus, 2 einrichtbar, 3 aktiv
+    pure public function boot(art: int) -> string { return art == 0 ? @tr("Nicht möglich") : art == 3 ? @tr("Eingeschaltet") : @tr("Ausgeschaltet"); }
+    pure public function boot-info(art: int) -> string { return art == 0 ? @tr("Der PC ist nicht im UEFI-Modus gestartet.") : art == 3 ? @tr("Wird vollständig unterstützt.") : @tr("Läuft auch so. Einschalten geht jederzeit im UEFI."); }
+    pure public function sb-text(art: int, nvidia: bool) -> string { return art == 3 && nvidia ? @tr("Ist eingeschaltet. Für einen Treiber dieses Computers braucht es nach der Installation eine einmalige Bestätigung. Am Schluss sehen Sie Schritt für Schritt, wie das geht.") : art == 3 ? @tr("Ist eingeschaltet. SuisseTux startet damit, ohne dass Sie etwas einrichten müssen.") : art == 0 ? @tr("Nicht verfügbar.") : @tr("Ist im UEFI ausgeschaltet. SuisseTux startet mit und ohne Secure Boot, Sie können es jederzeit einschalten."); }
+    pure public function belegt(a: string, b: string) -> string { return @tr("{} von {} belegt", a, b); }
+    pure public function gross(a: string) -> string { return @tr("{} insgesamt", a); }
+    pure public function leer() -> string { return @tr("Leer"); }
+    pure public function verschluesselt() -> string { return @tr("Verschlüsselter Bereich"); }
+    pure public function system-zu(name: string) -> string { return @tr("{} (verschlüsselt)", name); }
+    pure public function system-ohne-namen() -> string { return @tr("Verschlüsseltes System"); }
+    pure public function startdateien(name: string) -> string { return @tr("Startdateien von {}", name); }
+    pure public function gb-daten(gb: string) -> string { return @tr("{} Daten", gb); }
+    pure public function loeschen-ja(system: string) -> string { return system != "" ? @tr("Ja, {} und alle Daten auf diesem Laufwerk löschen", system) : @tr("Ja, dieses Laufwerk vollständig löschen"); }
+    pure public function daten() -> string { return @tr("Daten"); }
+    // 1 Installationsmedium, 2 zu klein, 3 schreibgeschützt, 4 in Gebrauch
+    pure public function sperre(art: int) -> string { return art == 1 ? @tr("Von diesem Laufwerk läuft die Installation") : art == 2 ? @tr("Zu klein, nötig sind 60 GB") : art == 3 ? @tr("Schreibgeschützt") : @tr("In Gebrauch"); }
+    pure public function nicht-waehlbar() -> string { return @tr("Nicht wählbar"); }
+    pure public function loeschen(was: string, name: string) -> string { return was != "" ? @tr("Auf «{0}» wird gelöscht: {1}", name, was) : @tr("Alles auf «{}» wird gelöscht.", name); }
+    pure public function kabel() -> string { return @tr("Netzwerkkabel"); }
+    // Mängel: 1 leer, 2 zu kurz, 3 zu lang, 4 Zeichen, 5 vergeben, 6 nur einfache Zeichen, 7 ungleich
+    pure public function mangel-pw(m: int) -> string { return m == 2 ? @tr("Mindestens 8 Zeichen.") : m == 3 ? @tr("Zu lang.") : m == 4 ? @tr("Dieses Zeichen ist nicht erlaubt.") : m == 6 ? @tr("Für das Laufwerk bitte nur Buchstaben ohne Umlaute, Ziffern und Satzzeichen. Umlaute sind beim Einschalten nicht verlässlich.") : m == 7 ? @tr("Die Passwörter sind verschieden.") : ""; }
+    pure public function mangel-name(m: int) -> string { return m == 3 ? @tr("Zu lang.") : m == 4 ? @tr("Nur Kleinbuchstaben, Ziffern und Bindestrich.") : m == 5 ? @tr("Dieser Name ist vergeben.") : ""; }
+    pure public function mangel-anzeige(m: int) -> string { return m == 3 ? @tr("Zu lang.") : m == 4 ? @tr("Dieses Zeichen ist nicht erlaubt.") : ""; }
+    pure public function guete(g: int) -> string { return g == 0 ? "" : g == 1 ? @tr("Schwach") : g == 2 ? @tr("Mittel") : g == 3 ? @tr("Gut") : @tr("Sehr gut"); }
+    pure public function funk-fehler(falsch: bool) -> string { return falsch ? @tr("Das Passwort stimmt nicht.") : @tr("Die Verbindung hat nicht geklappt."); }
+    // 1 PIN falsch, 2 abgelehnt oder Zeit abgelaufen, 3 kein Schlüssel, 4 ungeeignet, 5 anderes, 6 gesperrt
+    pure public function key-fehler(art: int, rest: int) -> string { return art == 1 ? (rest == 1 ? @tr("Die PIN stimmt nicht. Es bleibt ein einziger Versuch, danach ist der Schlüssel gesperrt.") : rest > 1 ? @tr("Die PIN stimmt nicht. Noch {} Versuche, danach ist der Schlüssel gesperrt.", rest) : @tr("Die PIN stimmt nicht.")) : art == 2 ? @tr("Der Schlüssel hat nicht bestätigt. Bitte noch einmal versuchen.") : art == 3 ? @tr("Der Schlüssel ist nicht mehr eingesteckt.") : art == 4 ? @tr("Dieser Schlüssel lässt sich nicht verwenden.") : art == 6 ? @tr("Der Schlüssel nimmt keine PIN mehr an. Ziehen Sie ihn heraus und stecken Sie ihn wieder ein, oder machen Sie ohne Schlüssel weiter.") : art == 7 ? @tr("Die PIN ist jetzt gesperrt. Der Schlüssel muss zurückgesetzt werden, bevor er wieder nutzbar ist. Machen Sie ohne Schlüssel weiter.") : @tr("Das Einrichten hat nicht geklappt. Sie können ohne Schlüssel weitermachen."); }
+    pure public function konto(name: string, benutzer: string, pc: string) -> string { return @tr("{0} ({1}) auf {2}", name, benutzer, pc); }
+    pure public function schutz(an: bool, eigenes: bool) -> string { return !an ? @tr("Aus") : eigenes ? @tr("An, mit eigenem Passwort") : @tr("An, mit dem Passwort des Kontos"); }
+    // 0 ohne, 1 Finger, 2 PIN, 3 Berührung
+    pure public function schluessel(art: int) -> string { return art == 1 ? @tr("Fingerabdruck, sonst Passwort") : art == 2 ? @tr("PIN und Berührung, sonst Passwort") : art == 3 ? @tr("Berührung, sonst Passwort") : @tr("Ohne"); }
+    pure public function finger(nr: int) -> string { return nr == 0 ? @tr("Rechter Zeigefinger") : nr == 1 ? @tr("Rechter Mittelfinger") : nr == 2 ? @tr("Rechter Daumen") : nr == 3 ? @tr("Rechter Ringfinger") : nr == 4 ? @tr("Rechter kleiner Finger") : nr == 5 ? @tr("Linker Zeigefinger") : nr == 6 ? @tr("Linker Mittelfinger") : nr == 7 ? @tr("Linker Daumen") : nr == 8 ? @tr("Linker Ringfinger") : @tr("Linker kleiner Finger"); }
+    // 0 bereit, 1 gut, 2 nochmals, 3 zu kurz, 4 Mitte, 5 abheben
+    pure public function finger-hinweis(art: int, nr: int) -> string { return art == 0 ? @tr("Legen Sie den Finger auf den Sensor und heben Sie ihn wieder ab.") : art == 1 ? (mod(nr, 5) == 1 ? @tr("Gut. Finger abheben und wieder auflegen.") : mod(nr, 5) == 2 ? @tr("Jetzt etwas weiter links auflegen.") : mod(nr, 5) == 3 ? @tr("Jetzt etwas weiter rechts auflegen.") : mod(nr, 5) == 4 ? @tr("Jetzt mehr mit der Fingerspitze.") : @tr("Jetzt mehr mit der unteren Hälfte.")) : art == 3 ? @tr("Das war zu kurz. Bitte etwas länger.") : art == 4 ? @tr("Bitte den Finger in die Mitte legen.") : art == 5 ? @tr("Finger abheben und noch einmal auflegen.") : @tr("Nicht lesbar. Bitte noch einmal auflegen."); }
+    // 1 kein Sensor, 2 Finger schon bekannt, 3 übrige
+    pure public function finger-fehler(art: int) -> string { return art == 1 ? @tr("Der Sensor antwortet nicht mehr. Prüfen Sie den Anschluss, oder machen Sie ohne Fingerabdruck weiter.") : art == 2 ? @tr("Dieser Finger ist im Sensor schon gespeichert. Bitte einen anderen Finger wählen.") : @tr("Das Einlernen hat nicht geklappt. Versuchen Sie es noch einmal, oder machen Sie ohne Fingerabdruck weiter."); }
+    // 0 Passwort, 1 automatisch, 2 Finger
+    pure public function anmeldung(art: int) -> string { return art == 2 ? @tr("Fingerabdruck, sonst Passwort") : art == 1 ? @tr("Automatisch") : @tr("Mit Passwort"); }
+    pure public function schritt(nr: int, mit-key: bool) -> string { return nr == 0 ? @tr("Laufwerk vorbereiten") : nr == 1 ? @tr("Grundsystem") : nr == 2 ? @tr("Treiber") : nr == 3 ? @tr("Desktop und Programme") : nr == 4 ? @tr("Bootmenü") : nr == 5 ? (mit-key ? @tr("Konto und Sicherheitsschlüssel") : @tr("Konto")) : @tr("Abschlussprüfung"); }
+    pure public function lauf(nr: int) -> string { return nr == 0 ? @tr("Das Laufwerk wird vorbereitet") : nr == 1 ? @tr("Das Grundsystem wird installiert") : nr == 2 ? @tr("Die Treiber werden eingerichtet") : nr == 3 ? @tr("Desktop und Programme werden installiert") : nr == 4 ? @tr("Das Bootmenü wird eingerichtet") : nr == 5 ? @tr("Ihr Konto wird angelegt") : @tr("Alles wird noch einmal geprüft"); }
+    pure public function rest(min: int) -> string { return min <= 0 ? "" : min == 1 ? @tr("Noch etwa eine Minute") : @tr("Noch etwa {} Minuten", min); }
+    pure public function fertig(min: int) -> string { return @tr("Fertig nach {} Minuten", min); }
+    // 1 Netz, 2 Laufwerk, 3 übrige
+    pure public function lauf-fehler(art: int) -> string { return art == 1 ? @tr("Die Verbindung zu den Paketservern ist abgebrochen. Prüfen Sie das Netzwerk, starten Sie den PC neu und beginnen Sie noch einmal.") : art == 2 ? @tr("Das Laufwerk liess sich nicht vorbereiten. Prüfen Sie, ob es richtig angeschlossen und nicht defekt ist.") : @tr("Ein Schritt ist gescheitert. Starten Sie den PC neu und versuchen Sie es noch einmal. Unter «Einzelheiten» steht, was passiert ist."); }
+    pure public function einheit(tb: bool) -> string { return tb ? @tr("TB") : @tr("GB"); }
+    pure public function zone(nr: int) -> string { return nr == 0 ? @tr("Schweiz, Zürich") : nr == 1 ? @tr("Liechtenstein, Vaduz") : nr == 2 ? @tr("Österreich, Wien") : nr == 3 ? @tr("Deutschland, Berlin") : nr == 4 ? @tr("Frankreich, Paris") : nr == 5 ? @tr("Italien, Rom") : nr == 6 ? @tr("Grossbritannien, London") : nr == 7 ? @tr("Luxemburg") : @tr("USA, New York"); }
+    pure public function angehalten() -> string { return @tr("Angehalten"); }
+    pure public function dienst-fehlt() -> string { return @tr("Der Installationsdienst antwortet nicht. Bitte starten Sie den PC neu."); }
+}

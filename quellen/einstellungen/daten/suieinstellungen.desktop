@@ -1,0 +1,74 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+Name[de]=Einstellungen
+Name[fr]=Paramètres
+Name[it]=Impostazioni
+GenericName=System settings
+GenericName[de]=Systemeinstellungen
+GenericName[fr]=Paramètres du système
+GenericName[it]=Impostazioni di sistema
+Comment=Display, sound, appearance, internet, devices and security
+Comment[de]=Bildschirm, Ton, Aussehen, Internet, Geräte und Sicherheit
+Comment[fr]=Écran, son, apparence, internet, appareils et sécurité
+Comment[it]=Schermo, audio, aspetto, internet, dispositivi e sicurezza
+Keywords=settings;preferences;control;display;sound;wifi;password;power;battery;phone;smartphone;
+Keywords[de]=Einstellungen;Systemsteuerung;Bildschirm;Ton;WLAN;Passwort;Drucker;Bluetooth;Firewall;Energie;Akku;Standby;Handy;Telefon;Smartphone;
+Keywords[fr]=paramètres;réglages;écran;son;wifi;mot de passe;imprimante;énergie;batterie;téléphone;smartphone;
+Keywords[it]=impostazioni;preferenze;schermo;audio;wifi;password;stampante;energia;batteria;telefono;smartphone;cellulare;
+Exec=suieinstellungen
+Icon=suieinstellungen
+Terminal=false
+Categories=Settings;
+StartupNotify=true
+StartupWMClass=suieinstellungen
+Actions=bildschirm;ton;aussehen;internet;drucker;handy;system;
+
+[Desktop Action bildschirm]
+Name=Display
+Name[de]=Bildschirm
+Name[fr]=Écran
+Name[it]=Schermo
+Exec=suieinstellungen bildschirm
+
+[Desktop Action ton]
+Name=Sound
+Name[de]=Ton
+Name[fr]=Son
+Name[it]=Audio
+Exec=suieinstellungen ton
+
+[Desktop Action aussehen]
+Name=Appearance
+Name[de]=Aussehen
+Name[fr]=Apparence
+Name[it]=Aspetto
+Exec=suieinstellungen aussehen
+
+[Desktop Action internet]
+Name=Internet
+Name[de]=Internet
+Name[fr]=Internet
+Name[it]=Internet
+Exec=suieinstellungen internet
+
+[Desktop Action drucker]
+Name=Printers
+Name[de]=Drucker
+Name[fr]=Imprimantes
+Name[it]=Stampanti
+Exec=suieinstellungen drucker
+
+[Desktop Action handy]
+Name=Phone
+Name[de]=Handy
+Name[fr]=Téléphone
+Name[it]=Telefono
+Exec=suieinstellungen handy
+
+[Desktop Action system]
+Name=System
+Name[de]=System
+Name[fr]=Système
+Name[it]=Sistema
+Exec=suieinstellungen system

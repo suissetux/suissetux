@@ -1,0 +1,24 @@
+[package]
+name = "systeminfo-daten"
+description = "Sui-Systeminfo: Auslesen von Hardware und System, ohne Oberfläche"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "daten"
+
+[dependencies]
+kern.workspace = true
+dienst.workspace = true
+zbus.workspace = true
+serde_json.workspace = true
+rustix.workspace = true
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+# NVIDIA: lädt libnvidia-ml.so.1 erst zur Laufzeit, ohne Treiber läuft alles weiter
+nvml-wrapper = "0.13"
+# Antwortzeit zum eigenen Gateway, nur auf Knopfdruck
+socket2 = "0.6"
+# Aktive Auflösung und Bildrate vom Fensterverwalter
+wayland-client = "0.31"

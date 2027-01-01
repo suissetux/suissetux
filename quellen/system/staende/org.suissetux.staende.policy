@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN" "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>SuisseTux</vendor>
+  <icon_name>suieinstellungen</icon_name>
+  <action id="org.suissetux.staende.aendern">
+    <description>Manage earlier states of the system</description>
+    <description xml:lang="de">Frühere Stände des Systems verwalten</description>
+    <description xml:lang="fr">Gérer les états antérieurs du système</description>
+    <description xml:lang="it">Gestire gli stati precedenti del sistema</description>
+    <message>Please confirm with your password that the states of the system may be changed</message>
+    <message xml:lang="de">Bitte bestätigen Sie mit Ihrem Passwort, dass die Stände des Systems geändert werden dürfen</message>
+    <message xml:lang="fr">Confirmez avec votre mot de passe la modification des états du système</message>
+    <message xml:lang="it">Confermi con la Sua password la modifica degli stati del sistema</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/suissetux/staende</annotate>
+  </action>
+</policyconfig>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN" "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>SuisseTux</vendor>
+  <icon_name>suisoftware</icon_name>
+  <action id="org.suissetux.software.auffrischen">
+    <description>Check for updates</description>
+    <description xml:lang="de">Nach Updates suchen</description>
+    <description xml:lang="fr">Rechercher des mises à jour</description>
+    <description xml:lang="it">Cercare aggiornamenti</description>
+    <message>Authentication is required to check for updates</message>
+    <message xml:lang="de">Zum Suchen nach Updates ist eine Anmeldung nötig</message>
+    <message xml:lang="fr">Une authentification est requise pour rechercher des mises à jour</message>
+    <message xml:lang="it">Per cercare aggiornamenti è necessaria l’autenticazione</message>
+    <defaults><allow_any>auth_admin</allow_any><allow_inactive>auth_admin</allow_inactive><allow_active>yes</allow_active></defaults>
+  </action>
+  <action id="org.suissetux.software.aktualisieren">
+    <description>Install updates</description>
+    <description xml:lang="de">Updates installieren</description>
+    <description xml:lang="fr">Installer les mises à jour</description>
+    <description xml:lang="it">Installare gli aggiornamenti</description>
+    <message>Please confirm with your password that updates may be installed</message>
+    <message xml:lang="de">Bitte bestätigen Sie mit Ihrem Passwort, dass Updates installiert werden dürfen</message>
+    <message xml:lang="fr">Confirmez avec votre mot de passe l’installation des mises à jour</message>
+    <message xml:lang="it">Confermi con la Sua password l’installazione degli aggiornamenti</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin_keep</allow_active></defaults>
+  </action>
+  <!-- Gilt für KWin und den NVIDIA-Treiber, beim Einschalten wie beim Ausschalten -->
+  <action id="org.suissetux.software.automatik">
+    <description>Turn automatic updates on or off</description>
+    <description xml:lang="de">Automatische Updates ein- oder ausschalten</description>
+    <description xml:lang="fr">Activer ou désactiver les mises à jour automatiques</description>
+    <description xml:lang="it">Attivare o disattivare gli aggiornamenti automatici</description>
+    <message>Please confirm with your password that this setting for automatic updates may be changed</message>
+    <message xml:lang="de">Bitte bestätigen Sie mit Ihrem Passwort, dass diese Einstellung für automatische Updates geändert werden darf</message>
+    <message xml:lang="fr">Confirmez avec votre mot de passe la modification de ce réglage des mises à jour automatiques</message>
+    <message xml:lang="it">Confermi con la Sua password la modifica di questa impostazione degli aggiornamenti automatici</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin_keep</allow_active></defaults>
+  </action>
+  <action id="org.suissetux.software.aendern">
+    <description>Install and remove apps</description>
+    <description xml:lang="de">Apps installieren und entfernen</description>
+    <description xml:lang="fr">Installer et supprimer des apps</description>
+    <description xml:lang="it">Installare e rimuovere app</description>
+    <message>Please confirm with your password that apps may be installed or removed</message>
+    <message xml:lang="de">Bitte bestätigen Sie mit Ihrem Passwort, dass Apps installiert oder entfernt werden dürfen</message>
+    <message xml:lang="fr">Confirmez avec votre mot de passe l’installation ou la suppression d’apps</message>
+    <message xml:lang="it">Confermi con la Sua password l’installazione o la rimozione di app</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin_keep</allow_active></defaults>
+  </action>
+  <!-- Eine Datei aus dem Internet bekommt beim Installieren volle Rechte: Passwort jedes Mal, nichts wird gemerkt -->
+  <action id="org.suissetux.software.datei">
+    <description>Install a downloaded package file</description>
+    <description xml:lang="de">Eine heruntergeladene Paketdatei installieren</description>
+    <description xml:lang="fr">Installer un fichier de paquet téléchargé</description>
+    <description xml:lang="it">Installare un file di pacchetto scaricato</description>
+    <message>Please confirm with your password that the downloaded file may be installed</message>
+    <message xml:lang="de">Bitte bestätigen Sie mit Ihrem Passwort, dass die heruntergeladene Datei installiert werden darf</message>
+    <message xml:lang="fr">Confirmez avec votre mot de passe l’installation du fichier téléchargé</message>
+    <message xml:lang="it">Confermi con la Sua password l’installazione del file scaricato</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+  </action>
+</policyconfig>

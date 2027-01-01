@@ -1,0 +1,44 @@
+[Desktop Entry]
+Type=Application
+Name=SuiCalendar
+GenericName=Calendar and tasks
+GenericName[de]=Kalender und Aufgaben
+GenericName[fr]=Calendrier et tâches
+GenericName[it]=Calendario e attività
+Comment=Events and tasks – on this computer, Nextcloud and Google
+Comment[de]=Termine und Aufgaben – auf diesem Computer, Nextcloud und Google
+Comment[fr]=Rendez-vous et tâches – sur cet ordinateur, Nextcloud et Google
+Comment[it]=Appuntamenti e attività – su questo computer, Nextcloud e Google
+Keywords=calendar;events;tasks;todo;Nextcloud;Google;
+Keywords[de]=Kalender;Termine;Aufgaben;Agenda;Nextcloud;Google;
+Keywords[fr]=calendrier;agenda;rendez-vous;tâches;Nextcloud;Google;
+Keywords[it]=calendario;agenda;appuntamenti;attività;Nextcloud;Google;
+Exec=suicalendar %u
+Icon=suicalendar
+Terminal=false
+Categories=X-SuisseTux-Apps;Office;Calendar;ProjectManagement;
+MimeType=text/calendar;x-scheme-handler/webcal;x-scheme-handler/webcals;
+StartupNotify=false
+StartupWMClass=suicalendar
+Actions=Neu;Aufgabe;Einstellungen;
+
+[Desktop Action Neu]
+Name=New event
+Name[de]=Neuer Termin
+Name[fr]=Nouveau rendez-vous
+Name[it]=Nuovo appuntamento
+Exec=suicalendar --neu
+
+[Desktop Action Aufgabe]
+Name=New task
+Name[de]=Neue Aufgabe
+Name[fr]=Nouvelle tâche
+Name[it]=Nuova attività
+Exec=suicalendar --aufgabe
+
+[Desktop Action Einstellungen]
+Name=Settings
+Name[de]=Einstellungen
+Name[fr]=Réglages
+Name[it]=Impostazioni
+Exec=suicalendar --einstellungen

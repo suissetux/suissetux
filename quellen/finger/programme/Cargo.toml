@@ -1,0 +1,10 @@
+[package]
+name = "programme"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Fingerprüfung beim Start und Verwaltung der Fingerabdruck-Anmeldung"
+[dependencies]
+gemein.workspace = true
+libc.workspace = true
+tresor.workspace = true

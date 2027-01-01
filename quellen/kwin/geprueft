@@ -1,0 +1,6 @@
+# Geprüfte Fassungen von KWin: <fassung> <prüfsumme des Inhalts>. Eintragen erst nach den Tests (vm/kapsel-pruefen und Wissen/03)
+6.8.4-1 06006e2ce30b87321d5daa60879b9e28b4e78489e2b3be7e2cd77e1066d10253
+6.8.4-2 85ae6adddbfc4ab759d1fa8652ec3b7dd8b643c1ca493c83e7dea27d85cbf4de
+6.8.4-3 2d5fbc10c19337883458dd6bf992115cea2e254ddc168f2d19a15a389d74f809
+# Dieselbe Fassung, in Debian 13 übersetzt (31.12.2026)
+6.8.4-3 7e877ff598c22ba33695fa7e6efdd9137e50a8f3afe8e39f72d8b8fcbec1b3b7

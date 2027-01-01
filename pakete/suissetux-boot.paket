@@ -1,0 +1,419 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+RUST=$Q/system
+t="$Z/usr/share/plymouth/themes/suissetux"; i -t "$t" "$Q"/boot/bilder/*.png "$Q"/boot/suissetux.plymouth "$Q"/boot/suissetux.script
+for s in de fr it en; do i -t "$Z/usr/share/suissetux/boot/texte/$s" "$Q"/boot/texte/$s/*.png; done; i -t "$Z/usr/share/suissetux/boot/grub" "$Q"/boot/grub/*
+for s in de fr it en; do i -t "$Z/usr/share/suissetux/boot/menue/$s" "$Q"/boot/menue/$s/*.png; done
+x "$R/menueeintraege" "$Z/usr/lib/suissetux/menueeintraege"; mkdir -p "$Z/etc/grub.d"
+cat > "$Z/etc/grub.d/09_suissetux" <<'X'
+#!/bin/sh
+# SuisseTux: Einträge des Bootmenüs mit Beschriftung in Figtree. Klappt das nicht, gelten die Einträge von Debian.
+/usr/lib/suissetux/menueeintraege || { sh /etc/grub.d/10_linux && sh /etc/grub.d/30_uefi-firmware; }
+X
+# Muss vor 00_header stehen: Der liest und löscht die Vormerkung für den nächsten Start, das darf nur einmal geschehen
+cat > "$Z/etc/grub.d/00_anfang" <<'X'
+#!/bin/sh
+# SuisseTux: Esc führt immer zum Bootmenü zurück, nicht auf die Befehlszeile von GRUB
+/usr/lib/suissetux/menueeintraege anfang || true
+X
+chmod 755 "$Z/etc/grub.d/09_suissetux" "$Z/etc/grub.d/00_anfang"
+# Notkernel aus Trixie neben dem Hauptkernel aus den Backports: nach den nächtlichen Sicherheitsupdates nachziehen
+x "$R/notkernel" "$Z/usr/lib/suissetux/notkernel"; mkdir -p "$Z/usr/lib/systemd/system/apt-daily-upgrade.service.d"; printf '[Service]\nExecStartPost=-/usr/lib/suissetux/notkernel\n' > "$Z/usr/lib/systemd/system/apt-daily-upgrade.service.d/50-suissetux.conf"
+x "$R/startbild-ende" "$Z/usr/lib/suissetux/startbild-ende"
+x "$R/bootmenue" "$Z/usr/lib/suissetux/bootmenue"; x "$R/sprache-anwenden" "$Z/usr/lib/suissetux/sprache-anwenden"; i -t "$Z/usr/share/fonts/suissetux" "$Q"/schrift/*.ttf; i -t "$Z/usr/share/doc/suissetux-boot" "$Q"/schrift/OFL-*.txt
+mkdir -p "$Z/etc/default/grub.d" "$Z/etc/dracut.conf.d" "$Z/DEBIAN"
+mkdir -p "$Z/usr/lib/udev/rules.d"; cat > "$Z/usr/lib/udev/rules.d/90-suissetux-start.rules" <<'X'
+# SuisseTux: Die Startpartition gehört dem System; in Dolphin und anderen Dateiauswahlen erscheint sie nicht
+SUBSYSTEM=="block", ENV{ID_PART_ENTRY_NAME}=="Start", ENV{ID_FS_LABEL}=="Start", ENV{UDISKS_IGNORE}="1"
+# Ebenso die Hülle des verschlüsselten Systems: Das geöffnete Laufwerk darin steht schon da
+SUBSYSTEM=="block", ENV{ID_PART_ENTRY_NAME}=="SuisseTux", ENV{ID_FS_TYPE}=="crypto_LUKS", ENV{UDISKS_IGNORE}="1"
+X
+cat > "$Z/etc/default/grub.d/50-suissetux.cfg" <<'X'
+# SuisseTux: Aussehen und Verhalten des Bootmenüs
+# Im Menü steht SuisseTux. Die Pakete von Debian brauchen den Namen „Debian“, weil ihr signiertes GRUB nur im Ordner EFI/debian sucht.
+case "$0" in *grub-mkconfig) GRUB_DISTRIBUTOR=SuisseTux;; *) GRUB_DISTRIBUTOR=Debian;; esac
+# Kein Menü im Normalfall; Esc nach dem Einschalten oder ein misslungener Start zeigt es (siehe 09_suissetux). Bis dahin bleibt der Bildschirm unberührt
+GRUB_TIMEOUT_STYLE=hidden
+GRUB_TIMEOUT=0
+GRUB_TERMINAL_OUTPUT=console
+GRUB_DISABLE_SUBMENU=y
+GRUB_DISABLE_RECOVERY=true
+GRUB_DISABLE_OS_PROBER=true
+GRUB_GFXPAYLOAD_LINUX=keep
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash loglevel=3 rd.udev.log_level=3 vt.global_cursor_default=0"
+X
+cat > "$Z/etc/dracut.conf.d/50-suissetux.conf" <<'X'
+# SuisseTux: Startabbild für jede Hardware (nicht nur die gerade eingebaute), mit Startbild
+hostonly="no"
+add_dracutmodules+=" plymouth systemd-cryptsetup "
+omit_dracutmodules+=" fips fips-crypto-policies iscsi nbd nfs nvmf fcoe fcoe-uefi multipath connman biosdevname memstrack cifs virtiofs livenet dmsquash-live network network-manager systemd-networkd "
+# Bildtreiber für virtuelle Maschinen; den Treiber der eingebauten Karte trägt der Installer in 60-grafik.conf ein
+add_drivers+=" virtio-gpu bochs qxl vmwgfx "
+# Startbild ohne Wartezeit, siehe dort
+install_items+=" /usr/lib/udev/rules.d/61-suissetux-startbild.rules "
+compress="zstd"
+X
+mkdir -p "$Z/usr/lib/udev/rules.d"
+cat > "$Z/usr/lib/udev/rules.d/61-suissetux-startbild.rules" <<'X'
+# SuisseTux: Plymouth öffnet die Grafikkarte manchmal, bevor ihr Treiber den Bildschirm kennt. Dann wartet es bis zu 5 s, und solange fehlt die Aufforderung für Passwort oder Finger.
+# Der Bildspeicher (fb) erscheint erst, wenn der Treiber fertig ist: Dann noch einmal nachsehen lassen. Zeigt Plymouth schon ein Bild, bewirkt das nichts.
+ACTION=="add", SUBSYSTEM=="graphics", KERNEL=="fb[0-9]*", TEST=="/etc/initrd-release", RUN+="/usr/bin/udevadm trigger --action=change --subsystem-match=drm --sysname-match=card[0-9]"
+# Jeder neue Bildspeicher bekommt die Textkonsole, sobald das Startbild steht
+ACTION=="add", SUBSYSTEM=="graphics", KERNEL=="fb[0-9]*", TAG+="systemd", ENV{SYSTEMD_WANTS}+="suissetux-konsole.service"
+X
+# Textkonsole: Der Kernel hält sie mit fbcon=map:1 zurück, damit das Bild von GRUB stehen bleibt; dieses Programm gibt sie danach frei
+# Notfallmodus: Debian verlangt dort das Passwort von root, und root hat hier keines. Unsere Auswahl nimmt das Passwort eines Verwalters
+x "$R/notfall" "$Z/usr/lib/suissetux/notfall"
+# Textanmeldung auf 4K und 5K: grosse Schrift
+mkdir -p "$Z/usr/lib/systemd/system/getty@.service.d"; printf '[Service]\nExecStartPre=-/usr/lib/suissetux/notfall schrift %%I\n' > "$Z/usr/lib/systemd/system/getty@.service.d/50-suissetux.conf"
+for a in emergency rescue; do mkdir -p "$Z/usr/lib/systemd/system/$a.service.d"; printf '[Service]\nExecStart=\nExecStart=-/usr/lib/suissetux/notfall %s\n' $a > "$Z/usr/lib/systemd/system/$a.service.d/50-suissetux.conf"; done
+x "$R/konsole" "$Z/usr/lib/suissetux/konsole"; mkdir -p "$Z/usr/lib/dracut/modules.d/77suissetux-konsole" "$Z/usr/lib/systemd/system"
+cat > "$Z/usr/lib/dracut/modules.d/77suissetux-konsole/module-setup.sh" <<'X'
+#!/bin/bash
+# SuisseTux: Textkonsole nach dem Startbild freigeben
+check() { return 0; }
+depends() { echo "systemd"; }
+install() { inst_binary /usr/lib/suissetux/konsole; inst_simple /usr/lib/systemd/system/suissetux-konsole.service; }
+X
+chmod 755 "$Z/usr/lib/dracut/modules.d/77suissetux-konsole/module-setup.sh"
+cat > "$Z/usr/lib/systemd/system/suissetux-konsole.service" <<'X'
+[Unit]
+Description=SuisseTux: Textkonsole freigeben, sobald das Startbild steht
+DefaultDependencies=no
+ConditionKernelCommandLine=fbcon=map:1
+After=plymouth-start.service
+Conflicts=shutdown.target
+Before=shutdown.target
+
+[Service]
+# exec: Der Start wartet nie darauf
+Type=exec
+ExecStart=/usr/lib/suissetux/konsole
+RuntimeMaxSec=40
+# Dieselbe Datei gilt im Startabbild, darum nur Schutz, der dort auch geht
+NoNewPrivileges=yes
+CapabilityBoundingSet=CAP_SYS_TTY_CONFIG
+RestrictAddressFamilies=none
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+UMask=0077
+X
+mkdir -p "$Z/usr/lib/dracut/modules.d/79suissetux-nouveau"
+cat > "$Z/usr/lib/dracut/modules.d/79suissetux-nouveau/module-setup.sh" <<'X'
+#!/bin/bash
+# SuisseTux: Bildtreiber für ältere NVIDIA-Karten (vor Turing) früh laden, aber ohne die GSP-Firmware, die nur neuere Karten brauchen (halb so grosses Startabbild).
+# Der Installer schaltet das mit suissetux_nouveau=yes in 60-grafik.conf ein.
+check() { [[ $suissetux_nouveau == yes ]] && return 0; return 255; }
+depends() { echo kernel-modules; }
+installkernel() {
+    hostonly='' instmods nouveau || return 1
+    find "$initdir/usr/lib/firmware/nvidia" -type d -name gsp -prune -exec rm -r {} + 2> /dev/null
+    return 0
+}
+install() { mkdir -p "$initdir/etc/cmdline.d"; echo rd.driver.pre=nouveau > "$initdir/etc/cmdline.d/20-suissetux-nouveau.conf"; }
+X
+chmod 755 "$Z/usr/lib/dracut/modules.d/79suissetux-nouveau/module-setup.sh"
+# Tastaturbelegung vor der ersten Abfrage: dracut lädt sie sonst erst, wenn alle Geräte da sind. Wer schneller tippt, träfe die amerikanische Belegung, und das richtige Passwort gälte als falsch
+mkdir -p "$Z/usr/lib/dracut/modules.d/77suissetux-tastatur"
+cat > "$Z/usr/lib/dracut/modules.d/77suissetux-tastatur/module-setup.sh" <<'X'
+#!/bin/bash
+# SuisseTux: Tastaturbelegung laden, bevor das Passwort getippt wird. Das Programm dazu legt das Modul console-setup von Debian ab
+check() { return 0; }
+depends() { echo "systemd"; }
+install() {
+    inst_simple /usr/lib/suissetux/tastatur-start.service "$systemdsystemunitdir/suissetux-tastatur-start.service"
+    $SYSTEMCTL -q --root "$initdir" add-wants sysinit.target suissetux-tastatur-start.service
+}
+X
+chmod 755 "$Z/usr/lib/dracut/modules.d/77suissetux-tastatur/module-setup.sh"
+mkdir -p "$Z/usr/lib/suissetux"; cat > "$Z/usr/lib/suissetux/tastatur-start.service" <<'X'
+[Unit]
+Description=SuisseTux: Tastaturbelegung laden
+DefaultDependencies=no
+Before=plymouth-start.service systemd-ask-password-plymouth.service systemd-ask-password-console.service cryptsetup-pre.target
+Wants=cryptsetup-pre.target
+Conflicts=shutdown.target
+Before=shutdown.target
+ConditionPathExists=/etc/initrd-release
+ConditionPathExists=/usr/bin/setupcon
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=-/usr/bin/setupcon
+TimeoutStartSec=5
+X
+# Numlock ab dem Startbild (Schalter in den Einstellungen unter Tastatur)
+x "$R/suissetux-numlock" "$Z/usr/lib/suissetux/numlock"; mkdir -p "$Z/usr/lib/dracut/modules.d/77suissetux-numlock" "$Z/usr/lib/systemd/system"
+cat > "$Z/usr/lib/dracut/modules.d/77suissetux-numlock/module-setup.sh" <<'X'
+#!/bin/bash
+# SuisseTux: Numlock einschalten, bevor das Passwort getippt wird
+check() { return 0; }
+depends() { echo "plymouth"; }
+install() {
+    inst_binary /usr/lib/suissetux/numlock
+    inst_simple /usr/lib/suissetux/numlock-start.service "$systemdsystemunitdir/suissetux-numlock-start.service"
+    $SYSTEMCTL -q --root "$initdir" add-wants sysinit.target suissetux-numlock-start.service
+}
+X
+chmod 755 "$Z/usr/lib/dracut/modules.d/77suissetux-numlock/module-setup.sh"
+cat > "$Z/usr/lib/suissetux/numlock-start.service" <<'X'
+[Unit]
+Description=SuisseTux: Numlock einschalten
+DefaultDependencies=no
+After=plymouth-start.service
+Conflicts=shutdown.target
+Before=shutdown.target
+ConditionPathExists=/etc/initrd-release
+
+[Service]
+# exec: Der Start wartet nie darauf
+Type=exec
+ExecStart=/usr/lib/suissetux/numlock start
+RuntimeMaxSec=40
+X
+cat > "$Z/usr/lib/systemd/system/suissetux-numlock.service" <<'X'
+[Unit]
+Description=SuisseTux: Vorgabe für Numlock festlegen (nur beim ersten Start)
+ConditionPathExists=!/etc/suissetux/numlock
+RequiresMountsFor=/boot
+Before=display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/suissetux/numlock einrichten
+# Schreibt nur /etc/suissetux, grubenv und die Vorgabe der Anmeldung; alles andere ist zu
+ConfigurationDirectory=suissetux
+ProtectSystem=strict
+ReadWritePaths=-/boot/grub -/var/lib/sddm
+ProtectHome=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+# grub-editenv muss den Pfad des Laufwerks sehen (PrivateDevices geht darum nicht), öffnen darf es nichts
+DevicePolicy=closed
+ProtectProc=invisible
+ProtectClock=yes
+ProtectHostname=yes
+ProtectControlGroups=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=CAP_CHOWN CAP_DAC_OVERRIDE CAP_FOWNER
+RestrictAddressFamilies=none
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+UMask=0022
+
+[Install]
+WantedBy=multi-user.target
+X
+# Nach einem gelungenen Start: Bild zwischen Bootmenü und Startbild in der Grösse des heutigen Bildschirms, und auch der ältere Kernel bekommt ein neues Startabbild
+cat > "$Z/usr/lib/systemd/system/suissetux-nachziehen.timer" <<'X'
+[Unit]
+Description=SuisseTux: einige Minuten nach dem Start die Startdateien nachziehen
+ConditionPathExists=/boot/grub/grub.cfg
+
+[Timer]
+OnBootSec=4min
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target
+X
+cat > "$Z/usr/lib/systemd/system/suissetux-nachziehen.service" <<'X'
+[Unit]
+Description=SuisseTux: Startdateien nach einem gelungenen Start nachziehen
+RequiresMountsFor=/boot
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/suissetux/bootmenue nachziehen
+Nice=19
+CPUSchedulingPolicy=idle
+IOSchedulingClass=idle
+TimeoutStartSec=20min
+# dracut liest das ganze System und packt es ein; schreiben darf es nur auf die Startpartition und unter /var. Dort legt es auch die Tastaturbelegung bereit:
+# Ohne /var/lib/dracut entstünde still ein Startabbild mit amerikanischer Tastatur, und das richtige Laufwerkspasswort gälte als falsch
+ProtectSystem=strict
+ReadWritePaths=/boot /var
+PrivateTmp=yes
+PrivateNetwork=yes
+ProtectHome=yes
+# Kein ProtectClock: Das sperrte auch die Laufwerke, und dracut fragt sie nach ihrer Verschlüsselung
+ProtectHostname=yes
+NoNewPrivileges=yes
+RestrictRealtime=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+UMask=0077
+X
+mkdir -p "$Z/usr/lib/systemd/system/plymouth-quit.service.d"
+cat > "$Z/usr/lib/systemd/system/plymouth-quit.service.d/50-suissetux.conf" <<'X'
+# Startbild nur loslassen, nicht wegräumen: Es bleibt sichtbar, bis der Anmeldebildschirm gezeichnet ist. Beenden erledigt suissetux-startbild-ende
+[Service]
+ExecStart=
+ExecStart=-/usr/bin/plymouth deactivate
+X
+cat > "$Z/usr/lib/systemd/system/suissetux-startbild-ende.service" <<'X'
+[Unit]
+Description=SuisseTux: Startbild beenden, sobald die Anmeldung sichtbar ist
+After=plymouth-quit.service display-manager.service suissetux-installer.service
+ConditionPathExists=/run/plymouth/pid
+
+[Service]
+Type=exec
+ExecStart=/usr/lib/suissetux/startbild-ende
+RuntimeMaxSec=40
+NoNewPrivileges=yes
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+ProtectSystem=strict
+ProtectKernelTunables=yes
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target
+X
+# Ryzen X3D mit zwei Kernblöcken: AMDs Treiber zum Selberbauen, weil Debian ihn im Kernel nicht einschaltet. Auf jedem anderen Prozessor geschieht nichts
+x "$R/x3d" "$Z/usr/lib/suissetux/x3d"; i -t "$Z/usr/src/suissetux-x3d-1.0" "$Q"/system/x3d/{x3d_vcache.c,Makefile,dkms.conf}; i -t "$Z/usr/lib/systemd/system" "$Q/system/x3d/suissetux-x3d.service"
+mkdir -p "$Z/usr/lib/modprobe.d"; printf '# SuisseTux: Kerne mit grossem Cache bevorzugen (Ryzen X3D)\noptions amd_3d_vcache x3d_mode=cache\n' > "$Z/usr/lib/modprobe.d/suissetux-x3d.conf"
+for d in postinst.d header_postinst.d; do mkdir -p "$Z/etc/kernel/$d"; printf '#!/bin/sh\n# SuisseTux: Cache-Treiber für Ryzen X3D auch für diesen Kernel bauen. Ein Fehlschlag hält nichts auf\n[ ! -x /usr/lib/suissetux/x3d ] || /usr/lib/suissetux/x3d bauen "$1" >&2 || true\n' > "$Z/etc/kernel/$d/suissetux-x3d"; chmod 755 "$Z/etc/kernel/$d/suissetux-x3d"; done
+# Freigabe selbst gebauter Kernelmodule bei Secure Boot; dasselbe Programm bringt suissetux-video für NVIDIA mit
+x "$R/nvidia" "$Z/usr/lib/suissetux/modulschluessel"
+# Im UEFI steht für SuisseTux immer genau ein Eintrag. Der Haken läuft vor dem des Startwächters (90): Der hält danach den richtigen Stand fest
+x "$R/uefi-eintrag" "$Z/usr/lib/suissetux/uefi-eintrag"; mkdir -p "$Z/etc/apt/apt.conf.d"
+cat > "$Z/etc/apt/apt.conf.d/85suissetux-uefi" <<'X'
+// SuisseTux: Ohne eingehängte Startpartition nichts installieren, sonst landete ein neuer Kernel am falschen Ort
+DPkg::Pre-Invoke { "[ ! -x /usr/lib/suissetux/notfall ] || /usr/lib/suissetux/notfall boot"; };
+// SuisseTux: GRUB schreibt bei jeder Aktualisierung „Debian“ in die Datei des Ausweichstarters; damit entstünde im UEFI ein zweiter Eintrag
+DPkg::Post-Invoke { "[ ! -x /usr/lib/suissetux/uefi-eintrag ] || /usr/lib/suissetux/uefi-eintrag paket"; };
+X
+# Das Paket grub-efi-amd64-signed ruft grub-install auf, ohne grub2/update_nvram zu beachten: Jedes GRUB-Update legte im UEFI „debian“ an. Darum steht dieser Aufruf davor (dpkg-divert, siehe preinst)
+mkdir -p "$Z/usr/sbin"; cat > "$Z/usr/sbin/grub-install" <<'X'
+#!/bin/sh
+# SuisseTux: GRUB einrichten wie immer, aber nie ins UEFI schreiben. Dort steht schon der eine Eintrag. Das Original liegt daneben als grub-install.debian
+exec /usr/sbin/grub-install.debian --no-nvram "$@"
+X
+chmod 755 "$Z/usr/sbin/grub-install"
+cat > "$Z/DEBIAN/preinst" <<'X'
+#!/bin/sh
+set -e
+case "$1" in install|upgrade) dpkg-divert --package suissetux-boot --add --rename --divert /usr/sbin/grub-install.debian /usr/sbin/grub-install;; esac
+exit 0
+X
+cat > "$Z/DEBIAN/postrm" <<'X'
+#!/bin/sh
+set -e
+case "$1" in remove|abort-install|disappear) dpkg-divert --package suissetux-boot --remove --rename --divert /usr/sbin/grub-install.debian /usr/sbin/grub-install;; esac
+exit 0
+X
+cat > "$Z/usr/lib/systemd/system/suissetux-uefi.service" <<'X'
+[Unit]
+Description=SuisseTux: genau ein Eintrag im UEFI
+ConditionPathExists=/sys/firmware/efi/efivars
+ConditionPathExists=/boot/efi/EFI/debian/suissetux-release
+RequiresMountsFor=/boot/efi
+After=display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/suissetux/uefi-eintrag start
+TimeoutStartSec=30
+# Schreibt nur die Starteinträge des UEFI; alles andere ist zu
+ProtectSystem=strict
+ReadWritePaths=/sys/firmware/efi/efivars
+ProtectHome=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+ProtectProc=invisible
+ProtectClock=yes
+ProtectHostname=yes
+ProtectControlGroups=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+NoNewPrivileges=yes
+# Die Einträge sind gegen versehentliches Löschen gesperrt; das hebt das Programm für den einen auf. Lesen muss es das Laufwerk nur, um einen fehlenden anzulegen
+CapabilityBoundingSet=CAP_LINUX_IMMUTABLE CAP_DAC_OVERRIDE CAP_SYS_ADMIN
+DevicePolicy=closed
+DeviceAllow=block-* r
+RestrictAddressFamilies=none
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+
+[Install]
+WantedBy=multi-user.target
+X
+cat > "$Z/DEBIAN/postinst" <<'X'
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+  # Die Datei gehört plymouth; ein selbst gewähltes Startbild bleibt
+  grep -qs '^Theme=' /etc/plymouth/plymouthd.conf || printf '# Das Startbild wartet auf den richtigen Treiber der Grafikkarte, sonst flackert es beim Wechsel. Nach 5 s nimmt es das einfache Bild der Firmware.\n[Daemon]\nTheme=suissetux\nShowDelay=0\nDeviceTimeout=5\nUseSimpledrm=0\n' > /etc/plymouth/plymouthd.conf
+  # 09_suissetux ruft diese beiden selbst auf, sonst stünde alles doppelt im Menü
+  chmod 755 /etc/grub.d/09_suissetux /etc/grub.d/00_anfang
+  for d in 10_linux 30_uefi-firmware; do dpkg-statoverride --list /etc/grub.d/$d >/dev/null || dpkg-statoverride --update --add root root 0644 /etc/grub.d/$d; done
+  # Debian wählt das Startbild für das Startabbild hierüber
+  update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth /usr/share/plymouth/themes/suissetux/suissetux.plymouth 200
+  systemctl --quiet enable suissetux-startbild-ende.service suissetux-numlock.service suissetux-uefi.service suissetux-nachziehen.timer || true
+  /usr/lib/suissetux/uefi-eintrag name || true
+  # Bis zur dreizehnten ISO legte der Installer diesen Dienst nach /etc. Dort hätte er Vorrang und wartete auf einen Treiber, den Debian nicht mitliefert
+  if grep -qs amd_x3d_vcache /etc/systemd/system/suissetux-x3d.service; then rm -f /etc/systemd/system/suissetux-x3d.service /etc/systemd/system/multi-user.target.wants/suissetux-x3d.service; fi
+  systemctl --quiet enable suissetux-x3d.service || true
+  /usr/lib/suissetux/x3d bauen || true
+  if [ -n "$2" ] && [ -d /run/systemd/system ]; then systemctl daemon-reload || true; systemctl --no-block restart suissetux-x3d.service 2>/dev/null || true; fi
+  /usr/lib/suissetux/bootmenue || true
+  # Eine beschädigte Startpartition soll niemanden im Notfallmodus stranden lassen. Ausgaben bis zum 1. Januar 2027 schrieben diese beiden Zeilen noch ohne den Zusatz; geändert werden nur sie, genau so wie der Installer sie schrieb
+  if [ -n "$2" ] && grep -qsE '^UUID=[0-9A-Fa-f-]+ (/boot ext4 noatime,nosuid,nodev,noexec|/boot/efi vfat nosuid,nodev,noexec,fmask=0077,dmask=0077,utf8) 0 2$' /etc/fstab; then
+    if sed -E 's#^(UUID=[0-9A-Fa-f-]+ (/boot ext4 noatime,nosuid,nodev,noexec|/boot/efi vfat nosuid,nodev,noexec,fmask=0077,dmask=0077,utf8)) 0 2$#\1,nofail,x-systemd.device-timeout=15s,x-systemd.before=local-fs.target 0 2#' /etc/fstab > /etc/fstab.suissetux && [ "$(wc -l < /etc/fstab.suissetux)" = "$(wc -l < /etc/fstab)" ]; then chmod 644 /etc/fstab.suissetux; sync /etc/fstab.suissetux; mv -f /etc/fstab.suissetux /etc/fstab; else rm -f /etc/fstab.suissetux; fi
+  fi
+  # Beliebig viele Versuche beim Passwort des Laufwerks. Ausgaben bis zum 1. Januar 2027 schrieben diese Zeile ohne tries=0: Nach drei falschen blieb das Startbild für immer stehen
+  if [ -n "$2" ] && grep -qs '^GRUB_CMDLINE_LINUX="rd\.luks\.name=.* rd\.luks\.options=password-cache=no,discard' /etc/default/grub.d/60-laufwerk.cfg; then
+    sed -i 's/ rd\.luks\.options=password-cache=no,discard/ rd.luks.options=password-cache=no,tries=0,discard/' /etc/default/grub.d/60-laufwerk.cfg
+  fi
+  # Startbild und Texte stecken im Startabbild: Nach einem Update muss es neu entstehen, sonst bliebe das alte
+  if [ -n "$2" ]; then dpkg-trigger --no-await update-initramfs || true; fi
+  # Das Bootmenü reicht seit der siebten Ausgabe die Wahl für Numlock weiter
+  if [ -n "$2" ] && [ -s /boot/grub/grub.cfg ]; then update-grub || true; fi
+fi
+exit 0
+X
+cat > "$Z/DEBIAN/prerm" <<'X'
+#!/bin/sh
+set -e
+if [ "$1" = remove ]; then
+  /usr/lib/suissetux/x3d entfernen || true
+  for d in 10_linux 30_uefi-firmware; do dpkg-statoverride --remove /etc/grub.d/$d >/dev/null 2>&1 || true; chmod 755 /etc/grub.d/$d; done
+  chmod 644 /etc/grub.d/09_suissetux /etc/grub.d/00_anfang
+  update-alternatives --remove default.plymouth /usr/share/plymouth/themes/suissetux/suissetux.plymouth
+fi
+exit 0
+X
+paket suissetux-boot "suissetux-release, plymouth, plymouth-label, dracut, grub-common, efibootmgr, util-linux, sudo" "SuisseTux: Startbild mit Passwortabfrage und Bootmenü"

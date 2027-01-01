@@ -1,0 +1,26 @@
+[package]
+name = "mk-sync"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+mk-core.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+chrono.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+reqwest.workspace = true
+rustls.workspace = true
+quick-xml.workspace = true
+url.workspace = true
+uuid.workspace = true
+oo7 = { version = "0.7", default-features = false, features = ["tokio", "native_crypto"] }
+zbus.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+wiremock = "0.6"

@@ -1,0 +1,45 @@
+[Icon Theme]
+Name=SuisseTux Türkis
+Comment=Pebble, turquoise folders
+Comment[de]=Kiesel, Ordner in Türkis
+Comment[fr]=Galet, dossiers en turquoise
+Comment[it]=Ciottolo, cartelle in turchese
+Inherits=suissetux,breeze,hicolor
+FollowsColorScheme=true
+Example=folder
+DesktopDefault=48
+DesktopSizes=16,22,32,48,64,128,256
+ToolbarDefault=22
+MainToolbarDefault=22
+SmallDefault=16
+PanelDefault=48
+DialogDefault=48
+Directories=places/16,places/48,apps/16,apps/48
+
+[places/16]
+Context=Places
+Size=16
+MinSize=16
+MaxSize=27
+Type=Scalable
+
+[places/48]
+Context=Places
+Size=48
+MinSize=28
+MaxSize=512
+Type=Scalable
+
+[apps/16]
+Context=Applications
+Size=16
+MinSize=16
+MaxSize=27
+Type=Scalable
+
+[apps/48]
+Context=Applications
+Size=48
+MinSize=28
+MaxSize=512
+Type=Scalable

@@ -1,0 +1,12 @@
+[Unit]
+Description=SuisseTux: Zwischenablage nur auf Wunsch mit dem Handy teilen
+PartOf=graphical-session.target
+ConditionPathExists=/usr/bin/kdeconnectd
+
+[Service]
+Type=exec
+ExecStart=/usr/lib/suissetux/handy-vorgabe
+Restart=on-failure
+RestartSec=5
+Slice=background.slice
+NoNewPrivileges=yes

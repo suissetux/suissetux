@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.kde.kdeconnect
+Exec=/usr/bin/env LD_PRELOAD=/usr/lib/suissetux/handy/libsuihandy.so /usr/bin/kdeconnectd
+SystemdService=suissetux-handy.service

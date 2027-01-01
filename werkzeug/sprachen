@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+"""sprachen [ordner]: Sind alle sichtbaren Texte in den Dateien unserer Pakete viersprachig? Nimmt aus dem Ordner (Vorgabe arbeit/repo) von jedem Paket
+suissetux-* die neuste Fassung und prüft .desktop, Dienstmenüs, .notifyrc, .directory, polkit-Meldungen und .po-Dateien im Quelltext. Rückgabe 1, wenn etwas fehlt."""
+import glob, os, re, subprocess, sys, tempfile, xml.etree.ElementTree as ET
+B = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); O = sys.argv[1] if len(sys.argv) > 1 else B + '/arbeit/repo'
+SPR = ('de', 'fr', 'it', 'en'); fehlt = []; zahl = 0
+def desktop(p, n):
+    global zahl; gruppe = ''; werte = {}
+    for z in open(p, encoding='utf-8', errors='replace'):
+        z = z.rstrip('\n')
+        if z.startswith('['): gruppe = z; continue
+        m = re.match(r'(Name|Comment|GenericName|Keywords|X-KDE-Submenu)(?:\[([^\]]+)\])?\s*=\s*(.*)', z)
+        if m: werte.setdefault((gruppe, m[1]), {})[m[2] or ''] = m[3]
+    versteckt = re.search(r'^(NoDisplay|Hidden)=true', open(p, encoding='utf-8', errors='replace').read(), re.M)
+    for (g, k), w in werte.items():
+        if g.startswith('[Event/'): continue  # zeigt nur die KDE-Einstellung für Mitteilungen, die es hier nicht gibt
+        zahl += 1; da = set(x.split('_')[0] for x in w if x); f = [s for s in SPR if s not in da]
+        # Ohne Zusatz gilt die Zeile für die eine fehlende Sprache; Eigennamen ohne jede Übersetzung sind in Ordnung
+        if len(f) > 1 and (da or not re.fullmatch(r'(Sui|Suisse)[\w-]*( .*)?|[A-Z][\w-]*', w.get('', ''))) and not (versteckt and not da): fehlt.append(f'{n}: {g} {k}={w.get("", "")} fehlt {",".join(f)}')
+def policy(p, n):
+    global zahl
+    for a in ET.parse(p).getroot().iter('action'):
+        for k in ('description', 'message'):
+            v = a.findall(k)
+            if v: zahl += 1; da = set((x.get('{http://www.w3.org/XML/1998/namespace}lang') or '').split('_')[0] for x in v); f = [s for s in SPR if s not in da]
+            if v and len(f) > 1: fehlt.append(f'{n}: {a.get("id")} {k} fehlt {",".join(f)}')
+neu = {}
+for d in sorted(glob.glob(O + '/suissetux-*.deb'), key=os.path.getmtime): neu[os.path.basename(d).split('_')[0]] = d
+with tempfile.TemporaryDirectory() as t:
+    for name, d in sorted(neu.items()):
+        z = f'{t}/{name}'; subprocess.run(['dpkg-deb', '-x', d, z], check=True)
+        for o, _, v in os.walk(z):
+            for x in v:
+                p = os.path.join(o, x); n = name + p[len(z):]
+                if os.path.islink(p): continue
+                # Sprachnamen im abgeschlossenen KWin: unveränderte Dateien von KDE, bei uns nirgends zu sehen
+                if x == 'kf6_entry.desktop' and '/opt/suissetux-kwin/' in p: continue
+                if x.endswith(('.desktop', '.notifyrc', '.directory')): desktop(p, n)
+                elif x.endswith('.policy'): policy(p, n)
+for p in glob.glob(B + '/quellen/**/*.po', recursive=True):
+    if '/target/' in p: continue
+    t = open(p, encoding='utf-8').read(); zahl += t.count('\nmsgid '); leer = len(re.findall(r'\nmsgid (?!"")[^\n]*\n(?:"[^\n]*\n)*msgstr ""\n(?!")', t)); schwach = t.count('#, fuzzy')
+    if leer or schwach: fehlt.append(f'{p[len(B) + 1:]}: {leer} leer, {schwach} unsicher')
+print('\n'.join(fehlt)); print(f'{len(neu)} Pakete, {zahl} Texte, {len(fehlt)} Lücken'); sys.exit(bool(fehlt))

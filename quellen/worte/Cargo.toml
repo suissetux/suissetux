@@ -1,0 +1,14 @@
+[workspace]
+[package]
+name = "suissetux-worte"
+description = "SuisseTux: Schweizer Schreibweise und eigene Worte für die Texte der KDE-Programme"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

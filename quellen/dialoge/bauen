@@ -1,0 +1,13 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# Baut die Dialoge: bauen [check|test|build --release …]. Fehlt das Entwicklerpaket von xkbcommon, genügt dessen
+# Laufzeitbibliothek (gleiches Vorgehen wie quellen/schale/bauen).
+set -e; H=$(cd "$(dirname "$0")" && pwd); Z=${CARGO_TARGET_DIR:-$H/../../arbeit/ziel-dialoge}; mkdir -p "$Z/pc"
+B=$(cd "$H/../.." && pwd); . "$B/werkzeug/compiler"
+export CARGO_TARGET_DIR=$(cd "$Z" && pwd); PC=$CARGO_TARGET_DIR/pc; L=/usr/lib/x86_64-linux-gnu
+ersatz() { pkg-config --exists "$1" 2>/dev/null && return; ln -sf "$L/lib$2.so.0" "$PC/lib$2.so"; printf 'Name: %s\nDescription: %s\nVersion: %s\nLibs: -l%s\nCflags:\n' "$1" "$1" "$3" "$2" > "$PC/$1.pc"; }
+ersatz xkbcommon xkbcommon 1.5.0
+. "$B/werkzeug/rustpfade"; export CARGO_ENCODED_RUSTFLAGS="$CARGO_ENCODED_RUSTFLAGS"$'\x1f-L\x1f'"native=$PC" PKG_CONFIG_PATH="$PC:$PKG_CONFIG_PATH"
+# Tests lassen nichts im persönlichen Ordner zurück und nehmen die Schriften aus dem Projekt
+if [ "$1" = test ]; then T=$CARGO_TARGET_DIR/testheim; mkdir -p "$T"; export XDG_CONFIG_HOME="$T/config" XDG_DATA_HOME="$T/daten" XDG_CACHE_HOME="$T/cache" SUISSETUX_SCHRIFTEN="$H/../schrift"; fi
+cd "$H"; [ $# = 0 ] && set -- build; exec nice cargo "$1" -j 8 "${@:2}"

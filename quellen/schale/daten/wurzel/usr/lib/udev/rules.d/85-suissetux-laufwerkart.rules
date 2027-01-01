@@ -1,0 +1,2 @@
+# Externe SSD, Festplatte, Speicherkarte oder USB-Stick: Symbol für Dolphin und andere Programme (UDisks „HintIconName“)
+ACTION!="remove", SUBSYSTEM=="block", KERNEL=="sd*|nvme*|mmcblk*|dm-*", ENV{UDISKS_ICON_NAME}=="", IMPORT{program}="/usr/lib/suissetux/laufwerkart %k"

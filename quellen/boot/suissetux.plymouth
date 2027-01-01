@@ -1,0 +1,9 @@
+[Plymouth Theme]
+Name=SuisseTux
+Description=SuisseTux-Startbild mit Passwortabfrage
+ModuleName=script
+Font=Figtree
+
+[script]
+ImageDir=/usr/share/plymouth/themes/suissetux
+ScriptFile=/usr/share/plymouth/themes/suissetux/suissetux.script

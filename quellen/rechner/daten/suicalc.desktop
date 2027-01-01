@@ -1,0 +1,41 @@
+[Desktop Entry]
+Type=Application
+Name=Sui-Calc
+GenericName=Calculator
+GenericName[de]=Taschenrechner
+GenericName[fr]=Calculatrice
+GenericName[it]=Calcolatrice
+Comment=Calculate, draw functions, convert units and currencies
+Comment[de]=Rechnen, Funktionen zeichnen, Einheiten und Währungen umrechnen
+Comment[fr]=Calculer, tracer des fonctions, convertir unités et devises
+Comment[it]=Calcolare, disegnare funzioni, convertire unità e valute
+Keywords=calculator;calc;math;arithmetic;scientific;graphing;programmer;hex;binary;converter;units;currency;exchange rate;date;percent;
+Keywords[de]=Rechner;Taschenrechner;Calc;Rechnen;Mathematik;Wissenschaftlich;Grafik;Funktion;Programmierer;Hex;Binär;Umrechner;Konverter;Einheiten;Währung;Wechselkurs;Datum;Prozent;
+Keywords[fr]=calculatrice;calculette;calc;calculer;mathématiques;scientifique;graphique;fonction;programmeur;hexadécimal;binaire;convertisseur;unités;devises;taux de change;date;pour cent;
+Keywords[it]=calcolatrice;calcolatore;calc;calcolare;matematica;scientifica;grafico;funzione;programmatore;esadecimale;binario;convertitore;unità;valuta;cambio;data;percentuale;
+Exec=suicalc %u
+Icon=suicalc
+Terminal=false
+Categories=Office;Calculator;
+MimeType=x-scheme-handler/calculator;
+StartupNotify=true
+StartupWMClass=suicalc
+Actions=Standard;Wissenschaftlich;Programmierer;
+
+[Desktop Action Standard]
+Name=Standard
+Exec=suicalc standard
+
+[Desktop Action Wissenschaftlich]
+Name=Scientific
+Name[de]=Wissenschaftlich
+Name[fr]=Scientifique
+Name[it]=Scientifica
+Exec=suicalc wissenschaftlich
+
+[Desktop Action Programmierer]
+Name=Programmer
+Name[de]=Programmierer
+Name[fr]=Programmeur
+Name[it]=Programmatore
+Exec=suicalc programmierer

@@ -1,0 +1,159 @@
+--- a/libfprint/drivers/cs9711/cs9711.c
++++ b/libfprint/drivers/cs9711/cs9711.c
+@@ -26,6 +26,7 @@
+ #include "cs9711.h"
+ #include "sigfm/sigfm.h"
+ #include <math.h>
++#include <time.h>
+ 
+ G_DEFINE_TYPE (FpDeviceCs9711, fpi_device_cs9711, FP_TYPE_IMAGE_DEVICE)
+ 
+@@ -250,13 +251,63 @@
+   // fpi_ssm_mark_completed (ssm);
+ }
+ 
++/* TRUE once after every system sleep. CLOCK_BOOTTIME keeps running while the
++ * machine sleeps and CLOCK_MONOTONIC does not, so their difference grows by
++ * the time slept. */
++static gboolean
++m_system_slept (void)
++{
++  static gint64 seen_ms = 0;
++  struct timespec boot, mono;
++  gint64 slept_ms;
++
++  if (clock_gettime (CLOCK_MONOTONIC, &mono) || clock_gettime (CLOCK_BOOTTIME, &boot))
++    return FALSE;
++
++  slept_ms = (gint64) (boot.tv_sec - mono.tv_sec) * 1000 + (boot.tv_nsec - mono.tv_nsec) / 1000000;
++  if (slept_ms - seen_ms < 300)
++    return FALSE;
++
++  seen_ms = slept_ms;
++  return TRUE;
++}
++
++static void m_init_start (FpDeviceCs9711 *self);
++
+ /* Complete init sequential state machine */
+ static void
+-m_init_complete (FpiSsm *ssm, FpDevice *dev, GError *error) //TODO: done
++m_init_complete (FpiSsm *ssm, FpDevice *dev, GError *error)
+ {
++  FpDeviceCs9711 *self = FPI_DEVICE_CS9711 (dev);
++
++  /* A sensor that does not answer (seen after system sleep) only comes back
++   * with a USB reset. Try that once before giving up. */
++  if (error && self->init_resets == 0 &&
++      !g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
++    {
++      g_autoptr(GError) reset_error = NULL;
++
++      self->init_resets++;
++      fp_warn ("Init failed (%s), resetting the sensor", error->message);
++      if (g_usb_device_reset (fpi_device_get_usb_device (dev), &reset_error))
++        {
++          g_error_free (error);
++          self->init_drains = 0;
++          m_init_start (self);
++          return;
++        }
++      fp_warn ("USB reset failed: %s", reset_error->message);
++    }
++
+   fpi_image_device_activate_complete (FP_IMAGE_DEVICE (dev), error);
+ }
+ 
++static void
++m_init_start (FpDeviceCs9711 *self)
++{
++  fpi_ssm_start (fpi_ssm_new (FP_DEVICE (self), m_init_state, M_INIT_STATE_COUNT), m_init_complete);
++}
++
+ /************************** SCAN SSM *************************************/
+ 
+ enum {
+@@ -531,7 +582,6 @@
+ dev_activate (FpImageDevice *dev)
+ {
+   FpDeviceCs9711 *self = FPI_DEVICE_CS9711 (dev);
+-  FpiSsm *ssm;
+ 
+   g_clear_object (&self->cancellable);
+   self->cancellable = g_cancellable_new ();
+@@ -539,10 +589,9 @@
+   self->scan_retries = 0;
+   self->blank_frames = 0;
+   self->init_drains = 0;
++  self->init_resets = 0;
+ 
+-  /* Start init ssm */
+-  ssm = fpi_ssm_new (FP_DEVICE (dev), m_init_state, M_INIT_STATE_COUNT);
+-  fpi_ssm_start (ssm, m_init_complete);
++  m_init_start (self);
+ }
+ 
+ /* Deactivate device */
+@@ -587,6 +636,18 @@
+   FpDeviceCs9711 *self = FPI_DEVICE_CS9711 (dev);
+   GError *error = NULL;
+ 
++  /* After system sleep the sensor may still be in the middle of the scan that
++   * was cancelled, or have lost its calibration. Start from a clean state. */
++  if (m_system_slept ())
++    {
++      g_autoptr(GError) reset_error = NULL;
++
++      if (g_usb_device_reset (fpi_device_get_usb_device (FP_DEVICE (dev)), &reset_error))
++        fp_dbg ("Sensor reset after system sleep");
++      else
++        fp_warn ("USB reset after system sleep failed: %s", reset_error->message);
++    }
++
+   /* Claim usb interface */
+   if (!g_usb_device_claim_interface (fpi_device_get_usb_device (FP_DEVICE (dev)), 0, 0, &error))
+     fp_warn ("Could not claim USB interface: %s", error ? error->message : "unknown");
+@@ -648,6 +709,10 @@
+   dev_class->id_table = id_table;
+   dev_class->scan_type = FP_SCAN_TYPE_PRESS;
+   dev_class->nr_enroll_stages = 20;
++  /* The sensor detects the touch by itself and only takes an image then, so
++   * waiting does not heat it up. Without this libfprint would refuse it after
++   * about three minutes on the lock screen. */
++  dev_class->temp_hot_seconds = -1;
+ 
+   img_class->algorithm = FPI_PRINT_SIGFM;
+   img_class->img_open = dev_open;
+--- a/libfprint/drivers/cs9711/cs9711.h
++++ b/libfprint/drivers/cs9711/cs9711.h
+@@ -44,7 +44,8 @@
+   guint         scan_retries;
+   gint64        scan_sent_us;
+   guint         blank_frames;
+-  guint         init_drains;    /* stale data discarded during init */   /* consecutive empty frames discarded */
++  guint         init_drains;    /* stale data discarded during init */
++  guint         init_resets;    /* USB resets tried during this activation */
+ };
+ 
+ G_DECLARE_FINAL_TYPE (FpDeviceCs9711, fpi_device_cs9711, FPI, DEVICE_CS9711, FpImageDevice)
+--- a/libfprint/fp-device.c
++++ b/libfprint/fp-device.c
+@@ -922,7 +922,9 @@
+       return;
+     }
+ 
+-  if (priv->current_task || priv->is_suspended)
++  /* A device that vanished during system sleep never resumes. It must still be
++   * closed, otherwise the context keeps the dead device forever. */
++  if (priv->current_task || (priv->is_suspended && !priv->is_removed))
+     {
+       g_task_return_error (task,
+                            fpi_device_error_new (FP_DEVICE_ERROR_BUSY));
+@@ -1063,6 +1065,7 @@
+ 
+   if (priv->is_removed)
+     {
++      priv->is_suspended = FALSE;
+       g_task_return_error (task,
+                            fpi_device_error_new (FP_DEVICE_ERROR_REMOVED));
+       return;

@@ -1,0 +1,35 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# bildtakt/pruefen: Prüft am echten KWin-Paket aus Debian (ohne root, ohne VM), dass VRR von selbst aus ist und eine Wahl des Benutzers bleibt.
+# KWin gibt jedem neuen Bildschirm „Never“ (6.8.4: src/outputconfigurationstore.cpp:752). Darum braucht die Schale dafür keinen eigenen Code. Gedachte Bildschirme stehen in der eigenen Fassung auf „Automatic“, darum läuft dieser Test nur mit dem Paket aus Debian.
+# Vor jeder Ausgabe der ISO und nach jeder neuen KWin-Fassung laufen lassen: Schlägt es fehl, hat KWin seine Vorgabe geändert.
+set -euo pipefail; B=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
+if [ "${1:-}" = innen ]; then          # im Namensraum: Der Baum liegt im Arbeitsspeicher und verschwindet am Ende von selbst
+  R=/mnt; mount -t tmpfs -o size=4G tmpfs $R; tar -C $R --numeric-owner --xattrs --xattrs-include='*' --exclude='./dev/*' -xpf - < <(if [ $# -gt 1 ]; then shift; mmdebstrap --quiet --mode=root "$@"; else cat; fi); cp "$B/quellen/bildtakt/pruefen" $R/root/pruefen; exec "$B/werkzeug/chr" $R bash /root/pruefen baum
+fi
+if [ "${1:-}" != baum ]; then
+  . "$B/werkzeug/umgebung"; . "$B/werkzeug/quellen"
+  A=(--variant=apt --aptopt='APT::Install-Recommends "false"' --aptopt='Acquire::Languages "none"' --include=kwin-wayland,libkscreen-bin,libcap2-bin,dbus-daemon,qt6-wayland,kscreen,kded6,libgl1-mesa-dri
+    trixie - "${DEBIAN[@]}")
+  # Ohne newuidmap entsteht der Baum gleich in der Bau-VM (werkzeug/ns), sonst hier im Namensraum
+  if command -v newuidmap > /dev/null; then mmdebstrap --quiet --mode=unshare "${A[@]}" | "$B/werkzeug/ns" bash "$B/quellen/bildtakt/pruefen" innen; else "$B/werkzeug/ns" bash "$B/quellen/bildtakt/pruefen" innen "${A[@]}"; fi
+  exit
+fi
+export XDG_RUNTIME_DIR=/run/pruef HOME=/root/heim; export XDG_CONFIG_HOME=$HOME/.config; mkdir -p $XDG_RUNTIME_DIR $XDG_CONFIG_HOME; chmod 700 $XDG_RUNTIME_DIR
+kwin() { # kwin <Anzahl Bildschirme> [Befehl]: startet KWin mit gedachten Bildschirmen, führt den Befehl aus, beendet KWin
+  timeout 60 dbus-run-session -- bash -c 'kwin_wayland --virtual --no-lockscreen --no-global-shortcuts --output-count "$0" --width 1280 --height 720 --socket pruef 2> /tmp/kwin.log & k=$!
+    for i in {1..100}; do [ -S "$XDG_RUNTIME_DIR/pruef" ] && break; sleep .1; done; sleep 1; export WAYLAND_DISPLAY=pruef QT_QPA_PLATFORM=wayland XDG_SESSION_TYPE=wayland
+    KDE_FULL_SESSION=true KDE_SESSION_VERSION=6 kded6 2> /tmp/kded.log & d=$!; sleep 4; dbus-send --session --print-reply --dest=org.kde.kded6 /kded org.kde.kded6.loadedModules > /tmp/module
+    [ $# = 0 ] || timeout 15 "$@"; kill $d $k; wait || true' "$@"; }
+soll() { # soll <Name> <Werte aller Bildschirme>
+  local ist; ist=$(sed -n 's/.*"vrrPolicy": "\(.*\)".*/\1/p' "$XDG_CONFIG_HOME/kwinoutputconfig.json" | paste -sd' '); [ "$ist" = "$2" ] && echo "gut: $1 ($ist)" || { echo "FEHLER: $1: ist „$ist“, soll „$2“"; exit 1; }; }
+dpkg-query -W kwin-wayland
+kwin 1; soll "neuer Bildschirm: VRR aus" "Never"
+kwin 1 kscreen-doctor output.Virtual-0.vrrpolicy.automatic > /dev/null; soll "Wahl des Benutzers gespeichert" "Automatic"
+kwin 2; soll "zweiter Bildschirm neu: aus, Wahl beim ersten bleibt" "Automatic Never"
+kwin 1; kwin 2; soll "nach Ab- und Anstecken unverändert" "Automatic Never"
+# Das Modul „kscreen“ hat selbst die Vorgabe „Automatic“. Es darf nur unter X11 laufen (kded/kscreen.json.in: OnlyShowOnQtPlatforms xcb)
+# Ohne KDE_FULL_SESSION lädt kded6 gar keine Module, der Test wäre blind; darum muss „remotenotifier“ da sein. Gegenprobe vom 28.12.2026: unter X11 lädt kded6 kscreen.
+grep -q '"remotenotifier"' /tmp/module || { echo 'FEHLER: kded6 lädt keine Module, Prüfung nicht aussagekräftig'; exit 1; }
+ls /usr/lib/*/qt6/plugins/kf6/kded/kscreen.so > /dev/null; if grep -q '"kscreen"' /tmp/module; then echo 'FEHLER: kded6 lädt kscreen unter Wayland'; exit 1; fi; echo "gut: kded6 läuft, kscreen ist installiert, aber nicht geladen"
+getcap /usr/bin/kwin_wayland | grep -q cap_sys_nice && echo "gut: KWin darf Echtzeit-Vorrang nutzen" || { echo "FEHLER: cap_sys_nice fehlt an kwin_wayland"; exit 1; }

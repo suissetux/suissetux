@@ -1,0 +1,12 @@
+# SuisseTux: Was ein kleiner Helfer mit Administratorrechten braucht: Bibliotheken, Sprache, Namen der Konten. Alles andere nennt sein Profil einzeln.
+  include <abstractions/base>
+  include <abstractions/consoles>
+  include <abstractions/suissetux-allgemein>
+  /etc/{passwd,group,nsswitch.conf,machine-id} r,
+  @{PROC}/@{pid}/{stat,status,cgroup,mountinfo,mounts,fd/,comm} r,
+  @{PROC}/{,1/}{stat,status,cmdline,meminfo,uptime,environ,sched} r,
+  @{PROC}/sys/kernel/{osrelease,random/boot_id,random/uuid,cap_last_cap,seccomp/actions_avail} r,
+  @{sys}/devices/system/{cpu,node}/{,**} r,
+  @{sys}/fs/cgroup/{,**} r,
+  unix (send, receive, getattr, getopt, shutdown),
+  signal receive,

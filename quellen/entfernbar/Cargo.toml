@@ -1,0 +1,9 @@
+[package]
+name = "entfernbar"
+description = "SuisseTux: Lässt sich ein Programm gefahrlos deinstallieren, und welche Symbole gehören danach weg?"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+[workspace]
+[dependencies]

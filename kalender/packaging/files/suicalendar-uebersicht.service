@@ -1,0 +1,15 @@
+[Unit]
+Description=SuiCalendar: Übersicht über der Leiste
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=dbus
+BusName=org.suissetux.Calendar
+ExecStart=/usr/bin/suicalendar --hintergrund
+
+NoNewPrivileges=yes
+LockPersonality=yes
+RestrictRealtime=yes
+SystemCallArchitectures=native
+UMask=0077

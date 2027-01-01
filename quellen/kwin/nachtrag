@@ -1,0 +1,5 @@
+# Fassung  Datei           Warum (plugins/…: Module, die KWin vor seinen eigenen lädt; ausgeliefert mit suissetux-rahmen)
+# Ab der nächsten Fassung steckt die Korrektur aus patches/ schon drin; dann hier streichen
+6.8.4-3    hdrcalibrator   Absturz nach der ersten Seite (patches/kscreen/hdr-kalibrierung-absturz.patch)
+6.8.4-3    plugins/org.kde.kdecoration3/org.suissetux.rahmen.so   Lichtkante der Titelleiste brach an den Ecken ab
+6.8.4-3    plugins/styles/suissetux6.so                           Menüs von KWin selbst: Glas und Umrandung des Designs

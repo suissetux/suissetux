@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.suissetux.SuiCalendar</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>SuiCalendar</name>
+  <summary>Calendar and tasks</summary>
+  <summary xml:lang="de">Kalender und Aufgaben</summary>
+  <summary xml:lang="fr">Calendrier et tâches</summary>
+  <summary xml:lang="it">Calendario e attività</summary>
+  <description>
+    <p>Events and tasks in one place – on this computer, Nextcloud/CalDAV and Google – with reminders and an overview above the panel.</p>
+    <p xml:lang="de">Termine und Aufgaben an einem Ort – auf diesem Computer, Nextcloud/CalDAV und Google – mit Erinnerungen und einer Übersicht über der Leiste.</p>
+    <p xml:lang="fr">Rendez-vous et tâches au même endroit – sur cet ordinateur, Nextcloud/CalDAV et Google – avec rappels et un aperçu au-dessus de la barre.</p>
+    <p xml:lang="it">Appuntamenti e attività in un unico posto – su questo computer, Nextcloud/CalDAV e Google – con promemoria e una panoramica sopra la barra.</p>
+  </description>
+  <developer id="org.suissetux"><name>SuisseTux</name></developer>
+  <content_rating type="oars-1.1"/>
+  <launchable type="desktop-id">suicalendar.desktop</launchable>
+  <categories><category>Office</category><category>Calendar</category></categories>
+  <releases><release version="0.1.0" date="2026-12-27"/></releases>
+</component>

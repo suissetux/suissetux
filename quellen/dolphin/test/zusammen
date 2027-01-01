@@ -1,0 +1,11 @@
+#!/usr/bin/python3 -I
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# zusammen <aus.png> <x1,y1,x2,y2> <a.png> …: schneidet gleiche Ausschnitte und legt sie nebeneinander
+import sys, os
+from PIL import Image
+P = os.path.join(os.path.dirname(os.path.realpath(__file__)), "../../../arbeit/bilder-dolphin/")
+k = tuple(map(int, sys.argv[2].split(",")))
+b = [Image.open(P + n).crop(k).convert("RGB") for n in sys.argv[3:]]
+o = Image.new("RGB", (sum(x.width for x in b), b[0].height)); x = 0
+for i in b: o.paste(i, (x, 0)); x += i.width
+o.save(P + sys.argv[1])

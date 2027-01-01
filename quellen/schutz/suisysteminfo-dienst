@@ -1,0 +1,30 @@
+# SuisseTux: Dienst von Sui-Systeminfo. Läuft als root, liest aber nur zwei Orte: die Tabelle der Speichermodule und die
+# Energiezähler des Prozessors. Er schreibt nichts, startet nichts, kommt nicht ins Netz und sieht keine persönlichen Dateien.
+# Gilt zusätzlich zur Abschottung in suisysteminfo-dienst.service. Was systemd vorher ausführt (modprobe), läuft ohne dieses Profil.
+# Eigene Zusätze: /etc/apparmor.d/local/suisysteminfo-dienst
+abi <abi/4.0>,
+include <tunables/global>
+
+# attach_disconnected: Der Dienst hat eigene Einhängepunkte; das Protokoll von systemd liegt ausserhalb davon
+profile suisysteminfo-dienst /usr/libexec/suissetux/suisysteminfo-dienst flags=(attach_disconnected) {
+  include <abstractions/base>
+
+  /usr/libexec/suissetux/suisysteminfo-dienst r,
+  /sys/firmware/dmi/tables/DMI r,
+  /sys/class/powercap/ r,
+  /sys/devices/virtual/powercap/intel-rapl/** r,
+
+  # Systembus: eigener Name, Rückfrage bei polkit, Antworten an die App
+  /run/dbus/system_bus_socket rw,
+  dbus bind bus=system name=org.suissetux.Systeminfo,
+  dbus send bus=system path=/org/freedesktop/DBus interface=org.freedesktop.DBus member={Hello,RequestName,ReleaseName,AddMatch,RemoveMatch,GetNameOwner,NameHasOwner} peer=(name=org.freedesktop.DBus),
+  dbus receive bus=system path=/org/freedesktop/DBus interface=org.freedesktop.DBus member={NameAcquired,NameLost,NameOwnerChanged} peer=(name=org.freedesktop.DBus),
+  dbus send bus=system path=/org/freedesktop/PolicyKit1/Authority interface=org.freedesktop.PolicyKit1.Authority member=CheckAuthorization peer=(name=org.freedesktop.PolicyKit1),
+  dbus receive bus=system path=/org/suissetux/Systeminfo interface=org.suissetux.Systeminfo1 member={Speichermodule,Verbrauch},
+  dbus receive bus=system interface=org.freedesktop.DBus.{Introspectable,Peer},
+
+  # Sui-Systeminfo zeigt laufende Programme samt Auslastung
+  ptrace (readby) peer={suisysteminfo,suissetux-firewall-stand,suissetux-schutzstand,suidialog},
+
+  include if exists <local/suisysteminfo-dienst>
+}

@@ -1,0 +1,49 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+RUST=$Q/schale
+D=$Q/schale; ZS=$B/arbeit/ziel-schale
+# Im Unterprozess: bauen setzt eigene Umgebungswerte. Die Prüfung braucht deutsche Texte.
+(export CARGO_TARGET_DIR="$ZS"; "$D/bauen" build --release --quiet
+  # Zwei Prüfungen gelten nur für gewöhnliche Benutzer. In der Bauumgebung läuft alles als root, darum wechseln sie vorher das Konto
+  A=(andere_laufwerke ohne_platz); if [ "$(id -u)" != 0 ]; then LANG=de_CH.UTF-8 still "$D/bauen" test --release
+  else LANG=de_CH.UTF-8 still "$D/bauen" test --release -- --skip "${A[0]}" --skip "${A[1]}"
+    export CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUNNER="setpriv --reuid=1000 --regid=1000 --clear-groups"; for a in "${A[@]}"; do LANG=de_CH.UTF-8 still "$D/bauen" test --release "$a"; done; fi)
+x "$ZS/release/suissetux-schale" "$Z/usr/bin/suissetux-schale"; x "$ZS/release/suissetux-sitzung" "$Z/usr/bin/suissetux-sitzung"; x "$ZS/release/suissetux-laufwerkart" "$Z/usr/lib/suissetux/laufwerkart"
+# Handy: merkt in wenigen Sekunden, wenn es weg ist (KDE Connect und sshfs warten sonst bis zu zwei Stunden)
+x "$ZS/release/suissetux-sshfs" "$Z/usr/lib/suissetux/handy/sshfs"; i -t "$Z/usr/lib/suissetux/handy" "$ZS/release/libsuihandy.so"
+# Konsole: Profil mit passender Grösse und der Übersicht beim Start; ein zweites mit hellen Farben, zwischen beiden wechselt die Schale (konsole.rs)
+x "$ZS/release/suissetux-terminal" "$Z/usr/lib/suissetux/terminal"; i -t "$Z/usr/share/suissetux/terminal" "$Q/desktop/terminal/logo.txt"; i -t "$Z/etc/xdg/fastfetch" "$Q/desktop/terminal/config.jsonc"; i -t "$Z/usr/share/konsole" "$Q"/desktop/terminal/SuisseTux*.{profile,colorscheme}; i -t "$Z/etc/xdg" "$Q/desktop/terminal/konsolerc"
+cp -r --no-preserve=ownership "$D/daten/wurzel/." "$Z/"
+# Protokoll der Bildausgabe (Hinweise bei Bildfehlern)
+x "$R/suissetux-bildausgabe" "$Z/usr/lib/suissetux/bildausgabe"
+# Symbole: beide Sätze und alle Ordnerfarben. Neu zeichnen mit werkzeug/symbole-erzeugen; fehlt ein Name oder ist ein Bild kaputt, bricht der Bau hier ab.
+# Die Bilder der eigenen Programme in hicolor (sui…) bringt jedes Programm in seinem Paket selbst mit
+"$B/werkzeug/symbole-pruefen"
+mkdir -p "$Z/usr/share/icons/hicolor/scalable/apps"; cp -r --no-preserve=ownership "$Q"/grafik/aus/symbole/suissetux* "$Z/usr/share/icons/"; cp --no-preserve=ownership "$Q"/grafik/aus/symbole/hicolor/scalable/apps/suissetux-*.svg "$Z/usr/share/icons/hicolor/scalable/apps/"
+# KDE Connect sucht sonst pro Minute 40 Sekunden lang über Bluetooth nach Handys; das kostet Akku und stört Kopfhörer. Über WLAN bleibt alles gleich.
+# Seit 25.12 heisst der Teil in dieser Datei AsyncLinkProvider, der alte Name steht für ältere Fassungen daneben. Wieder an: Zeile in ~/.config/kdeconnect/config löschen
+mkdir -p "$Z/etc/skel/.config/kdeconnect"; printf '[General]\ndisabled_providers=AsyncLinkProvider, BluetoothLinkProvider\n' > "$Z/etc/skel/.config/kdeconnect/config"
+# Benutzerbilder zur Auswahl (Einstellungen, Installer)
+i -t "$Z/usr/share/suissetux/benutzerbilder" "$Q"/grafik/aus/benutzerbilder/*.png
+# Hintergrundbilder der Distribution; das Bild der Anmeldung gehört nicht in die Auswahl
+mkdir -p "$Z/usr/share/wallpapers"; for h in "$Q"/desktop/hintergrund/*; do [ "${h##*-}" = Anmeldung ] || cp -r --no-preserve=ownership "$h" "$Z/usr/share/wallpapers/"; done
+# Nur eigene Hintergrundbilder: „Nuvole“ von KDE steckt im Paket breeze-wallpaper, und breeze verlangt das fest. Darum packt dpkg die Dateien gar nicht erst aus
+mkdir -p "$Z/etc/dpkg/dpkg.cfg.d" "$Z/DEBIAN"; printf '# SuisseTux: Das Hintergrundbild „Nuvole“ von KDE wird nicht installiert\npath-exclude=/usr/share/wallpapers/Next\npath-exclude=/usr/share/wallpapers/Next/*\n' > "$Z/etc/dpkg/dpkg.cfg.d/50-suissetux-hintergrund"
+cat > "$Z/DEBIAN/postinst" <<'X'
+#!/bin/sh
+set -e
+# Was schon ausgepackt ist, geht einmal weg
+if [ "$1" = configure ]; then rm -rf /usr/share/wallpapers/Next; fi
+X
+"$Q/laufwerk/bauen" "$Z/usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/kded"
+# Die Beschreibung der allgemeinen KDE-Meldungen ist von uns; bringt später plasma-workspace die eigene mit, liegt sie daneben. Ebenso der Start von KDE Connect über D-Bus
+mkdir -p "$Z/DEBIAN"; cat > "$Z/DEBIAN/preinst" <<'X'
+#!/bin/sh
+set -e
+if [ "$1" = install ] || [ "$1" = upgrade ]; then for d in /usr/share/knotifications6/plasma_workspace.notifyrc /usr/share/dbus-1/services/org.kde.kdeconnect.service; do dpkg-divert --package suissetux-desktop --add --rename --divert "$d.kde" "$d" >/dev/null; done; fi
+X
+cat > "$Z/DEBIAN/postrm" <<'X'
+#!/bin/sh
+set -e
+if [ "$1" = remove ]; then for d in /usr/share/knotifications6/plasma_workspace.notifyrc /usr/share/dbus-1/services/org.kde.kdeconnect.service; do dpkg-divert --package suissetux-desktop --remove --rename --divert "$d.kde" "$d" >/dev/null; done; fi
+X
+paket suissetux-desktop "suissetux-release, suissetux-boot, suissetux-rahmen, suissetux-snap, suissetux-dateien, suissetux-zeiger, suissetux-klang, suissetux-designs, kde-cli-tools, udisks2, alsa-ucm-conf, alsa-topology-conf, alsa-utils, kwin-wayland, kwin-common, kwin-data, libglib2.0-bin, milou, libkscreenlocker6, sddm, xwayland, wl-clipboard, x11-xserver-utils, xsettingsd, sonnet6-plugins, libkf6wallet6, libkf6solid6, libkf6widgetsaddons6, libkf6windowsystem6, libkf6dbusaddons6, dbus-user-session, polkit-kde-agent-1, powerdevil, kded6, plasma-integration, breeze, kf6-breeze-icon-theme, librsvg2-common, xdg-desktop-portal, xdg-desktop-portal-kde, qt6-svg-plugins, qml6-module-qtquick, qml6-module-qtquick-window, qml6-module-qtquick-effects, libpulse0, libxkbcommon0, libc6, fastfetch" "SuisseTux: Desktop mit Taskleiste, Startmenü, Schnelleinstellungen und Sitzung"

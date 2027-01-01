@@ -1,0 +1,11 @@
+# SuisseTux: AppImages einrichten, aktualisieren und entfernen (suisoftware und sein Zeitgeber).
+  owner @{HOME}/AppImages/{,**} rwkl,
+  owner @{HOME}/.local/share/applications/{,**} rwkl,
+  owner @{HOME}/.local/share/icons/{,**} rwkl,
+  owner @{HOME}/.local/share/suissetux/{,**} rwkl,
+  # Verknüpfungen auf dem Desktop; der Ordner heisst in jeder Sprache anders
+  owner @{HOME}/*/*.desktop rwl,
+  owner /{,var/}tmp/suisoftware-gpg-*/{,**} rwkl,
+  # Prüft Unterschriften mit einem leeren Schlüsselbund unter /tmp
+  /usr/bin/gpg ix,
+  /usr/bin/busctl ix,

@@ -1,0 +1,25 @@
+Hinweise zur Nutzung und Haftung
+# Ein freies Hobby-Projekt
+SuisseTux ist ein Hobby-Projekt. Es entsteht in der Freizeit, kostet nichts und verfolgt keine geschäftlichen Ziele. Hinter SuisseTux steht keine Firma. Es gibt keinen Anspruch auf Hilfe, auf Fehlerbehebung, auf Updates oder darauf, dass das Projekt weitergeführt wird.
+# Keine Verbindung zu Unternehmen
+SuisseTux gehört zu keinem Unternehmen und arbeitet mit keinem zusammen. Das gilt auch für Microsoft, Apple, Google, NVIDIA, AMD, Intel und alle anderen Hersteller, deren Namen im System vorkommen. Keines dieser Unternehmen hat SuisseTux geprüft, empfohlen oder unterstützt.
+SuisseTux baut auf freier Software und auf Paketen von Debian auf, ist aber nicht Debian und gehört nicht zum Debian-Projekt. Alle Namen und Marken gehören ihren Inhabern. Sie stehen nur da, um Geräte, Programme und Systeme zu bezeichnen.
+# Nutzung auf eigene Gefahr
+Sie verwenden SuisseTux auf eigene Gefahr. Sie erhalten es so, wie es ist, ohne jede Gewähr: weder für Fehlerfreiheit, Sicherheit und Verfügbarkeit noch dafür, dass es sich für einen bestimmten Zweck eignet oder mit Ihren Geräten funktioniert.
+SuisseTux wird mit Sorgfalt und nach bestem Wissen entwickelt. Trotzdem machen Menschen Fehler, und jede Software enthält welche. SuisseTux ist nicht für Einsätze gedacht, bei denen ein Fehler Menschen gefährden oder grosse Schäden verursachen kann, etwa in der Medizin, im Verkehr oder bei der Steuerung von Anlagen.
+# Keine Haftung
+Soweit es das Gesetz erlaubt, haften weder das Projekt SuisseTux noch die Personen, die es entwickeln oder daran mitwirken, auch nicht persönlich oder namentlich. Das gilt für direkte und indirekte Schäden jeder Art, zum Beispiel für verlorene oder beschädigte Daten, Schäden an Geräten, Ausfälle, Sicherheitslücken, entgangenen Gewinn, Folgeschäden und Ansprüche Dritter. Es gilt unabhängig vom Rechtsgrund.
+Ein Fehler ist keine Absicht: Aus Fehlern, Ausfällen oder Schäden lässt sich keine schädliche Absicht ableiten. Eine Haftung, die das Gesetz zwingend vorschreibt, bleibt bestehen. Ist ein Punkt dieser Hinweise ungültig, gelten die übrigen weiterhin.
+# Ihre Verantwortung
+Für Ihre Sicherheit, Ihren Datenschutz und Ihre Daten sind Sie selbst verantwortlich.
+• Die Installation löscht das gewählte Laufwerk. Das lässt sich nicht rückgängig machen.
+• Sichern Sie Ihre Daten vor der Installation und danach regelmässig, und zwar ausserhalb dieses PCs. Frühere Stände des Systems ersetzen keine Datensicherung.
+• Bewahren Sie Ihre Passwörter sicher auf. Ohne Passwort oder eingerichteten Sicherheitsschlüssel sind verschlüsselte Daten verloren. Niemand kann sie zurückholen, auch wir nicht: Es gibt keine Hintertür.
+• Installieren Sie Updates und halten Sie sich an die Gesetze Ihres Landes.
+# Datenschutz
+Die Programme von SuisseTux sammeln und senden keine Nutzungsdaten. Beim Laden von Programmen und Updates sehen die jeweiligen Server Ihre IP-Adresse, wie bei jedem Abruf im Internet. Welche Daten Programme und Dienste anderer Anbieter bearbeiten, bestimmen diese Anbieter.
+# Programme anderer Anbieter
+Zum System gehören Programme und Treiber anderer Anbieter, darunter auch solche, die keine freie Software sind. Für sie gelten die Lizenzen und Bedingungen dieser Anbieter.
+# Freie Software mit Herkunftsvermerk
+Die eigenen Programme von SuisseTux sind freie Software unter der GNU General Public License, Version 3 oder neuer. Sie dürfen sie verwenden, weitergeben, verändern und eigene Fassungen daraus machen.
+Bedingung ist, dass der Vermerk auf die Originalquelle SuisseTux (github.com/suissetux/suissetux) immer erhalten bleibt und veränderte Fassungen als solche gekennzeichnet sind. Wer den Vermerk entfernt, verliert diese Rechte.

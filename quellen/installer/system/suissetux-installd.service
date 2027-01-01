@@ -1,0 +1,16 @@
+[Unit]
+Description=SuisseTux-Installationsdienst
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/suissetux-installd
+RuntimeDirectory=suissetux-installer
+Restart=on-failure
+RestartSec=1
+# Eigene Einhängepunkte: nichts bleibt nach dem Ende hängen
+PrivateMounts=yes
+UMask=0022
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

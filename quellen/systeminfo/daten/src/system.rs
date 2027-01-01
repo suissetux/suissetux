@@ -1,0 +1,40 @@
+// Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+//! Betriebssystem und Oberfläche
+use crate::{anzeige::Bildschirm, bus::Bus, distro, format, grafik::Karte, modell::{Eintrag, Gruppe, Kopf, Liste, Ton}, paket::Pakete, text::{marke, sauber}, texte::{t, tf}, wurzel::Wurzel};
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct System { pub name: String, pub id: String, pub basis: String, pub version: String, pub kernel: String, pub edge: bool, pub rechner: String, pub installiert: Option<chrono::NaiveDate>, pub dateisystem: String, pub firewall: bool, pub apparmor: bool, pub kwin: String, pub wayland: bool, pub desktop: String, pub schrift: String }
+pub fn lesen(w: &Wurzel, p: &Pakete, sitzung: Option<&Bus>) -> System {
+    let o = distro::lesen(w, "/").unwrap_or_default(); let g = |k: &str| o.get(k).cloned().unwrap_or_default(); let u = rustix::system::uname(); let env = |k: &str| std::env::var(k).ok().map(|s| sauber(&s, 60)).unwrap_or_default();
+    // Das Datum, an dem das Dateisystem angelegt wurde
+    let installiert = std::fs::metadata(w.pfad("/")).ok().and_then(|m| m.created().ok()).map(|t| chrono::DateTime::<chrono::Local>::from(t).date_naive()).filter(|_| w.echt());
+    let m = crate::laufwerke::mounts(w); let e = m.iter().rfind(|m| m.ort == "/"); let krypt = crate::laufwerke::platten(w).iter().flat_map(|p| &p.partitionen).flat_map(|q| &q.blaetter).any(|b| b.entsperrt && e.is_some_and(|e| e.nummer == b.nummer || b.namen.contains(&e.quelle))); let fs = e.map(|e| match e.art.as_str() { "btrfs" => "Btrfs".into(), s => s.to_uppercase() }).unwrap_or_default();
+    let kwin = sitzung.and_then(|b| b.text("org.kde.KWin", "/KWin", "org.kde.KWin", "supportInformation")).and_then(|t| t.lines().find_map(|z| z.trim().strip_prefix("KWin version:").map(|v| sauber(v, 20)))).unwrap_or_default(); let roh = env("XDG_CURRENT_DESKTOP"); let desktop = roh.split(':').next().unwrap_or("").to_string();
+    let s = kern::einstellungen::Einstellungen::laden(); System {
+        basis: distro::basis(w, &o).filter(|_| g("ID") != "debian").unwrap_or_default(), name: g("NAME"), id: g("ID"), version: g("VERSION"), kernel: sauber(&u.release().to_string_lossy(), 60), edge: p.mit("linux-image-amd64").is_some_and(|x| x.1.contains("~bpo")), rechner: sauber(&u.nodename().to_string_lossy(), 64), installiert, dateisystem: if fs.is_empty() { fs } else if krypt { tf("{a} auf LUKS2", &[("{a}", &fs)]) } else { fs },
+        firewall: w.datei("/etc/ufw/ufw.conf").is_some_and(|t| t.lines().any(|z| z.trim().eq_ignore_ascii_case("ENABLED=yes"))), apparmor: w.text("/sys/module/apparmor/parameters/enabled").as_deref() == Some("Y"), kwin, wayland: env("XDG_SESSION_TYPE") == "wayland" || std::env::var_os("WAYLAND_DISPLAY").is_some(), desktop, schrift: Some(s.schriften.programme.art.clone()).filter(|a| !a.is_empty()).unwrap_or_else(|| "Figtree".into())
+    }
+}
+pub fn laufzeit(w: &Wurzel) -> String { w.zahl::<f64>("/proc/uptime").map(|s| format::dauer(s as u64)).unwrap_or_default() }
+/// „48 kHz“, solange etwas spielt
+fn abtastrate(w: &Wurzel) -> Option<u32> { w.ordner("/proc/asound").into_iter().filter(|n| n.starts_with("card") && n != "cards").flat_map(|k| w.ordner(&format!("/proc/asound/{k}")).into_iter().filter(|p| p.starts_with("pcm") && p.ends_with('p')).map(move |p| format!("/proc/asound/{k}/{p}/sub0/hw_params"))).find_map(|d| w.datei(&d)?.lines().find_map(|z| z.strip_prefix("rate: ")?.split(' ').next()?.parse().ok())) }
+impl System {
+    pub fn suissetux(&self) -> bool { self.id == "suissetux" }
+    pub fn titel(&self) -> String { if self.name.is_empty() { "Linux".into() } else { self.name.clone() } }
+    pub fn unterzeile(&self) -> String { let bit = if cfg!(target_pointer_width = "64") { tf("{n} Bit", &[("{n}", "64")]) } else { tf("{n} Bit", &[("{n}", "32")]) }; if self.version.is_empty() { bit } else { format!("{}, {bit}", tf("Version {v}", &[("{v}", &self.version)])) } }
+    pub fn verwalter(&self) -> String { let s = if self.wayland { "Wayland" } else { "X11" }; if self.kwin.is_empty() { s.into() } else { format!("KWin {}, {s}", self.kwin) } }
+    pub fn oberflaeche(&self) -> String { if self.desktop == "SuisseTux" { "SuisseTux Desktop".into() } else if self.desktop.is_empty() { t("Nicht verfügbar").into() } else { self.desktop.clone() } }
+    pub fn theme(&self, dunkel: bool) -> String { let d = kern::designs::finden(&kern::einstellungen::Einstellungen::laden().design); if self.desktop == "SuisseTux" && !d.grund() { format!("{}, {}", t(d.name), t(if dunkel { "Dunkel" } else { "Hell" }).to_lowercase()) } else if self.desktop == "SuisseTux" { if dunkel { t("SuisseTux Dunkel") } else { t("SuisseTux Hell") }.into() } else if dunkel { t("Dunkel").into() } else { t("Hell").into() } }
+    pub fn liste(&self, w: &Wurzel, p: &Pakete, karte: Option<&Karte>, bild: &[Bildschirm], dunkel: bool, distros: Vec<crate::modell::Distro>) -> Liste {
+        let mut a = vec![]; if !self.basis.is_empty() { a.push(Eintrag::neu("base", t("Paketbasis"), &*self.basis, tf("{n} Bit", &[("{n}", if cfg!(target_pointer_width = "64") { "64" } else { "32" })]))) }
+        a.push(Eintrag::neu("kernel", t("Kernel"), &*self.kernel, if self.edge { t("Neuster Kernel aus den Backports") } else { "" })); a.push(Eintrag::neu("pkg", t("Installierte Pakete"), tf("{n} Pakete", &[("{n}", &p.alle().to_string())]), format!("{} deb, {} Flatpak", p.deb, p.flatpak)));
+        a.push(Eintrag::neu("os", t("Rechnername"), &*self.rechner, tf("Läuft seit {d}", &[("{d}", &laufzeit(w))])).privat()); if let Some(d) = self.installiert { a.push(Eintrag::neu("nvme", t("Installiert am"), format::datum(d), &*self.dateisystem)) }
+        let (x, y) = (self.firewall, self.apparmor); a.push(match (x, y) { (true, true) => Eintrag::neu("shield", t("Firewall und Schutz"), t("UFW und AppArmor"), t("Aktiv")).ton(Ton::Gut), (true, false) => Eintrag::neu("shield-aus", t("Firewall und Schutz"), "UFW", t("AppArmor ist ausgeschaltet")), (false, true) => Eintrag::neu("shield-aus", t("Firewall und Schutz"), "AppArmor", t("Firewall ist ausgeschaltet")), _ => Eintrag::neu("shield-aus", t("Firewall und Schutz"), t("Ausgeschaltet"), "") });
+        let sitzung = if self.wayland { "Wayland" } else { "X11" }; let mut b = vec![if self.kwin.is_empty() { Eintrag::neu("windows", t("Fenstermanager"), t("Nicht verfügbar"), sitzung) } else { Eintrag::neu("windows", t("Fenstermanager"), format!("KWin {}", self.kwin), sitzung).marke(marke("KDE")) }];
+        b.push(Eintrag::neu("screen", t("Desktop"), self.oberflaeche(), if self.desktop == "SuisseTux" { t("In Rust entwickelt, auf KWin") } else { "" })); b.push(Eintrag::neu("theme", t("Theme"), self.theme(dunkel), tf("Schrift {s}", &[("{s}", &self.schrift)])));
+        if let Some(k) = karte { b.push(Eintrag::neu("gpu", t("Grafikschnittstelle"), if k.vulkan.is_empty() { t("Nicht verfügbar").to_string() } else { format!("Vulkan {}", k.vulkan) }, tf("Treiber {t}", &[("{t}", &k.treibertext(&self.kernel))]))) }
+        for s in bild { let c: Vec<String> = [s.hertz(), s.edid.hdr.then(|| t("HDR möglich").to_string())].into_iter().flatten().collect(); let g = s.aufloesung(); b.push(Eintrag::neu("screen", t("Bildschirm"), if g.is_empty() { s.name() } else { g }, c.join(", ")).marke(marke(&s.edid.hersteller))) }
+        let lauf = std::env::var("XDG_RUNTIME_DIR").ok().filter(|_| w.echt()); let pw = lauf.is_some_and(|d| std::path::Path::new(&d).join("pipewire-0").exists()); b.push(Eintrag::neu("speaker", "Audio", if pw { "PipeWire" } else { t("Nicht verfügbar") }, abtastrate(w).map(|r| tf("Ausgabe {k} kHz", &[("{k}", &format::knapp(r as f64 / 1000.0, 1))])).unwrap_or_else(|| if pw { t("Gerade keine Ausgabe").into() } else { String::new() })));
+        Liste { kopf: Kopf { art: "os", titel: self.titel(), unter: self.unterzeile(), marke: None }, gruppen: vec![Gruppe::neu(t("Betriebssystem"), a), Gruppe::neu(t("Oberfläche"), b)], distros }
+    }
+}

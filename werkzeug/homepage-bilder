@@ -1,0 +1,12 @@
+#!/usr/bin/python3 -I
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+"""werkzeug/homepage-bilder <ordner>: macht aus den Aufnahmen der Test-VM (vm/helfer/bilder.sh) die Bilder der Homepage. SPDX: GPL-3.0-or-later"""
+import os, sys
+from PIL import Image
+Z = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/quellen/homepage/bilder'
+# Fenster am Anfang der Sitzung, in 1920×1080 immer am selben Platz
+FENSTER = {'will': ('willkommen', (389, 102, 1531, 923)), 'aus': ('aussehen', (399, 102, 1520, 923))}
+for s in ('de', 'fr', 'it', 'en'):
+    lies = lambda n: Image.open(f'{sys.argv[1]}/{n}-{s}.png').convert('RGB')
+    for a, n in (('hell', 'tisch'), ('dunkel', 'tisch-dunkel')): lies(n).resize((2400, 1350), Image.LANCZOS).save(f'{Z}/{s}/desktop-{a}.webp', quality=88, method=6)
+    for a, (n, k) in FENSTER.items(): lies(a).crop(k).save(f'{Z}/{s}/{n}.webp', quality=90, method=6)

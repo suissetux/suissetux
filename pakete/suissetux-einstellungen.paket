@@ -1,0 +1,26 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+RUST=$Q/einstellungen; ZE=$B/arbeit/ziel-einstellungen; F=$RUST/daten
+# Im Unterprozess: bauen setzt eigene Umgebungswerte
+(export CARGO_TARGET_DIR="$ZE"; "$RUST/bauen" build --release --locked --quiet && LANG=de_CH.UTF-8 still "$RUST/bauen" test --release --locked)
+x "$ZE/release/suieinstellungen" "$Z/usr/bin/suieinstellungen"; strip "$Z/usr/bin/suieinstellungen"
+# Sprachwechsel: kleines Programm mit Rechten, nimmt nur Kennungen aus der Sprachliste des Installers an
+x "$ZE/release/sprache-umstellen" "$Z/usr/lib/suissetux/sprache-umstellen"; strip "$Z/usr/lib/suissetux/sprache-umstellen"
+# Fingerabdruck nachträglich einrichten: nimmt nur einen der zehn Finger an, das Konto kommt von pkexec
+x "$ZE/release/finger-einrichten" "$Z/usr/lib/suissetux/finger-einrichten"; strip "$Z/usr/lib/suissetux/finger-einrichten"
+# Firewall: eines liest nur den Stand (ohne Passwort), eines ändert (mit Passwort). Beide nehmen nur geprüfte Einzelwerte an
+for p in firewall firewall-stand; do x "$ZE/release/$p" "$Z/usr/lib/suissetux/$p"; strip "$Z/usr/lib/suissetux/$p"; done
+# Benutzer: eines legt an, ändert und entfernt (mit Passwort), eines legt nur das eigene Bild für die Anmeldung ab (ohne)
+for p in benutzer benutzer-eigen; do x "$ZE/release/$p" "$Z/usr/lib/suissetux/$p"; strip "$Z/usr/lib/suissetux/$p"; done
+mkdir -p "$Z/usr/lib/systemd/user/graphical-session.target.wants"
+# Verbesserte Hilfsprogramme zu einer schon ausgelieferten Fassung von KWin (quellen/kwin/nachtrag). Fehlt eines, neu bauen: werkzeug/kapsel-bauen system, dann nach arbeit/kapsel/nachtrag
+while read -r f p _; do case $f:$p in :*|\#*|*:plugins/*) continue;; esac; n="$B/arbeit/kapsel/nachtrag/$f/$p"; [ -x "$n" ] || { echo "fehlt: $n" >&2; exit 1; }; x "$n" "$Z/usr/lib/suissetux/kwin-nachtrag/$f/$p"; done < "$Q/kwin/nachtrag"
+i "$Q/kwin/nachtrag.txt" "$Z/usr/share/doc/suissetux-einstellungen/KDE.txt"
+# Handy: Neu gekoppelte Geräte teilen die Zwischenablage nur auf Wunsch.
+x "$ZE/release/handy-vorgabe" "$Z/usr/lib/suissetux/handy-vorgabe"; strip "$Z/usr/lib/suissetux/handy-vorgabe"
+i -t "$Z/usr/lib/systemd/user" "$F/dienst/suissetux-handy-vorgabe.service"; ln -s ../suissetux-handy-vorgabe.service "$Z/usr/lib/systemd/user/graphical-session.target.wants/"
+# Name und Pfade des Baurechners dürfen nicht im Programm stehen
+for p in "$Z/usr/bin/suieinstellungen" "$Z/usr/lib/suissetux/sprache-umstellen" "$Z/usr/lib/suissetux/finger-einrichten" "$Z/usr/lib/suissetux/firewall" "$Z/usr/lib/suissetux/firewall-stand" "$Z/usr/lib/suissetux/benutzer" "$Z/usr/lib/suissetux/benutzer-eigen" "$Z/usr/lib/suissetux/handy-vorgabe" ; do if grep -qaF "$HOME" "$p"; then echo "$p enthält $HOME" >&2; exit 1; fi; done
+i -t "$Z/usr/share/applications" "$F/suieinstellungen.desktop"; i "$Q/grafik/aus/symbole/hicolor/scalable/apps/suieinstellungen.svg" "$Z/usr/share/icons/hicolor/scalable/apps/suieinstellungen.svg"
+i -t "$Z/usr/share/polkit-1/actions" "$F/org.suissetux.einstellungen.policy"
+paket suissetux-einstellungen "libc6 (>= 2.41), libgcc-s1, libxkbcommon0, libwayland-client0, libpulse0, dbus-user-session, suissetux-desktop, cryptsetup-bin, procps, iproute2, libkscreen-bin, kscreen, libkf6service-bin, powerdevil, passwd, util-linux, suissetux-schutzstand, xkb-data, tzdata, locales, apt, systemd, pciutils, pkexec, polkitd, xdg-desktop-portal, xdg-desktop-portal-gtk, libvulkan1, libglib2.0-bin, gsettings-desktop-schemas, dconf-gsettings-backend
+Recommends: mesa-vulkan-drivers, ddcutil, kdeconnect, sshfs, network-manager, bluez, power-profiles-daemon, upower, pipewire-bin, cups, cups-client, ufw, iproute2, polkit-kde-agent-1, suissetux-software" "SuisseTux: Einstellungen für Bildschirm, Ton, Aussehen, Internet, Geräte, Apps, Benutzer, Sicherheit und System"

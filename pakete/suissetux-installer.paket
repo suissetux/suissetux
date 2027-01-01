@@ -1,0 +1,9 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+RUST=$Q/installer
+# Immer selbst übersetzen: Sonst käme ein altes Programm auf die ISO. Nie mit der Testfassung (Merkmal „pruefung“).
+(cd "$Q/installer" && export CARGO_TARGET_DIR="$B/arbeit/ziel-installer" && python3 oberflaeche/sprachen/erzeugen.py > /dev/null && cargo build --release --locked --quiet && cargo test --release --locked --quiet > /dev/null)
+x "$RI/suissetux-installer" "$Z/usr/bin/suissetux-installer"; x "$RI/suissetux-installd" "$Z/usr/bin/suissetux-installd"; s=$Q/installer/system
+i -t "$Z/usr/lib/systemd/system" "$s"/*.service; i "$s/sway.conf" "$Z/usr/share/suissetux-installer/sway.conf"; i "$B/iso/start/bilder/start.png" "$Z/usr/share/suissetux-installer/nacht.png"; i "$s/sysusers.conf" "$Z/usr/lib/sysusers.d/suissetux-installer.conf"; i "$s/tmpfiles.conf" "$Z/usr/lib/tmpfiles.d/suissetux-installer.conf"
+# Mauszeiger nur für den Installer: gleiche Form, eigene Grössen (quellen/zeiger, INSTALLER_NENN)
+(cd "$Q/zeiger" && CARGO_TARGET_DIR="$B/arbeit/ziel-zeiger" cargo build --release --locked --quiet); mkdir -p "$Z/usr/share/icons"; "$B/arbeit/ziel-zeiger/release/suissetux-zeiger" --installer "$Z/usr/share/icons"
+paket suissetux-installer "libwayland-egl1, libwayland-client0, libwayland-cursor0, libxkbcommon0, libegl1, libfontconfig1, suissetux-zeiger, suissetux-klang, sway, mmdebstrap, arch-install-scripts, suissetux-schluessel, fprintd, network-manager, gdisk, efibootmgr, dosfstools, e2fsprogs, parted, curl" "SuisseTux: grafischer Installer"

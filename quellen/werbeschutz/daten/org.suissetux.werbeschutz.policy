@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN" "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>SuisseTux</vendor>
+  <icon_name>suieinstellungen</icon_name>
+  <action id="org.suissetux.werbeschutz">
+    <description>Turn ad and tracker blocking on or off</description>
+    <description xml:lang="de">Sperre für Werbung und Tracker ein- oder ausschalten</description>
+    <description xml:lang="fr">Activer ou désactiver le blocage des publicités et traqueurs</description>
+    <description xml:lang="it">Attivare o disattivare il blocco di pubblicità e tracker</description>
+    <message>Please confirm with your password that ad and tracker blocking may be changed for the whole system</message>
+    <message xml:lang="de">Bitte bestätigen Sie mit Ihrem Passwort, dass die Sperre für Werbung und Tracker für das ganze System geändert werden darf</message>
+    <message xml:lang="fr">Confirmez avec votre mot de passe la modification du blocage des publicités et traqueurs pour tout le système</message>
+    <message xml:lang="it">Confermi con la Sua password la modifica del blocco di pubblicità e tracker per tutto il sistema</message>
+    <defaults><allow_any>no</allow_any><allow_inactive>no</allow_inactive><allow_active>auth_admin</allow_active></defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/suissetux-werbeschutz</annotate>
+  </action>
+</policyconfig>

@@ -1,0 +1,2 @@
+# Helligkeit und Kontrast des Monitors über das Bildschirmkabel (DDC/CI): Zugriff für die Person, die am PC angemeldet ist. Gleiche Regel wie bei ddcutil.
+SUBSYSTEM=="i2c-dev", KERNEL=="i2c-[0-9]*", ATTRS{class}=="0x030000", TAG+="uaccess"

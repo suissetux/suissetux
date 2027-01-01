@@ -1,0 +1,24 @@
+[Desktop Entry]
+Type=Application
+Name=Netzlaufwerk verbinden
+Name[de]=Netzlaufwerk verbinden
+Name[fr]=Connecter un lecteur réseau
+Name[it]=Connetti unità di rete
+Name[en]=Connect network drive
+GenericName=Freigegebene Ordner im Netzwerk
+GenericName[fr]=Dossiers partagés sur le réseau
+GenericName[it]=Cartelle condivise in rete
+GenericName[en]=Shared folders on the network
+Comment=Ordner öffnen, die ein anderer Computer oder ein NAS freigibt
+Comment[fr]=Ouvrir des dossiers partagés par un autre ordinateur ou un NAS
+Comment[it]=Aprire cartelle condivise da un altro computer o da un NAS
+Comment[en]=Open folders shared by another computer or a NAS
+Keywords=Netzlaufwerk;Freigabe;Server;NAS;Windows;SMB;Samba;Netzwerk;
+Keywords[fr]=lecteur réseau;partage;serveur;NAS;Windows;SMB;Samba;réseau;
+Keywords[it]=unità di rete;condivisione;server;NAS;Windows;SMB;Samba;rete;
+Keywords[en]=network drive;share;server;NAS;Windows;SMB;Samba;network;
+Exec=/usr/bin/suissetux-netzlaufwerk
+Icon=suissetux-netzlaufwerk
+Categories=X-SuisseTux-Apps;Network;FileTools;
+StartupNotify=false
+StartupWMClass=suissetux-netzlaufwerk

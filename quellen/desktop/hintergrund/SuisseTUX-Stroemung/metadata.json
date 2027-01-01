@@ -1,0 +1,15 @@
+{
+ "KPlugin": {
+  "Authors": [
+   {
+    "Name": "SuisseTux"
+   }
+  ],
+  "Id": "SuisseTUX-Stroemung",
+  "License": "GPL-3.0-or-later",
+  "Name": "SuisseTux Flow",
+  "Name[de]": "SuisseTux Strömung",
+  "Name[fr]": "SuisseTux Courant",
+  "Name[it]": "SuisseTux Corrente"
+ }
+}

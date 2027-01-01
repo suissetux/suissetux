@@ -1,0 +1,12 @@
+[Unit]
+Description=SuisseTux: Bild auch ohne NVIDIA-Treiber
+DefaultDependencies=no
+After=systemd-modules-load.service systemd-udev-trigger.service local-fs.target
+Before=display-manager.service
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/suissetux/nvidia rueckfall
+TimeoutStartSec=40

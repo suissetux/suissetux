@@ -1,0 +1,3 @@
+module org.kde.plasma.workspace.dialogs
+SystemDialog 0.1 SystemDialog.qml
+SystemDialog 1.0 SystemDialog.qml

@@ -1,0 +1,32 @@
+#!/bin/bash
+# rettung: öffnet ein installiertes SuisseTux und wechselt hinein. Ändert selbst nichts.
+[[ $EUID == 0 ]] || { echo "Nur als root." >&2; exit 1; }
+M=/mnt; mountpoint -q $M && { echo "$M ist schon belegt: umount -R $M" >&2; exit 1; }
+mapfile -t T < <(lsblk -rnpo PATH,PARTLABEL | awk '$2=="SuisseTux"{print $1}')
+case ${#T[@]} in
+  0) echo "Kein SuisseTux gefunden." >&2; exit 1;;
+  1) P=${T[0]};;
+  *) echo "Mehrere gefunden. Nummer wählen:"; PS3="> "; select P in "${T[@]}"; do [[ $P ]] && break; done; [[ $P ]] || exit 1;;
+esac
+Z=
+if cryptsetup isLuks "$P"; then
+  echo "Passwort für das Laufwerk $P:"; Z=rettung; cryptsetup open --allow-discards --disable-external-tokens "$P" $Z || exit 1; P=/dev/mapper/$Z
+fi
+zu() { umount -R $M 2>/dev/null; [[ $Z ]] && cryptsetup close $Z; echo "Laufwerk wieder geschlossen. Neu starten: reboot"; }
+trap zu EXIT
+# Auf Btrfs liegt das normale System im Unterlaufwerk @
+O=noatime; [[ $(blkid -o value -s TYPE "$P") == btrfs ]] && O+=,subvol=@
+mount -o $O "$P" $M || exit 1
+while read -r q o t opt _; do [[ $q == UUID=* && $o == /?* ]] && { mount -t "$t" -o "$opt" "$q" "$M$o" || echo "Nicht eingehängt: $o" >&2; }; done < $M/etc/fstab
+cat <<'T'
+
+Sie sind jetzt als root im installierten System.
+  Bootmenü erneuern:            update-grub
+  Startabbilder erneuern:       dracut --force --regenerate-all
+  Startdateien neu schreiben:   grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=debian --uefi-secure-boot --no-nvram --force-extra-removable --recheck
+  Angefangenes Update beenden:  dpkg --configure -a && apt-get install -f
+  Passwort neu setzen:          passwd <benutzer>
+  Verlassen:                    exit
+
+T
+arch-chroot $M /bin/bash

@@ -1,0 +1,11 @@
+SuisseTux
+
+Eigenständige Distribution auf der Grundlage von Debian 13. Kein Produkt des Debian-Projekts und nicht mit ihm verbunden. Debian ist eine eingetragene Marke von Software in the Public Interest, Inc.
+
+Startet mit UEFI, mit und ohne Secure Boot. Zum Installieren braucht es eine Internetverbindung.
+Auf den Stick bringen: die ISO direkt schreiben oder als Datei auf einen Ventoy-Stick kopieren.
+Bleibt das Bild schwarz oder startet die Oberfläche nicht: im Startmenü den Eintrag "nomodeset" wählen.
+Der Eintrag "Rettung" öffnet eine Konsole; der Befehl "rettung" öffnet dort ein installiertes SuisseTux.
+
+Die enthaltenen Programme stehen unter ihren eigenen Lizenzen; die Texte liegen im System unter /usr/share/doc und /usr/share/common-licenses.
+SuisseTux kommt ohne jede Gewährleistung.

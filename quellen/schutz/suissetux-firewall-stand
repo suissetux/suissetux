@@ -1,0 +1,29 @@
+# SuisseTux: liest den Stand der Firewall. Ändert nichts und kommt nicht ins Netz.
+# Eigene Zusätze: /etc/apparmor.d/local/suissetux-firewall-stand
+abi <abi/4.0>,
+include <tunables/global>
+
+profile suissetux-firewall-stand /usr/lib/suissetux/firewall-stand {
+  include <abstractions/suissetux-helfer>
+  /usr/lib/suissetux/firewall-stand mr,
+  /etc/default/ufw r,
+  /etc/ufw/{,**} r,
+  /var/lib/ufw/{,**} r,
+  # Welche Programme warten auf Verbindungen?
+  /usr/bin/ss ix,
+  /usr/sbin/ufw PUx,
+  deny capability sys_admin,
+  deny capability perfmon,
+  /etc/iproute2/{,**} r,
+  /usr/share/iproute2/{,**} r,
+  /etc/services r,
+  @{PROC}/{,**} r,
+  capability sys_ptrace,
+  capability dac_read_search,
+  capability dac_override,
+  capability net_admin,
+  ptrace (read),
+  network netlink raw,
+
+  include if exists <local/suissetux-firewall-stand>
+}

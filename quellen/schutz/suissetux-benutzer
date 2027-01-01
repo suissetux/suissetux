@@ -1,0 +1,29 @@
+# SuisseTux: legt Konten an, ändert und entfernt sie, über die Werkzeuge des Systems. Kommt nicht ins Netz und startet keine Shell.
+# Eigene Zusätze: /etc/apparmor.d/local/suissetux-benutzer
+abi <abi/4.0>,
+include <tunables/global>
+
+profile suissetux-benutzer /usr/lib/suissetux/benutzer {
+  include <abstractions/suissetux-helfer>
+  include <abstractions/suissetux-keine-shell>
+  /usr/lib/suissetux/benutzer mr,
+  /etc/shadow r,
+  /etc/sddm.conf.d/{,**} rwl,
+  /var/lib/AccountsService/{,icons/{,**}} rwl,
+  /var/lib/sddm/state.conf r,
+  /var/lib/fprint/{,**} rwl,
+  /var/lib/systemd/linger/{,*} rw,
+  /run/suissetux-benutzer.sperre rwk,
+  /run/user/ r,
+  /home/{,**} rwl,
+  /usr/{,s}bin/{useradd,usermod,userdel,gpasswd,chpasswd,passwd,loginctl,pgrep,pkill,findmnt,lsblk,cryptsetup} Ux,
+  /usr/bin/suissetux-fingerabdruck PUx,
+  capability chown,
+  capability fowner,
+  capability fsetid,
+  capability kill,
+  capability dac_override,
+  capability dac_read_search,
+
+  include if exists <local/suissetux-benutzer>
+}

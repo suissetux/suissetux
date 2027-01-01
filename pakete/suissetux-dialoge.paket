@@ -1,0 +1,41 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+RUST=$Q/dialoge; ZE=$B/arbeit/ziel-dialoge; F=$RUST/daten; U=$Z/usr/lib/systemd/user
+# Im Unterprozess: bauen setzt eigene Umgebungswerte
+(export CARGO_TARGET_DIR="$ZE"; "$RUST/bauen" build --release --locked --quiet && LANG=de_CH.UTF-8 still "$RUST/bauen" test --release --locked)
+x "$ZE/release/suidialog" "$Z/usr/bin/suidialog"; strip "$Z/usr/bin/suidialog"
+# Name und Pfade des Baurechners dürfen nicht im Programm stehen
+# Nur für das Portal: „Bildschirm freigeben“ mit dem neuen KWin (quellen/dialoge/portal)
+i "$ZE/release/libsuissetux_portal.so" "$Z/usr/lib/suissetux/dialoge/libsuissetux-portal.so"; strip --strip-unneeded "$Z/usr/lib/suissetux/dialoge/libsuissetux-portal.so"
+if grep -qaF "$HOME" "$Z/usr/bin/suidialog" "$Z/usr/lib/suissetux/dialoge/libsuissetux-portal.so"; then echo "suidialog enthält $HOME" >&2; exit 1; fi
+i -t "$Z/usr/share/applications" "$F/suidialog.desktop" "$F/suissetux-netzlaufwerk.desktop"; i "$Q/grafik/aus/symbole/hicolor/scalable/apps/suidialog.svg" "$Z/usr/share/icons/hicolor/scalable/apps/suidialog.svg"
+# Passwortabfrage: gehört zur Sitzung von SuisseTux; die von KDE bleibt als Rückfall eingerichtet
+i -t "$U" "$F/systemd/suissetux-polkit.service"; i -t "$U/plasma-polkit-agent.service.d" "$F/systemd/60-suissetux-dialoge.conf"; mkdir -p "$U/suissetux-sitzung.target.wants"; ln -s ../suissetux-polkit.service "$U/suissetux-sitzung.target.wants/"
+# kdialog und zenity: eigener Ordner vorn im Suchpfad der grafischen Sitzung, die Originale bleiben unberührt
+i -t "$Z/usr/lib/environment.d" "$F/99-suissetux-dialoge.conf"; mkdir -p "$Z/usr/lib/suissetux/dialoge"; for n in kdialog zenity plasma-discover kwin_killer_helper kwin_dialog_helper; do ln -s ../../../bin/suidialog "$Z/usr/lib/suissetux/dialoge/$n"; done
+# Portal von KDE: „Bildschirm freigeben“, „Öffnen mit“ und die anderen Fenster brauchen zwei QML-Module, die es nur mit der ganzen Plasma-Oberfläche gäbe
+i -t "$U/plasma-xdg-desktop-portal-kde.service.d" "$F/systemd/60-suissetux-portal.conf"; i -t "$Z/usr/lib/suissetux/dialoge/qml/org/kde/taskmanager" "$F"/qml/org/kde/taskmanager/*; i -t "$Z/usr/lib/suissetux/dialoge/qml/org/kde/plasma/workspace/dialogs" "$F"/qml/org/kde/plasma/workspace/dialogs/*
+# KWin sucht seine Hilfe für hängende Programme zuerst im Suchpfad; GnuPG und SSH über die Alternativen
+# „Netzlaufwerk verbinden“: eigene App, dasselbe Programm
+for n in kwin_killer_helper suidialog-pinentry suidialog-askpass suissetux-netzlaufwerk; do ln -s suidialog "$Z/usr/bin/$n"; done
+mkdir -p "$Z/DEBIAN"; cat > "$Z/DEBIAN/postinst" <<'E2'
+#!/bin/sh
+set -e
+if [ "$1" = configure ] || [ "$1" = abort-remove ]; then
+  update-alternatives --install /usr/bin/pinentry pinentry /usr/bin/suidialog-pinentry 95
+  update-alternatives --install /usr/bin/pinentry-x11 pinentry-x11 /usr/bin/suidialog-pinentry 95
+  update-alternatives --install /usr/bin/ssh-askpass ssh-askpass /usr/bin/suidialog-askpass 60
+fi
+E2
+cat > "$Z/DEBIAN/prerm" <<'E2'
+#!/bin/sh
+set -e
+if [ "$1" = remove ] || [ "$1" = deconfigure ]; then
+  update-alternatives --remove pinentry /usr/bin/suidialog-pinentry
+  update-alternatives --remove pinentry-x11 /usr/bin/suidialog-pinentry
+  update-alternatives --remove ssh-askpass /usr/bin/suidialog-askpass
+fi
+E2
+paket suissetux-dialoge "libc6 (>= 2.41), libgcc-s1, libxkbcommon0, libsmbclient0, polkitd (>= 126), polkit-kde-agent-1, dbus-user-session, qml6-module-org-kde-pipewire, qml6-module-org-kde-kquickcontrols
+Recommends: suissetux-desktop, suissetux-dateien, dolphin, avahi-daemon, pinentry-qt
+Suggests: kdialog, zenity
+Provides: ssh-askpass" "SuisseTux: Passwortabfrage, Meldungen und Fragen im eigenen Stil"

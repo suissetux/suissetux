@@ -1,0 +1,13 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# Hintergrundbilder der Designs, hell und dunkel (über 300 MB). Darum ein eigenes Paket mit fester Version: Es wird nur neu geladen, wenn sich ein Bild ändert.
+# Dann V erhöhen und S anpassen; die Farben dazu stehen in quellen/designs/src und kommen mit den Programmen.
+V=1.0.2; S=599e2e8e1b4b50cb; export SOURCE_DATE_EPOCH=1798588800
+D=$Q/designs/hintergrund; n=$(cd "$D" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -c1-16)
+if [ "$n" != "$S" ]; then echo "Bilder der Designs geändert ($n): in suissetux-designs.paket V erhöhen und S anpassen" >&2; exit 1; fi
+(cd "$Q/designs" && CARGO_TARGET_DIR="$B/arbeit/ziel-designs" cargo test --release --locked --quiet > /dev/null)   # Kontraste, Farbschemas und Bilder passen zusammen
+mkdir -p "$Z/usr/share/wallpapers"; cp -r --no-preserve=ownership,timestamps "$D"/SuisseTux-* "$Z/usr/share/wallpapers/"
+i /dev/stdin "$Z/usr/share/doc/suissetux-designs/copyright" <<'X'
+Hintergrundbilder der SuisseTux-Designs Indigo, Smaragd, Rosé, Kupfer, Graphit und Arena.
+Eigene Bilder von SuisseTux, mit eigenem Skript gezeichnet.
+X
+paket suissetux-designs "suissetux-release" "SuisseTux: Hintergrundbilder der Designs"

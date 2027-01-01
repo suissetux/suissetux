@@ -1,0 +1,20 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+RUST=$Q/system
+x "$R/entsperren" "$Z/usr/lib/suissetux/entsperren"; i "$Q/schluessel/schluessel-initramfs.conf" "$Z/usr/lib/suissetux/schluessel-initramfs.conf"; x "$R/suissetux-schluessel" "$Z/usr/bin/suissetux-schluessel"
+x "$R/schluessel-hilfe" "$Z/usr/lib/suissetux/schluessel-hilfe"; mkdir -p "$Z/etc/xdg/autostart"
+cat > "$Z/etc/xdg/autostart/suissetux-schluessel.desktop" <<'X'
+[Desktop Entry]
+Type=Application
+Name=SuisseTux Sicherheitsschlüssel
+Exec=/usr/lib/suissetux/schluessel-hilfe melden
+NoDisplay=true
+X
+x "$Q/schluessel/dracut/module-setup.sh" "$Z/usr/lib/dracut/modules.d/76suissetux-schluessel/module-setup.sh"
+mkdir -p "$Z/DEBIAN"; cat > "$Z/DEBIAN/postinst" <<'X'
+#!/bin/sh
+set -e
+# Das Entsperren läuft aus dem Startabbild: Nach einem Update muss es neu entstehen, sonst bliebe das alte Programm
+if [ "$1" = configure ] && [ -n "$2" ]; then dpkg-trigger --no-await update-initramfs || true; fi
+exit 0
+X
+paket suissetux-schluessel "cryptsetup-bin, dracut, fido2-tools, libfido2-1, libnotify-bin, systemd-cryptsetup, util-linux" "SuisseTux: Festplatte mit YubiKey oder anderem FIDO2-Schlüssel entsperren, Passwort als Ausweg"

@@ -1,0 +1,19 @@
+# SuisseTux: Willkommen. Zeigt den Rundgang und öffnet auf Wunsch andere Programme.
+# Im persönlichen Ordner sieht es nur Einstellungen und Symbole; Dokumente bleiben ihm verborgen. Ins Internet darf es nicht.
+# Eigene Zusätze: /etc/apparmor.d/local/suissetux-willkommen
+abi <abi/4.0>,
+include <tunables/global>
+
+profile suissetux-willkommen /usr/bin/suissetux-willkommen {
+  include <abstractions/suissetux-schluesselorte>
+  include <abstractions/suissetux-keine-shell>
+  include <abstractions/suissetux-fenster>
+
+  # Stand des NVIDIA-Treibers; die Freigabe läuft über die Passwortabfrage
+  /usr/lib/suissetux/nvidia PUx,
+  /usr/bin/pkexec PUx,
+  # Öffnet Programme, Einstellungen und Webseiten; sie laufen ohne dieses Profil
+  /usr/bin/{gio,xdg-open,systemctl,konsole,dolphin,sui*,suissetux-*} PUx,
+
+  include if exists <local/suissetux-willkommen>
+}

@@ -1,0 +1,11 @@
+[Unit]
+Description=SuisseTux: täglich nach neuen Fassungen von AppImages sehen
+
+[Timer]
+# Nicht gleich beim Anmelden, damit der Computer schnell bereit ist
+OnStartupSec=15min
+OnUnitInactiveSec=24h
+RandomizedDelaySec=30min
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,22 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+RUST=$Q/zeiger
+(cd "$RUST" && export CARGO_TARGET_DIR="$B/arbeit/ziel-zeiger" && cargo build --release --locked --quiet && cargo test --release --locked --quiet > /dev/null)
+mkdir -p "$Z/usr/share/icons" "$Z/DEBIAN"; "$B/arbeit/ziel-zeiger/release/suissetux-zeiger" "$Z/usr/share/icons"
+i /dev/stdin "$Z/etc/xdg/kcminputrc" <<'X'
+# SuisseTux: Vorgaben für den Mauszeiger. Eigene Werte stehen in ~/.config/kcminputrc.
+[Mouse]
+cursorTheme=suissetux-zeiger
+cursorSize=24
+X
+# Programme ohne eigene Einstellung nehmen den Zeiger „default“; über die Alternative von Debian bleibt er austauschbar
+cat > "$Z/DEBIAN/postinst" <<'X'
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then update-alternatives --install /usr/share/icons/default/index.theme x-cursor-theme /usr/share/icons/suissetux-zeiger/cursor.theme 200; fi
+X
+cat > "$Z/DEBIAN/prerm" <<'X'
+#!/bin/sh
+set -e
+if [ "$1" = remove ]; then update-alternatives --remove x-cursor-theme /usr/share/icons/suissetux-zeiger/cursor.theme; fi
+X
+paket suissetux-zeiger "breeze-cursor-theme" "SuisseTux: Mauszeiger"

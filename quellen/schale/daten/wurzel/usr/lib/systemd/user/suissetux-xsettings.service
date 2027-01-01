@@ -1,0 +1,19 @@
+[Unit]
+Description=SuisseTux: richtige Grösse und Aussehen für Programme, die noch über X11 laufen
+PartOf=graphical-session.target
+After=plasma-kwin_wayland.service
+StartLimitIntervalSec=60
+StartLimitBurst=10
+
+# Startet Xwayland neu, endet xsettingsd und kommt wieder; dabei werden auch die Werte von xrdb neu gesetzt
+[Service]
+ExecStartPre=-/usr/bin/xrdb -quiet -merge -nocpp %E/xsettingsd/xrdb.conf
+# Ohne diese Zeile zeigt X11 über Fenstern ohne eigenen Zeiger ein schwarzes Kreuz, etwa bei der Rückfrage von OnlyOffice
+ExecStartPre=-/usr/bin/xsetroot -cursor_name left_ptr
+ExecStart=/usr/bin/xsettingsd
+ExecReload=-/usr/bin/xrdb -quiet -merge -nocpp %E/xsettingsd/xrdb.conf
+ExecReload=-/usr/bin/xsetroot -cursor_name left_ptr
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=always
+RestartSec=2
+Slice=background.slice

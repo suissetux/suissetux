@@ -1,0 +1,3 @@
+# werkzeug/rustpfade: einbinden mit „. werkzeug/rustpfade“ (B = Bauordner). Hält Ordner und Benutzername dieses PCs aus den fertigen Programmen.
+_c=${CARGO_HOME:-$HOME/.cargo}; _u=$'\x1f'; export CFLAGS="-ffile-prefix-map=$_c=/cargo -ffile-prefix-map=$HOME=/bau"
+export CARGO_ENCODED_RUSTFLAGS="--remap-path-prefix=$HOME=/bau${_u}--remap-path-prefix=$B=/suissetux${_u}--remap-path-prefix=$_c=/cargo"

@@ -1,0 +1,58 @@
+// Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+// Werte und Rückrufe zwischen Rust und Oberfläche
+// art: 0 Windows, 1 SuisseTux, 2 Linux, 3 macOS, 4 verschlüsselter Bereich, 5 Startdateien, 6 Daten, ab 10 Linux mit eigenem Logo (siehe Systembilder in bausteine.slint)
+export struct Fund { name: string, art: int }
+export struct Platte { pfad: string, name: string, info: string, belegt: string, anteil: float, art: int, waehlbar: bool, gb: int, warnung: string, systeme: [Fund], weg: [Fund], bestaetigung: string }
+export struct Funknetz { ssid: string, staerke: int, gesichert: bool, verbunden: bool, firma: bool }
+export struct Phase { name: string, zusatz: string, stand: int }   // 0 offen, 1 läuft, 2 fertig, 3 fehlgeschlagen
+export struct Abschnitt { titel: string, text: string }   // der Hinweise zu Nutzung und Haftung
+export enum Netzlage { suche, kabel, funk, getrennt, kein-geraet }
+export enum Schluesselart { keiner, finger, finger-leer, pin, beruehren, ungeeignet, mehrere }
+export enum Schluessellage { bereit, pin-pruefen, wartet, fertig, fehler }
+export enum Fingerlage { wahl, laeuft, fertig, fehler }
+export enum Lauf { laeuft, fertig, fehler }
+
+export global D {
+    in-out property <int> seite: 0;
+    in property <bool> weiter-frei: true;
+    callback weiter(); callback zurueck(); callback ausschalten(); callback neustart();
+    // Willkommen
+    in property <[string]> sprachen; in-out property <int> sprache: 0; callback sprache-neu(int);
+    in property <[string]> tastaturen; in-out property <int> tastatur: 0; callback tastatur-neu(int);
+    in property <[string]> zonen; in property <string> zone; callback zone-suchen(string); callback zone-neu(string);
+    in-out property <int> masse: 0;
+    in property <string> cpu; in property <string> cpu-info; in property <string> gpu; in property <string> gpu-info;
+    in property <string> ram; in property <string> ram-info; in property <string> boot; in property <string> boot-info;
+    // Netzwerk
+    in property <Netzlage> netz: suche; in property <string> netz-name; in property <[Funknetz]> funknetze;
+    in-out property <int> funk-wahl: -1; in-out property <string> funk-passwort; in property <bool> funk-laeuft; in property <string> funk-fehler;
+    callback funk-verbinden(); callback netz-neu();
+    // Laufwerk
+    in property <[Platte]> platten; in-out property <int> platte: -1; callback platte-neu(int); callback platten-suchen();
+    in-out property <int> dateisystem: 0; callback dateisystem-neu();   // 0 Btrfs mit früheren Ständen, 1 ext4
+    // Konto
+    in-out property <string> name; in-out property <string> benutzer; in-out property <string> rechner;
+    in-out property <string> pw1; in-out property <string> pw2; in-out property <string> lw1; in-out property <string> lw2;
+    in-out property <bool> autologin; in-out property <bool> verschluesseln: true; in-out property <bool> gleiches: true;
+    in property <int> guete; in property <string> guete-text; in property <int> lw-guete;
+    in property <string> fehler-name; in property <string> fehler-benutzer; in property <string> fehler-rechner; in property <string> fehler-pw1; in property <string> fehler-pw2; in property <string> fehler-lw1; in property <string> fehler-lw2;
+    callback name-neu(); callback benutzer-neu(); callback konto-neu();
+    // Fingerabdruck: eigene Seite nach dem Konto, nur wenn ein Sensor da ist. Voreinstellung: ohne
+    in property <bool> finger-da; in-out property <bool> finger-offen; in-out property <bool> finger-mit; in-out property <Fingerlage> finger-lage; in property <bool> finger-gilt;
+    in property <[string]> finger-namen; in-out property <int> finger-wahl; in property <int> finger-nr; in property <int> finger-von: 20; in property <string> finger-hinweis; in property <string> finger-fehler;
+    callback finger-ohne(); callback finger-einlernen(); callback finger-wahl-neu();
+    // Sicherheitsschlüssel
+    in property <Schluesselart> key-art; in-out property <Schluessellage> key-lage; in property <string> key-fehler; in-out property <string> pin; in property <bool> key-pin;
+    callback key-einrichten(); callback key-ohne(); callback key-suchen();
+    // Übersicht
+    in property <string> ue-platte; in property <string> ue-konto; in property <string> ue-region; in property <string> ue-schutz; in property <string> ue-schluessel; in property <string> ue-anmeldung;
+    in property <string> sb-text; in-out property <bool> bestaetigt;
+    // Hinweise zu Nutzung und Haftung: Zustimmen geht nur im Lesefenster, und erst am Schluss des Textes
+    in property <string> hinweise-titel; in property <[Abschnitt]> hinweise; in-out property <bool> hinweise-offen; in-out property <bool> hinweise-ja; in property <bool> hinweise-ende;
+    // Installation
+    in property <Lauf> lauf; in property <int> prozent; in property <string> lauf-titel; in property <string> lauf-zusatz; in property <bool> netz-warten; in property <[Phase]> phasen;
+    in property <string> lauf-fehler; in-out property <bool> einzelheiten; in property <[string]> zeilen; in property <int> neustart-in: -1; /* Secure Boot mit NVIDIA: Einmal-Code für den blauen Bildschirm */ in property <string> freigabe-code; /* Willkommen zeigt die Anleitung später noch einmal (nur mit NVIDIA-Karte) */ in property <bool> freigabe-nochmals: true;
+    in property <[Fund]> andere;   // andere Systeme, die im unsichtbaren Bootmenü (ext4) mit Esc erreichbar sind
+    in property <int> bildsprache;   // Aufnahmen in der Diaschau: 0 Deutsch, 1 Französisch, 2 Italienisch, 3 Englisch
+    in property <int> dia; in property <bool> dia-fest;   // Diaschau: Anfangsseite und Stillstand, nur für Bilder (Feature „beispiel“)
+}

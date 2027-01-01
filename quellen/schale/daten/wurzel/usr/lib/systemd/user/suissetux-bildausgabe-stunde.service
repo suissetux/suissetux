@@ -1,0 +1,7 @@
+[Unit]
+Description=SuisseTux: Fehler der Bildausgabe nachtragen
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/suissetux/bildausgabe nachtragen
+Nice=15

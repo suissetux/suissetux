@@ -1,0 +1,50 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+RUST=$Q/dolphin/aktion; ZE=$B/arbeit/ziel-dolphin
+"$Q/dolphin/bauen-aktion" > /dev/null
+"$Q/dolphin/qt/bauen" "$Z/usr/lib/x86_64-linux-gnu/qt6/plugins"
+still "$Q/worte/bauen"
+x "$ZE/release/suissetux-aktion" "$Z/usr/bin/suissetux-aktion"; strip "$Z/usr/bin/suissetux-aktion"
+x "$B/arbeit/ziel-worte/release/suissetux-worte" "$Z/usr/lib/suissetux/worte"; strip "$Z/usr/lib/suissetux/worte"
+cp -r --no-preserve=ownership "$Q/dolphin/wurzel/." "$Z/"
+x "$R/mozilla-start" "$Z/usr/lib/suissetux/mozilla-start"; x "$R/dvd-einrichten" "$Z/usr/lib/suissetux/dvd-einrichten"
+# Name und Pfade des Baurechners dürfen nicht in den Programmen stehen
+if grep -rlaF "$HOME" "$Z"; then echo "suissetux-dateien enthält $HOME" >&2; exit 1; fi
+# Seite „Netzwerk“: verständliche Namen statt „Freigegebene Ordner (SMB)“ und „MTP-Geräte“. dpkg legt die Dateien von kio-extras bei jedem Update in den zweiten Ordner; neben unseren würden sie doppelt erscheinen
+mkdir -p "$Z/usr/share/suissetux/remoteview-debian" "$Z/DEBIAN"
+cat > "$Z/DEBIAN/preinst" <<'X'
+#!/bin/sh
+set -e
+if [ "$1" = install ] || [ "$1" = upgrade ]; then
+  mkdir -p /usr/share/suissetux/remoteview-debian
+  for n in smb-network mtp-network afc-network; do dpkg-divert --package suissetux-dateien --add --rename --divert /usr/share/suissetux/remoteview-debian/$n.desktop /usr/share/remoteview/$n.desktop >/dev/null; done
+fi
+exit 0
+X
+# Schweizer Schreibweise und eigene Worte: beim Einbau und nach jedem Update von Programmen oder Sprachpaketen neu erzeugen (dauert einen Bruchteil einer Sekunde)
+{ for s in de fr it; do echo "interest-noawait /usr/share/locale/$s/LC_MESSAGES"; done; echo "interest-noawait /usr/share/qt6/translations"; echo "interest-noawait /opt/suissetux-kwin"; } > "$Z/DEBIAN/triggers"
+cat > "$Z/DEBIAN/postinst" <<'X'
+#!/bin/sh
+set -e
+# Fehlt einmal ein Katalog, bleiben die Texte von Debian; daran darf kein Update scheitern
+case "$1" in configure|triggered) /usr/lib/suissetux/worte || true;; esac
+exit 0
+X
+cat > "$Z/DEBIAN/prerm" <<'X'
+#!/bin/sh
+set -e
+if [ "$1" = remove ]; then /usr/lib/suissetux/worte weg || true; fi
+exit 0
+X
+cat > "$Z/DEBIAN/postrm" <<'X'
+#!/bin/sh
+set -e
+if [ "$1" = remove ]; then
+  # dpkg hat den Ordner vielleicht schon weggeräumt
+  mkdir -p /usr/share/remoteview
+  for n in smb-network mtp-network afc-network; do dpkg-divert --package suissetux-dateien --remove --rename --divert /usr/share/suissetux/remoteview-debian/$n.desktop /usr/share/remoteview/$n.desktop >/dev/null; done
+  rmdir --ignore-fail-on-non-empty /usr/share/suissetux/remoteview-debian /usr/share/suissetux 2>/dev/null || true
+fi
+exit 0
+X
+paket suissetux-dateien "libc6 (>= 2.41), libgcc-s1, libstdc++6, dolphin, kio-extras, kde-style-breeze, libqt6widgets6, libqt6dbus6, libqt6svg6, libqt6waylandclient6, libwayland-client0, libkf6configcore6, libkf6kiofilewidgets6, libkf6kiowidgets6, libkf6kiogui6, libkf6kiocore6, libkf6xmlgui6, libkf6solid6, libkf6service6, libkf6coreaddons6, libkf6widgetsaddons6, libkf6windowsystem6, dbus-user-session, xdg-user-dirs, 7zip, ark, cups-client, kdialog, wl-clipboard
+Recommends: suissetux-dialoge, gnome-disk-utility, kate, onlyoffice-desktopeditors, okular, gwenview, vlc, firefox, thunderbird, cups, suissetux-einstellungen, konsole" "SuisseTux: Rechtsklick-Menü, Drucken, Vorlagen und Standardprogramme für Dateien"

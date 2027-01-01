@@ -1,0 +1,19 @@
+# SuisseTux: baut und lädt AMDs Treiber für Prozessoren mit grossem Cache auf einem Teil der Kerne und stellt ihn ein.
+# dkms ruft den Compiler auf und läuft darum ausserhalb, ebenso das Laden des Moduls.
+# Eigene Zusätze: /etc/apparmor.d/local/suissetux-x3d
+abi <abi/4.0>,
+include <tunables/global>
+
+profile suissetux-x3d /usr/lib/suissetux/x3d flags=(attach_disconnected) {
+  include <abstractions/suissetux-helfer>
+  /usr/lib/suissetux/x3d mr,
+  /usr/sbin/dkms Ux,
+  /usr/bin/kmod Ux,
+  /usr/lib/modules/{,**} r,
+  /var/lib/dkms/{,**} r,
+  @{sys}/bus/acpi/devices/ r,
+  @{sys}/bus/platform/drivers/amd_x3d_vcache/ r,
+  @{sys}/devices/**/amd_x3d_mode rw,
+
+  include if exists <local/suissetux-x3d>
+}

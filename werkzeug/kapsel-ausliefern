@@ -1,0 +1,21 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# werkzeug/kapsel-ausliefern <ordner>: legt die geprüfte Fassung von KWin in eine signierte Paketquelle. Der Ordner ist danach bereit zum Hochladen; hochgeladen wird hier nichts.
+# Geprüft heisst: Sie steht mit der Prüfsumme ihres Inhalts in quellen/kwin/geprueft (Tests: vm/kapsel-pruefen). UNGEPRUEFT=1 nur für Versuche in der Test-VM.
+# Es bleiben die drei neusten Fassungen. Gleiche Nummer mit anderem Inhalt gibt es nie: dann AUSGABE in quellen/kwin/versionen hochzählen.
+set -euo pipefail; cd "$(dirname "$0")/.."; B=$PWD; [ $# = 1 ] || { sed -n 2,4p "$0"; exit 2; }; mkdir -p "$1"; Z=$(cd "$1" && pwd); . quellen/kwin/versionen; F=${FASSUNG:-$PLASMA-$AUSGABE}
+exec 9> "$Z/.sperre"; flock 9; T=$(mktemp -d); trap 'rm -rf "${T:?}"' EXIT
+neu=("${QUELLE:-$B/arbeit/repo}/suissetux-kwin-${F}_${F}_amd64.deb" "${QUELLE:-$B/arbeit/repo}/suissetux-kwin_${F}_amd64.deb"); for d in "${neu[@]}"; do [ -f "$d" ] || { echo "fehlt: $d (pakete/bauen.sh suissetux-kwin)" >&2; exit 1; }; done
+inhalt() { dpkg-deb --fsys-tarfile "$1" | tar -xO --wildcards './usr/share/doc/suissetux-kwin-*/inhalt.sha256' | sha256sum | cut -c1-64; }
+h=$(inhalt "${neu[0]}"); [ "${UNGEPRUEFT:-}" = 1 ] || grep -qxF "$F $h" quellen/kwin/geprueft 2> /dev/null || { echo "KWin $F mit diesem Inhalt ist nicht geprüft. Zuerst testen, dann diese Zeile nach quellen/kwin/geprueft:"$'\n'"$F $h" >&2; exit 1; }
+for d in "${neu[@]}"; do z=$Z/$(basename "$d"); if [ -f "$z" ]; then cmp -s "$d" "$z" || { echo "$(basename "$d") liegt schon mit anderem Inhalt in der Quelle: AUSGABE hochzählen" >&2; exit 1; }; else cp "$d" "$z.teil"; mv "$z.teil" "$z"; fi; done
+# Nur die drei neusten; wer eine ältere benutzt, hat sie auf der Platte
+ls "$Z" | sed -n 's/^suissetux-kwin_\(.*\)_amd64\.deb$/\1/p' | sort -rV | tail -n +4 | while read -r a; do rm -f "$Z/suissetux-kwin_${a:?}_amd64.deb" "$Z/suissetux-kwin-${a}_${a}_amd64.deb"; echo "weg: $a"; done
+cd "$Z"; apt-ftparchive packages . > "$T/Packages"; xz -9k "$T/Packages"
+# Unter ihrer Prüfsumme: Wer während des Hochladens zugreift, bekommt entweder den alten oder den neuen Stand, nie ein Gemisch
+# apt fragt nach der stärksten Summe in Release, das ist SHA512; SHA256 bleibt für ältere Fassungen
+mkdir -p by-hash/SHA256 by-hash/SHA512; for f in Packages Packages.xz; do cp "$T/$f" "by-hash/SHA256/$(sha256sum "$T/$f" | cut -c1-64)"; cp "$T/$f" "by-hash/SHA512/$(sha512sum "$T/$f" | cut -c1-128)"; done; find by-hash -type f -mtime +30 -delete
+apt-ftparchive -o APT::FTPArchive::Release::Origin=SuisseTux -o APT::FTPArchive::Release::Label=SuisseTux -o APT::FTPArchive::Release::Acquire-By-Hash=yes release "$T" > "$T.release"; mv "$T.release" "$T/Release"
+gpg --homedir "$B/geheim/gnupg" --batch --yes --clearsign -o "$T/InRelease" "$T/Release"; gpg --homedir "$B/geheim/gnupg" --batch --yes --export -o "$T/suissetux.gpg"; gpgv --keyring "$T/suissetux.gpg" "$T/InRelease" 2> /dev/null > /dev/null
+for f in Packages Packages.xz Release suissetux.gpg InRelease; do mv "$T/$f" "$Z/$f"; done; chmod -R go+rX "$Z"
+echo "Bereit: $Z mit $(ls "$Z" | sed -n 's/^suissetux-kwin_\(.*\)_amd64\.deb$/\1/p' | sort -rV | tr '\n' ' ')"; echo "Beim Hochladen zuerst die .deb und by-hash, zuletzt InRelease. Danach die Adresse nach quellen/software/daten/quelle."

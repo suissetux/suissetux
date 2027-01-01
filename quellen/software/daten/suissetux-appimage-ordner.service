@@ -1,0 +1,9 @@
+[Unit]
+Description=SuisseTux: gelöschte AppImages aus dem Startmenü nehmen
+
+[Service]
+Type=oneshot
+# Kopiert jemand gerade, erst danach nachsehen
+ExecStartPre=/usr/bin/sleep 2
+ExecStart=/usr/libexec/suissetux/suissetux-appimage --abgleichen
+NoNewPrivileges=yes

@@ -1,0 +1,38 @@
+# SuisseTux: Werbeschutz. Holt die Sperrliste und schreibt den eigenen Abschnitt in /etc/hosts, sonst nichts.
+# Eigene Zusätze: /etc/apparmor.d/local/suissetux-werbeschutz
+abi <abi/4.0>,
+include <tunables/global>
+
+profile suissetux-werbeschutz /usr/bin/suissetux-werbeschutz flags=(attach_disconnected) {
+  include <abstractions/suissetux-helfer>
+  include <abstractions/nameservice>
+  include <abstractions/ssl_certs>
+  /usr/bin/suissetux-werbeschutz mr,
+  /usr/share/suissetux/werbeschutz/{,**} r,
+  /etc/hosts{,.*} rwkl,
+  /etc/.hosts* rwkl,
+  /etc/ r,
+  /etc/suissetux/ rw,
+  /etc/suissetux/werbeschutz/{,**} rwkl,
+  /var/lib/suissetux/{,werbeschutz/{,**}} rwkl,
+  /var/lib/{,private/}suissetux-werbeschutz/{,**} rwkl,
+  /etc/{hostname,machine-id} r,
+  # systemctl fragt danach, braucht es aber nicht
+  deny capability net_admin,
+  deny ptrace (read),
+  /run/systemd/{private,system/} rw,
+  capability chown,
+  capability fowner,
+  capability fsetid,
+  capability dac_override,
+  capability dac_read_search,
+  # „ix“: Die Dienste laufen mit NoNewPrivileges
+  /usr/bin/{date,systemctl} ix,
+  @{PROC}/{,**} r,
+  /run/systemd/notify w,
+  dbus,
+  network inet,
+  network inet6,
+
+  include if exists <local/suissetux-werbeschutz>
+}

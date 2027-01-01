@@ -1,0 +1,6 @@
+# SuisseTux: Bildschirmsperre nach 10 Minuten und nach dem Aufwachen
+[Daemon]
+Autolock=true
+Timeout=10
+LockGrace=5
+LockOnResume=true

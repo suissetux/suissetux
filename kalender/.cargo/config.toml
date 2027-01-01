@@ -1,0 +1,3 @@
+# Tests und Bilder laufen in der Entwicklung auf Deutsch mit Schweizer Formaten
+[env]
+SUICALENDAR_SPRACHE = "de_CH"

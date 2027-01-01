@@ -1,0 +1,61 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+RUST=$Q/system
+x "$R/suissetux-startwaechter" "$Z/usr/lib/suissetux/startwaechter"; mkdir -p "$Z/usr/lib/systemd/system" "$Z/etc/apt/apt.conf.d" "$Z/etc/xdg/autostart" "$Z/DEBIAN"
+cat > "$Z/usr/lib/systemd/system/suissetux-startwaechter.service" <<'X'
+[Unit]
+Description=SuisseTux: Startdateien mit der Liste im verschlüsselten System vergleichen
+# Ohne Verschlüsselung könnte auch die Liste verändert werden, dann nützt der Vergleich nichts
+ConditionPathExists=/dev/mapper/cryptroot
+RequiresMountsFor=/boot /boot/efi
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/suissetux/startwaechter pruefen
+Nice=15
+IOSchedulingClass=idle
+ProtectSystem=strict
+StateDirectory=suissetux/startwaechter
+PrivateNetwork=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH
+NoNewPrivileges=yes
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+
+[Install]
+WantedBy=graphical.target
+X
+cat > "$Z/etc/apt/apt.conf.d/90suissetux-startwaechter" <<'X'
+// SuisseTux: Änderungen an den Startdateien durch Aktualisierungen sind in Ordnung, alle anderen fallen auf
+DPkg::Pre-Invoke { "[ ! -e /dev/mapper/cryptroot ] || [ ! -x /usr/lib/suissetux/startwaechter ] || /usr/lib/suissetux/startwaechter vorher"; };
+DPkg::Post-Invoke { "[ ! -e /dev/mapper/cryptroot ] || [ ! -x /usr/lib/suissetux/startwaechter ] || /usr/lib/suissetux/startwaechter nachher"; };
+X
+cat > "$Z/etc/xdg/autostart/suissetux-startwaechter.desktop" <<'X'
+[Desktop Entry]
+Type=Application
+Name=SuisseTux Startwächter
+Exec=sh -c "sleep 20; exec /usr/lib/suissetux/startwaechter melden"
+NoDisplay=true
+X
+cat > "$Z/DEBIAN/postinst" <<'X'
+#!/bin/sh
+set -e
+[ "$1" != configure ] || systemctl --quiet enable suissetux-startwaechter.service || true
+exit 0
+X
+paket suissetux-startwaechter "libnotify-bin" "SuisseTux: warnt bei veränderten Startdateien"

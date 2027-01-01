@@ -1,0 +1,48 @@
+[Unit]
+Description=SuisseTux: Stand von AppArmor und Antivirenprogrammen lesen
+After=dbus.socket
+
+[Service]
+Type=dbus
+BusName=org.suissetux.Schutzstand
+ExecStart=/usr/libexec/suissetux/schutzstand-dienst
+# Der Dienst endet nach 30 Sekunden Ruhe von selbst, liest nur und schreibt nirgends
+UMask=0077
+Nice=5
+MemoryMax=64M
+TasksMax=16
+LimitCORE=0
+# Wer Dateien beim Öffnen prüft, steht in /proc/<nummer>/fdinfo. Bei fremden Prozessen zeigt der Kernel das nur mit diesen
+# beiden Rechten. Fremden Speicher lesen oder Prozesse anhalten, was sie sonst auch erlaubten, verbieten der Filter unten
+# und das AppArmor-Profil.
+CapabilityBoundingSet=CAP_SYS_PTRACE CAP_DAC_READ_SEARCH
+AmbientCapabilities=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+PrivateIPC=yes
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProcSubset=pid
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RemoveIPC=yes
+KeyringMode=private
+DevicePolicy=closed
+IPAddressDeny=any
+InaccessiblePaths=-/boot -/media -/mnt -/srv -/etc/shadow -/etc/gshadow -/etc/ssh -/etc/ssl/private -/etc/NetworkManager/system-connections -/var/lib/systemd -/var/log
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources @debug process_vm_readv process_vm_writev process_madvise pidfd_getfd kcmp
+SystemCallErrorNumber=EPERM

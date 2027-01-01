@@ -1,0 +1,385 @@
+Willkommen|Bienvenue|Benvenuti|Welcome
+{} %|{} %|{}%|{}%
+Netzwerk|Réseau|Rete|Network
+Laufwerk|Disque|Disco|Drive
+Konto|Compte|Account|Account
+Sicherheitsschlüssel|Clé de sécurité|Chiave di sicurezza|Security key
+Übersicht|Résumé|Riepilogo|Summary
+Installation|Installation|Installazione|Installation
+Verbunden: {}|Connecté : {}|Connesso: {}|Connected: {}
+Nicht verbunden|Non connecté|Non connesso|Not connected
+Ausschalten|Éteindre|Spegni|Shut down
+Zurück|Retour|Indietro|Back
+Ohne Schlüssel weiter|Continuer sans clé|Continua senza chiave|Continue without key
+Weiter|Suivant|Avanti|Next
+Jetzt installieren|Installer maintenant|Installa ora|Install now
+Einzelheiten ausblenden|Masquer les détails|Nascondi dettagli|Hide details
+Einzelheiten anzeigen|Afficher les détails|Mostra dettagli|Show details
+Neu starten ({})|Redémarrer ({})|Riavvia ({})|Restart ({})
+Neu starten|Redémarrer|Riavvia|Restart
+Willkommen bei SuisseTux|Bienvenue sur SuisseTux|Benvenuti in SuisseTux|Welcome to SuisseTux
+Sprache, Region und Tastatur sind voreingestellt. Passen Sie an, was nicht stimmt.|La langue, la région et le clavier sont préréglés. Corrigez ce qui ne convient pas.|Lingua, regione e tastiera sono preimpostate. Corregga ciò che non va bene.|Language, region and keyboard are preset. Change anything that isn't right.
+Tastatur hier ausprobieren, zum Beispiel ü é ç @ €|Essayez le clavier ici, par exemple é è ç @ €|Provi qui la tastiera, per esempio è ò ç @ €|Try your keyboard here, for example @ # £ €
+Ihr PC wird passend eingerichtet|Votre PC sera configuré sur mesure|Il Suo PC verrà configurato su misura|Your PC will be set up to match
+Prozessor|Processeur|Processore|Processor
+Grafik|Graphique|Grafica|Graphics
+Arbeitsspeicher|Mémoire vive|Memoria|Memory
+Tastatur|Clavier|Tastiera|Keyboard
+Masseinheiten|Unités de mesure|Unità di misura|Units
+Metrisch, Celsius, A4|Métrique, Celsius, A4|Metriche, Celsius, A4|Metric, Celsius, A4
+US-Masse, Fahrenheit, Letter|Unités US, Fahrenheit, Letter|Unità USA, Fahrenheit, Letter|US units, Fahrenheit, Letter
+Sprache|Langue|Lingua|Language
+Region und Zeitzone|Région et fuseau horaire|Regione e fuso orario|Region and time zone
+Mit dem Internet verbunden|Connecté à Internet|Connesso a Internet|Connected to the internet
+Internetverbindung herstellen|Se connecter à Internet|Connettersi a Internet|Connect to the internet
+SuisseTux lädt immer die neusten Pakete direkt herunter. Dafür braucht es das Internet.|SuisseTux télécharge toujours les derniers paquets. Une connexion Internet est nécessaire.|SuisseTux scarica sempre i pacchetti più recenti. Serve una connessione a Internet.|SuisseTux always downloads the latest packages, so it needs the internet.
+Die Verbindung steht.|La connexion est établie.|La connessione è attiva.|You're online.
+Heruntergeladen werden rund 3 GB. Je nach Anschluss dauert das wenige Minuten bis eine Stunde.|Environ 3 Go seront téléchargés. Selon la connexion, cela prend de quelques minutes à une heure.|Vengono scaricati circa 3 GB. A seconda della connessione servono da pochi minuti a un'ora.|About 3 GB will be downloaded. Depending on your connection, this takes a few minutes to an hour.
+Verbindung wird gesucht …|Recherche d'une connexion …|Ricerca della connessione …|Looking for a connection …
+Keine Verbindung gefunden.|Aucune connexion trouvée.|Nessuna connessione trovata.|No connection found.
+Stecken Sie ein Netzwerkkabel ein. Die Verbindung wird dann von selbst erkannt.|Branchez un câble réseau. La connexion sera détectée automatiquement.|Colleghi un cavo di rete. La connessione verrà rilevata automaticamente.|Plug in a network cable. The connection is then detected automatically.
+Erneut suchen|Rechercher à nouveau|Cerca di nuovo|Search again
+Verbunden|Connecté|Connesso|Connected
+WLAN-Passwort|Mot de passe Wi-Fi|Password Wi-Fi|Wi-Fi password
+Verbinde …|Connexion …|Connessione …|Connecting …
+Verbinden|Se connecter|Connetti|Connect
+Wo soll SuisseTux installiert werden?|Où installer SuisseTux ?|Dove installare SuisseTux?|Where should SuisseTux be installed?
+Das gewählte Laufwerk wird vollständig verwendet. Alle anderen bleiben unberührt.|Le disque choisi sera utilisé en entier. Les autres ne seront pas modifiés.|Il disco scelto verrà usato interamente. Gli altri restano intatti.|The chosen drive is used completely. All others are left untouched.
+Kein geeignetes Laufwerk gefunden.|Aucun disque approprié trouvé.|Nessun disco adatto trovato.|No suitable drive found.
+SuisseTux braucht ein Laufwerk mit mindestens 60 GB.|SuisseTux a besoin d'un disque d'au moins 60 Go.|SuisseTux richiede un disco di almeno 60 GB.|SuisseTux needs a drive with at least 60 GB.
+So wird das Laufwerk aufgeteilt|Répartition du disque|Suddivisione del disco|How the drive will be divided
+Start|Démarrage|Avvio|Boot
+4 GB für Kernel und Startdateien|4 Go pour le noyau et les fichiers de démarrage|4 GB per kernel e file di avvio|4 GB for kernel and boot files
+System und Daten|Système et données|Sistema e dati|System and data
+{0} GB, {1}|{0} Go, {1}|{0} GB, {1}|{0} GB, {1}
+9 GB für Startdateien, auch von früheren Ständen|9 Go pour les fichiers de démarrage, y compris des états antérieurs|9 GB per i file di avvio, anche degli stati precedenti|9 GB for boot files, including those of earlier states
+Btrfs, mit Wiederherstellung|Btrfs, avec restauration|Btrfs, con ripristino|Btrfs, with recovery
+Empfohlen. Klappt nach einem Update etwas nicht, starten Sie einen früheren Stand.|Recommandé. Si une mise à jour pose problème, vous démarrez un état antérieur.|Consigliato. Se un aggiornamento crea problemi, avvia uno stato precedente.|Recommended. If an update causes trouble, you start an earlier state.
+ext4, schlicht|ext4, simple|ext4, semplice|ext4, plain
+Bewährt und ohne frühere Stände. Das System sichern Sie mit Timeshift.|Éprouvé, sans états antérieurs. Vous sauvegardez le système avec Timeshift.|Collaudato, senza stati precedenti. Il sistema si salva con Timeshift.|Proven, without earlier states. You back up the system with Timeshift.
+Verschlüsseltes System|Système chiffré|Sistema cifrato|Encrypted system
+Auf diesem Computer ist auch {} installiert. Um es zu starten, drücken Sie die Esc-Taste, sobald das Startbild erscheint.|{} est aussi installé sur cet ordinateur. Pour le démarrer, appuyez sur la touche Esc dès que l’image de démarrage apparaît.|Su questo computer è installato anche {}. Per avviarlo, prema il tasto Esc appena compare l’immagine di avvio.|{} is also installed on this computer. To start it, press the Esc key as soon as the startup image appears.
+Auf diesem Computer sind noch weitere Systeme installiert:|D’autres systèmes sont installés sur cet ordinateur :|Su questo computer sono installati altri sistemi:|Other systems are also installed on this computer:
+Um eines davon zu starten, drücken Sie die Esc-Taste, sobald das Startbild erscheint. Wählen Sie es dann im Menü aus.|Pour en démarrer un, appuyez sur la touche Esc dès que l’image de démarrage apparaît, puis choisissez-le dans le menu.|Per avviarne uno, prema il tasto Esc appena compare l’immagine di avvio, poi lo scelga nel menu.|To start one of them, press the Esc key as soon as the startup image appears, then choose it from the menu.
+Das geschieht erst, wenn Sie die Übersicht bestätigen.|Cela n'aura lieu qu'après confirmation du résumé.|Avverrà solo dopo la conferma del riepilogo.|This only happens once you confirm the summary.
+Ihr Konto|Votre compte|Il Suo account|Your account
+Mit diesem Konto melden Sie sich an und verwalten den PC.|Ce compte sert à vous connecter et à gérer le PC.|Con questo account accede e gestisce il PC.|You use this account to sign in and manage the PC.
+Ihr Name|Votre nom|Il Suo nome|Your name
+Benutzername|Nom d'utilisateur|Nome utente|Username
+Name des PCs|Nom du PC|Nome del PC|PC name
+Passwort|Mot de passe|Password|Password
+Passwort wiederholen|Répéter le mot de passe|Ripetere la password|Repeat password
+Beim Start automatisch anmelden|Ouvrir la session automatiquement|Accedere automaticamente all'avvio|Sign in automatically at startup
+Laufwerk verschlüsseln|Chiffrer le disque|Cifrare il disco|Encrypt the drive
+Geht der PC verloren, bleiben Ihre Daten unlesbar. Beim Einschalten geben Sie zuerst das Passwort ein.|En cas de perte du PC, vos données restent illisibles. Le mot de passe est demandé à l'allumage.|Se il PC va perso, i dati restano illeggibili. All'accensione viene chiesta la password.|If the PC is lost, your data stays unreadable. You enter the password when switching on.
+Ohne Verschlüsselung kann jeder die Daten lesen, der das Laufwerk in die Hand bekommt.|Sans chiffrement, toute personne ayant le disque en main peut lire les données.|Senza cifratura chiunque abbia in mano il disco può leggere i dati.|Without encryption, anyone who gets hold of the drive can read the data.
+Gleiches Passwort wie das Konto|Même mot de passe que le compte|Stessa password dell'account|Same password as the account
+Eigenes Passwort für das Laufwerk|Mot de passe propre au disque|Password propria per il disco|Separate password for the drive
+Passwort des Laufwerks|Mot de passe du disque|Password del disco|Drive password
+Wiederholen|Répéter|Ripetere|Repeat
+Bewahren Sie das Passwort sicher auf. Ohne Passwort lassen sich die Daten nicht retten.|Conservez bien le mot de passe. Sans lui, les données sont irrécupérables.|Conservi bene la password. Senza di essa i dati non sono recuperabili.|Keep the password safe. Without it, the data cannot be recovered.
+Der Sicherheitsschlüssel ist bereit|La clé de sécurité est prête|La chiave di sicurezza è pronta|The security key is ready
+Mit dem YubiKey entsperren|Déverrouiller avec la YubiKey|Sbloccare con la YubiKey|Unlock with your YubiKey
+Ein Schlüssel mit Fingerabdruck ist eingesteckt. Wenn Sie möchten, öffnet künftig Ihr Finger das Laufwerk.|Une clé à empreinte digitale est branchée. Si vous le souhaitez, votre doigt ouvrira le disque.|È inserita una chiave con impronta digitale. Se vuole, il dito aprirà il disco.|A key with a fingerprint reader is plugged in. If you like, your finger will unlock the drive.
+Ein Sicherheitsschlüssel ist eingesteckt. Wenn Sie möchten, öffnet er künftig das Laufwerk.|Une clé de sécurité est branchée. Si vous le souhaitez, elle ouvrira le disque.|È inserita una chiave di sicurezza. Se vuole, aprirà il disco.|A security key is plugged in. If you like, it will unlock the drive.
+Freiwillig: Ein YubiKey oder anderer FIDO2-Schlüssel kann das Laufwerk öffnen.|Facultatif : une YubiKey ou une autre clé FIDO2 peut ouvrir le disque.|Facoltativo: una YubiKey o un'altra chiave FIDO2 può aprire il disco.|Optional: a YubiKey or other FIDO2 key can unlock the drive.
+PIN bestätigt|PIN confirmé|PIN confermato|PIN confirmed
+PIN eingeben|Saisir le PIN|Inserire il PIN|Enter the PIN
+Die Einrichtung verlangt sie einmal, der Start danach nicht.|Il est demandé une seule fois, pas au démarrage.|Viene chiesto una sola volta, non all'avvio.|It's needed once for setup, not at startup.
+Die PIN Ihres Schlüssels, nicht das Passwort des PCs.|Le PIN de la clé, pas le mot de passe du PC.|Il PIN della chiave, non la password del PC.|The PIN of your key, not the password of the PC.
+Prüfe …|Vérification …|Verifica …|Checking …
+Bestätigen|Confirmer|Conferma|Confirm
+Schlüssel einrichten|Configurer la clé|Configurare la chiave|Set up the key
+Der Schlüssel hat keine PIN. Zum Entsperren genügt künftig eine Berührung.|La clé n'a pas de PIN. Un simple contact suffira pour déverrouiller.|La chiave non ha un PIN. Per sbloccare basterà un tocco.|The key has no PIN. A touch will be enough to unlock.
+Einrichten|Configurer|Configura|Set up
+Finger auflegen|Poser le doigt|Appoggiare il dito|Place your finger
+Schlüssel berühren|Toucher la clé|Toccare la chiave|Touch the key
+Legen Sie einen Finger auf, den Ihr Schlüssel bereits kennt. Das kann zweimal nötig sein.|Posez un doigt déjà enregistré sur la clé. Deux fois peuvent être nécessaires.|Appoggi un dito già registrato sulla chiave. Può servire due volte.|Use a finger your key already knows. This may be needed twice.
+Berühren Sie den Schlüssel, sobald er blinkt. Das kann zweimal nötig sein.|Touchez la clé dès qu'elle clignote. Deux fois peuvent être nécessaires.|Tocchi la chiave quando lampeggia. Può servire due volte.|Touch the key when it blinks. This may be needed twice.
+Fertig|Terminé|Fatto|Done
+Der Schlüssel ist mit dem Laufwerk verbunden.|La clé est associée au disque.|La chiave è associata al disco.|The key is linked to the drive.
+So starten Sie danach|Au prochain démarrage|Al prossimo avvio|How you'll start up
+Finger auflegen,\nbis zu 3 Versuche|Poser le doigt,\n3 essais au plus|Appoggiare il dito,\nfino a 3 tentativi|Place your finger,\nup to 3 tries
+PIN eingeben,\nSchlüssel berühren|Saisir le PIN,\ntoucher la clé|Inserire il PIN,\ntoccare la chiave|Enter the PIN,\ntouch the key
+Schlüssel\nberühren|Toucher\nla clé|Toccare\nla chiave|Touch\nthe key
+sonst|sinon|altrimenti|or else
+Passwort\neingeben|Saisir le\nmot de passe|Inserire la\npassword|Enter the\npassword
+Ihr Passwort funktioniert immer, auch ohne Schlüssel.|Votre mot de passe fonctionne toujours, même sans clé.|La password funziona sempre, anche senza chiave.|Your password always works, even without the key.
+Schlüssel jetzt einstecken|Branchez la clé maintenant|Inserisca ora la chiave|Plug in your key now
+Er wird von selbst erkannt. Haben Sie keinen, klicken Sie auf «Ohne Schlüssel weiter». Nachträglich lässt er sich nur im Terminal einrichten.|Elle est détectée automatiquement. Si vous n'en avez pas, cliquez sur « Continuer sans clé ». Plus tard, la configuration se fait uniquement dans le terminal.|Viene rilevata automaticamente. Se non ne ha, faccia clic su «Continua senza chiave». In seguito si configura solo dal terminale.|It's detected automatically. If you don't have one, click “Continue without key”. Later on, it can only be set up in the terminal.
+Auf dem Schlüssel ist noch kein Fingerabdruck gespeichert.|Aucune empreinte n'est encore enregistrée sur la clé.|Sulla chiave non è ancora registrata un'impronta.|No fingerprint is stored on the key yet.
+Speichern Sie zuerst einen mit dem Programm des Herstellers, oder machen Sie ohne Schlüssel weiter.|Enregistrez-en d'abord une avec le logiciel du fabricant, ou continuez sans clé.|Ne registri prima una con il programma del produttore, oppure continui senza chiave.|Add one first with the manufacturer's app, or continue without the key.
+Dieser Schlüssel kann kein Laufwerk entsperren.|Cette clé ne peut pas déverrouiller un disque.|Questa chiave non può sbloccare un disco.|This key can't unlock a drive.
+Es braucht einen FIDO2-Schlüssel mit der Funktion hmac-secret.|Il faut une clé FIDO2 avec la fonction hmac-secret.|Serve una chiave FIDO2 con la funzione hmac-secret.|A FIDO2 key with the hmac-secret feature is needed.
+Es sind mehrere Schlüssel eingesteckt.|Plusieurs clés sont branchées.|Sono inserite più chiavi.|Several keys are plugged in.
+Bitte lassen Sie nur einen stecken.|N'en laissez qu'une seule.|Ne lasci inserita una sola.|Please leave only one plugged in.
+Alles bereit?|Tout est prêt ?|Tutto pronto?|All set?
+Prüfen Sie die Angaben. Mit «Zurück» können Sie noch alles ändern.|Vérifiez les indications. « Retour » permet encore de tout modifier.|Controlli i dati. Con «Indietro» può ancora modificare tutto.|Check the details. You can still change everything with “Back”.
+Sprache und Zeitzone|Langue et fuseau horaire|Lingua e fuso orario|Language and time zone
+Verschlüsselung|Chiffrement|Cifratura|Encryption
+Das lässt sich nicht rückgängig machen.|Cette action est irréversible.|Questa operazione è irreversibile.|This cannot be undone.
+Ja, dieses Laufwerk vollständig löschen|Oui, effacer entièrement ce disque|Sì, cancellare completamente questo disco|Yes, erase this drive completely
+Das Startmenü|Le menu Démarrer|Il menu Start|The Start menu
+Tippen Sie einfach los: Die Suche findet Apps, Dateien und Einstellungen. Ihre liebsten Apps heften Sie oben an.|Commencez à taper : la recherche trouve apps, fichiers et réglages. Épinglez vos apps préférées tout en haut.|Inizi a scrivere: la ricerca trova app, file e impostazioni. Le app preferite si aggiungono in alto.|Just start typing: search finds apps, files and settings. Pin your favourite apps at the top.
+Wetter|Météo|Meteo|Weather
+Apps, Dateien und Einstellungen suchen|Rechercher des apps, fichiers et réglages|Cerca app, file e impostazioni|Search apps, files and settings
+Angeheftet|Épinglées|Aggiunte|Pinned
+Fenster andocken|Ancrer les fenêtres|Affiancare le finestre|Snap windows
+Ziehen Sie ein Fenster an den oberen Rand und wählen Sie eine Aufteilung. Mit den Tasten Meta und Z geht es auch ohne Maus.|Glissez une fenêtre vers le bord supérieur et choisissez une disposition. Meta et Z permettent de le faire sans souris.|Trascini una finestra verso il bordo superiore e scelga una disposizione. Con Meta e Z si fa anche senza mouse.|Drag a window to the top edge and choose a layout. Meta key and Z does the same without a mouse.
+Dateien|Fichiers|File|Files
+Tausende Apps aus geprüften Quellen und von Flathub, dazu ein eigener Bereich mit den Apps von SuisseTux. Ein Klick genügt zum Installieren.|Des milliers d’applications issues de sources vérifiées et de Flathub, plus une section avec les applications de SuisseTux. Un clic suffit pour installer.|Migliaia di app da fonti verificate e da Flathub, più una sezione con le app di SuisseTux. Basta un clic per installare.|Thousands of apps from verified sources and Flathub, plus a section with the SuisseTux apps. One click is all it takes to install.
+Öffnen|Ouvrir|Apri|Open
+Installieren|Installer|Installa|Install
+Entdecken|Découvrir|Scopri|Discover
+Kategorien|Catégories|Categorie|Categories
+Installiert|Installées|Installate|Installed
+Updates|Mises à jour|Aggiornamenti|Updates
+Quellen|Sources|Fonti|Sources
+Systempaket|Paquet|Pacchetto|Package
+Updates an einem Ort|Les mises à jour au même endroit|Aggiornamenti in un solo posto|Updates in one place
+System, Programme, Flatpak-Apps und Firmware finden Sie gemeinsam in Sui-Software. Wann neu gestartet wird, bestimmen Sie.|Système, applications, apps Flatpak et micrologiciels sont réunis dans Sui-Software. Vous décidez quand redémarrer.|Sistema, programmi, app Flatpak e firmware sono riuniti in Sui-Software. Quando riavviare lo decide Lei.|The system, programs, Flatpak apps and firmware are all together in Sui-Software. You decide when to restart.
+Alles aktualisieren|Tout mettre à jour|Aggiorna tutto|Update all
+Linux-Kernel|Noyau Linux|Kernel Linux|Linux kernel
+System|Système|Sistema|System
+Übersichtliche Einstellungen|Des réglages clairs|Impostazioni chiare|Clear settings
+Neun Bereiche und eine Suche. HDR und die variable Bildrate schalten Sie unter «Bildschirm» ein, wenn Ihr Monitor sie unterstützt.|Neuf sections et une recherche. HDR et la fréquence variable s'activent sous « Écran », si votre moniteur les prend en charge.|Nove sezioni e una ricerca. HDR e frequenza variabile si attivano in «Schermo», se il monitor li supporta.|Nine sections and a search. Turn on HDR and variable refresh rate under “Display” if your monitor supports them.
+Einstellungen|Réglages|Impostazioni|Settings
+Bildschirm|Écran|Schermo|Display
+Ton|Son|Audio|Sound
+Aussehen|Apparence|Aspetto|Appearance
+Internet|Internet|Internet|Internet
+Geräte|Appareils|Dispositivi|Devices
+Apps|Apps|App|Apps
+Energie|Énergie|Energia|Power
+Benutzer und Sicherheit|Compte et sécurité|Utente e sicurezza|User and security
+Variable Bildrate|Fréquence variable|Frequenza variabile|Variable refresh rate
+Ihre Daten bleiben geschützt|Vos données restent protégées|I Suoi dati restano protetti|Your data stays protected
+Fingerabdruck|Empreinte|Impronta|Fingerprint
+freiwillig|facultatif|facoltativo|optional
+geht immer|toujours valable|vale sempre|always works
+Weniger Werbung|Moins de publicité|Meno pubblicità|Fewer ads
+Der Werbeschutz sperrt bekannte Adressen von Werbung und Trackern. Er ist schon eingeschaltet und lässt sich in den Einstellungen abschalten.|La protection bloque les adresses connues de publicités et de traqueurs. Déjà activée, elle se désactive dans les réglages.|La protezione blocca gli indirizzi noti di pubblicità e tracker. È già attiva e si può disattivare nelle impostazioni.|The ad blocker stops known addresses of ads and trackers. It is already on and can be turned off in the settings.
+Termine und Aufgaben an einem Ort: auf diesem PC, mit Nextcloud oder mit Google. Ein Klick auf die Uhr zeigt die Übersicht.|Rendez-vous et tâches au même endroit : sur ce PC, avec Nextcloud ou Google. Un clic sur l'heure affiche l'aperçu.|Appuntamenti e attività in un solo posto: su questo PC, con Nextcloud o con Google. Un clic sull'ora mostra la panoramica.|Events and tasks in one place: on this PC, with Nextcloud or with Google. Click the clock for an overview.
+Mo|Lu|Lu|Mon
+Di|Ma|Ma|Tue
+Mi|Me|Me|Wed
+Do|Je|Gi|Thu
+Fr|Ve|Ve|Fri
+Sa|Sa|Sa|Sat
+So|Di|Do|Sun
+Bereit für den Alltag|Prêt pour le quotidien|Pronto per ogni giorno|Ready for every day
+Programme für Internet, E-Mail, Büro, Fotos und Filme sind schon installiert. Sie können sofort loslegen.|Les applications pour Internet, e-mail, bureautique, photos et films sont déjà installées. Vous pouvez commencer tout de suite.|I programmi per Internet, e-mail, ufficio, foto e film sono già installati. Può iniziare subito.|Apps for Internet, email, office, photos and films are already installed. You can start right away.
+E-Mail|E-mail|E-mail|Email
+Büro|Bureau|Ufficio|Office
+Fotos|Photos|Foto|Photos
+Filme|Films|Film|Films
+Spielen|Jouer|Giocare|Gaming
+Steam ist schon installiert. Dank Proton laufen auch viele Spiele, die für Windows gemacht sind.|Steam est déjà installé. Grâce à Proton, de nombreux jeux conçus pour Windows fonctionnent aussi.|Steam è già installato. Grazie a Proton funzionano anche molti giochi creati per Windows.|Steam is already installed. Thanks to Proton, many games made for Windows run too.
+Bilder für Tag und Nacht|Des images pour le jour et la nuit|Immagini per il giorno e la notte|Pictures for day and night
+Jedes Motiv gibt es für den hellen und den dunklen Stil. Sie wechseln es in den Einstellungen unter «Aussehen».|Chaque motif existe pour le style clair et le style sombre. Vous le changez dans les réglages, sous « Apparence ».|Ogni motivo esiste per lo stile chiaro e per quello scuro. Si cambia nelle impostazioni, in «Aspetto».|Each picture comes in a light and a dark version. Change it in the settings under “Appearance”.
+Hell|Clair|Chiaro|Light
+Dunkel|Sombre|Scuro|Dark
+In Ihrer Sprache|Dans votre langue|Nella Sua lingua|In your language
+Ihre Wahl gilt vom Bootmenü bis zum Desktop. Ändern können Sie sie jederzeit in den Einstellungen unter «Datum und Sprache».|Votre choix vaut du menu de démarrage au bureau. Il se modifie à tout moment dans les réglages, sous « Date et langue ».|La scelta vale dal menu di avvio al desktop. Si cambia in ogni momento nelle impostazioni, in «Data e lingua».|Your choice applies from the boot menu to the desktop. Change it any time in the settings under “Date and language”.
+Handy verbinden|Connecter le téléphone|Collegare il telefono|Connect your phone
+Mit KDE Connect tauschen Sie Dateien und Nachrichten zwischen Handy und PC aus. Installieren Sie die App auch auf dem Handy.|KDE Connect échange fichiers et messages entre le téléphone et le PC. Installez l'app sur le téléphone aussi.|Con KDE Connect scambia file e messaggi tra telefono e PC. Installi l'app anche sul telefono.|KDE Connect shares files and messages between your phone and PC. Install the app on your phone too.
+Ein Update macht Probleme?|Une mise à jour pose problème ?|Un aggiornamento crea problemi?|An update causing trouble?
+Drücken Sie nach dem Einschalten Esc. Im Bootmenü steht neben dem neusten Kernel immer ein zweiter, älterer bereit.|Appuyez sur Échap après l'allumage. Outre le noyau le plus récent, le menu de démarrage en propose toujours un second, plus ancien.|Prema Esc dopo l'accensione. Oltre al kernel più recente, il menu di avvio ne offre sempre un secondo, precedente.|Press Esc after switching on. Next to the newest kernel, the boot menu always offers a second, older one.
+mit älterem Kernel|avec un noyau plus ancien|con un kernel precedente|with an older kernel
+Einstellungen des PCs (UEFI)|Réglages du PC (UEFI)|Impostazioni del PC (UEFI)|PC settings (UEFI)
+Auswählen mit den Pfeiltasten, starten mit Enter|Choisir avec les flèches, démarrer avec Entrée|Scegliere con le frecce, avviare con Invio|Select with the arrow keys, start with Enter
+SuisseTux ist installiert|SuisseTux est installé|SuisseTux è installato|SuisseTux is installed
+Die Installation wurde angehalten|L'installation s'est arrêtée|L'installazione si è fermata|The installation has stopped
+SuisseTux wird installiert|Installation de SuisseTux|Installazione di SuisseTux|Installing SuisseTux
+Ziehen Sie den USB-Stick heraus und starten Sie den PC neu.|Retirez la clé USB et redémarrez le PC.|Rimuova la chiavetta USB e riavvii il PC.|Remove the USB stick and restart the PC.
+Ziehen Sie den USB-Stick heraus. Der PC startet gleich von selbst neu.|Retirez la clé USB. Le PC va bientôt redémarrer tout seul.|Rimuova la chiavetta USB. Il PC si riavvierà da solo tra poco.|Remove the USB stick. The PC will restart by itself shortly.
+Es ist ein Fehler aufgetreten. Ihre anderen Laufwerke sind unverändert.|Une erreur est survenue. Vos autres disques n'ont pas été modifiés.|Si è verificato un errore. Gli altri dischi non sono stati modificati.|Something went wrong. Your other drives are unchanged.
+Sie können den PC in dieser Zeit stehen lassen. Er startet am Ende neu.|Vous pouvez laisser le PC travailler. Il redémarrera à la fin.|Può lasciare lavorare il PC. Alla fine si riavvierà.|You can leave the PC alone in the meantime. It restarts at the end.
+Suchen|Rechercher|Cerca|Search
+Der grosse Cache wird beim Start aktiviert.|Le grand cache est activé au démarrage.|La cache grande viene attivata all'avvio.|The large cache is enabled at startup.
+Läuft ohne besondere Einstellungen.|Fonctionne sans réglage particulier.|Funziona senza impostazioni particolari.|Works without special settings.
+Treiber und Einstellungen für Spiele kommen mit.|Pilotes et réglages pour les jeux inclus.|Driver e impostazioni per i giochi inclusi.|Driver and gaming settings included.
+Ältere Karte: der freie Treiber wird verwendet.|Carte ancienne : le pilote libre est utilisé.|Scheda meno recente: si usa il driver libero.|Older card: the open driver is used.
+Der passende Treiber ist schon enthalten.|Le pilote adapté est déjà inclus.|Il driver adatto è già incluso.|The right driver is already included.
+Dazu kommt eine Auslagerungsdatei mit {} GB.|Avec un fichier d'échange de {} Go.|Con un file di swap da {} GB.|Plus a swap file of {} GB.
+Genug Speicher, keine Auslagerungsdatei nötig.|Mémoire suffisante, aucun fichier d'échange.|Memoria sufficiente, nessun file di swap.|Plenty of memory, no swap file needed.
+Nicht möglich|Impossible|Non possibile|Not possible
+Ausgeschaltet|Désactivé|Disattivato|Turned off
+Eingeschaltet|Activé|Attivato|Turned on
+Der PC ist nicht im UEFI-Modus gestartet.|Le PC n'a pas démarré en mode UEFI.|Il PC non è avviato in modalità UEFI.|The PC was not started in UEFI mode.
+Läuft auch so. Einschalten geht jederzeit im UEFI.|Fonctionne aussi ainsi. Activation possible à tout moment dans l'UEFI.|Funziona anche così. Si può attivare in ogni momento nell'UEFI.|Works like this too. You can turn it on in the UEFI at any time.
+Wird vollständig unterstützt.|Entièrement pris en charge.|Completamente supportato.|Fully supported.
+Ist im UEFI ausgeschaltet. SuisseTux startet mit und ohne Secure Boot, Sie können es jederzeit einschalten.|Désactivé dans l'UEFI. SuisseTux démarre avec ou sans Secure Boot, vous pouvez l'activer à tout moment.|Disattivato nell'UEFI. SuisseTux si avvia con e senza Secure Boot, si può attivare in ogni momento.|Turned off in the UEFI. SuisseTux starts with and without Secure Boot, you can turn it on at any time.
+Ist eingeschaltet. SuisseTux startet damit, ohne dass Sie etwas einrichten müssen.|Activé. SuisseTux démarre ainsi, sans aucune configuration.|Attivato. SuisseTux si avvia così, senza dover configurare nulla.|Turned on. SuisseTux starts with it, there is nothing to set up.
+Nicht verfügbar.|Non disponible.|Non disponibile.|Not available.
+{} von {} belegt|{} utilisés sur {}|{} usati su {}|{} of {} used
+{} insgesamt|{} au total|{} in totale|{} in total
+Leer|Vide|Vuoto|Empty
+Daten|Données|Dati|Data
+Von diesem Laufwerk läuft die Installation|L'installation s'exécute depuis ce disque|L'installazione è avviata da questo disco|The installer is running from this drive
+Zu klein, nötig sind 60 GB|Trop petit, il faut 60 Go|Troppo piccolo, servono 60 GB|Too small, 60 GB needed
+Schreibgeschützt|Protégé en écriture|Protetto da scrittura|Write-protected
+In Gebrauch|En cours d'utilisation|In uso|In use
+Nicht wählbar|Non sélectionnable|Non selezionabile|Not available
+Alles auf «{}» wird gelöscht.|Tout le contenu de « {} » sera effacé.|Tutto il contenuto di «{}» verrà cancellato.|Everything on “{}” will be erased.
+Netzwerkkabel|Câble réseau|Cavo di rete|Network cable
+Mindestens 8 Zeichen.|Au moins 8 caractères.|Almeno 8 caratteri.|At least 8 characters.
+Zu lang.|Trop long.|Troppo lungo.|Too long.
+Dieses Zeichen ist nicht erlaubt.|Ce caractère n'est pas autorisé.|Questo carattere non è consentito.|This character is not allowed.
+Für das Laufwerk bitte nur Buchstaben ohne Umlaute, Ziffern und Satzzeichen. Umlaute sind beim Einschalten nicht verlässlich.|Pour le disque, utilisez des lettres sans accents, des chiffres et des signes de ponctuation. Les accents ne sont pas fiables au démarrage.|Per il disco usi solo lettere senza accenti, cifre e punteggiatura. Gli accenti non sono affidabili all'avvio.|For the drive, please use only letters without accents, digits and punctuation. Accents are not reliable at startup.
+Die Passwörter sind verschieden.|Les mots de passe sont différents.|Le password non coincidono.|The passwords don't match.
+Nur Kleinbuchstaben, Ziffern und Bindestrich.|Minuscules, chiffres et trait d'union seulement.|Solo minuscole, cifre e trattino.|Lowercase letters, digits and hyphens only.
+Dieser Name ist vergeben.|Ce nom est déjà pris.|Questo nome è già in uso.|This name is taken.
+Schwach|Faible|Debole|Weak
+Mittel|Moyen|Media|Fair
+Gut|Bon|Buona|Good
+Sehr gut|Très bon|Ottima|Very good
+Das Passwort stimmt nicht.|Le mot de passe est incorrect.|La password non è corretta.|The password is wrong.
+Die Verbindung hat nicht geklappt.|La connexion a échoué.|La connessione non è riuscita.|Could not connect.
+Der Schlüssel hat nicht bestätigt. Bitte noch einmal versuchen.|La clé n'a pas confirmé. Veuillez réessayer.|La chiave non ha confermato. Riprovi.|The key didn't confirm. Please try again.
+Der Schlüssel ist nicht mehr eingesteckt.|La clé n'est plus branchée.|La chiave non è più inserita.|The key is no longer plugged in.
+Dieser Schlüssel lässt sich nicht verwenden.|Cette clé n'est pas utilisable.|Questa chiave non è utilizzabile.|This key can't be used.
+Das Einrichten hat nicht geklappt. Sie können ohne Schlüssel weitermachen.|La configuration a échoué. Vous pouvez continuer sans clé.|La configurazione non è riuscita. Può continuare senza chiave.|Setup didn't work. You can continue without the key.
+{0} ({1}) auf {2}|{0} ({1}) sur {2}|{0} ({1}) su {2}|{0} ({1}) on {2}
+Aus|Désactivé|Disattivata|Off
+An, mit eigenem Passwort|Activé, mot de passe propre|Attiva, con password propria|On, with its own password
+An, mit dem Passwort des Kontos|Activé, mot de passe du compte|Attiva, con la password dell'account|On, with the account password
+Fingerabdruck, sonst Passwort|Empreinte, sinon mot de passe|Impronta, altrimenti password|Fingerprint, or else password
+PIN und Berührung, sonst Passwort|PIN et contact, sinon mot de passe|PIN e tocco, altrimenti password|PIN and touch, or else password
+Berührung, sonst Passwort|Contact, sinon mot de passe|Tocco, altrimenti password|Touch, or else password
+Ohne|Sans|Senza|None
+Laufwerk vorbereiten|Préparation du disque|Preparazione del disco|Prepare the drive
+Grundsystem|Système de base|Sistema di base|Base system
+Treiber|Pilotes|Driver|Drivers
+Desktop und Programme|Bureau et applications|Desktop e programmi|Desktop and apps
+Bootmenü|Menu de démarrage|Menu di avvio|Boot menu
+Konto und Sicherheitsschlüssel|Compte et clé de sécurité|Account e chiave di sicurezza|Account and security key
+Abschlussprüfung|Vérification finale|Verifica finale|Final check
+Das Laufwerk wird vorbereitet|Préparation du disque|Preparazione del disco|Preparing the drive
+Das Grundsystem wird installiert|Installation du système de base|Installazione del sistema di base|Installing the base system
+Die Treiber werden eingerichtet|Configuration des pilotes|Configurazione dei driver|Setting up drivers
+Desktop und Programme werden installiert|Installation du bureau et des applications|Installazione di desktop e programmi|Installing desktop and apps
+Das Bootmenü wird eingerichtet|Le menu de démarrage est configuré|Il menu di avvio viene configurato|The boot menu is being set up
+Ihr Konto wird angelegt|Création de votre compte|Creazione dell'account|Creating your account
+Alles wird noch einmal geprüft|Dernière vérification|Ultima verifica|Checking everything once more
+Noch etwa eine Minute|Encore environ une minute|Ancora circa un minuto|About a minute left
+Noch etwa {} Minuten|Encore environ {} minutes|Ancora circa {} minuti|About {} minutes left
+Fertig nach {} Minuten|Terminé en {} minutes|Completato in {} minuti|Finished in {} minutes
+Angehalten|Arrêté|Interrotta|Stopped
+Der Installationsdienst antwortet nicht. Bitte starten Sie den PC neu.|Le service d'installation ne répond pas. Redémarrez le PC.|Il servizio di installazione non risponde. Riavvii il PC.|The installation service isn't responding. Please restart the PC.
+Die Verbindung zu den Paketservern ist abgebrochen. Prüfen Sie das Netzwerk, starten Sie den PC neu und beginnen Sie noch einmal.|La connexion aux serveurs de paquets a été interrompue. Vérifiez le réseau, redémarrez le PC et recommencez.|La connessione ai server dei pacchetti si è interrotta. Controlli la rete, riavvii il PC e ricominci.|The connection to the package servers was lost. Check the network, restart the PC and try again.
+Das Laufwerk liess sich nicht vorbereiten. Prüfen Sie, ob es richtig angeschlossen und nicht defekt ist.|Le disque n'a pas pu être préparé. Vérifiez qu'il est bien branché et en bon état.|Non è stato possibile preparare il disco. Controlli che sia collegato bene e non difettoso.|The drive could not be prepared. Check that it is connected properly and not faulty.
+Ein Schritt ist gescheitert. Starten Sie den PC neu und versuchen Sie es noch einmal. Unter «Einzelheiten» steht, was passiert ist.|Une étape a échoué. Redémarrez le PC et réessayez. Les détails indiquent ce qui s'est passé.|Un passaggio non è riuscito. Riavvii il PC e riprovi. Nei dettagli è indicato cosa è successo.|A step failed. Restart the PC and try again. The details show what happened.
+TB|To|TB|TB
+GB|Go|GB|GB
+Schweiz, Zürich|Suisse, Zurich|Svizzera, Zurigo|Switzerland, Zurich
+Liechtenstein, Vaduz|Liechtenstein, Vaduz|Liechtenstein, Vaduz|Liechtenstein, Vaduz
+Österreich, Wien|Autriche, Vienne|Austria, Vienna|Austria, Vienna
+Deutschland, Berlin|Allemagne, Berlin|Germania, Berlino|Germany, Berlin
+Frankreich, Paris|France, Paris|Francia, Parigi|France, Paris
+Italien, Rom|Italie, Rome|Italia, Roma|Italy, Rome
+Grossbritannien, London|Royaume-Uni, Londres|Regno Unito, Londra|United Kingdom, London
+Luxemburg|Luxembourg|Lussemburgo|Luxembourg
+USA, New York|États-Unis, New York|Stati Uniti, New York|United States, New York
+Die PIN stimmt nicht. Es bleibt ein einziger Versuch, danach ist der Schlüssel gesperrt.|Le PIN est incorrect. Il reste un seul essai avant le blocage de la clé.|Il PIN non è corretto. Resta un solo tentativo, poi la chiave si blocca.|The PIN is wrong. One try left before the key is locked.
+Die PIN stimmt nicht. Noch {} Versuche, danach ist der Schlüssel gesperrt.|Le PIN est incorrect. Encore {} essais avant le blocage de la clé.|Il PIN non è corretto. Ancora {} tentativi, poi la chiave si blocca.|The PIN is wrong. {} tries left before the key is locked.
+Die PIN stimmt nicht.|Le PIN est incorrect.|Il PIN non è corretto.|The PIN is wrong.
+Der Schlüssel nimmt keine PIN mehr an. Ziehen Sie ihn heraus und stecken Sie ihn wieder ein, oder machen Sie ohne Schlüssel weiter.|La clé n'accepte plus de PIN. Débranchez-la puis rebranchez-la, ou continuez sans clé.|La chiave non accetta più il PIN. La rimuova e la reinserisca, oppure continui senza chiave.|The key no longer accepts a PIN. Unplug it and plug it back in, or continue without the key.
+«{}» ist leer und wird neu eingerichtet.|« {} » est vide et sera configuré.|«{}» è vuoto e verrà configurato.|“{}” is empty and will be set up.
+Verschlüsselter Bereich|Volume chiffré|Volume cifrato|Encrypted volume
+Die PIN ist jetzt gesperrt. Der Schlüssel muss zurückgesetzt werden, bevor er wieder nutzbar ist. Machen Sie ohne Schlüssel weiter.|Le PIN est maintenant bloqué. La clé doit être réinitialisée avant de pouvoir resservir. Continuez sans clé.|Il PIN è ora bloccato. La chiave va reimpostata prima di poterla riutilizzare. Continui senza chiave.|The PIN is now locked. The key must be reset before it can be used again. Continue without the key.
+Keine Internetverbindung. Es geht von selbst weiter, sobald sie wieder da ist.|Pas de connexion Internet. L'installation reprendra dès qu'elle sera rétablie.|Nessuna connessione a Internet. L'installazione riprenderà appena sarà ripristinata.|No Internet connection. Installation resumes as soon as it is back.
+Mit dem Finger anmelden?|Se connecter avec le doigt ?|Accedere con il dito?|Sign in with your finger?
+Ihr PC hat einen Fingerabdrucksensor. Ob Sie ihn verwenden, entscheiden Sie.|Votre PC a un lecteur d’empreintes. C’est vous qui décidez de l’utiliser ou non.|Il PC ha un lettore di impronte. Decida Lei se usarlo.|Your PC has a fingerprint reader. Whether you use it is up to you.
+Ohne Fingerabdruck|Sans empreinte|Senza impronta|Without fingerprint
+Sie melden sich mit dem Passwort an. Es wird nichts zusätzlich installiert.|Vous vous connectez avec le mot de passe. Rien de plus n’est installé.|Acceda con la password. Non viene installato nulla in più.|You sign in with your password. Nothing extra is installed.
+Fingerabdruck einrichten|Configurer l’empreinte|Configura l’impronta|Set up fingerprint
+Beim Einschalten entsperren Sie das Laufwerk wie gewohnt. Danach meldet Sie der Finger am Desktop an.|Au démarrage, vous déverrouillez le disque comme d’habitude. Ensuite, le doigt ouvre votre session.|All’accensione sblocca il disco come al solito. Poi il dito La fa accedere al desktop.|When you switch on, you unlock the drive as usual. Then your finger signs you in to the desktop.
+Nach dem Einschalten meldet Sie der Finger am Desktop an. Für gespeicherte Passwörter kann einmal Ihr Anmeldepasswort nötig sein.|Après l’allumage, le doigt ouvre votre session. Pour les mots de passe enregistrés, le mot de passe peut être demandé une fois.|Dopo l’accensione il dito La fa accedere al desktop. Per le password salvate può servire una volta la password.|After power-on, your finger signs you in to the desktop. Saved passwords may need your password once.
+Diesen Finger einlernen|Enregistrer ce doigt|Registra questo dito|Enrol this finger
+Finger einlernen|Enregistrer le doigt|Registrare il dito|Enrol your finger
+Legen Sie den Finger immer wieder auf, jedes Mal ein wenig anders.|Posez le doigt plusieurs fois, chaque fois un peu différemment.|Appoggi il dito più volte, ogni volta in modo un po’ diverso.|Place your finger again and again, slightly differently each time.
+Ihr Finger ist eingelernt|Votre doigt est enregistré|Il dito è registrato|Your finger is enrolled
+Bei der ersten Anmeldung geben Sie noch einmal das Passwort ein. Danach genügt der Finger.|À la première connexion, saisissez encore une fois le mot de passe. Ensuite, le doigt suffit.|Al primo accesso inserisca ancora una volta la password. Poi basta il dito.|Enter your password once more at the first sign-in. After that, your finger is enough.
+Finger gewählt|Doigt choisi|Dito scelto|Finger chosen
+{0} von {1} Berührungen|{0} contacts sur {1}|{0} tocchi su {1}|{0} of {1} touches
+Der Abdruck ist gespeichert.|L’empreinte est enregistrée.|L’impronta è salvata.|The fingerprint is saved.
+Noch einmal versuchen|Réessayer|Riprova|Try again
+Der Finger ist mit Ihrem Konto verbunden.|Le doigt est associé à votre compte.|Il dito è collegato al Suo account.|The finger is linked to your account.
+Der Finger wird mit Ihrem Konto verbunden.|Le doigt sera associé à votre compte.|Il dito verrà collegato al Suo account.|The finger will be linked to your account.
+So melden Sie sich danach an|Vous vous connecterez ainsi|Così accederà in seguito|How you will sign in
+Finger auflegen,\nder Desktop öffnet sich|Posez le doigt,\nle bureau s’ouvre|Appoggi il dito,\nil desktop si apre|Place your finger,\nthe desktop opens
+Ihr Passwort funktioniert immer, auch ohne Sensor.|Votre mot de passe fonctionne toujours, même sans lecteur.|La password funziona sempre, anche senza lettore.|Your password always works, even without the reader.
+Doch nicht verwenden|Finalement ne pas l’utiliser|Non usarla più|Don’t use it after all
+Ohne Fingerabdruck weiter|Continuer sans empreinte|Continua senza impronta|Continue without fingerprint
+Rechter Zeigefinger|Index droit|Indice destro|Right index finger
+Rechter Mittelfinger|Majeur droit|Medio destro|Right middle finger
+Rechter Daumen|Pouce droit|Pollice destro|Right thumb
+Rechter Ringfinger|Annulaire droit|Anulare destro|Right ring finger
+Rechter kleiner Finger|Auriculaire droit|Mignolo destro|Right little finger
+Linker Zeigefinger|Index gauche|Indice sinistro|Left index finger
+Linker Mittelfinger|Majeur gauche|Medio sinistro|Left middle finger
+Linker Daumen|Pouce gauche|Pollice sinistro|Left thumb
+Linker Ringfinger|Annulaire gauche|Anulare sinistro|Left ring finger
+Linker kleiner Finger|Auriculaire gauche|Mignolo sinistro|Left little finger
+Legen Sie den Finger auf den Sensor und heben Sie ihn wieder ab.|Posez le doigt sur le lecteur, puis relevez-le.|Appoggi il dito sul lettore e lo sollevi.|Place your finger on the reader, then lift it again.
+Gut. Finger abheben und wieder auflegen.|Bien. Relevez le doigt et reposez-le.|Bene. Sollevi il dito e lo riappoggi.|Good. Lift your finger and place it again.
+Jetzt etwas weiter links auflegen.|Posez-le maintenant un peu plus à gauche.|Ora lo appoggi un po’ più a sinistra.|Now place it slightly further left.
+Jetzt etwas weiter rechts auflegen.|Posez-le maintenant un peu plus à droite.|Ora lo appoggi un po’ più a destra.|Now place it slightly further right.
+Jetzt mehr mit der Fingerspitze.|Maintenant plutôt le bout du doigt.|Ora più con la punta del dito.|Now more with the fingertip.
+Jetzt mehr mit der unteren Hälfte.|Maintenant plutôt la moitié inférieure.|Ora più con la metà inferiore.|Now more with the lower half.
+Das war zu kurz. Bitte etwas länger.|C’était trop court. Un peu plus longtemps, s’il vous plaît.|Troppo breve. Un po’ più a lungo, per favore.|That was too short. Hold it a little longer.
+Bitte den Finger in die Mitte legen.|Placez le doigt au centre.|Appoggi il dito al centro.|Place your finger in the centre.
+Finger abheben und noch einmal auflegen.|Relevez le doigt et posez-le encore une fois.|Sollevi il dito e lo riappoggi ancora una volta.|Lift your finger and place it once more.
+Nicht lesbar. Bitte noch einmal auflegen.|Illisible. Posez le doigt encore une fois.|Non leggibile. Appoggi di nuovo il dito.|Not readable. Please place it again.
+Der Sensor antwortet nicht mehr. Prüfen Sie den Anschluss, oder machen Sie ohne Fingerabdruck weiter.|Le lecteur ne répond plus. Vérifiez le branchement ou continuez sans empreinte.|Il lettore non risponde più. Controlli il collegamento o continui senza impronta.|The reader no longer responds. Check the connection, or continue without fingerprint.
+Dieser Finger ist im Sensor schon gespeichert. Bitte einen anderen Finger wählen.|Ce doigt est déjà enregistré dans le lecteur. Choisissez un autre doigt.|Questo dito è già salvato nel lettore. Scelga un altro dito.|This finger is already stored in the reader. Please choose another finger.
+Das Einlernen hat nicht geklappt. Versuchen Sie es noch einmal, oder machen Sie ohne Fingerabdruck weiter.|L’enregistrement a échoué. Réessayez ou continuez sans empreinte.|La registrazione non è riuscita. Riprovi o continui senza impronta.|Enrolment did not work. Try again, or continue without fingerprint.
+Anmeldung|Connexion|Accesso|Sign-in
+Automatisch|Automatique|Automatico|Automatic
+Mit Passwort|Avec mot de passe|Con password|With password
+Anmeldung mit Fingerabdruck eingerichtet|Connexion par empreinte configurée|Accesso con impronta configurato|Fingerprint sign-in is set up
+{} (verschlüsselt)|{} (chiffré)|{} (cifrato)|{} (encrypted)
+Startdateien von {}|Fichiers de démarrage de {}|File di avvio di {}|Boot files of {}
+{} Daten|{} de données|{} di dati|{} of data
+Ja, {} und alle Daten auf diesem Laufwerk löschen|Oui, effacer {} et toutes les données de ce disque|Sì, cancellare {} e tutti i dati di questo disco|Yes, erase {} and all data on this drive
+Auf «{0}» wird gelöscht: {1}|Sera effacé sur « {0} » : {1}|Su «{0}» verrà cancellato: {1}|Will be erased on “{0}”: {1}
+Das wird endgültig gelöscht:|Sera effacé définitivement :|Verrà cancellato definitivamente:|This will be erased for good:
+Ihr neuer Desktop|Votre nouveau bureau|Il Suo nuovo desktop|Your new desktop
+Startmenü, Suche und Ihre Apps sind sofort zur Hand, auf Wunsch auch das Wetter. Hell oder dunkel, wie es Ihnen gefällt.|Le menu Démarrer, la recherche et vos apps sont à portée de main, et la météo si vous le souhaitez. En clair ou en sombre, selon vos goûts.|Menu Start, ricerca e app sono subito a portata di mano, se vuole anche il meteo. Chiaro o scuro, come preferisce.|The Start menu, search and your apps are right at hand, and the weather too if you like. Light or dark, whichever you prefer.
+Auslastung, Temperatur und Stromverbrauch auf einen Blick. Dazu sehen Sie, was in Ihrem PC steckt und welche Apps gerade laufen.|Utilisation, température et consommation en un coup d’œil. Vous voyez aussi ce que contient votre PC et quelles apps sont ouvertes.|Utilizzo, temperatura e consumo a colpo d’occhio. Vede anche cosa contiene il PC e quali app sono in esecuzione.|Usage, temperature and power draw at a glance. You also see what is inside your PC and which apps are running.
+Eigene Apps für den Alltag|Nos propres apps au quotidien|App proprie per ogni giorno|Our own apps for every day
+Sui-Scanner macht aus Papier durchsuchbare PDF-Dateien. Sui-Calc rechnet alles vom Einkauf bis zur Währung.|Sui-Scanner transforme le papier en PDF dans lesquels on peut chercher. Sui-Calc calcule tout, des courses aux devises.|Sui-Scanner trasforma la carta in PDF ricercabili. Sui-Calc calcola tutto, dalla spesa alle valute.|Sui-Scanner turns paper into searchable PDF files. Sui-Calc handles everything from shopping to currencies.
+Verschlüsselung, Fingerabdruck und YubiKey sind freiwillig, Ihr Passwort geht immer. Firewall und AppArmor sind schon aktiv, ein Antivirenprogramm erkennt SuisseTux von selbst.|Chiffrement, empreinte et YubiKey sont facultatifs, votre mot de passe fonctionne toujours. Le pare-feu et AppArmor sont déjà actifs, et SuisseTux reconnaît lui-même un antivirus.|Cifratura, impronta e YubiKey sono facoltativi, la password funziona sempre. Firewall e AppArmor sono già attivi e SuisseTux riconosce da solo un antivirus.|Encryption, fingerprint and YubiKey are optional, your password always works. Firewall and AppArmor are already active, and SuisseTux detects antivirus software by itself.
+Startet Ihr PC danach zweimal nicht richtig, nimmt er von selbst einen früheren Stand. Im Bootmenü wählen Sie auch jeden anderen.|Si votre PC ne démarre pas correctement deux fois de suite, il reprend de lui-même un état antérieur. Le menu de démarrage propose aussi tous les autres.|Se dopo il PC non si avvia correttamente per due volte, riprende da solo uno stato precedente. Nel menu di avvio può scegliere anche tutti gli altri.|If your PC then fails to start properly twice, it goes back to an earlier state by itself. The boot menu lets you choose any other one too.
+Zurück, wenn etwas nicht klappt|Revenir en arrière si besoin|Tornare indietro se serve|Go back if something goes wrong
+Vor jedem Update merkt sich SuisseTux, wie das System war. Probieren Sie einen früheren Stand aus und behalten Sie ihn, wenn alles stimmt.|Avant chaque mise à jour, SuisseTux retient l’état du système. Essayez un état antérieur et gardez-le si tout va bien.|Prima di ogni aggiornamento SuisseTux memorizza com’era il sistema. Provi uno stato precedente e lo mantenga se tutto è a posto.|Before every update, SuisseTux remembers how the system was. Try out an earlier state and keep it if everything is fine.
+So, wie es Ihnen gefällt|Comme il vous plaît|Proprio come piace a Lei|Just the way you like it
+Sieben Designs, Ordner in acht Farben und auf Wunsch Glas. Die Ordner passen sich dem Design an, ändern können Sie alles unter «Aussehen».|Sept designs, des dossiers en huit couleurs et, si vous le souhaitez, du verre. Les dossiers suivent le design ; tout se change sous « Apparence ».|Sette design, cartelle in otto colori e, se vuole, il vetro. Le cartelle seguono il design e tutto si cambia in «Aspetto».|Seven designs, folders in eight colours and glass if you like. Folders follow the design, and you can change everything under “Appearance”.
+Frühere Stände|États antérieurs|Stati precedenti|Earlier states
+Geprüfter Stand|État vérifié|Stato verificato|Checked state
+Werkzustand|État d’usine|Stato di fabbrica|Factory state
+An drei Tagen geprüft|Vérifié pendant trois jours|Verificato per tre giorni|Checked on three days
+Bleibt immer erhalten|Toujours conservé|Resta sempre|Always kept
+Vor einem Update|Avant une mise à jour|Prima di un aggiornamento|Before an update
+Ausprobieren|Essayer|Prova|Try out
+22.01.2027, 07:40|22.01.2027, 07:40|22.01.2027, 07:40|22 Jan 2027, 07:40
+Firewall|Pare-feu|Firewall|Firewall
+Firmen-WLAN mit Benutzername richten Sie nach der Installation in den Einstellungen ein. Nehmen Sie jetzt ein Netzwerkkabel oder den Hotspot Ihres Handys.|Un Wi-Fi d’entreprise avec nom d’utilisateur se configure après l’installation, dans les Réglages. Utilisez pour l’instant un câble réseau ou le partage de connexion de votre téléphone.|Una rete Wi-Fi aziendale con nome utente si configura dopo l’installazione, nelle Impostazioni. Per ora usi un cavo di rete o l’hotspot del telefono.|Company Wi-Fi with a user name is set up after installation, in Settings. For now, use a network cable or your phone’s hotspot.
+Ich habe die Hinweise zu Nutzung und Haftung gelesen und bin vollständig damit einverstanden.|J’ai lu les remarques sur l’utilisation et la responsabilité et je les accepte entièrement.|Ho letto le avvertenze sull’uso e sulla responsabilità e le accetto integralmente.|I have read the notes on use and liability and fully agree to them.
+Hinweise lesen|Lire les remarques|Leggi le avvertenze|Read the notes
+Bitte bis zum Schluss lesen. SuisseTux wird nur installiert, wenn Sie vollständig einverstanden sind.|Veuillez lire jusqu’à la fin. SuisseTux n’est installé que si vous acceptez entièrement ces remarques.|Legga fino alla fine. SuisseTux viene installato solo se accetta integralmente le avvertenze.|Please read to the end. SuisseTux is only installed if you fully agree.
+Unten geht es noch weiter.|Le texte continue plus bas.|Il testo continua più in basso.|There is more text below.
+Nicht einverstanden|Je n’accepte pas|Non accetto|I do not agree
+Ich bin vollständig einverstanden|J’accepte entièrement|Accetto integralmente|I fully agree
+Ist eingeschaltet. Für einen Treiber dieses Computers braucht es nach der Installation eine einmalige Bestätigung. Am Schluss sehen Sie Schritt für Schritt, wie das geht.|Est activé. Un pilote de cet ordinateur demande une confirmation unique après l’installation. Les étapes à suivre s’affichent à la fin.|È attivo. Un driver di questo computer richiede una conferma una sola volta dopo l’installazione. Alla fine vedrà come fare, passo per passo.|Is switched on. A driver for this computer needs a one-time confirmation after installation. At the end you will see how to do it, step by step.
+Noch ein Schritt: Treiber freigeben|Encore une étape : autoriser le pilote|Ancora un passo: autorizzare il driver|One more step: allow the driver
+Beim nächsten Start erscheint einmal ein blauer Bildschirm auf Englisch. Das ist richtig so: Secure Boot fragt, ob es einem Treiber dieses Computers vertrauen darf. Fotografieren Sie diese Seite oder schreiben Sie den Code ab.|Au prochain démarrage, un écran bleu en anglais s’affiche une seule fois. C’est normal : Secure Boot demande s’il peut faire confiance à un pilote de cet ordinateur. Photographiez cette page ou notez le code.|Al prossimo avvio appare una sola volta una schermata blu in inglese. È normale: Secure Boot chiede se può fidarsi di un driver di questo computer. Fotografi questa pagina o annoti il codice.|On the next start, a blue screen appears once. This is expected: Secure Boot asks whether it may trust a driver for this computer. Take a photo of this page or write down the code.
+Ihr Code|Votre code|Il Suo codice|Your code
+Innert 10 Sekunden eine Taste drücken|Presser une touche sous 10 secondes|Premere un tasto entro 10 secondi|Press any key within 10 seconds
+«Enroll MOK» wählen|Choisir « Enroll MOK »|Scegliere «Enroll MOK»|Choose “Enroll MOK”
+«Continue» wählen|Choisir « Continue »|Scegliere «Continue»|Choose “Continue”
+«Yes» wählen, dann den Code eintippen|Choisir « Yes », puis saisir le code|Scegliere «Yes», poi digitare il codice|Choose “Yes”, then type the code
+«Reboot» wählen, fertig|Choisir « Reboot », terminé|Scegliere «Reboot», finito|Choose “Reboot”, done
+Wählen mit den Pfeiltasten, bestätigen mit der Eingabetaste. Den Code tippen Sie mit den Zifferntasten der oberen Reihe, ohne Umschalttaste. Er bleibt beim Tippen unsichtbar.|Choisissez avec les flèches et validez avec la touche Entrée. Saisissez le code avec les touches de la rangée du haut, sans la touche Maj. Il reste invisible pendant la saisie.|Si sposti con le frecce e confermi con Invio. Digiti il codice con i tasti numerici della fila superiore, senza il tasto Maiusc. Durante la digitazione resta invisibile.|Move with the arrow keys and confirm with Enter. Type the code with the number keys in the top row, without Shift. It stays invisible while you type.
+Verpasst? Kein Problem: SuisseTux startet trotzdem und zeigt Ihnen die Anleitung noch einmal.|Manqué ? Pas de souci : SuisseTux démarre quand même et réaffiche les instructions.|Occasione persa? Nessun problema: SuisseTux si avvia comunque e mostra di nuovo le istruzioni.|Missed it? No problem: SuisseTux starts anyway and shows you the instructions again.

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Link
+Icon=network-workgroup
+URL=smb://
+Name=Windows shares
+Name[de]=Windows-Freigaben
+Name[fr]=Partages Windows
+Name[it]=Condivisioni Windows
+# Open=false

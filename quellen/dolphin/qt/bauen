@@ -1,0 +1,21 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# bauen <ziel>: übersetzt Menüstil und Dolphin-Modul. Kopf- und Bibliotheksdateien kommen aus Debian 13 und werden nur entpackt, nichts wird installiert.
+set -euo pipefail
+hier=$(dirname "$(realpath "$0")"); Z=$(realpath -m "$1"); W=$(realpath -m "$hier/../../../arbeit/dolphin-bau"); mkdir -p "$W" "$Z/styles" "$Z/kf6/kfileitemaction" "$Z/kf6/kio" "$Z/suissetux"
+U=/usr; L=$U/lib/x86_64-linux-gnu; I=$U/include/x86_64-linux-gnu/qt6; M=$(find "$U/lib/qt6" -name moc -type f | head -1)
+F=(-I"$I" -I"$L/qt6/mkspecs/linux-g++"); for m in Core Gui Widgets Network DBus Xml Svg; do F+=(-I"$I/Qt$m"); done; F+=(-I"$U/include/KF6"); for m in "$U"/include/KF6/*/; do F+=(-I"${m%/}"); done
+# Glas für die Menüs: das Protokoll von Wayland (ext-background-effect-v1.xml, MIT) als Programmtext
+S=$(find "$U/lib/qt6" -name qtwaylandscanner -type f | head -1); P=$hier/ext-background-effect-v1.xml; n=ext-background-effect-v1
+wayland-scanner client-header "$P" "$W/wayland-$n-client-protocol.h"; wayland-scanner private-code "$P" "$W/$n.c"; "$S" client-header "$P" > "$W/qwayland-$n.h"; "$S" client-code "$P" > "$W/qwayland-$n.cpp"
+F+=(-I"$I/QtWaylandClient"); V=$(ls "$I/QtGui" | grep -E '^6\.[0-9.]+$' | head -1); G=(-I"$I/QtCore/$V" -I"$I/QtCore/$V/QtCore" -I"$I/QtGui/$V" -I"$I/QtGui/$V/QtGui") # innere Kopfdateien von Qt, nur für den Stil
+gcc -O2 -fPIC -fvisibility=hidden -c "$W/$n.c" -o "$W/$n.o"; g++ -std=c++20 -O2 -fPIC -fvisibility=hidden -DQT_NO_DEBUG "${F[@]}" -I"$W" -c "$W/qwayland-$n.cpp" -o "$W/q$n.o"
+eins() { # quelle, ausgabe, bibliotheken …
+  local q=$1 a=$2; shift 2; "$M" "${F[@]}" "$hier/$q.cpp" -o "$W/$q.moc"
+  nice g++ -std=c++20 -O2 -fPIC -shared -Wall -Wextra -Wno-misleading-indentation -Wno-attributes -fvisibility=hidden -DQT_NO_DEBUG -DQT_PLUGIN -DQT_NO_CAST_TO_ASCII -ffile-prefix-map="$W"=. -ffile-prefix-map="$hier"=. "${F[@]}" -I"$W" -I"$hier" "${MEHR[@]}" "$hier/$q.cpp" -o "$Z/$a" -L"$L" -Wl,--no-undefined,--as-needed,-rpath-link="$L",-z,relro,-z,now $(printf -- '-l:lib%s.so.6 ' "$@") "${ENDE[@]}" -s
+}
+MEHR=("${G[@]}" "$W/$n.o" "$W/q$n.o"); ENDE=(-l:libwayland-client.so.0); eins stil styles/suissetux6.so KF6WindowSystem Qt6WaylandClient Qt6DBus Qt6Widgets Qt6Gui Qt6Core & s=$!; MEHR=(); ENDE=()
+eins menue kf6/kfileitemaction/suissetuxmenue.so KF6KIOFileWidgets KF6KIOWidgets KF6KIOGui KF6KIOCore KF6XmlGui KF6ConfigWidgets KF6ConfigCore KF6JobWidgets KF6Service KF6CoreAddons KF6WidgetsAddons Qt6Svg Qt6Widgets Qt6Gui Qt6Core
+wait $s
+eins laufwerke suissetux/laufwerke.so KF6KIOFileWidgets KF6KIOCore KF6Solid Qt6DBus Qt6Widgets Qt6Gui Qt6Core
+eins arbeitsplatz kf6/kio/arbeitsplatz.so KF6Solid KF6KIOCore KF6CoreAddons Qt6Core

@@ -1,0 +1,24 @@
+[Unit]
+Description=SuisseTux: Updates beim Ausschalten oder Neustarten (%i)
+# Beendet die Anmeldung und wartet, bis der Bildschirm frei ist
+Conflicts=display-manager.service
+After=display-manager.service suissetux-ende-bild.service dbus.socket
+Wants=suissetux-ende-bild.service
+# Nie im Live-System des Installationsmediums, und nur mit Auftrag
+ConditionPathExists=!/usr/bin/suissetux-installd
+AssertPathExists=/run/suissetux-software/ende.json
+
+[Service]
+Type=exec
+# Ein Paket darf die Anmeldung mittendrin nicht wieder starten: Das würde diesen Dienst beenden. Gilt nur bis zum Ausschalten
+ExecStartPre=-/usr/bin/systemctl mask --runtime --quiet display-manager.service sddm.service
+ExecStart=/usr/libexec/suissetux/suissetux-ende %i
+# Was auch geschieht: erst fertig einrichten lassen, dann ausschalten oder neu starten
+ExecStopPost=-/usr/libexec/suissetux/suissetux-ende warten
+ExecStopPost=/usr/bin/systemctl --no-block --check-inhibitors=no %i
+KillMode=process
+RuntimeMaxSec=3h
+TimeoutStopSec=3h
+StateDirectory=suissetux-software
+UMask=0022
+OOMScoreAdjust=-500

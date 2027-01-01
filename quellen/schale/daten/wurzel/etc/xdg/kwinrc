@@ -1,0 +1,21 @@
+# SuisseTux: Vorgaben für Fenster. Eigene Werte stehen in ~/.config/kwinrc.
+[org.kde.kdecoration2]
+library=org.suissetux.rahmen
+BorderSize=Tiny
+BorderSizeAuto=false
+
+[Plugins]
+suissetuxsnapEnabled=true
+blurEnabled=false
+
+# Nur mit „Glas“ (Einstellungen, Aussehen): so weich, dass Formen verschwimmen, und kräftig genug, damit Farben durchscheinen
+[Effect-blur]
+BlurStrength=7
+NoiseStrength=3
+Saturation=145
+
+[Windows]
+ElectricBorderMaximize=false
+ElectricBorderTiling=false
+Placement=Centered
+

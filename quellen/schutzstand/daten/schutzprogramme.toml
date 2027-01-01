@@ -1,0 +1,180 @@
+# Bekannte Antivirenprogramme für Linux. Daran erkennt SuisseTux sie unter Einstellungen → Sicherheit.
+# Eigene Ergänzungen gehören nicht hierher (Updates ersetzen diese Datei), sondern als eigene Datei nach
+# /etc/suissetux/schutzprogramme.d/<name>.toml; gleiche Schreibweise. Dieselbe `kennung` ersetzt einen Eintrag von hier.
+# Die Dateien müssen root gehören und dürfen für andere nicht beschreibbar sein, sonst werden sie nicht gelesen.
+#
+# Felder eines Eintrags (alles ausser kennung und name darf fehlen):
+#   kennung   kurzer Name aus a-z, 0-9 und Bindestrich
+#   name      so steht es in den Einstellungen
+#   pakete    ist eines davon installiert, gilt das Programm als installiert
+#   dazu      weitere Pakete, die dazugehören, aber allein nichts beweisen („name*“ geht)
+#   dateien   gibt es eine davon, gilt das Programm als installiert (für Installer ohne Paket)
+#   ordner    Programmordner: Was von dort läuft oder startet, gehört zu diesem Programm
+#   dienste   läuft einer davon, ist das Programm aktiv
+#   waechter  Dienste nur für den Echtzeitschutz
+#   technik   „fanotify“: Echtzeitschutz geht nur so, also ist er aus, wenn keine Überwachung zu sehen ist
+#             „modul“: geht nur mit einem Kernmodul aus `module`, also ist er aus, wenn keines geladen ist
+#             fehlt: Ohne sichtbare Überwachung heisst es „nicht feststellbar“
+#   module    Namen der Kernmodule
+#   apps      Startdateien (ohne .desktop) der Oberfläche; gibt es eine, gilt das Programm als installiert
+#   listen    wo die Virenliste liegt. art „clamav“: Datum steht in der Datei; „neueste“: neuste Datei im Ordner
+#   unsicher  was sich an den Unterlagen des Herstellers nicht bestätigen liess
+#   quellen   wo es steht
+# Lizenz- und Zugangsdaten gehören nie in diese Datei; gelesen wird nur, was hier steht.
+# Nachgeschlagen am 30.12.2026. An echten Installationen geprüft ist nur ClamAV.
+
+[ausnahmen]
+# Halten ebenfalls Dateien an, sind aber keine Antivirenprogramme (Freigabelisten, eigene Dienste, Werkzeuge)
+programme = ["/usr/sbin/fapolicyd", "/usr/bin/fapolicyd", "/usr/sbin/fatrace", "/usr/bin/fatrace", "/usr/lib/systemd/systemd"]
+# Ihre Beschreibung nennt Viren, sie sind aber keine Antivirenprogramme, sondern Hilfsteile oder Suche nach Einbrüchen
+pakete = ["suissetux-*", "amavisd-new", "amavis*", "clamassassin", "clamsmtp", "clamfs", "c-icap*", "havp", "mailscanner", "exiscan*", "rkhunter", "chkrootkit", "lynis"]
+
+[[programm]]
+kennung = "eset"
+name = "ESET"
+pakete = ["eea", "efs"]
+dateien = ["/opt/eset/eea/sbin/startd", "/opt/eset/efs/sbin/startd", "/opt/eset/esets/sbin/esets_daemon"]
+ordner = ["/opt/eset"]
+dienste = ["eea.service", "efs.service", "esets.service"]
+technik = "modul"
+module = ["eset_rtp"]
+listen = [{ ort = "/var/opt/eset/eea/lib", art = "neueste" }, { ort = "/var/opt/eset/efs/lib", art = "neueste" }]
+unsicher = "Name der Startdatei (wird über den Programmordner gefunden). Ist eset_rtp geladen, kann der Schutz im Programm trotzdem ausgeschaltet sein; ohne Sonderrechte ablesen lässt sich das nicht. Frühere Fassung esets nicht nachgeschlagen."
+quellen = ["https://help.eset.com/eeau/13.2/en-US/file_and_folder_structure.html", "https://help.eset.com/essl/13.1/en-US/file_and_folder_structure.html", "https://help.eset.com/eeau/13.2/en-US/secure_boot.html"]
+
+[[programm]]
+kennung = "clamav"
+name = "ClamAV"
+pakete = ["clamav-daemon", "clamav"]
+dazu = ["clamav-*", "libclamav*", "clamtk*", "clamdscan"]
+dateien = ["/usr/sbin/clamd", "/usr/local/sbin/clamd"]
+dienste = ["clamav-daemon.service"]
+waechter = ["clamav-clamonacc.service"]
+technik = "fanotify"
+apps = ["clamtk", "com.gitlab.davem.ClamTk", "io.github.dave_theunsub.clamtk"]
+listen = [{ ort = "/var/lib/clamav/daily.cld", art = "clamav" }, { ort = "/var/lib/clamav/daily.cvd", art = "clamav" }]
+quellen = ["https://docs.clamav.net/manual/OnAccess.html", "https://packages.debian.org/trixie/amd64/clamav-daemon/filelist"]
+
+[[programm]]
+kennung = "bitdefender"
+name = "Bitdefender"
+pakete = ["bitdefender-security-tools"]
+dateien = ["/opt/bitdefender-security-tools/bin/bdsecd"]
+ordner = ["/opt/bitdefender-security-tools"]
+dienste = ["bdsec.service"]
+technik = "fanotify"
+unsicher = "Ort der Virenliste"
+quellen = ["https://www.bitdefender.com/business/support/en/77209-376327-endpoint-protection.html", "https://bitdefender.com/business/support/en/77209-351976-enabling-best-linux-v7-services-after-an-init-d-to-systemd-os-upgrade.html"]
+
+[[programm]]
+kennung = "sophos"
+name = "Sophos"
+dateien = ["/opt/sophos-spl/plugins/av/sbin/sophos_threat_detector_launcher", "/opt/sophos-spl/plugins/av/VERSION.ini"]
+ordner = ["/opt/sophos-spl"]
+dienste = ["sophos-spl.service"]
+technik = "fanotify"
+unsicher = "Ort der Virenliste nur aus einem Forum, darum nicht eingetragen. Kein Debian-Paket, eigener Installer. Ab Werk ist der Echtzeitschutz ausgeschaltet."
+quellen = ["https://docs.sophos.com/esg/spl/en-us/help/ServerProtectionAgentTroubleshooting/index.html", "https://docs.sophos.com/esg/spl/en-us/help/ServerProtectionAgentRealtimeScanning/"]
+
+[[programm]]
+kennung = "defender"
+name = "Microsoft Defender"
+pakete = ["mdatp"]
+dazu = ["mde-netfilter"]
+dateien = ["/opt/microsoft/mdatp/sbin/wdavdaemon"]
+ordner = ["/opt/microsoft/mdatp"]
+dienste = ["mdatp.service"]
+technik = "fanotify"
+listen = [{ ort = "/var/opt/microsoft/mdatp/definitions.noindex", art = "neueste" }, { ort = "/opt/microsoft/mdatp/definitions.noindex", art = "neueste" }]
+unsicher = "Ordner der Virenliste nur aus einem Forum von Microsoft. Ab Werk ist das Programm nur Beobachter (passive), dann ist kein Echtzeitschutz zu sehen."
+quellen = ["https://learn.microsoft.com/en-us/defender-endpoint/linux-support-install", "https://learn.microsoft.com/en-us/defender-endpoint/linux-preferences", "https://learn.microsoft.com/en-us/defender-endpoint/mde-linux-prerequisites"]
+
+[[programm]]
+kennung = "kaspersky"
+name = "Kaspersky"
+pakete = ["kesl", "kfl"]
+dazu = ["kesl-gui", "kfl-gui", "klnagent*"]
+dateien = ["/opt/kaspersky/kesl/bin/kesl-control", "/opt/kaspersky/kfl/bin/kfl-control"]
+ordner = ["/opt/kaspersky"]
+dienste = ["kesl.service", "kfl.service", "kesl-supervisor.service"]
+listen = [{ ort = "/var/opt/kaspersky/kesl/private/updates", art = "neueste" }]
+unsicher = "Echtzeitschutz über fanotify, wahlweise über ein Kernmodul mit unbekanntem Namen: Ohne sichtbare Überwachung keine Aussage. Heimfassung (kfl): nur Paket und Dienst belegt, übrige Pfade nach dem Muster von kesl."
+quellen = ["https://support.kaspersky.com/kes-for-linux/12.5.0/install/16099", "https://support.kaspersky.com/kes4linux/12.0.0/en-US/247312.htm", "https://support.kaspersky.com/help/Kaspersky/Linux2.0/en-US/284352.htm"]
+
+[[programm]]
+kennung = "trendmicro"
+name = "Trend Micro"
+pakete = ["ds-agent"]
+dateien = ["/opt/ds_agent/ds_agent"]
+ordner = ["/opt/ds_agent"]
+dienste = ["ds_agent.service"]
+module = ["tmhook", "bmhook", "gsch", "redirfs"]
+unsicher = "Arbeitet mit oder ohne Kernmodul: Fehlt tmhook, ist der Schutz nicht unbedingt aus. Ort der Virenliste unbekannt. Name des Dienstes und Pfade nur aus Quellen Dritter."
+quellen = ["https://success.trendmicro.com/en-US/solution/KA-0013040", "https://success.trendmicro.com/en-US/solution/KA-0009114"]
+
+[[programm]]
+kennung = "withsecure"
+name = "WithSecure"
+pakete = ["linuxsecurity-installer"]
+dateien = ["/opt/f-secure/linuxsecurity/bin/lsctl", "/opt/f-secure/fsbg/bin/master-switch"]
+ordner = ["/opt/f-secure"]
+dienste = ["f-secure-baseguard-icap.service", "f-secure-baseguard-accd.service"]
+waechter = ["f-secure-baseguard-accd.service"]
+listen = [{ ort = "/var/opt/f-secure/baseguard/databases", art = "neueste" }]
+unsicher = "Ob accd auch läuft, wenn der Echtzeitschutz im Programm ausgeschaltet ist; fanotify nur aus einer Quelle Dritter. Ordner der Virenliste nur aus einem Suchauszug. Der Hersteller behält sich neue Dienstnamen vor."
+quellen = ["https://support.withsecure.com/userguides/data/pdf/wsls64-adminguide-eng.pdf", "https://support.withsecure.com/userguides/data/pdf/wslinux-protection-adminguide-eng.pdf"]
+
+[[programm]]
+kennung = "avast"
+name = "Avast"
+pakete = ["avast"]
+dazu = ["avast-*"]
+dateien = ["/usr/bin/avast"]
+# avast.service startet erst bei Bedarf über avast.socket; dass er ruht, ist kein Fehler
+dienste = ["avast.service", "avast.socket", "avast-fss.service"]
+waechter = ["avast-fss.service"]
+technik = "fanotify"
+listen = [{ ort = "/var/lib/avast", art = "neueste" }]
+unsicher = "Welche Datei unter /var/lib/avast sich bei jedem Update ändert. avast-fss überwacht ab Werk keinen Ordner und prüft nur beim Schreiben."
+quellen = ["https://repo.avcdn.net/linux-av/doc/avast-techdoc.pdf"]
+
+[[programm]]
+kennung = "drweb"
+name = "Dr.Web"
+pakete = ["drweb-workstations", "drweb-file-servers", "drweb-configd"]
+dazu = ["drweb-*"]
+dateien = ["/opt/drweb.com/bin/drweb-configd"]
+ordner = ["/opt/drweb.com"]
+dienste = ["drweb-configd.service"]
+listen = [{ ort = "/var/opt/drweb.com/bases", art = "neueste" }]
+unsicher = "Der Echtzeitschutz nimmt fanotify oder ein Kernmodul mit unbekanntem Namen: Ohne sichtbare Überwachung keine Aussage. Dienstname nur aus dem Forum des Herstellers, Startdatei unbekannt (wird über den Programmordner gefunden)."
+quellen = ["https://cdn-download.drweb.com/pub/drweb/unix/workstation/11.1/documentation/html/en/dw_8_files.htm", "https://cdn-download.drweb.com/pub/drweb/unix/workstation/11.1/documentation/html/en/spiderguard_principles.htm"]
+
+[[programm]]
+kennung = "crowdstrike"
+name = "CrowdStrike Falcon"
+pakete = ["falcon-sensor"]
+dateien = ["/opt/CrowdStrike/falconctl", "/opt/CrowdStrike/falcon-sensor"]
+ordner = ["/opt/CrowdStrike"]
+dienste = ["falcon-sensor.service"]
+unsicher = "Schützt über eBPF oder ein Kernmodul nach Vorgabe aus der Ferne; ob es blockiert, ist auf dem PC nicht ablesbar. Eine Virenliste gibt es nicht. Paket, Dienst und Pfade aus Quellen Dritter."
+quellen = ["https://crowdstrike.github.io/ansible_collection_falcon/falconctl_module.html", "https://www.crowdstrike.com/en-us/products/faq/"]
+
+[[programm]]
+kennung = "sentinelone"
+name = "SentinelOne"
+pakete = ["sentinelagent"]
+dateien = ["/opt/sentinelone/bin/sentinelctl"]
+ordner = ["/opt/sentinelone"]
+dienste = ["sentinelone.service"]
+unsicher = "Alles aus Quellen Dritter, der Paketname nur aus einem Suchauszug. Eine Virenliste ist nicht bekannt."
+quellen = ["https://service.uoregon.edu/TDClient/2030/Portal/KB/Article/141069/Installing-the-SentinelOne-Agent"]
+
+[[programm]]
+kennung = "trellix"
+name = "Trellix"
+dateien = ["/opt/McAfee/ens/tp/bin/mfetpd"]
+ordner = ["/opt/McAfee/ens"]
+dienste = ["mfetpd.service"]
+unsicher = "Pfade und Dienst nur aus Suchauszügen, Paketname unbekannt."
+quellen = ["https://docs-be.trellix.com/bundle/endpoint-security-v10-7-x-tp-cli-manual-reference/raw/resource/enus/prod-endpoint-security-v10-7-x-cat-reference.pdf"]
