@@ -53,7 +53,7 @@ def sprache(s):
 
 [{t["f_recht"]}](quellen/herkunft/texte)'''
 def auf(s): return f'<details>\n<summary><b>{NAME[s]}:</b> {T[s]["titel"]}</summary>\n\n{kopf(s)}\n\n{sprache(s)}\n\n</details>'
-t = open(f'{B}/quellen/release/oeffentlich.md', encoding='utf-8').read().replace('{{kopf}}', kopf('de')).replace('{{philosophie}}', '\n\n'.join(auf(s) for s in ('fr', 'it', 'en')) + '\n\n' + sprache('de'))
+t = open(f'{B}/quellen/release/oeffentlich.md', encoding='utf-8').read().replace('{{homepage}}', open(f'{B}/quellen/homepage/adresse').read().strip()).replace('{{kopf}}', kopf('de')).replace('{{philosophie}}', '\n\n'.join(auf(s) for s in ('fr', 'it', 'en')) + '\n\n' + sprache('de'))
 t = re.sub(r'\{\{(\w\w)\.(\w+)\}\}', lambda m: T[m[1]][m[2]], t)
 if '{{' in t or 'ß' in t: sys.exit('Platzhalter oder ß übrig')
 fehlt = [p for p in re.findall(r'(?:src|srcset)="([^"]+)"|\]\(((?:quellen|werkzeug)[^)]*)\)', t) for p in p if p and not os.path.exists(f'{B}/{p}')]

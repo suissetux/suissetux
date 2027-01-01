@@ -6,7 +6,7 @@
 </h1>
 
 <p align="center">
-  <b>Homepage:</b> <a href="https://update.linux-tools.ch">Deutsch</a>, <a href="https://update.linux-tools.ch/fr/">Français</a>, <a href="https://update.linux-tools.ch/it/">Italiano</a>, <a href="https://update.linux-tools.ch/en/">English</a>
+  <b>Homepage:</b> <a href="https://{{homepage}}">Deutsch</a>, <a href="https://{{homepage}}/fr/">Français</a>, <a href="https://{{homepage}}/it/">Italiano</a>, <a href="https://{{homepage}}/en/">English</a>
 </p>
 
 {{kopf}}

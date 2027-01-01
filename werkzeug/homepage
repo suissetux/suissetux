@@ -5,12 +5,13 @@ Bricht ab, wenn ein Text in einer Sprache fehlt, übrig ist oder etwas von einer
 import html, io, os, re, shutil, sys, tomllib; sys.dont_write_bytecode = True
 from PIL import Image
 B = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); Q = f'{B}/quellen/homepage'; Z = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else f'{B}/arbeit/homepage'
-NAME = {'de': 'Deutsch', 'fr': 'Français', 'it': 'Italiano', 'en': 'English'}; ADRESSE = 'https://update.linux-tools.ch/'
+NAME = {'de': 'Deutsch', 'fr': 'Français', 'it': 'Italiano', 'en': 'English'}
+ADRESSE = f"https://{os.environ.get('ADRESSE') or open(f'{B}/quellen/homepage/adresse').read().strip()}/"   # genau diese eine Datei sagt, wo die Homepage steht
 SYMBOLE = f'{B}/quellen/grafik/aus/symbole/suissetux'; HG = f'{B}/quellen/desktop/hintergrund'
 BILD = {'kalender': 'apps/48/suicalendar', 'scanner': 'apps/48/suiscanner', 'rechner': 'apps/48/accessories-calculator', 'netz': 'apps/48/suissetux-netzlaufwerk', 'spielen': 'categories/48/applications-games', 'willkommen': 'apps/48/suissetux-willkommen', 'desktop': 'preferences/48/preferences-desktop-theme',
         'philosophie': 'apps/48/kuser', 'programme': 'apps/48/suisoftware', 'zurueck': 'apps/48/system-software-update', 'schutz': 'preferences/48/preferences-security', 'technik': 'devices/48/computer', 'stand': 'apps/48/system-help'}
 texte = tomllib.load(open(f'{Q}/texte.toml', 'rb')); vorlage = open(f'{Q}/vorlage.html', encoding='utf-8').read()
-EIGEN = {'hinweise_kurz', 'hinweise_alle', 'hreflang', 'wurzel', 'bild', 'kwin', 'kuerzel', 'sprachen'}; feld = set(re.findall(r'\{\{(\w+)\}\}', vorlage)) - EIGEN
+EIGEN = {'hinweise_kurz', 'hinweise_alle', 'hreflang', 'wurzel', 'bild', 'kwin', 'kuerzel', 'sprachen', 'adresse'}; feld = set(re.findall(r'\{\{(\w+)\}\}', vorlage)) - EIGEN
 for s in NAME:
     if set(texte[s]) != feld: sys.exit(f'{s}: fehlt {sorted(feld - set(texte[s]))}, übrig {sorted(set(texte[s]) - feld)}')
     if 'ß' in str(texte[s]): sys.exit(f'{s}: ß')
@@ -39,7 +40,7 @@ KWIN = re.search(r'(?m)^PLASMA=(\d+\.\d+)', open(f'{B}/quellen/kwin/versionen').
 weg = lambda s: '' if s == 'de' else f'{s}/'
 for s in NAME:
     os.makedirs(f'{Z}/{weg(s)}', exist_ok=True); w = '' if s == 'de' else '../'
-    kurz, alle = hinweise(s); f = {k: html.escape(v) for k, v in texte[s].items()} | {'hinweise_kurz': kurz, 'hinweise_alle': alle, 'wurzel': w, 'kwin': KWIN, 'bild': f'{w}seite/{s}/', 'kuerzel': s.upper(),
+    kurz, alle = hinweise(s); f = {k: html.escape(v) for k, v in texte[s].items()} | {'hinweise_kurz': kurz, 'hinweise_alle': alle, 'wurzel': w, 'adresse': ADRESSE, 'kwin': KWIN, 'bild': f'{w}seite/{s}/', 'kuerzel': s.upper(),
          'hreflang': '\n'.join([f'<link rel="canonical" href="{ADRESSE}{weg(s)}">'] + [f'<link rel="alternate" hreflang="{x}" href="{ADRESSE}{weg(x)}">' for x in NAME] + [f'<link rel="alternate" hreflang="x-default" href="{ADRESSE}en/">']),
          'sprachen': ''.join(f'<a href="{w}{weg(x) or "./"}" lang="{x}"{" aria-current=page" if x == s else ""}>{n}</a>' for x, n in NAME.items())}
     t = re.sub(r'\{\{(\w+)\}\}', lambda m: f[m[1]], vorlage)

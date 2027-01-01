@@ -6,7 +6,7 @@
 </h1>
 
 <p align="center">
-  <b>Homepage:</b> <a href="https://update.linux-tools.ch">Deutsch</a>, <a href="https://update.linux-tools.ch/fr/">Français</a>, <a href="https://update.linux-tools.ch/it/">Italiano</a>, <a href="https://update.linux-tools.ch/en/">English</a>
+  <b>Homepage:</b> <a href="https://suissetux.linux-tools.ch">Deutsch</a>, <a href="https://suissetux.linux-tools.ch/fr/">Français</a>, <a href="https://suissetux.linux-tools.ch/it/">Italiano</a>, <a href="https://suissetux.linux-tools.ch/en/">English</a>
 </p>
 
 SuisseTux ist ein freies Betriebssystem aus der Schweiz für den PC, basierend auf Debian Trixie mit Backports. Es baut auf einem aktuellen KWin auf, dem Fenstermanager von KDE Plasma, und der gesamte Desktop wurde grösstenteils in Rust neu entwickelt.
