@@ -23,9 +23,14 @@ impl Tempo {
     fn faktor(&self, kerne: usize) -> f64 { if self.einrichten > 0.0 { self.einrichten } else { (1.36 * (16.0 / kerne.max(1) as f64).powf(0.45)).max(1.0) } }
     /// Die neue Messung zählt zur Hälfte: Ein einzelner langsamer Abend verdirbt nicht alles
     pub fn geladen(&mut self, bytes: u64, sekunden: f64) { if bytes > 3_000_000 && sekunden > 0.4 { self.laden = (self.laden * 0.5 + bytes as f64 / sekunden * 0.5).clamp(LADEN.0, LADEN.1) } }
-    pub fn eingerichtet(&mut self, grundwert: f64, sekunden: f64) { if grundwert > 1.5 && sekunden > 0.5 { let neu = sekunden / grundwert; self.einrichten = (if self.einrichten > 0.0 { self.einrichten * 0.5 + neu * 0.5 } else { neu }).clamp(EINRICHTEN.0, EINRICHTEN.1) } }
+    /// Der feste Anlauf zählt nicht mit, und je kleiner das Update, desto weniger sagt es über das Tempo aus: Sonst macht ein einzelnes kleines, langsames Update aus 20 Sekunden beim nächsten über 4 Minuten
+    pub fn eingerichtet(&mut self, grundwert: f64, sekunden: f64, kerne: usize) {
+        if grundwert > 1.5 && sekunden > 0.5 { let neu = ((sekunden - ANLAUF).max(0.0) / grundwert).clamp(EINRICHTEN.0, EINRICHTEN.1); let g = grundwert / (grundwert + 10.0); let g = if self.einrichten > 0.0 { g.min(0.5) } else { g }; self.einrichten = (self.faktor(kerne) * (1.0 - g) + neu * g).clamp(EINRICHTEN.0, EINRICHTEN.1) }
+    }
     pub fn sichern(&self) -> std::io::Result<()> { let neu = format!("{DATEI}.neu"); std::fs::write(&neu, serde_json::to_string(self).unwrap_or_default())?; std::fs::rename(neu, DATEI) }
 }
+/// Was jedes Update braucht, auch das kleinste: prüfen, sperren, aufräumen
+const ANLAUF: f64 = 2.0;
 const LADEN: (f64, f64) = (50_000.0, 1e9); const EINRICHTEN: (f64, f64) = (0.3, 12.0);
 
 /// Was auf diesem Computer bei einem neuen Kernel oder Startabbild zusätzlich anfällt
@@ -66,7 +71,7 @@ impl Teile {
     pub fn schaetzen(plan: &Plan, reserve: &[Posten], r: &Rest, t: &Tempo, u: &Umfeld) -> Self {
         let f = t.faktor(u.kerne); let laden = plan.laden + reserve.iter().map(|p| p.groesse).sum::<u64>(); let leer = plan.neu.is_empty() && plan.hoch.is_empty();
         let app = |(n, b): (usize, u64), je: f64| n as f64 * je + b as f64 / t.laden * 1.25;
-        Self { laden: if leer { 0.0 } else { 1.0 + laden as f64 / t.laden }, system: if leer { 0.0 } else { 2.0 + f * (grundwert(plan.neu.iter().chain(&plan.hoch), u) + grundwert(reserve.iter(), u) + plan.weg.len() as f64 * 0.3) }, flatpak: if r.flatpak.0 > 0 { 3.0 } else { 0.0 } + app(r.flatpak, 2.0), appimage: app(r.appimage, 3.0), firmware: app(r.firmware, 25.0) }
+        Self { laden: if leer { 0.0 } else { 1.0 + laden as f64 / t.laden }, system: if leer { 0.0 } else { ANLAUF + f * (grundwert(plan.neu.iter().chain(&plan.hoch), u) + grundwert(reserve.iter(), u) + plan.weg.len() as f64 * 0.3) }, flatpak: if r.flatpak.0 > 0 { 3.0 } else { 0.0 } + app(r.flatpak, 2.0), appimage: app(r.appimage, 3.0), firmware: app(r.firmware, 25.0) }
     }
     pub fn summe(&self) -> f64 { self.laden + self.system + self.flatpak + self.appimage + self.firmware }
 }
@@ -92,8 +97,14 @@ mod tests {
         assert!(grundwert(kernel.iter(), &Umfeld { module: false, ..U }) < 45.0); let g = grundwert([p("suissetux-boot", 2 << 20)].iter(), &U); assert!((22.0..34.0).contains(&g), "{g}"); assert!(grundwert([p("systemd:i386", 1)].iter(), &U) > 20.0);
     }
     #[test] fn lernt_dazu() {
-        let mut t = Tempo::default(); assert!(t.faktor(64) == 1.0 && t.faktor(16) > 1.3 && t.faktor(4) > 2.0); t.eingerichtet(10.0, 20.0); assert_eq!(t.einrichten, 2.0); t.eingerichtet(10.0, 40.0); assert_eq!(t.einrichten, 3.0); t.eingerichtet(1.0, 900.0); assert_eq!(t.einrichten, 3.0); for _ in 0..20 { t.eingerichtet(10.0, 1e6) } assert_eq!(t.einrichten, 12.0);
+        let mut t = Tempo::default(); assert!(t.faktor(64) == 1.0 && t.faktor(16) > 1.3 && t.faktor(4) > 2.0); t.eingerichtet(10.0, 32.0, 64); assert_eq!(t.einrichten, 2.0); t.eingerichtet(10.0, 42.0, 64); assert_eq!(t.einrichten, 3.0); t.eingerichtet(1.0, 900.0, 64); assert_eq!(t.einrichten, 3.0); for _ in 0..30 { t.eingerichtet(10.0, 1e6, 64) } assert!(t.einrichten > 11.9 && t.einrichten <= 12.0);
         t.geladen(60_000_000, 3.0); assert_eq!(t.laden, 13e6); t.geladen(1000, 9.0); assert_eq!(t.laden, 13e6); assert_eq!(Tempo::aus("{\"laden\":-3,\"einrichten\":1e99}"), Tempo { laden: 6e6, einrichten: 12.0 }); assert_eq!(Tempo::aus("kaputt"), Tempo::default());
+    }
+    #[test] fn kleines_update_verdirbt_die_schaetzung_nicht() {
+        // So war es am 1.1.2027: Nach einem kleinen Update von 15 Sekunden hiess es beim nächsten „etwa 4 Minuten 30 Sekunden“, gedauert hat es 21
+        let eigene: Vec<Posten> = (0..20).map(|i| p(&format!("suissetux-{i}"), 9_000_000)).collect(); let plan = Plan { hoch: eigene, ..Default::default() }; let u = Umfeld { kernel: 1, module: false, kerne: 8 };
+        let mut t = Tempo::default(); let vorher = Teile::schaetzen(&plan, &[], &Rest::default(), &t, &u).system; t.eingerichtet(1.6, 15.0, 8); let nachher = Teile::schaetzen(&plan, &[], &Rest::default(), &t, &u).system;
+        assert!(nachher < vorher * 1.6, "{vorher} {nachher}"); for _ in 0..4 { t.eingerichtet(19.0, 21.0, 8) } let gelernt = Teile::schaetzen(&plan, &[], &Rest::default(), &t, &u).system; assert!((18.0..26.0).contains(&gelernt), "{gelernt}");
     }
     #[test] fn alles_zusammen() {
         let plan = Plan { hoch: vec![p("firefox", 75_000_000)], laden: 75_000_000, ..Default::default() }; let t = Tempo { laden: 10e6, einrichten: 1.0 }; let z = Teile::schaetzen(&plan, &[], &Rest { flatpak: (2, 40_000_000), ..Default::default() }, &t, &U);

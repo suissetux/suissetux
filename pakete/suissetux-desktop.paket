@@ -13,6 +13,8 @@ x "$ZS/release/suissetux-sshfs" "$Z/usr/lib/suissetux/handy/sshfs"; i -t "$Z/usr
 # Konsole: Profil mit passender Grösse und der Übersicht beim Start; ein zweites mit hellen Farben, zwischen beiden wechselt die Schale (konsole.rs)
 x "$ZS/release/suissetux-terminal" "$Z/usr/lib/suissetux/terminal"; i -t "$Z/usr/share/suissetux/terminal" "$Q/desktop/terminal/logo.txt"; i -t "$Z/etc/xdg/fastfetch" "$Q/desktop/terminal/config.jsonc"; i -t "$Z/usr/share/konsole" "$Q"/desktop/terminal/SuisseTux*.{profile,colorscheme}; i -t "$Z/etc/xdg" "$Q/desktop/terminal/konsolerc"
 cp -r --no-preserve=ownership "$D/daten/wurzel/." "$Z/"
+# Kate und KWrite: markierter Text bleibt in jedem hellen Design gut lesbar
+"$Q/desktop/editor/erzeugen" "$D/daten/wurzel/usr/share/color-schemes" "$Z/usr/share/org.kde.syntax-highlighting/themes"; i "$Q/desktop/editor/LICENSE-MIT.txt" "$Z/usr/share/doc/suissetux-desktop/editor-LICENSE-MIT.txt"
 # Protokoll der Bildausgabe (Hinweise bei Bildfehlern)
 x "$R/suissetux-bildausgabe" "$Z/usr/lib/suissetux/bildausgabe"
 # Symbole: beide Sätze und alle Ordnerfarben. Neu zeichnen mit werkzeug/symbole-erzeugen; fehlt ein Name oder ist ein Bild kaputt, bricht der Bau hier ab.

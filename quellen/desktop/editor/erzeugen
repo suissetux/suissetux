@@ -1,0 +1,14 @@
+#!/bin/bash
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# editor/erzeugen <Ordner mit .colors> <Ziel>: Farbschemas für Kate und KWrite, je helles Design eines. Ohne sie nimmt der Editor „Breeze Light“ von KDE, dort steht markierter Text weiss auf Hellblau (Kontrast 1.8).
+# Der Editor wählt von selbst das Schema, dessen Hintergrund und Markierung zu den Farben des Designs passen (KSyntaxHighlighting, themeForPalette). Eine eigene Wahl des Benutzers bleibt. Die dunklen sind gut lesbar und bleiben bei „Breeze Dark“.
+set -euo pipefail; H=$(dirname "$0"); mkdir -p "$2"; n=0
+feld() { sed -n "/^\[$2\]/,/^\$/s/^$3=//p" "$1" | head -1; }
+hexzahl() { local IFS=,; read -r r g b <<< "$1"; printf '#%02x%02x%02x' "$r" "$g" "$b"; }
+for f in "$1"/SuisseTux*.colors; do
+  [ "$(feld "$f" Colors:View BackgroundNormal)" = 255,255,255 ] || continue
+  w=$(hexzahl "$(feld "$f" Colors:Selection BackgroundNormal)"); t=$(hexzahl "$(feld "$f" Colors:Selection ForegroundNormal)"); name=$(feld "$f" General Name); z=$2/$(basename "$f" .colors | tr '[:upper:]' '[:lower:]').theme
+  sed -E "s/(\"selected-text-color\" *: *\")#[0-9a-fA-F]+/\1$t/; s/(\"TextSelection\" *: *\")#[0-9a-fA-F]+/\1$w/; s/(\"name\" *: *\")Breeze Light/\1$name/" "$H/breeze-light.theme" > "$z"
+  grep -q "\"TextSelection\" *: *\"$w\"" "$z" && grep -q "\"name\" *: *\"$name\"" "$z" && [ "$(grep -c '"selected-text-color"' "$z")" = "$(grep -c "\"selected-text-color\" *: *\"$t\"" "$z")" ] || { echo "Editor-Schema $z unvollständig" >&2; exit 1; }; n=$((n + 1))
+done
+[ "$n" -ge 7 ] || { echo "Nur $n helle Editor-Schemas erzeugt" >&2; exit 1; }

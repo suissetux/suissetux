@@ -7,4 +7,4 @@ VERSION="13"
 VERSION_CODENAME=trixie
 ANSI_COLOR="38;2;123;107;243"
 LOGO=suissetux
-HOME_URL="https://github.com/suissetux/suissetux"
+HOME_URL="https://suissetux.linux-tools.ch"

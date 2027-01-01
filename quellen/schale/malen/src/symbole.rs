@@ -98,6 +98,17 @@ fn baum(t: resvg::usvg::Tree, px: u32) -> Option<Pixmap> {
 #[cfg(test)]
 mod fremde_symbole {
     use super::*;
+    /// Fremde Symbole (Mitteilung, Infobereich) dürfen den Speicher nicht füllen: keine anderen Dateien, keine sich vervielfachenden Bausteine, keine riesigen Flächen
+    #[test] fn praepariertes_svg_schadet_nicht() {
+        let los = std::time::Instant::now(); let kopf = r#"xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink""#;
+        for ziel in ["/dev/zero", "file:///dev/zero", "/etc/passwd", "../../../../dev/zero"] {
+            let b = crate::svg_baum(format!(r#"<svg {kopf} viewBox="0 0 9 9"><image href="{ziel}" width="9" height="9"/><image xlink:href="{ziel}" width="9" height="9"/></svg>"#).as_bytes()).expect("Der Rest des Bildes geht weiter"); assert!(!b.root().has_children(), "{ziel}");
+        }
+        let mut dtd = String::from("<!DOCTYPE svg [<!ENTITY a0 \"ha\">"); for i in 1..30 { dtd += &format!("<!ENTITY a{i} \"{}\">", format!("&a{};", i - 1).repeat(10)) }
+        let _ = crate::svg_baum(format!("{dtd}]><svg {kopf}><text>&a29;</text></svg>").as_bytes());
+        for gross in ["1e9", "1e30"] { if let Some(p) = svg(&format!(r#"<svg {kopf} width="{gross}" height="{gross}"><rect width="{gross}" height="{gross}"/></svg>"#), 48) { assert!(p.width() <= 48 && p.height() <= 48) } }
+        assert!(los.elapsed().as_secs() < 5, "{:?}", los.elapsed());
+    }
     #[test] fn ohne_symbolthema_keine_luecke() {
         let t = Themen { themen: vec![], bilder: vec![] }; for n in ["folder", "folder-music", "user-trash-full", "text-plain", "application-zip", "drive-harddisk", "dialog-warning", "user-trash-symbolic"] { for px in [16, 48] { assert!(t.laden(n, px, None).is_some_and(|b| b.pixels().iter().any(|p| p.alpha() > 200)), "{n}") } }
         assert!(t.laden("firefox", 48, None).is_none()); assert!(t.laden(":gibt-es-nicht", 48, None).is_none());

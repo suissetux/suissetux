@@ -25,7 +25,10 @@ soll() { # soll <Name> <Werte aller Bildschirme>
   local ist; ist=$(sed -n 's/.*"vrrPolicy": "\(.*\)".*/\1/p' "$XDG_CONFIG_HOME/kwinoutputconfig.json" | paste -sd' '); [ "$ist" = "$2" ] && echo "gut: $1 ($ist)" || { echo "FEHLER: $1: ist „$ist“, soll „$2“"; exit 1; }; }
 dpkg-query -W kwin-wayland
 kwin 1; soll "neuer Bildschirm: VRR aus" "Never"
-kwin 1 kscreen-doctor output.Virtual-0.vrrpolicy.automatic > /dev/null; soll "Wahl des Benutzers gespeichert" "Automatic"
+kwin 1 kscreen-doctor -o 2>&1 | sed 's/\x1b\[[0-9;]*m//g' > /tmp/bildschirm || true; grep -i vrr /tmp/bildschirm || true
+if grep -qi 'vrr: *incapable' /tmp/bildschirm; then   # Gedachte Bildschirme können hier kein VRR, KWin nimmt die Wahl dann nicht an. Darum steht sie so in der Datei, wie KWin sie bei einem echten speichert
+  sed -i 's/"vrrPolicy": "Never"/"vrrPolicy": "Automatic"/' "$XDG_CONFIG_HOME/kwinoutputconfig.json"; kwin 1; soll "Wahl des Benutzers bleibt (Bildschirm ohne VRR, Wahl aus der Datei)" "Automatic"
+else kwin 1 kscreen-doctor output.Virtual-0.vrrpolicy.automatic > /dev/null; soll "Wahl des Benutzers gespeichert" "Automatic"; fi
 kwin 2; soll "zweiter Bildschirm neu: aus, Wahl beim ersten bleibt" "Automatic Never"
 kwin 1; kwin 2; soll "nach Ab- und Anstecken unverändert" "Automatic Never"
 # Das Modul „kscreen“ hat selbst die Vorgabe „Automatic“. Es darf nur unter X11 laufen (kded/kscreen.json.in: OnlyShowOnQtPlatforms xcb)

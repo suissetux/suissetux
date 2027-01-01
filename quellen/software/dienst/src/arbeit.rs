@@ -241,7 +241,7 @@ async fn versuchen(g: &Gemeinsam, art: Art, pakete: &[String], bestaetigt: &[Str
     let nie: &[&str] = if jetzt.weg.is_empty() { &["-o", "APT::Get::Remove=false"] } else { &[] };
     let (seit, umfeld) = (Instant::now(), Umfeld::lesen());
     let (ok, t) = lauf(g, "apt-get", &[APT, nie, &args].concat(), (von, 1.0), false).await;
-    if ok && art != Art::Entfernen { messen(|x| x.eingerichtet(dauer::grundwert(jetzt.neu.iter().chain(&jetzt.hoch), &umfeld), seit.elapsed().as_secs_f64())) }
+    if ok && art != Art::Entfernen { messen(|x| x.eingerichtet(dauer::grundwert(jetzt.neu.iter().chain(&jetzt.hoch), &umfeld), seit.elapsed().as_secs_f64(), umfeld.kerne)) }
     if !ok {
         // Ein Paketskript kann einmalig scheitern: fertigstellen und nachsehen, ob noch etwas offen ist
         let halb = tokio::task::spawn_blocking(apt::unterbrochen).await.unwrap_or(false);
