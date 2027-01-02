@@ -87,7 +87,7 @@ pub fn als_passwort(geheimnis: &[u8]) -> String { STANDARD.encode(geheimnis) }
 
 /// Bei so vielen Fingerversuchen fragt der Start den Schlüssel höchstens
 pub const VERSUCHE: u32 = 3;
-/// Nummer des ersten Versuchs. Ein YubiKey Bio zählt Fehlversuche auch über Neustarts hinweg: Hat er nur noch zwei übrig, beginnt die Anzeige bei „Versuch 2 von 3“.
+/// Nummer des ersten Versuchs. Ein Schlüssel mit Fingerabdruck zählt Fehlversuche auch über Neustarts hinweg: Hat er nur noch zwei übrig, beginnt die Anzeige bei „Versuch 2 von 3“.
 /// `None`: gesperrt, der Schlüssel nimmt erst nach seiner PIN wieder einen Finger an.
 pub fn erster_versuch(uebrig: Option<u32>) -> Option<u32> { match uebrig { Some(0) => None, Some(n) if n < VERSUCHE => Some(VERSUCHE - n + 1), _ => Some(1) } }
 /// Nach acht falschen PIN ist ein Schlüssel für immer gesperrt. Der Start lässt darum immer drei Versuche übrig, dann hilft nur noch das Passwort.
@@ -100,8 +100,22 @@ pub const PIN_VOLL: u32 = 8;
 /// Sieht eher nach der PIN aus als nach dem Passwort der Festplatte
 pub fn kurze_zahl(p: &str) -> bool { (4..=8).contains(&p.len()) && p.bytes().all(|b| b.is_ascii_digit()) }
 
-/// Suche nach dem Schlüssel beenden: am USB tut sich seit 0,8 s nichts mehr und der Kernel läuft schon 2 s, spätestens aber nach 4 s
-pub fn warten_vorbei(gesucht: std::time::Duration, ruhig: std::time::Duration, seit_start_s: u64) -> bool { gesucht.as_millis() >= 4000 || (ruhig.as_millis() >= 800 && seit_start_s >= 2) }
+/// Suche nach dem Schlüssel beenden: am USB tut sich seit 0,8 s nichts mehr und der Kernel läuft schon 2 s, spätestens aber nach 4 s.
+/// `offen`: Ein Gerät ist schon da, aber noch nicht benutzbar. Dann gilt Stille nicht als Ende, und die Suche dauert höchstens 6 s.
+pub fn warten_vorbei(gesucht: std::time::Duration, ruhig: std::time::Duration, seit_start_s: u64, offen: bool) -> bool { gesucht.as_millis() >= if offen { 6000 } else { 4000 } || (!offen && ruhig.as_millis() >= 800 && seit_start_s >= 2) }
+/// Was am USB hängt, und ob der Kernel noch mit einem Gerät beschäftigt ist, das ein Schlüssel sein könnte. `sys` ist /sys.
+/// Hängen viele Geräte am PC, liegen zwischen dem Erkennen eines Schlüssels und seiner Gerätedatei (hidraw) gut zwei Sekunden, in denen sich an den Namen nichts ändert.
+/// Nie `bConfigurationValue` lesen: Das wartet, bis der Kernel mit dem Gerät fertig ist, und hielte die ganze Suche an.
+pub fn usb_stand(sys: &std::path::Path) -> (Vec<String>, bool) {
+    let namen = |o: &std::path::Path| std::fs::read_dir(o).into_iter().flatten().flatten().map(|e| e.file_name().to_string_lossy().into_owned()).collect::<Vec<_>>();
+    let ort = sys.join("bus/usb/devices"); let mut g = namen(&ort);
+    let ist = |n: &str, datei: &str, soll: &str| std::fs::read_to_string(ort.join(n).join(datei)).is_ok_and(|w| w.trim() == soll);
+    let offen = g.iter().filter(|n| n.contains('-')).any(|n| if n.contains(':') {
+        // Eingabegerät, aber weder Tastatur noch Maus: So melden sich Sicherheitsschlüssel. Die Gerätedatei liegt unter <Anschluss>/0003:…/hidraw
+        ist(n, "bInterfaceClass", "03") && ist(n, "bInterfaceSubClass", "00") && ist(n, "bInterfaceProtocol", "00") && !namen(&ort.join(n)).iter().any(|k| !namen(&ort.join(n).join(k).join("hidraw")).is_empty())
+    } else { let vor = format!("{n}:"); !g.iter().any(|a| a.starts_with(&vor)) });
+    g.extend(namen(&sys.join("class/hidraw"))); g.sort(); (g, offen)
+}
 
 #[cfg(test)]
 mod tests {
@@ -118,8 +132,21 @@ mod tests {
         assert_eq!(ziel_aus_kernelzeile("", "a"), None);
     }
     #[test] fn warten() {
-        let ms = std::time::Duration::from_millis;
-        assert!(!warten_vorbei(ms(700), ms(700), 5) && !warten_vorbei(ms(900), ms(900), 1) && warten_vorbei(ms(900), ms(800), 2) && !warten_vorbei(ms(3900), ms(100), 9) && warten_vorbei(ms(4000), ms(0), 9));
+        let ms = std::time::Duration::from_millis; let v = |g, r, s| warten_vorbei(ms(g), ms(r), s, false); let o = |g, r, s| warten_vorbei(ms(g), ms(r), s, true);
+        assert!(!v(700, 700, 5) && !v(900, 900, 1) && v(900, 800, 2) && !v(3900, 100, 9) && v(4000, 0, 9));
+        // Ein erkanntes, noch nicht bereites Gerät hält die Suche offen, aber nie ewig
+        assert!(!o(900, 800, 2) && !o(4000, 3000, 9) && !o(5900, 5900, 9) && o(6000, 0, 9));
+    }
+    /// Ein Schlüssel ist erkannt, lange bevor man ihn benutzen kann. Genau dort gab der Start früher auf
+    #[test] fn erkannt_aber_noch_nicht_bereit() {
+        let t = std::env::temp_dir().join(format!("usb-stand-{}", std::process::id())); let _ = std::fs::remove_dir_all(&t); let u = t.join("bus/usb/devices");
+        let anschluss = |n: &str, k: &str, s: &str, p: &str| { let o = u.join(n); std::fs::create_dir_all(&o).unwrap(); for (d, w) in [("bInterfaceClass", k), ("bInterfaceSubClass", s), ("bInterfaceProtocol", p)] { std::fs::write(o.join(d), format!("{w}\n")).unwrap() } };
+        std::fs::create_dir_all(u.join("usb5")).unwrap(); anschluss("5-0:1.0", "09", "00", "00"); assert!(!usb_stand(&t).1, "nur der Anschluss selbst");
+        std::fs::create_dir_all(u.join("5-3")).unwrap(); anschluss("5-3:1.0", "03", "01", "02"); assert!(!usb_stand(&t).1, "auf eine Maus wartet niemand");
+        std::fs::create_dir_all(u.join("5-1")).unwrap(); assert!(usb_stand(&t).1, "Gerät ohne Anschlüsse: der Kernel ist noch dabei");
+        anschluss("5-1:1.0", "03", "00", "00"); anschluss("5-1:1.1", "0b", "00", "00"); let vorher = usb_stand(&t); assert!(vorher.1, "erkannt, aber noch ohne Gerätedatei");
+        std::fs::create_dir_all(u.join("5-1:1.0/0003:1234:5678.0001/hidraw/hidraw0")).unwrap(); std::fs::create_dir_all(t.join("class/hidraw/hidraw0")).unwrap();
+        let nachher = usb_stand(&t); assert!(!nachher.1 && nachher.0 != vorher.0, "bereit"); let _ = std::fs::remove_dir_all(&t);
     }
     #[test] fn namen() { assert!(name_gueltig("cryptroot")); for n in ["", "a/b", "../x", ".", "a b", "ä"] { assert!(!name_gueltig(n), "{n}"); } }
     #[test] fn kopf() {

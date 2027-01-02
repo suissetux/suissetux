@@ -85,7 +85,7 @@ component Schutz inherits Karte { in property <image> bild; in property <string>
     Text { y: 102px; width: 112px; text: root.zusatz; font-size: 12px; color: root.immer ? #12734A : F.matt; horizontal-alignment: center; overflow: elide; } }
 component BildSicherheit inherits Rectangle { background: @linear-gradient(160deg, #C4E3F3 0%, #E3F3FA 60%, #F6FBFD 100%);
     Schutz { x: 25px; y: 24px; bild: @image-url("bilder/finger.svg"); name: @tr("Fingerabdruck"); zusatz: @tr("freiwillig"); }
-    Schutz { x: 167px; y: 24px; bild: @image-url("bilder/schluessel.svg"); name: "YubiKey"; zusatz: @tr("freiwillig"); }
+    Schutz { x: 167px; y: 24px; bild: @image-url("bilder/schluessel.svg"); name: @tr("FIDO2-Schlüssel"); zusatz: @tr("freiwillig"); }
     Schutz { x: 309px; y: 24px; bild: @image-url("bilder/passwort.svg"); name: @tr("Passwort"); zusatz: @tr("geht immer"); immer: true; }
     HorizontalLayout { y: 184px; height: 32px; width: 100%; alignment: center; spacing: 10px;
         for n in [@tr("Firewall"), "AppArmor"]: Rectangle { width: sn.preferred-width + 42px; border-radius: 16px; background: white; border-width: 1px; border-color: F.linie; Image { x: 10px; width: 15px; height: 15px; source: @image-url("bilder/gut.svg"); } sn := K { x: 31px; width: self.preferred-width; height: 100%; text: n; font-weight: 600; } } } }
@@ -208,7 +208,7 @@ export component Diaschau inherits Rectangle { background: white; border-width: 
         { t: "Sui-Software", x: @tr("Tausende Apps aus geprüften Quellen und von Flathub, dazu ein eigener Bereich mit den Apps von SuisseTux. Ein Klick genügt zum Installieren.") },
         { t: @tr("Updates an einem Ort"), x: @tr("System, Programme, Flatpak-Apps und Firmware finden Sie gemeinsam in Sui-Software. Wann neu gestartet wird, bestimmen Sie.") },
         { t: @tr("Übersichtliche Einstellungen"), x: @tr("Neun Bereiche und eine Suche. HDR und die variable Bildrate schalten Sie unter «Bildschirm» ein, wenn Ihr Monitor sie unterstützt.") },
-        { t: @tr("Ihre Daten bleiben geschützt"), x: @tr("Verschlüsselung, Fingerabdruck und YubiKey sind freiwillig, Ihr Passwort geht immer. Firewall und AppArmor sind schon aktiv, ein Antivirenprogramm erkennt SuisseTux von selbst.") },
+        { t: @tr("Ihre Daten bleiben geschützt"), x: @tr("Verschlüsselung, Fingerabdruck und Sicherheitsschlüssel sind freiwillig, Ihr Passwort geht immer. Firewall und AppArmor sind schon aktiv, ein Antivirenprogramm erkennt SuisseTux von selbst.") },
         { t: @tr("Weniger Werbung"), x: @tr("Der Werbeschutz sperrt bekannte Adressen von Werbung und Trackern. Er ist schon eingeschaltet und lässt sich in den Einstellungen abschalten.") },
         { t: "SuiCalendar", x: @tr("Termine und Aufgaben an einem Ort: auf diesem PC, mit Nextcloud oder mit Google. Ein Klick auf die Uhr zeigt die Übersicht.") },
         { t: @tr("Bereit für den Alltag"), x: @tr("Programme für Internet, E-Mail, Büro, Fotos und Filme sind schon installiert. Sie können sofort loslegen.") },

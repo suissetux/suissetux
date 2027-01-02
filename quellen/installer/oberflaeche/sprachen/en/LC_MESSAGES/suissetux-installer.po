@@ -248,8 +248,11 @@ msgstr "Keep the password safe. Without it, the data cannot be recovered."
 msgid "Der Sicherheitsschlüssel ist bereit"
 msgstr "The security key is ready"
 
-msgid "Mit dem YubiKey entsperren"
-msgstr "Unlock with your YubiKey"
+msgid "FIDO2-Schlüssel"
+msgstr "FIDO2 key"
+
+msgid "Mit dem Sicherheitsschlüssel entsperren"
+msgstr "Unlock with your security key"
 
 msgid "Ein Schlüssel mit Fingerabdruck ist eingesteckt. Wenn Sie möchten, öffnet künftig Ihr Finger das Laufwerk."
 msgstr "A key with a fingerprint reader is plugged in. If you like, your finger will unlock the drive."
@@ -257,8 +260,8 @@ msgstr "A key with a fingerprint reader is plugged in. If you like, your finger 
 msgid "Ein Sicherheitsschlüssel ist eingesteckt. Wenn Sie möchten, öffnet er künftig das Laufwerk."
 msgstr "A security key is plugged in. If you like, it will unlock the drive."
 
-msgid "Freiwillig: Ein YubiKey oder anderer FIDO2-Schlüssel kann das Laufwerk öffnen."
-msgstr "Optional: a YubiKey or other FIDO2 key can unlock the drive."
+msgid "Freiwillig: Ein FIDO2-Sicherheitsschlüssel jeder Marke kann das Laufwerk öffnen."
+msgstr "Optional: a FIDO2 security key of any brand can unlock the drive."
 
 msgid "PIN bestätigt"
 msgstr "PIN confirmed"
@@ -1061,8 +1064,8 @@ msgstr "Our own apps for every day"
 msgid "Sui-Scanner macht aus Papier durchsuchbare PDF-Dateien. Sui-Calc rechnet alles vom Einkauf bis zur Währung."
 msgstr "Sui-Scanner turns paper into searchable PDF files. Sui-Calc handles everything from shopping to currencies."
 
-msgid "Verschlüsselung, Fingerabdruck und YubiKey sind freiwillig, Ihr Passwort geht immer. Firewall und AppArmor sind schon aktiv, ein Antivirenprogramm erkennt SuisseTux von selbst."
-msgstr "Encryption, fingerprint and YubiKey are optional, your password always works. Firewall and AppArmor are already active, and SuisseTux detects antivirus software by itself."
+msgid "Verschlüsselung, Fingerabdruck und Sicherheitsschlüssel sind freiwillig, Ihr Passwort geht immer. Firewall und AppArmor sind schon aktiv, ein Antivirenprogramm erkennt SuisseTux von selbst."
+msgstr "Encryption, fingerprint and security key are optional, your password always works. Firewall and AppArmor are already active, and SuisseTux detects antivirus software by itself."
 
 msgid "Startet Ihr PC danach zweimal nicht richtig, nimmt er von selbst einen früheren Stand. Im Bootmenü wählen Sie auch jeden anderen."
 msgstr "If your PC then fails to start properly twice, it goes back to an earlier state by itself. The boot menu lets you choose any other one too."

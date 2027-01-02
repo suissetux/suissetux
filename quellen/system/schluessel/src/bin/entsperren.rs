@@ -2,7 +2,7 @@
 // entsperren <name>: entsperrt die Platte beim Start mit einem FIDO2-Sicherheitsschlüssel.
 // Läuft im initramfs vor der normalen Passwortabfrage. Bei jedem Problem endet das Programm einfach mit 0, dann fragt systemd nach dem Passwort.
 //
-// Ein YubiKey Bio sperrt seinen Fingerabdruck nach drei Fehlversuchen selbst, auch über Neustarts und Stromausfall hinweg, bis man ihm seine PIN gibt.
+// Ein Schlüssel mit Fingerabdruck (z. B. YubiKey Bio) sperrt seinen Fingerabdruck nach drei Fehlversuchen selbst, auch über Neustarts und Stromausfall hinweg, bis man ihm seine PIN gibt.
 // Darum fragt dieses Programm den Zähler des Schlüssels ab, fordert nie einen Finger an, den er gar nicht mehr annimmt, und bietet nach der Sperre ein Feld
 // für „PIN oder Passwort“ an. Die richtige PIN öffnet das Laufwerk und gibt den Fingerabdruck wieder frei; das Passwort geht im selben Feld ebenso.
 // Schlüssel, die immer eine PIN verlangen, bekommen dasselbe Feld gleich zu Beginn: Wer die PIN nicht weiss, tippt einfach sein Passwort.
@@ -47,25 +47,25 @@ impl Kind {
 }
 impl Drop for Kind { fn drop(&mut self) { self.beenden() } }
 
-/// Was am USB hängt, und ob der Kernel noch mit einem Gerät beschäftigt ist (angemeldet, aber noch ohne Einstellung)
-fn usb() -> (Vec<String>, bool) {
-    let mut g: Vec<String> = ["/sys/bus/usb/devices", "/sys/class/hidraw"].iter().filter_map(|o| fs::read_dir(o).ok()).flatten().flatten().map(|e| e.file_name().to_string_lossy().into_owned()).collect();
-    g.sort();
-    let offen = g.iter().filter(|n| n.contains('-') && !n.contains(':')).any(|n| fs::read_to_string(format!("/sys/bus/usb/devices/{n}/bConfigurationValue")).is_ok_and(|w| w.trim().is_empty()));
-    (g, offen)
-}
-/// Wartet auf den Schlüssel, aber nur solange der Kernel wirklich noch USB-Geräte findet. Ohne Schlüssel erscheint die Passwortabfrage darum ohne Leerlauf.
+/// Wartet auf den Schlüssel, aber nur solange der Kernel wirklich noch USB-Geräte findet oder einrichtet. Ohne Schlüssel erscheint die Passwortabfrage darum ohne Leerlauf.
 fn schluessel_da() -> bool {
+    let frage = || ausgabe("fido2-token", &["-L"]).is_some_and(|t| !t.trim().is_empty());
+    let usb = || usb_stand(Path::new("/sys"));
     let (start, mut ruhig, mut vorher, mut gefragt) = (Instant::now(), Instant::now(), usb().0, None::<Instant>);
     loop {
+        let runde = Instant::now();
+        let (jetzt, offen) = usb();
+        if jetzt != vorher || offen { ruhig = Instant::now(); }
+        if jetzt != vorher { vorher = jetzt; gefragt = None; }
         if gefragt.is_none_or(|g| g.elapsed() >= Duration::from_millis(200)) {
-            if ausgabe("fido2-token", &["-L"]).is_some_and(|t| !t.trim().is_empty()) { return true; }
+            if frage() { return true; }
             gefragt = Some(Instant::now());
         }
-        let (jetzt, offen) = usb();
-        if jetzt != vorher || offen { vorher = jetzt; ruhig = Instant::now(); gefragt = None; }
+        // Stand die Suche selbst still, weil der Kernel sie warten liess, war das keine Ruhe am USB
+        if runde.elapsed() >= Duration::from_millis(300) { ruhig = Instant::now(); }
         let seit_start = fs::read_to_string("/proc/uptime").ok().and_then(|t| t.split('.').next()?.parse::<u64>().ok()).unwrap_or(99);
-        if warten_vorbei(start.elapsed(), ruhig.elapsed(), seit_start) { return false; }
+        // Vor dem Aufgeben ein letztes Mal fragen: Der Schlüssel kann gerade eben bereit geworden sein
+        if warten_vorbei(start.elapsed(), ruhig.elapsed(), seit_start, offen) { return frage(); }
         sleep(Duration::from_millis(50));
     }
 }
@@ -168,9 +168,9 @@ fn ablauf() -> Option<String> {
     if let Some(erster) = erster_versuch(uebrig) { for n in erster..=VERSUCHE {
         if kopf.finger {
             // Liegt der Finger noch vom letzten Versuch auf, zählte der Schlüssel das sofort als nächsten Fehlversuch
-            if n > erster { anzeige.sage(&format!("Fingerabdruck am YubiKey: abheben, Versuch {n} von {VERSUCHE} (Enter = Passwort)")); sleep(Duration::from_millis(1200)); }
+            if n > erster { anzeige.sage(&format!("Fingerabdruck am Sicherheitsschluessel: abheben, Versuch {n} von {VERSUCHE} (Enter = Passwort)")); sleep(Duration::from_millis(1200)); }
             let schon = if n == erster && n > 1 { ", schon gezaehlt" } else { "" };
-            anzeige.sage(&format!("Fingerabdruck am YubiKey, Versuch {n} von {VERSUCHE}{schon} (Enter = Passwort)"));
+            anzeige.sage(&format!("Fingerabdruck am Sicherheitsschluessel, Versuch {n} von {VERSUCHE}{schon} (Enter = Passwort)"));
         } else if kopf.pin { anzeige.sage("") }
         else { anzeige.sage("Sicherheitsschluessel antippen (Enter = Passwort)") }
 

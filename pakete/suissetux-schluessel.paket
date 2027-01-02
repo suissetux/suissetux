@@ -17,4 +17,4 @@ set -e
 if [ "$1" = configure ] && [ -n "$2" ]; then dpkg-trigger --no-await update-initramfs || true; fi
 exit 0
 X
-paket suissetux-schluessel "cryptsetup-bin, dracut, fido2-tools, libfido2-1, libnotify-bin, systemd-cryptsetup, util-linux" "SuisseTux: Festplatte mit YubiKey oder anderem FIDO2-Schlüssel entsperren, Passwort als Ausweg"
+paket suissetux-schluessel "cryptsetup-bin, dracut, fido2-tools, libfido2-1, libnotify-bin, systemd-cryptsetup, util-linux" "SuisseTux: Festplatte mit einem FIDO2-Sicherheitsschlüssel jeder Marke entsperren, Passwort als Ausweg"

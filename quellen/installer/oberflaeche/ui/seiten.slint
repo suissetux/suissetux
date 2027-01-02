@@ -160,8 +160,8 @@ export component Fingerabdruck inherits Seite {
 export component Schluessel inherits Seite {
     property <bool> da: D.key-art == Schluesselart.finger || D.key-art == Schluesselart.pin || D.key-art == Schluesselart.beruehren; property <bool> bio: D.key-art == Schluesselart.finger;
     property <bool> fertig: D.key-lage == Schluessellage.fertig; property <bool> wartet: D.key-lage == Schluessellage.wartet;
-    titel: root.fertig ? @tr("Der Sicherheitsschlüssel ist bereit") : @tr("Mit dem YubiKey entsperren");
-    unter: root.bio ? @tr("Ein Schlüssel mit Fingerabdruck ist eingesteckt. Wenn Sie möchten, öffnet künftig Ihr Finger das Laufwerk.") : root.da ? @tr("Ein Sicherheitsschlüssel ist eingesteckt. Wenn Sie möchten, öffnet er künftig das Laufwerk.") : @tr("Freiwillig: Ein YubiKey oder anderer FIDO2-Schlüssel kann das Laufwerk öffnen.");
+    titel: root.fertig ? @tr("Der Sicherheitsschlüssel ist bereit") : @tr("Mit dem Sicherheitsschlüssel entsperren");
+    unter: root.bio ? @tr("Ein Schlüssel mit Fingerabdruck ist eingesteckt. Wenn Sie möchten, öffnet künftig Ihr Finger das Laufwerk.") : root.da ? @tr("Ein Sicherheitsschlüssel ist eingesteckt. Wenn Sie möchten, öffnet er künftig das Laufwerk.") : @tr("Freiwillig: Ein FIDO2-Sicherheitsschlüssel jeder Marke kann das Laufwerk öffnen.");
     Rectangle { x: 0; y: 24px; width: 430px; height: 512px;
         Image { source: @image-url("bilder/schluessel.svg"); width: 430px; height: 512px; opacity: root.da || root.fertig ? 1 : 0.45; animate opacity { duration: 300ms; } }
         // Abdruck füllt sich Linie um Linie, solange auf den Finger gewartet wird
