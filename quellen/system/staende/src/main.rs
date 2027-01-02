@@ -28,8 +28,12 @@ fn vor_paketen() -> Erg<()> {
     // Schon jetzt, nicht erst am Schluss: Geht mitten im Update der Strom weg, findet der dritte Start trotzdem den Weg zurück
     let zaehlen = || if let Err(e) = merker("sx_lauf", Some("neu")) { eprintln!("suissetux-staende: {e}") };
     if selbes_update(letzte, v.iter().find(|s| s.art == Art::Normal && s.anlass == Anlass::Update).map(|s| s.zeit), jetzt()) { zaehlen(); return Ok(()) }
-    let st = l.anlegen(Art::Normal, Anlass::Update, "", &[])?; drop(l); menue(None)?; zaehlen(); println!("SuisseTux: Stand {} vor dem Update festgehalten", st.nr); Ok(())
+    // Ein unterbrochenes Update wird fertig gemacht: Den Stand davor gibt es schon, und das halbe System ist keinen wert
+    if v.iter().any(|s| s.art == Art::Normal && s.anlass == Anlass::Update && jetzt().saturating_sub(s.zeit) < 7 * 86_400) && kontrolle::halb() { println!("SuisseTux: Das vorige Update wird fertig gemacht, dafür braucht es keinen neuen Stand"); zaehlen(); return Ok(()) }
+    let st = match l.anlegen(Art::Normal, Anlass::Update, "", &[]) { Ok(s) => s, Err(e) => { drop(l); zaehlen(); nachholen(); return Err(e) } }; drop(l); menue(None)?; zaehlen(); println!("SuisseTux: Stand {} vor dem Update festgehalten", st.nr); Ok(())
 }
+/// Ging das Anlegen schief, kann schon ein alter Stand weg sein. Das Bootmenü darf ihn nicht weiter anbieten
+fn nachholen() { if let Err(e) = menue_nachholen() { eprintln!("suissetux-staende: {e}") } }
 fn nach_paketen() -> Erg<()> {
     if !eingerichtet() || laeuft().is_some() || !Path::new(MERKER).join("faellig").exists() { return Ok(()) } kontrolle::veraltet(); merke("letzte", &format!("{}\n", jetzt()))?;
     // Ab jetzt zählt das Bootmenü Fehlstarts; der erste gelungene Start löscht das wieder
@@ -52,7 +56,7 @@ fn nr(a: Option<&String>) -> Erg<u32> { a.filter(|t| t.len() < 10).and_then(|t| 
 fn mensch(was: &str, a: &[String]) -> Erg<()> {
     let _s = kontrolle::frei_von_paketen()?;
     match was {
-        "anlegen" => { if laeuft().is_some() { return fehler("Während der Probe nicht möglich") } let _r = Rahmen::neu(); let l = Lage::oeffnen()?; l.anlegen(Art::Normal, Anlass::Hand, a.first().map_or("", |x| x), &[])?; drop(l); menue(None) }
+        "anlegen" => { if laeuft().is_some() { return fehler("Während der Probe nicht möglich") } let _r = Rahmen::neu(); let l = Lage::oeffnen()?; let r = l.anlegen(Art::Normal, Anlass::Hand, a.first().map_or("", |x| x), &[]); drop(l); if let Err(e) = r { nachholen(); return Err(e) } menue(None) }
         "loeschen" => { let _r = Rahmen::neu(); let l = Lage::oeffnen()?; let st = l.stand(nr(a.first())?)?; if st.art != Art::Normal { return fehler("Dieser Stand ist fest und lässt sich nicht löschen") } l.loeschen(st.nr)?; drop(l); if laeuft().is_none() { menue(None)? } Ok(()) }
         "probe" => probe::vormerken(&Lage::oeffnen()?, nr(a.first())?, false),
         "werk-alles" => { let l = Lage::oeffnen()?; let w = l.staende().into_iter().find(|s| s.art == Art::Werk).ok_or_else(|| io::Error::other("Der Werkzustand fehlt"))?; probe::vormerken(&l, w.nr, true) }

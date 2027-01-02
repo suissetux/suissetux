@@ -85,6 +85,10 @@ pub struct Stand {
     pub laeuft: Option<String>,
     /// Zuletzt für gut befunden
     pub gut: Option<String>,
+    /// Lief mit genau diesem Kernel und Treiber schon einmal gut: Name und Umfeld
+    pub bewaehrt: Option<(String, String)>,
+    /// Ein Abbruch einer bewährten Fassung ist schon verziehen; erst der zweite nacheinander zählt
+    pub nachsicht: bool,
     /// Reihe, aus der die Einstellungen der Bildschirme gerade stammen
     pub reihe: Option<String>,
 }
@@ -106,7 +110,12 @@ impl Stand {
         let r = self.schlecht.iter().filter(|(_, s)| !s.gemeldet && s.umfeld == umfeld).filter_map(|(n, s)| Some((Fassung::aus(n)?, s.grund))).max_by(|a, b| a.0.cmp(&b.0)); self.schlecht.values_mut().for_each(|s| s.gemeldet = true); r
     }
     /// Ein Versuch blieb offen: Der PC wurde hart ausgeschaltet oder hing
-    pub fn aufarbeiten(&mut self, umfeld: &str) -> Option<String> { let n = self.offen.take()?; if n != SYSTEM { self.schlecht.insert(n.clone(), Schlecht::neu(umfeld, Grund::Abgebrochen)); } Some(n) }
+    /// Lief die Fassung hier schon gut, war es viel eher ein Stromausfall: Dann bekommt sie noch einen Versuch
+    pub fn aufarbeiten(&mut self, umfeld: &str) -> Option<String> {
+        let n = self.offen.take()?; if !self.nachsicht && self.bewaehrt.as_ref().is_some_and(|(b, u)| *b == n && u == umfeld) { self.nachsicht = true; return Some(n) }
+        if n != SYSTEM { self.schlecht.insert(n.clone(), Schlecht::neu(umfeld, Grund::Abgebrochen)); } Some(n)
+    }
+    pub fn gelungen(&mut self, name: &str, umfeld: &str) { self.offen = None; self.nachsicht = false; self.gut = Some(name.into()); self.bewaehrt = Some((name.into(), umfeld.into())) }
     pub fn gesperrt(&self, name: &str, umfeld: &str) -> Option<Grund> { self.schlecht.get(name).filter(|s| s.umfeld == umfeld).map(|s| s.grund) }
     /// Was der Reihe nach versucht wird. Danach kommt immer das KWin von Debian
     pub fn reihenfolge(&self, da: &[Fassung], umfeld: &str) -> Vec<Fassung> {
@@ -150,6 +159,14 @@ mod tests {
     #[test] fn nur_fertig_eingerichtete() {
         let o = ordner("da"); for (n, teile) in [("6.8.4-1", &["bereit", "bin/kwin_wayland"][..]), ("6.8.5-1", &["bin/kwin_wayland"]), ("6.8.6-1", &["bereit"]), ("fremd", &["bereit", "bin/kwin_wayland"])] { for t in teile { let p = o.join(n).join(t); std::fs::create_dir_all(p.parent().unwrap()).unwrap(); std::fs::write(p, "").unwrap(); } }
         assert_eq!(n(installiert_in(&o)), ["6.8.4-1"]); assert!(installiert_in(&o.join("fehlt")).is_empty()); std::fs::remove_dir_all(o).unwrap();
+    }
+    #[test] fn stromausfall_kurz_nach_der_anmeldung() {
+        let da = f(&["6.8.4-1"]); let mut s = Stand::default(); s.gelungen("6.8.4-1", "k1"); let ab = |s: &mut Stand, u: &str| { s.offen = Some("6.8.4-1".into()); s.aufarbeiten(u) };
+        assert!(ab(&mut s, "k1").is_some()); assert_eq!(s.gesperrt("6.8.4-1", "k1"), None); assert_eq!(s.reihenfolge(&da, "k1").len(), 1);
+        // zweimal nacheinander: dann liegt es wohl doch daran
+        ab(&mut s, "k1"); assert_eq!(s.gesperrt("6.8.4-1", "k1"), Some(Grund::Abgebrochen));
+        // dazwischen gelungen: wieder ein Versuch frei. Neuer Kernel oder Treiber: keiner
+        let mut s = Stand::default(); s.gelungen("6.8.4-1", "k1"); ab(&mut s, "k1"); s.gelungen("6.8.4-1", "k1"); ab(&mut s, "k1"); assert_eq!(s.gesperrt("6.8.4-1", "k1"), None); let mut s = Stand::default(); s.gelungen("6.8.4-1", "k1"); ab(&mut s, "k2"); assert_eq!(s.gesperrt("6.8.4-1", "k2"), Some(Grund::Abgebrochen));
     }
     #[test] fn rueckfall_und_neuer_versuch() {
         let da = f(&["6.8.4-1", "6.8.5-1", "6.8.6-1"]); let mut s = Stand::default(); assert_eq!(n(s.reihenfolge(&da, "k1")), ["6.8.6-1", "6.8.5-1"]);

@@ -15,7 +15,8 @@ ExecStart=/usr/bin/suidialog agent
 KillSignal=SIGUSR1
 TimeoutStartSec=6s
 TimeoutStopSec=3s
-WatchdogSec=20s
+# Länger als der Kernel eine hängende Sitzung beim Standby einfriert (rund 100 s), sonst fragt danach bis zur nächsten Anmeldung KDE
+WatchdogSec=180s
 Slice=session.slice
 OOMScoreAdjust=-100
 LimitCORE=0

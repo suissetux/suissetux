@@ -54,7 +54,7 @@ pub enum Message {
     Ereignis(Ereignis), Gelesen(Seite, Option<Teil>), Tat(Tat), Getan(Ergebnis),
     Regler(Regler, f32), ReglerLos(Regler), /// Mit den Pfeiltasten: Es gibt kein Loslassen, darum gilt der Wert nach kurzer Ruhe
     ReglerTaste(Regler, f32), ReglerRuht(Regler, u32), ReglerGetan(Regler, Option<String>), /// Datei für das Farbprofil wählen, und was daraus wurde
-    ProfilWaehlen, ProfilGewaehlt(Result<Option<String>, String>), Nachlesen(Seite),
+    Bildziel(kern::hintergrund::Ziel), ProfilWaehlen, ProfilGewaehlt(Result<Option<String>, String>), Nachlesen(Seite),
     WahlAuf(Feld, Rectangle), WahlSuche(String), WahlRollt(f32), Schriftarten(&'static [Schriftart]), Waehle(usize), WahlZu,
     Oeffnen(Dialog), Eingabe(usize, Geheim), DialogOk, DialogZu, Behalten, FingerWahl(usize), DruckerAuf(String), DruckerMehr, Treiberwahl(Option<String>), /// Zeile und Stelle im Dialog „Neue Regel“
     Regelwahl(u8, u8),
@@ -71,7 +71,8 @@ pub struct Ergebnis { pub seite: Seite, pub warten: Option<String>, pub folge: O
 pub struct App {
     pub f: Farben, pub d: Daten, pub seite: Seite, pub breite: f32, pub hoehe: f32,
     pub suche: String, pub treffer: usize, pub wahl: Option<Wahl>, pub dialog: Option<Dialog>, pub meldung: Option<(&'static str, bool, Instant)>,
-    pub schirm: usize, /// Was gerade dauert (WLAN-Name, Bluetooth-Pfad …)
+    /// Das nächste ausgesuchte Hintergrundbild gilt für beides, nur hell oder nur dunkel
+    pub bildziel: kern::hintergrund::Ziel, pub schirm: usize, /// Was gerade dauert (WLAN-Name, Bluetooth-Pfad …)
     pub warten: Vec<String>, pub hervor: Option<(&'static str, Instant)>, /// Die gesuchte Zeile ist noch nicht ins Bild gerollt
     hervor_offen: bool, /// Am Regler gewählte Textgrösse, bevor „Anwenden“ gedrückt ist
     pub text_neu: Option<u32>, /// Von Hand getippte Höhe der Taskleiste, auch wenn sie noch nicht passt
@@ -98,7 +99,7 @@ pub struct App {
 const OHNE_JA: &str = "Ohne Bestätigung bleibt alles, wie es war";
 fn einordnen(tat: &Tat, e: &Fehler) -> Option<&'static str> {
     if let Some(h) = e.downcast_ref::<Hinweis>() { return Some(h.0) } if dienste::abgebrochen(e) { return Some(OHNE_JA) } eprintln!("{tat:?}: {e}");
-    Some(match tat { Tat::WlanVerbinden(..) => "Die Verbindung kam nicht zustande. Stimmt das Passwort?", Tat::BtKoppeln(_) | Tat::Handy(_, Handytat::Koppeln | Handytat::Ja) => "Koppeln hat nicht geklappt. Ist das Gerät bereit?", Tat::BtVerbinden(..) | Tat::Handy(..) => "Das Gerät antwortet nicht", Tat::VpnDatei => "Das ist keine gültige WireGuard-Datei", Tat::VpnAn(..) | Tat::FremdvpnAus(_) => "Das VPN antwortet nicht", Tat::GeraetAn(..) | Tat::VerbAn(_) | Tat::MobilAn(_) => "Die Verbindung kam nicht zustande", Tat::HotspotAn(_) | Tat::Hotspot { .. } => "Der Hotspot liess sich nicht starten", Tat::BildWaehlen => "Dieses Bild lässt sich nicht öffnen", Tat::Testton { .. } => "Der Testton konnte nicht abgespielt werden", Tat::Mikroprobe(_) => "Das Mikrofon hat nichts aufgenommen. Ist es stumm?", Tat::DruckerNeu(..) | Tat::DruckerAdresse(..) => "Der Drucker liess sich nicht einrichten", Tat::DruckerSuchen => "Die Suche nach Druckern ging nicht", _ => "Das hat nicht geklappt" })
+    Some(match tat { Tat::WlanVerbinden(..) => "Die Verbindung kam nicht zustande. Stimmt das Passwort?", Tat::BtKoppeln(_) | Tat::Handy(_, Handytat::Koppeln | Handytat::Ja) => "Koppeln hat nicht geklappt. Ist das Gerät bereit?", Tat::BtVerbinden(..) | Tat::Handy(..) => "Das Gerät antwortet nicht", Tat::VpnDatei => "Das ist keine gültige WireGuard-Datei", Tat::VpnAn(..) | Tat::FremdvpnAus(_) => "Das VPN antwortet nicht", Tat::GeraetAn(..) | Tat::VerbAn(_) | Tat::MobilAn(_) => "Die Verbindung kam nicht zustande", Tat::HotspotAn(_) | Tat::Hotspot { .. } => "Der Hotspot liess sich nicht starten", Tat::BildWaehlen(_) => "Dieses Bild lässt sich nicht öffnen", Tat::Testton { .. } => "Der Testton konnte nicht abgespielt werden", Tat::Mikroprobe(_) => "Das Mikrofon hat nichts aufgenommen. Ist es stumm?", Tat::DruckerNeu(..) | Tat::DruckerAdresse(..) => "Der Drucker liess sich nicht einrichten", Tat::DruckerSuchen => "Die Suche nach Druckern ging nicht", _ => "Das hat nicht geklappt" })
 }
 /// Taten, die nach dem Passwort fragen: immer nur eine, denn polkit beantwortet keine zweite, solange ein Fenster offen ist
 const RECHTE: &str = "rechte";
@@ -116,7 +117,7 @@ impl App {
     }
     pub fn neu(seite: Seite) -> App {
         let e = kern::einstellungen::Einstellungen::laden(); let n = Instant::now();
-        symbole::setzen(e.symbolwahl()); App { runde: 0, f: Farben::design(e.dunkel(), &e.design), d: Daten::default(), seite, breite: 1120.0, hoehe: 780.0, suche: String::new(), treffer: 0, wahl: None, dialog: None, meldung: None, schirm: 0, warten: vec![], hervor: None, hervor_offen: false, text_neu: None, hoehe_text: None, bilder: HashMap::new(), schriftarten: &[], druckfunde: None, druck_offen: None, druck_mehr: false, person_offen: None, gesichter: vec![], treiber: vec![], netzi: Default::default(), farbe_alt: None, monitor_alt: None, taste_nr: HashMap::new(), offen: HashMap::new(), laeuft: HashMap::new(), ruhe: HashMap::new(), jetzt: n, seite_seit: n, dialog_seit: n, tempo: e.tempo().faktor(), text: e.textgroesse.clamp(90, 200), trocken: false, getan: vec![] }
+        symbole::setzen(e.symbolwahl()); App { runde: 0, f: Farben::design(e.dunkel(), &e.design), d: Daten::default(), seite, breite: 1120.0, hoehe: 780.0, suche: String::new(), treffer: 0, wahl: None, dialog: None, meldung: None, bildziel: Default::default(), schirm: 0, warten: vec![], hervor: None, hervor_offen: false, text_neu: None, hoehe_text: None, bilder: HashMap::new(), schriftarten: &[], druckfunde: None, druck_offen: None, druck_mehr: false, person_offen: None, gesichter: vec![], treiber: vec![], netzi: Default::default(), farbe_alt: None, monitor_alt: None, taste_nr: HashMap::new(), offen: HashMap::new(), laeuft: HashMap::new(), ruhe: HashMap::new(), jetzt: n, seite_seit: n, dialog_seit: n, tempo: e.tempo().faktor(), text: e.textgroesse.clamp(90, 200), trocken: false, getan: vec![] }
     }
     pub fn thema(&self) -> Theme { self.f.thema() }
     pub fn faktor(&self) -> f32 { self.text as f32 / 100.0 }
@@ -164,9 +165,9 @@ impl App {
         match tat {
             Tat::Mauszeiger(n) => if let Some(a) = &mut d.aussehen { a.zeiger = Some(*n) }, Tat::Zeigergroesse(n) => if let Some(a) = &mut d.aussehen { a.zeigergroesse = *n },
             Tat::Dunkel(an) => { if let Some(a) = &mut d.aussehen { a.dunkel = *an; self.f = Farben::design(*an, &a.design) } }
-            Tat::Design(id) => if let Some(a) = &mut d.aussehen { a.design = id.to_string(); self.f = Farben::design(a.dunkel, id); if a.design_bild && let Some([h, k]) = kern::hintergrund::zum_design(id) { (a.bild, a.bild_dunkel) = (h, k) } symbole::setzen(a.symbolwahl()); },
+            Tat::Design(id) => if let Some(a) = &mut d.aussehen { a.design = id.to_string(); self.f = Farben::design(a.dunkel, id); if a.design_bild && let Some([h, k]) = kern::hintergrund::beim_wechsel(&a.bild, &a.bild_dunkel, id) { (a.bild, a.bild_dunkel) = (h, k) } symbole::setzen(a.symbolwahl()); },
             Tat::Symbolsatz(s) => if let Some(a) = &mut d.aussehen { a.symbolsatz = s.id().into(); symbole::setzen(a.symbolwahl()); }, Tat::Ordnerfarbe(f) => if let Some(a) = &mut d.aussehen { a.ordnerfarbe = f.map_or(symbole::PASSEND, |f| f.id()).into(); symbole::setzen(a.symbolwahl()); },
-            Tat::DesignBild(an) => if let Some(a) = &mut d.aussehen { a.design_bild = *an; if *an && let Some([h, k]) = kern::hintergrund::zum_design(&a.design) { (a.bild, a.bild_dunkel) = (h, k) } },
+            Tat::DesignBild(an) => if let Some(a) = &mut d.aussehen { a.design_bild = *an; if *an && let Some([h, k]) = kern::hintergrund::beim_wechsel(&a.bild, &a.bild_dunkel, &a.design) { (a.bild, a.bild_dunkel) = (h, k) } },
             Tat::Tempo(t) => { if let Some(a) = &mut d.aussehen { a.tempo = *t } self.tempo = t.faktor() } Tat::Textgroesse(n) => { if let Some(a) = &mut d.aussehen { a.text = *n } self.text_neu = None; self.vergroessern(*n) }
             Tat::Klaenge(k) => if let Some(a) = &mut d.aussehen { a.klaenge = k.clone() }, Tat::Erinnern(an) => if let Some(a) = &mut d.aussehen { a.erinnern = *an }, Tat::TonerErinnern(an) => if let Some(x) = &mut d.drucker { x.erinnern = *an }, Tat::DruckerAnbieten(an) => if let Some(x) = &mut d.drucker { x.anbieten = *an },
             Tat::Leistenhoehe(n) => { self.hoehe_text = None; if let Some(a) = &mut d.aussehen { a.leistenhoehe = *n } } Tat::Leistenlage(l) => if let Some(a) = &mut d.aussehen { (a.leistenlage, a.menuelage) = (*l, *l) }, Tat::Schweben(an) => if let Some(a) = &mut d.aussehen { a.schwebend = *an }, Tat::Menuelage(l) => if let Some(a) = &mut d.aussehen { a.menuelage = *l },
@@ -211,7 +212,7 @@ impl App {
     /// Welche Bilder die offene Seite braucht und noch nicht hat
     pub fn bildwuensche(&self) -> Vec<String> {
         let app = |s: &String| dienste::symbole::schluessel(s, self.f.dunkel); let mut v: Vec<String> = match self.seite {
-            Seite::Aussehen => self.d.aussehen.iter().flat_map(|a| a.designbilder.iter().map(|b| b[a.dunkel as usize].clone()).chain(a.bilder.iter().map(|h| h.vorschau(a.dunkel).to_string())).chain([a.bild.clone()])).collect(),
+            Seite::Aussehen => self.d.aussehen.iter().flat_map(|a| a.designbilder.iter().map(|b| b[a.dunkel as usize].clone()).chain(a.bilder.iter().map(|h| h.vorschau(a.dunkel).to_string())).chain([a.bild.clone(), a.bild_dunkel.clone()]).chain(a.bilder.iter().flat_map(|h| [h.vorschau(false).to_string(), h.vorschau(true).to_string()]))).collect(),
             Seite::Apps => self.d.apps.iter().flat_map(|a| a.standard.iter().flat_map(|s| s.1.iter().chain(&s.0).map(|w| app(&w.symbol))).chain(a.start.iter().map(|s| app(&s.symbol))).chain(a.weitere.iter().map(|w| app(&w.symbol)))).collect(),
             Seite::Ton => self.d.ton.iter().flat_map(|t| t.apps.iter().map(|a| app(&a.symbol))).collect(), Seite::Sicherheit => self.d.sicherheit.iter().flat_map(|s| s.bild.iter().cloned().chain(crate::schutzzeilen::symbole(s).map(|s| app(&s)))).collect(), Seite::Benutzer => self.d.benutzer.iter().flat_map(|x| x.leute.iter().filter_map(|p| p.bild.clone())).collect(), _ => vec![],
         }; let mut da = std::collections::HashSet::new(); v.retain(|p| !p.is_empty() && !self.bilder.contains_key(p) && da.insert(p.clone())); v
@@ -268,6 +269,7 @@ impl App {
             }
             Message::Groesse(g) => { (self.breite, self.hoehe) = (g.width, g.height); self.wahl = None }
             Message::HervorZeigen(y) => { self.hervor_offen = false; return self.update(Message::Zeigen(y)) }
+            Message::Bildziel(z) => self.bildziel = z,
             Message::TextAnwenden => if let Some(n) = self.text_neu.take() && n != self.text { return self.tat(Tat::Textgroesse(n)) },
             Message::Vorschau(p, h) => { self.bilder.insert(p, h); }
             Message::Zeigen(y) => return operation::scroll_to(INHALT, operation::AbsoluteOffset { x: 0.0, y }),
@@ -331,7 +333,9 @@ impl App {
         if self.ruhe.get(&s).is_some_and(|r| Instant::now() < *r) && matches!(t, Teil::Anzeige(_) | Teil::Ton(_) | Teil::Zeiger(_)) { return }
         if (self.farbe_alt.is_some() || self.monitor_alt.is_some()) && matches!(t, Teil::Anzeige(_)) { return }
         if let Teil::Aussehen(a) = &t { symbole::setzen(a.symbolwahl()); self.f = Farben::design(a.dunkel, &a.design); self.tempo = a.tempo.faktor(); self.vergroessern(a.text) }
-        self.d.nimm(t); if let Some(a) = &self.d.anzeige { self.schirm = self.schirm.min(a.schirme.len().saturating_sub(1)) }
+        let hier = self.d.anzeige.as_ref().and_then(|a| a.schirme.get(self.schirm)).map(|s| s.anschluss.clone()); self.d.nimm(t);
+        // Nach dem Umstecken stehen die Bildschirme in anderer Reihenfolge: bei dem bleiben, den man vor sich hatte
+        if let Some(a) = &self.d.anzeige { self.schirm = hier.and_then(|h| a.schirme.iter().position(|s| s.anschluss == h)).unwrap_or(self.schirm.min(a.schirme.len().saturating_sub(1))) }
     }
     fn ereignis(&mut self, e: Ereignis) -> Task<Message> {
         match e {

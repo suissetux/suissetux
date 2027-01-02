@@ -32,7 +32,7 @@ fn anwenden() -> io::Result<()> {
     fs::copy(bilder.join("hinweis.png"), Path::new(THEMA).join("hinweis.png"))?;
     startbild_neu(startbild::bildschirm(Path::new("/sys/class/drm")))
 }
-fn startbild_neu((b, h): (usize, usize)) -> io::Result<()> { startbild::speichern(&startbild::zeichnen(Path::new(PLYMOUTH), b, h)?, &Path::new(THEMA).join("start.png")) }
+fn startbild_neu((b, h): (usize, usize)) -> io::Result<()> { startbild::speichern(&startbild::fuer_grub(startbild::zeichnen(Path::new(PLYMOUTH), b, h)?), (b, h), &Path::new(THEMA).join("start.png")) }
 /// Eigene Änderungen an den Startdateien meldet dieses Programm dem Startwächter, sonst warnte er davor
 fn waechter(was: &str) { let p = "/usr/lib/suissetux/startwaechter"; if Path::new("/dev/mapper/cryptroot").exists() && Path::new(p).exists() { let _ = Command::new(p).arg(was).status(); } }
 

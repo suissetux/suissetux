@@ -79,7 +79,7 @@ impl Wahl {
             if beginn.elapsed() > GUT {
                 // Ein KWin, zu dem unser Desktop nicht passt, zeigt nur einen leeren Bildschirm
                 if zustand(c, m, "suissetux-schale.service").await? != "active" { self.protokoll(&format!("KWin {}: läuft, aber der Desktop nicht", f.name)); return Ok(Ende::Gescheitert(Grund::Start)) }
-                gut = true; self.merken(|m| { m.offen = None; m.gut = Some(f.name.clone()) }); self.protokoll(&format!("KWin {}: läuft", f.name)); if let Some(t) = self.hinweis() { tokio::spawn(melden(c.clone(), t)); }
+                gut = true; self.merken(|m| m.gelungen(&f.name, &self.umfeld)); self.protokoll(&format!("KWin {}: läuft", f.name)); if let Some(t) = self.hinweis() { tokio::spawn(melden(c.clone(), t)); }
             }
         }
     }

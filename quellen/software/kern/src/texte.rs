@@ -183,7 +183,8 @@ pub const TEXTE: &[[&str; 4]] = &[
     ["Wie jedes Programm des Systems, ohne Abschottung", "Comme tout programme du système, sans isolation", "Come ogni programma del sistema, senza isolamento", "Like any program of the system, without isolation"],
     // Updates
     ["An Updates erinnern", "Rappeler les mises à jour", "Ricorda gli aggiornamenti", "Remind me about updates"],
-    ["Steht in der Mitteilungszentrale und meldet sich alle vier Stunden, bis alles eingespielt ist", "Reste dans le centre de notifications et se rappelle toutes les quatre heures, jusqu’à ce que tout soit installé", "Resta nel centro notifiche e si ripresenta ogni quattro ore finché tutto è installato", "Stays in the notification centre and reminds you every four hours until everything is installed"],
+    ["Meldet neue Updates und fragt beim Ausschalten, ob sie gleich eingespielt werden sollen", "Signale les mises à jour et demande à l’arrêt s’il faut les installer tout de suite", "Segnala i nuovi aggiornamenti e allo spegnimento chiede se installarli subito", "Announces new updates and asks at shutdown whether to install them right away"],
+    ["Ausgeschaltet: Updates werden nicht gemeldet, und der PC schaltet ohne Nachfrage aus", "Désactivé : les mises à jour ne sont pas signalées et le PC s’éteint sans rien demander", "Disattivato: gli aggiornamenti non vengono segnalati e il PC si spegne senza chiedere", "Off: updates are not announced, and the PC shuts down without asking"],
     ["noch nie geprüft", "jamais vérifié", "mai controllato", "never checked"],
     ["zuletzt geprüft heute um {}", "dernière vérification aujourd’hui à {}", "ultimo controllo oggi alle {}", "last checked today at {}"],
     ["zuletzt geprüft am {}", "dernière vérification le {}", "ultimo controllo il {}", "last checked on {}"],

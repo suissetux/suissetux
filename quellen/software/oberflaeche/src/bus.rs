@@ -12,6 +12,11 @@ async fn ruf<B: serde::Serialize + zbus::zvariant::DynamicType>(c: &Connection, 
 fn kaputt(e: String) -> Ergebnis { Ergebnis { gut: false, grund: Some(Grund::Fehlgeschlagen), einzelheiten: e, quellen: Vec::new() } }
 
 /// Was der Auftrag tun würde. Ist der Dienst gerade beschäftigt, wird gewartet.
+/// Verbindung, bei der jedes Megabyte zählt (Handy als Zugangspunkt): Dann lädt nichts von selbst
+pub async fn getaktet() -> bool {
+    let Ok(c) = Connection::system().await else { return false }; let r = c.call_method(Some("org.freedesktop.NetworkManager"), "/org/freedesktop/NetworkManager", Some("org.freedesktop.DBus.Properties"), "Get", &("org.freedesktop.NetworkManager", "Metered")).await;
+    r.ok().and_then(|m| m.body().deserialize::<zbus::zvariant::OwnedValue>().ok().and_then(|v| u32::try_from(v).ok())).is_some_and(|m| m == 1 || m == 3)
+}
 pub async fn planen(art: Art, pakete: Vec<String>) -> Result<Plan, Grund> {
     let c = Connection::system().await.map_err(|_| Grund::Fehlgeschlagen)?;
     for _ in 0..1200 {

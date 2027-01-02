@@ -376,7 +376,7 @@ pub enum Tat {
     Betriebsart(u32, String), AppLaut(u32, f32), AppStumm(u32, bool),
     /// Ein Lautsprecher oder alle nacheinander
     Testton { ziel: String, kanaele: Vec<&'static str>, nur: Option<usize> }, Mikroprobe(String),
-    Dunkel(bool), Design(&'static str), DesignBild(bool), Symbolsatz(symbole::Satz), /** `None`: passend zum Design */ Ordnerfarbe(Option<symbole::Farbe>), Bild { hell: String, dunkel: String }, BildWaehlen, Textgroesse(u32), Symbole(Ort, Symbolgroesse), /// Leerer Name: Standard
+    Dunkel(bool), Design(&'static str), DesignBild(bool), Symbolsatz(symbole::Satz), /** `None`: passend zum Design */ Ordnerfarbe(Option<symbole::Farbe>), Bild { hell: String, dunkel: String }, BildWaehlen(kern::hintergrund::Ziel), Textgroesse(u32), Symbole(Ort, Symbolgroesse), /// Leerer Name: Standard
     SchriftArt(Schriftort, String), SchriftGroesse(Schriftort, u32), SchriftenAbWerk, Tempo(Tempo), Klaenge(kern::einstellungen::Klaenge), Klangprobe(kern::klaenge::Klang, String), Erinnern(bool), TonerErinnern(bool), DruckerAnbieten(bool), Mauszeiger(u8), Zeigergroesse(u8), /// 0 = passend zu den Symbolen
     Leistenhoehe(u32), /// Das Startmenü zieht mit
     Leistenlage(Lage), Menuelage(Lage), Schweben(bool), Titelleiste(bool), Uebersicht(bool), /// 0 = Standard

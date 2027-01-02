@@ -84,12 +84,14 @@ pub fn pruefen() -> Erg<Vec<Befund>> {
         }
     } Ok(v)
 }
+/// Sind Pakete halb eingerichtet, etwa nach einem Stromausfall mitten im Update? Im Zweifel ja
+pub fn halb() -> bool { !frage(&["dpkg", "--audit"]).is_some_and(|t| t.trim().is_empty()) }
 /// Stand gleich nach einem Update festhalten; ein früherer Anwärter fällt weg.
 /// Nie mitten in einer Paketaktion und nie mit halb eingerichteten Paketen: Aus so einem Stand würde sonst nach drei Tagen der „Geprüfte“. Er bleibt dann fällig
 pub fn anwaerter() -> Erg<()> {
     if laeuft().is_some() { return Ok(()) }
     let Ok(_s) = frei_von_paketen() else { let _ = Command::new("systemctl").args(["restart", "--no-block", "suissetux-staende-anwaerter.timer"]).stdin(Stdio::null()).status(); return Ok(()) };
-    if !frage(&["dpkg", "--audit"]).is_some_and(|t| t.trim().is_empty()) { eprintln!("<4>Nicht alle Pakete sind fertig eingerichtet, darum noch kein neuer Stand"); return Ok(()) }
+    if halb() { eprintln!("<4>Nicht alle Pakete sind fertig eingerichtet, darum noch kein neuer Stand"); return Ok(()) }
     let l = Lage::oeffnen()?; let _r = Rahmen::neu(); let alt: Vec<u32> = l.staende().iter().filter(|s| s.art == Art::Anwaerter).map(|s| s.nr).collect();
     l.anlegen(Art::Anwaerter, Anlass::Pruefung, "", &[])?; for n in alt { l.loeschen(n)? } let _ = fs::remove_file(Path::new(MERKER).join("faellig")); Ok(())
 }

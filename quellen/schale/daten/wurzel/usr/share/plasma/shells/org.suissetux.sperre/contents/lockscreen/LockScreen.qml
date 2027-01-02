@@ -33,7 +33,7 @@ Rectangle {
     readonly property bool dunkel: palette.window.hslLightness < 0.5
     readonly property string art: dunkel ? "dunkel" : "hell"   // kscreenlocker lädt nur Dateien, keine data:-Adressen
     readonly property var f: eigen || grundfarben
-    // Gewähltes Design: Die Farben kommen aus dem Farbschema. Mit dem Grunddesign (leer) gelten die festen darunter; dunkel markiert es in „sanft“.
+    // Gewähltes Design: Die Farben kommen aus dem Farbschema. Mit dem Grunddesign (leer) gelten die festen darunter, mit demselben Blau wie der Desktop; dunkel markiert es in „sanft“.
     function misch(a, b, t) { return Qt.rgba(a.r + (b.r - a.r) * t, a.g + (b.g - a.g) * t, a.b + (b.b - a.b) * t, 1); }
     readonly property var werk: ["#0B5FCC", "#E3EDFB", "#6CB1FF", "#37465C"]   // Auswahlfarben des Grunddesigns in den KDE-Farbschemas
     readonly property var eigen: {
@@ -44,8 +44,8 @@ Rectangle {
                  berg1: b[0], berg2: b[1], berg3: b[2], warnung: g.warnung, schatten: dunkel ? g.schatten : "#2E0A1222" };
     }
     readonly property var grundfarben: dunkel
-        ? ({ grund: "#1A1B33", karte: "#23243F", text: "#F4F5F7", leise: "#C6CBE2", linie: "#3C3E63", akzent: "#A79DFF", aufAkzent: "#14152F", sanft: "#34365C", warnung: "#FFB3A7", schatten: "#80000000" })
-        : ({ grund: "#F7F8FA", karte: "#FFFFFF", text: "#1B1B1F", leise: "#4D5468", linie: "#E1E3E8", akzent: "#5146D8", aufAkzent: "#FFFFFF", sanft: "#ECEBFC", warnung: "#B3261E", schatten: "#47303A78" })
+        ? ({ grund: "#1A1B33", karte: "#23243F", text: "#F4F5F7", leise: "#C6CBE2", linie: "#3C3E63", akzent: "#6CB1FF", aufAkzent: "#0A1A2E", sanft: "#37465C", warnung: "#FFB3A7", schatten: "#80000000" })
+        : ({ grund: "#F7F8FA", karte: "#FFFFFF", text: "#1B1B1F", leise: "#4D5468", linie: "#E1E3E8", akzent: "#0B5FCC", aufAkzent: "#FFFFFF", sanft: "#E3EDFB", warnung: "#B3261E", schatten: "#47303A78" })
     color: eigen ? f.grund : dunkel ? "#0F1024" : "#E9ECFC"
 
     // ---- Standby

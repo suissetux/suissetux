@@ -318,16 +318,31 @@ mkdir -p "$Z/usr/sbin"; cat > "$Z/usr/sbin/grub-install" <<'X'
 exec /usr/sbin/grub-install.debian --no-nvram "$@"
 X
 chmod 755 "$Z/usr/sbin/grub-install"
+# Debians update-grub leert das Bootmenü und schreibt es dann neu: Geht dazwischen der Strom weg, bleibt nur die Eingabezeile von GRUB. Gleicher Weg wie in quellen/system/staende/src/kern.rs (menue), auch gleiche Namen: Der Startwächter kennt sie
+cat > "$Z/usr/sbin/update-grub" <<'X'
+#!/bin/sh
+# SuisseTux: Bootmenü daneben schreiben und in einem Zug austauschen. Das Original liegt daneben als update-grub.debian
+set -e
+[ $# -eq 0 ] && [ -d /boot/grub ] || exec /usr/sbin/update-grub.debian "$@"
+mkdir -p -m 700 /run/suissetux-staende; exec 9> /run/suissetux-staende/menue
+# Nie endlos warten: Hängt dort etwas, geht es nach zwei Minuten trotzdem weiter
+flock -w 120 9 || echo "update-grub: Die Sperre des Bootmenüs ist besetzt, es geht trotzdem weiter" >&2
+n=/boot/grub/grub.cfg.suissetux; rm -f "$n" "$n.new"
+if grub-mkconfig -o "$n" 9>&- && grep -q '^[[:space:]]*linux' "$n"; then sync "$n"; mv -f "$n" /boot/grub/grub.cfg; sync /boot/grub; exit 0; fi
+rm -f "$n" "$n.new"; [ -s /boot/grub/grub.cfg ] || exec /usr/sbin/update-grub.debian
+echo "update-grub: Das neue Bootmenü ist unvollständig, das bisherige bleibt" >&2; exit 1
+X
+chmod 755 "$Z/usr/sbin/update-grub"
 cat > "$Z/DEBIAN/preinst" <<'X'
 #!/bin/sh
 set -e
-case "$1" in install|upgrade) dpkg-divert --package suissetux-boot --add --rename --divert /usr/sbin/grub-install.debian /usr/sbin/grub-install;; esac
+case "$1" in install|upgrade) for p in grub-install update-grub; do dpkg-divert --package suissetux-boot --add --rename --divert /usr/sbin/$p.debian /usr/sbin/$p; done;; esac
 exit 0
 X
 cat > "$Z/DEBIAN/postrm" <<'X'
 #!/bin/sh
 set -e
-case "$1" in remove|abort-install|disappear) dpkg-divert --package suissetux-boot --remove --rename --divert /usr/sbin/grub-install.debian /usr/sbin/grub-install;; esac
+case "$1" in remove|abort-install|disappear) for p in grub-install update-grub; do dpkg-divert --package suissetux-boot --remove --rename --divert /usr/sbin/$p.debian /usr/sbin/$p; done;; esac
 exit 0
 X
 cat > "$Z/usr/lib/systemd/system/suissetux-uefi.service" <<'X'

@@ -50,9 +50,11 @@ pub fn mehr_werte(text: &str, v: &mut [Schirm]) {
         if let Some(r) = z.strip_prefix("Peak brightness:") { let eigen = r.split_once("overridden with:").and_then(|(_, w)| zahl(w)); s.gemessen = eigen.is_some(); s.spitze = eigen.or_else(|| zahl(r)).filter(|n| *n >= 1.0).map(|n| n.round() as i64) }
     }
 }
+/// Zwei gleiche Monitore: Der Anschluss steht dabei, sonst heissen beide gleich
+fn unterscheidbar(v: &mut [Schirm]) { let n: Vec<String> = v.iter().map(|s| s.name.clone()).collect(); for s in v { if s.name != s.anschluss && n.iter().filter(|x| **x == s.name).count() > 1 { s.name = format!("{} ({})", s.name, s.anschluss) } } }
 pub async fn lesen() -> Result<Anzeige, Fehler> {
     let (j, o) = ([KD.as_str(), "-j"], [KD.as_str(), "-o"]); let (j, o) = tokio::join!(laufen(&j), laufen(&o)); let j = serde_json::from_str(&j?)?; let e = kern::einstellungen::Einstellungen::laden(); let mut schirme = auswerten(&j, bildschirmname);
-    mehr_werte(&o?, &mut schirme);
+    mehr_werte(&o?, &mut schirme); unterscheidbar(&mut schirme);
     // Kontrast und Gamma liegen ohne HDR in einem eigenen Profil: Für den Benutzer ist das die übliche Einstellung
     for s in schirme.iter_mut().filter(|s| s.hdr != Some(true) && s.farbe.is_some() && matches!(s.profil, Some(Profil::Datei(_)))) { s.profil = Some(Profil::Ueblich) }
     if schirme.iter().any(|s| s.an && s.hdr == Some(true)) {
@@ -94,8 +96,8 @@ pub fn befehle(v: &[Schirm]) -> Vec<String> {
         p(match v.iter().find(|q| s.spiegelt != 0 && q.id == s.spiegelt) { Some(q) => format!("mirror.{}", q.anschluss), None => "mirror.none".into() });
         if let Some(h) = s.hdr { p(format!("hdr.{}", if h { "enable" } else { "disable" })) } if let Some(h) = s.weit { p(format!("wcg.{}", if h { "enable" } else { "disable" })) }
     }
-    // Rang zuletzt, dafür in der richtigen Reihenfolge
-    let mut r: Vec<&Schirm> = v.iter().filter(|s| s.an).collect(); r.sort_by_key(|s| s.rang.max(1)); if r.len() > 1 { for (i, s) in r.iter().enumerate() { aus.push(format!("output.{}.priority.{}", s.anschluss, i + 1)) } }
+    // Rang zuletzt, dafür in der richtigen Reihenfolge. KWin zählt je nach Fassung ab 0 oder ab 1
+    let mut r: Vec<&Schirm> = v.iter().filter(|s| s.an).collect(); r.sort_by_key(|s| s.rang); if r.len() > 1 { for (i, s) in r.iter().enumerate() { aus.push(format!("output.{}.priority.{}", s.anschluss, i + 1)) } }
     aus
 }
 /// Schiebt die übrigen nach, wenn `i` grösser oder kleiner wird, damit keine Lücke und keine Überdeckung entsteht
@@ -179,11 +181,32 @@ pub async fn monitor(anschluss: &str, neu: u16, alt: u16) -> Result<(), Fehler> 
 static WAECHTER: Mutex<Option<Child>> = Mutex::new(None);
 fn waechter() -> std::sync::MutexGuard<'static, Option<Child>> { WAECHTER.lock().unwrap_or_else(|e| e.into_inner()) }
 /// Stellt um und lässt den Wächter mitzählen
-pub async fn proben(neu: &[Schirm], alt: &[Schirm]) -> Result<(), Fehler> { proben_mit(befehle(neu), befehle(alt)).await }
+pub async fn proben(neu: &[Schirm], alt: &[Schirm]) -> Result<(), Fehler> { let mut a = befehle(alt); a.extend(alt.iter().filter(|s| s.an).filter_map(modusmerk)); proben_mit(befehle(neu), a).await }
 async fn proben_mit(neu: Vec<String>, alt: Vec<String>) -> Result<(), Fehler> {
     zuruecknehmen().await; waechter_starten(alt)?;
     if let Err(e) = anwenden(&neu).await { zuruecknehmen().await; return Err(e) } Ok(())
 }
+/// Auflösung und Bildrate im Klartext für den Rückweg: Die Nummer eines Modus gilt nur, bis der Bildschirm neu angesteckt wird
+fn modusmerk(s: &Schirm) -> Option<String> { s.jetzt().map(|m| format!("{MODUS}{}={}x{}@{:.3}", s.anschluss, m.b, m.h, m.hz)) }
+const MODUS: &str = "modus:";
+/// Der Rückweg, passend zu dem, was jetzt angeschlossen ist. `kscreen-doctor` tut sonst gar nichts und meldet trotzdem Erfolg, sobald ein Bildschirm fehlt oder eine Nummer nicht mehr stimmt.
+/// Zweiter Wert: Es fehlt ein Bildschirm, der alte Zustand gilt also noch nicht ganz
+fn rueckweg_passend(alt: &[String], jetzt: &[Schirm]) -> (Vec<String>, bool) {
+    let teile = |b: &str| b.strip_prefix("output.").and_then(|r| r.split_once('.')).map(|(n, w)| (n.to_string(), w.to_string())); let schirm = |n: &str| jetzt.iter().find(|s| s.anschluss == n); let mut fehlt = false; let mut aus = vec![];
+    let modus = |s: &Schirm| -> Option<String> { let r = alt.iter().find_map(|b| b.strip_prefix(MODUS)?.strip_prefix(s.anschluss.as_str())?.strip_prefix('='))?; let (g, hz) = r.split_once('@')?; let (b, h) = g.split_once('x')?; let (b, h, hz): (i32, i32, f64) = (b.parse().ok()?, h.parse().ok()?, hz.parse().ok()?); s.modi.iter().filter(|m| (m.b, m.h) == (b, h)).min_by(|a, b| (a.hz - hz).abs().total_cmp(&(b.hz - hz).abs())).map(|m| m.id.clone()) };
+    for b in alt.iter().filter(|b| !b.starts_with(MODUS)) {
+        let Some((n, w)) = teile(b) else { aus.push(b.clone()); continue }; let Some(s) = schirm(&n) else { fehlt = true; continue };
+        if let Some(q) = w.strip_prefix("mirror.") && q != "none" && schirm(q).is_none() { fehlt = true; aus.push(format!("output.{n}.mirror.none")); continue }
+        if w.starts_with("mode.") && let Some(m) = modus(s) { aus.push(format!("output.{n}.mode.{m}")); continue }
+        aus.push(b.clone());
+    }
+    // Nie den letzten Bildschirm ausschalten: Dann macht KWin selbst das Richtige
+    if aus.iter().any(|b| b.ends_with(".disable")) && !aus.iter().any(|b| b.ends_with(".enable")) { aus.clear(); fehlt = true }
+    (aus, fehlt)
+}
+/// Gilt wirklich, was verlangt wurde? Nur was sich eindeutig zurücklesen lässt
+fn gilt(verlangt: &[String], jetzt: &[Schirm]) -> bool { let ist = befehle(jetzt); verlangt.iter().filter(|b| [".enable", ".disable"].iter().any(|e| b.ends_with(e)) && !b.contains(".hdr.") && !b.contains(".wcg.") || b.contains(".mode.") || b.contains(".scale.") || b.contains(".rotation.")).all(|b| ist.contains(b)) }
+fn schirme_jetzt() -> Option<Vec<Schirm>> { let a = Command::new(KD.as_str()).arg("-j").stdin(Stdio::null()).stderr(Stdio::null()).output().ok()?; Some(auswerten(&serde_json::from_slice(&a.stdout).ok()?, |n| n.into())).filter(|v| !v.is_empty()) }
 /// Erstes Wort für den Rückweg über den Effekt oder den Monitor statt über `kscreen-doctor`
 const BILD: &str = "bild"; const MONITOR: &str = "monitor";
 /// Das eigene Programm. Kam inzwischen ein Update, liegt die laufende Datei nicht mehr da, aber am festen Ort die neue
@@ -202,9 +225,14 @@ fn rueckweg_lesen(p: &std::path::Path) -> Option<(u32, Vec<String>)> { serde_jso
 /// Nur die eigene Datei wegräumen: Ein neuer Wächter kann schon seine hingelegt haben
 fn rueckweg_weg(p: &std::path::Path) { if rueckweg_lesen(p).is_none_or(|(nr, _)| nr == std::process::id()) { let _ = std::fs::remove_file(p); } }
 /// Was nach einer abgebrochenen Nachfrage noch zurückzustellen ist. `lebt`: Dieser Wächter zählt noch und macht es selbst
-fn rueckweg_offen(p: &std::path::Path, lebt: impl Fn(u32) -> bool) -> Option<Vec<String>> { let (nr, a) = rueckweg_lesen(p)?; if lebt(nr) { return None } let _ = std::fs::remove_file(p); Some(a) }
+fn rueckweg_offen(p: &std::path::Path, lebt: impl Fn(u32) -> bool) -> Option<(u32, Vec<String>)> { rueckweg_lesen(p).filter(|(nr, _)| !lebt(*nr)) }
+/// Fehlt ein Bildschirm, versucht es die nächste Anmeldung nochmals, höchstens eine Woche lang
+fn rueckweg_erledigt(p: &std::path::Path, nr: u32, gelungen: bool) { let alt = std::fs::metadata(p).and_then(|m| m.modified()).ok().and_then(|z| z.elapsed().ok()).is_some_and(|v| v > Duration::from_secs(7 * 86400)); if (gelungen || alt) && rueckweg_lesen(p).is_some_and(|(n, _)| n == nr) { let _ = std::fs::remove_file(p); } }
+fn waechter_lebt(nr: u32) -> bool { std::fs::read(format!("/proc/{nr}/cmdline")).is_ok_and(|c| c.split(|b| *b == 0).any(|w| w == b"--waechter")) }
+/// Der Benutzer ordnet selbst neu: Was von früher noch zurückzustellen wäre, gilt nicht mehr
+pub fn rueckweg_vergessen() { let p = rueckweg_datei(); if let Some((nr, _)) = rueckweg_offen(&p, waechter_lebt) { rueckweg_erledigt(&p, nr, true) } }
 pub fn rueckweg() -> i32 {
-    rueckweg_offen(&rueckweg_datei(), |nr| std::fs::read(format!("/proc/{nr}/cmdline")).is_ok_and(|c| c.split(|b| *b == 0).any(|w| w == b"--waechter"))).map_or(0, |a| { eprintln!("Eine Einstellung am Bildschirm wurde vor dem Abmelden nicht bestätigt: Die alte gilt wieder"); zurueck(&a) })
+    let p = rueckweg_datei(); rueckweg_offen(&p, waechter_lebt).map_or(0, |(nr, a)| { let r = zurueck(&a); rueckweg_erledigt(&p, nr, r == 0); eprintln!("Eine Einstellung am Bildschirm wurde vor dem Abmelden nicht bestätigt: {}", if r == 0 { "Die alte gilt wieder" } else { "Das Zurückstellen ging noch nicht" }); r })
 }
 /// Eigener Prozess: `--waechter <sekunden> <alter Zustand …>`
 pub fn wache(a: &[String]) -> i32 {
@@ -219,7 +247,14 @@ fn zurueck(a: &[String]) -> i32 {
         let Ok(rt) = tokio::runtime::Builder::new_current_thread().enable_all().build() else { return 1 };
         for _ in 0..5 { if rt.block_on(async { if was == BILD { bild::setzen(anschluss, bild::aus(f)).await } else { ddc::setzen(anschluss, ddc::KONTRAST, f.parse()?).await } }).is_ok() { return 0 } std::thread::sleep(Duration::from_millis(700)) } return 1
     }
-    for _ in 0..5 { if Command::new(KD.as_str()).args(a).stdin(Stdio::null()).status().is_ok_and(|s| s.success()) { return 0 } std::thread::sleep(Duration::from_millis(700)) } 1
+    for _ in 0..5 {
+        if let Some(j) = schirme_jetzt() {
+            // Ein Bildschirm fehlt: Was geht, gilt schon. Die Datei bleibt für die nächste Anmeldung liegen
+            let (b, fehlt) = rueckweg_passend(a, &j); if b.is_empty() { return i32::from(fehlt) }
+            if Command::new(KD.as_str()).args(&b).stdin(Stdio::null()).status().is_ok_and(|s| s.success()) { std::thread::sleep(Duration::from_millis(400)); if schirme_jetzt().is_some_and(|j| gilt(&b, &j)) { return i32::from(fehlt) } }
+        }
+        std::thread::sleep(Duration::from_millis(700))
+    } 1
 }
 
 pub async fn waerme(k: u32) -> Result<(), Fehler> {
@@ -239,8 +274,24 @@ mod tests {
     }
     #[test] fn rueckweg_nach_abgebrochener_nachfrage() {
         let p = std::env::temp_dir().join(format!("sx-rueckweg-{}.json", std::process::id())); let a = vec!["output.DP-1.scale.1.25".to_string()]; let hin = |nr: u32| std::fs::write(&p, serde_json::to_string(&(nr, &a)).unwrap()).unwrap();
-        assert_eq!(rueckweg_offen(&p, |_| false), None); hin(7); assert_eq!(rueckweg_offen(&p, |n| n == 7), None, "der Wächter zählt noch"); assert!(p.exists()); assert_eq!(rueckweg_offen(&p, |_| false), Some(a.clone())); assert!(!p.exists(), "nur einmal");
+        assert_eq!(rueckweg_offen(&p, |_| false), None); hin(7); assert_eq!(rueckweg_offen(&p, |n| n == 7), None, "der Wächter zählt noch"); assert!(p.exists()); assert_eq!(rueckweg_offen(&p, |_| false), Some((7, a.clone()))); rueckweg_erledigt(&p, 7, false); assert!(p.exists(), "nochmals bei der nächsten Anmeldung"); rueckweg_erledigt(&p, 8, true); assert!(p.exists(), "gehört einem neuen Wächter"); rueckweg_erledigt(&p, 7, true); assert!(!p.exists(), "nur einmal");
         hin(7); rueckweg_weg(&p); assert!(p.exists(), "gehört einem anderen Wächter"); hin(std::process::id()); rueckweg_weg(&p); assert!(!p.exists());
+    }
+    /// KWin zählt den Rang ab 0: Beim Umstellen blieb sonst der falsche Hauptbildschirm
+    #[test] fn hauptbildschirm_bleibt() {
+        let r = |v: &[Schirm]| befehle(v).into_iter().filter(|b| b.contains("priority")).collect::<Vec<_>>(); let v = vec![s(1, 1920, 1), s(2, 0, 0)]; assert_eq!(r(&v), ["output.DP-2.priority.1", "output.DP-1.priority.2"]); assert_eq!(r(&umstellen(&v, Betrieb::Erweitern))[0], "output.DP-2.priority.1");
+        assert_eq!(r(&[s(1, 0, 2), s(2, 0, 1)])[0], "output.DP-2.priority.1");
+    }
+    #[test] fn gleiche_monitore() { let mut v = vec![s(1, 0, 0), s(2, 0, 1), s(3, 0, 2)]; v[2].name = "y".into(); unterscheidbar(&mut v); assert_eq!(v.iter().map(|s| s.name.as_str()).collect::<Vec<_>>(), ["x (DP-1)", "x (DP-2)", "y"]); }
+    #[test] fn rueckweg_bei_anderen_bildschirmen() {
+        let v = vec![s(1, 0, 0), s(2, 1920, 1)]; let mut a = befehle(&v); a.extend(v.iter().filter_map(modusmerk)); assert!(a.contains(&"modus:DP-1=1920x1080@60.000".into())); let (b, f) = rueckweg_passend(&a, &v); assert_eq!((b, f), (befehle(&v), false)); assert!(gilt(&befehle(&v), &v));
+        // neu angesteckt: andere Nummern, gleiche Auflösung und Bildrate
+        let mut n = v.clone(); for m in &mut n[0].modi { m.id = format!("9{}", m.id) } n[0].modus = "93".into(); let (b, f) = rueckweg_passend(&a, &n); assert!(!f && b.contains(&"output.DP-1.mode.91".into()) && !gilt(&b, &n)); n[0].modus = "91".into(); assert!(gilt(&b, &n));
+        // einer ist weg
+        let (b, f) = rueckweg_passend(&a, &v[..1]); assert!(f && !b.is_empty() && b.iter().all(|b| b.starts_with("output.DP-1.")));
+        // nie dunkel: Übrig ist nur der, der vorher aus war
+        let aus = umstellen(&v, Betrieb::Nur(0)); assert_eq!(rueckweg_passend(&befehle(&aus), &v[1..]), (vec![], true));
+        let g = umstellen(&v, Betrieb::Gleich); assert!(rueckweg_passend(&befehle(&g), &v[1..]).0.contains(&"output.DP-2.mirror.none".into()));
     }
     #[test] fn aufloesung_behaelt_bildrate() { let a = s(1, 0, 1); assert_eq!(a.mit_groesse((3840, 2160)).modus, "3"); assert_eq!(a.groessen(), [(3840, 2160), (1920, 1080)]); assert_eq!(a.raten().iter().map(|m| m.id.as_str()).collect::<Vec<_>>(), ["2", "1"]); let mut b = a.clone(); b.modus = "2".into(); assert_eq!(b.mit_groesse((3840, 2160)).modus, "3"); }
     #[test] fn nachbar_rueckt_nach() { let v = vec![s(1, 0, 1), s(2, 1920, 2)]; let mut n = v[0].clone(); n.massstab = 1.5; let r = ersetzen(&v, 0, n); assert_eq!((r[1].x, r[0].flaeche()), (1280, (1280, 720))); let mut l = v[1].clone(); l.drehung = 2; assert_eq!(ersetzen(&v, 1, l)[1].flaeche(), (1080, 1920)); }

@@ -60,10 +60,14 @@ impl Lage {
     /// Platz für einen weiteren Stand: zuerst fällt der Älteste weg, nie ein fester und nie `schonen`
     fn platz(&self, dazu: usize, schonen: &[u32]) -> Erg<()> {
         // Im schlimmsten Fall sind alle Startdateien neu
-        let noetig: u64 = fs::read_dir(&self.boot)?.flatten().filter(|e| ["vmlinuz-", "initrd.img-", "System.map-", "config-"].iter().any(|p| e.file_name().to_string_lossy().starts_with(p))).filter_map(|e| e.metadata().ok()).map(|m| m.len()).sum();
+        let noetig: u64 = fs::read_dir(&self.boot)?.flatten().filter(|e| ["vmlinuz-", "initrd.img-", "System.map-", "config-"].iter().any(|p| e.file_name().to_string_lossy().starts_with(p))).filter_map(|e| e.metadata().ok()).map(|m| m.len()).sum(); let mindest = noetig + (100 << 20);
+        // Zuerst rechnen, dann löschen: Reicht es auch ohne alle alten Stände nicht, bleiben sie. Sonst wären sie weg und der neue käme trotzdem nicht
+        let v = self.staende(); let entbehrlich: Vec<u32> = v.iter().filter(|s| s.art == Art::Normal && !schonen.contains(&s.nr) && laeuft() != Some(s.nr)).map(|s| s.nr).collect();
+        let gewinn: u64 = nur_dort(&v, &entbehrlich).iter().filter_map(|d| self.ablage().join(d).metadata().ok()).map(|m| m.len()).sum();
+        if Self::frei(&self.boot) + gewinn < mindest { return fehler("Auf der Startpartition ist zu wenig Platz. Die bisherigen Stände bleiben") }
         loop {
             let v = self.staende(); let knapp = Self::frei(&self.boot) < noetig + BOOT_RESERVE || Self::frei(&self.oben) < SYSTEM_RESERVE;
-            match ueberzaehlig(&v, dazu, knapp, schonen) { Some(nr) => self.loeschen(nr)?, None if Self::frei(&self.boot) < noetig + (100 << 20) => return fehler("Auf der Startpartition ist zu wenig Platz"), None => return Ok(()) }
+            match ueberzaehlig(&v, dazu, knapp, schonen) { Some(nr) => self.loeschen(nr)?, None if Self::frei(&self.boot) < mindest => return fehler("Auf der Startpartition ist zu wenig Platz"), None => return Ok(()) }
         }
     }
     /// Neuer Stand von `quelle` (sonst `@`)
@@ -196,6 +200,10 @@ pub fn vergleich(a: &str, b: &str) -> std::cmp::Ordering {
     fn teile(s: &str) -> Vec<(u64, String)> { let mut v = vec![]; let mut r = s; while !r.is_empty() { let i = r.find(|c: char| c.is_ascii_digit()).unwrap_or(r.len()); let j = r[i..].find(|c: char| !c.is_ascii_digit()).map_or(r.len(), |x| i + x); v.push((r[i..j].parse().unwrap_or(0), r[..i].to_owned())); r = &r[j..] } v }
     let (x, y) = (teile(a), teile(b)); for (p, q) in x.iter().zip(&y) { let o = p.1.cmp(&q.1).then(p.0.cmp(&q.0)); if o.is_ne() { return o } } x.len().cmp(&y.len())
 }
+/// Startdateien, die nur diese Stände brauchen: Ihr Platz wird frei, wenn sie weg sind
+fn nur_dort(v: &[Stand], weg: &[u32]) -> BTreeSet<String> {
+    let d = |w: bool| -> BTreeSet<String> { v.iter().filter(|s| weg.contains(&s.nr) == w).flat_map(|s| &s.kerne).flat_map(|k| k.dateien.values().cloned()).collect() }; d(true).difference(&d(false)).cloned().collect()
+}
 /// Welcher gewöhnliche Stand als nächster weg muss: der älteste, wenn es zu viele sind oder der Platz knapp ist. Die festen nie
 pub fn ueberzaehlig(v: &[Stand], dazu: usize, knapp: bool, schonen: &[u32]) -> Option<u32> {
     let n: Vec<&Stand> = v.iter().filter(|s| s.art == Art::Normal).collect(); if n.len() + dazu <= HOECHSTENS && !knapp { return None }
@@ -246,6 +254,10 @@ mod tests {
         let mut v: Vec<Stand> = (1..=6).rev().map(|n| stand(n, Art::Normal, n as u64)).collect(); v.push(stand(7, Art::Geprueft, 0)); v.push(stand(8, Art::Werk, 0));
         assert_eq!(ueberzaehlig(&v, 0, false, &[]), None); assert_eq!(ueberzaehlig(&v, 1, false, &[]), Some(1)); assert_eq!(ueberzaehlig(&v, 1, false, &[1]), Some(2)); assert_eq!(ueberzaehlig(&v, 0, true, &[]), Some(1));
         v.retain(|s| s.fest()); assert_eq!(ueberzaehlig(&v, 1, true, &[]), None);
+    }
+    #[test] fn platz_durch_loeschen() {
+        let mit = |nr, art, d: &[&str]| { let mut s = stand(nr, art, 1); s.kerne[0].dateien = d.iter().map(|x| (format!("vmlinuz-{x}"), x.to_string())).collect(); s }; let v = [mit(3, Art::Normal, &["a", "b"]), mit(2, Art::Normal, &["b", "c"]), mit(1, Art::Werk, &["c"])]; let n = |w: &[u32]| nur_dort(&v, w).into_iter().collect::<Vec<_>>();
+        assert_eq!(n(&[3, 2]), ["a", "b"]); assert_eq!(n(&[3]), ["a"]); assert!(n(&[]).is_empty());
     }
     #[test] fn ablage_einmal() {
         let o = ordner("ablage"); fs::create_dir_all(o.join("oben/@snapshots")).unwrap(); let l = Lage { oben: o.join("oben"), boot: o.join("boot"), _sperre: None }; fs::create_dir_all(o.join("boot/grub")).unwrap();

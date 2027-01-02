@@ -2,3 +2,9 @@
 ACTION=="add|change", KERNEL=="nvme[0-9]*n[0-9]*", ENV{DEVTYPE}=="disk", ATTR{queue/scheduler}="none"
 ACTION=="add|change", KERNEL=="sd[a-z]*", ENV{DEVTYPE}=="disk", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="mq-deadline"
 ACTION=="add|change", KERNEL=="sd[a-z]*", ENV{DEVTYPE}=="disk", ATTR{queue/rotational}=="1", ATTR{queue/scheduler}="bfq"
+# Laufwerke zum Abstecken: Nur wenig darf erst im Arbeitsspeicher liegen. Sonst meldet «Verschieben» fertig und löscht die Quelle, während der Stick noch eine halbe Minute schreibt; wer ihn dann abzieht, verliert die Datei. So stimmt auch der Fortschritt.
+# 16 MB für Sticks und Speicherkarten, 64 MB für schnelle Festplatten und SSD am USB
+ACTION=="add|change", KERNEL=="sd[a-z]*", ENV{DEVTYPE}=="disk", SUBSYSTEMS=="usb", ENV{SX_PUFFER}="67108864"
+ACTION=="add|change", KERNEL=="sd[a-z]*", ENV{DEVTYPE}=="disk", ENV{SX_PUFFER}=="?*", ATTR{removable}=="1", ENV{SX_PUFFER}="16777216"
+ACTION=="add|change", KERNEL=="mmcblk[0-9]*", ENV{DEVTYPE}=="disk", ATTRS{type}=="SD", ENV{SX_PUFFER}="16777216"
+ACTION=="add|change", ENV{DEVTYPE}=="disk", ENV{SX_PUFFER}=="?*", ATTR{bdi/strict_limit}="1", ATTR{bdi/max_bytes}="$env{SX_PUFFER}"

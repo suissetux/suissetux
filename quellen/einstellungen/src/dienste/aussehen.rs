@@ -21,10 +21,10 @@ fn schreiben(felder: &[(&str, toml::Value)]) -> Result<(), Fehler> {
 async fn farben() -> Result<(), Fehler> { laufen(&["suissetux-schale", "--thema"]).await?; melden_farben().await }
 pub async fn dunkel(an: bool) -> Result<(), Fehler> { schreiben(&[("thema", if an { "dunkel" } else { "hell" }.into())])?; farben().await }
 /// Farben, Fensterrahmen und, wenn gewünscht, das Hintergrundbild. Fehlen die Bilder, bleibt das bisherige
-pub async fn design(id: &str) -> Result<(), Fehler> { let mut v: Vec<(&str, toml::Value)> = vec![("design", id.into())]; if Einstellungen::laden().design_bild { v.extend(designbild(id)) } schreiben(&v)?; farben().await }
-fn designbild(id: &str) -> Vec<(&'static str, toml::Value)> { kern::hintergrund::zum_design(id).map(|[h, d]| vec![("hintergrund", h.into()), ("hintergrund_dunkel", d.into())]).unwrap_or_default() }
+pub async fn design(id: &str) -> Result<(), Fehler> { let mut v: Vec<(&str, toml::Value)> = vec![("design", id.into())]; let e = Einstellungen::laden(); if e.design_bild { v.extend(designbild(&e, id)) } schreiben(&v)?; farben().await }
+fn designbild(e: &Einstellungen, id: &str) -> Vec<(&'static str, toml::Value)> { kern::hintergrund::beim_wechsel(&e.hintergrund, &e.hintergrund_dunkel, id).map(|[h, d]| vec![("hintergrund", h.into()), ("hintergrund_dunkel", d.into())]).unwrap_or_default() }
 /// Eingeschaltet kommt gleich das Bild zum Design; ausgeschaltet bleibt das Bild, wie es ist
-pub fn design_bild(an: bool) -> Result<(), Fehler> { let mut v = vec![("design_bild", an.into())]; if an { v.extend(designbild(&Einstellungen::laden().design)) } schreiben(&v) }
+pub fn design_bild(an: bool) -> Result<(), Fehler> { let mut v = vec![("design_bild", an.into())]; if an { let e = Einstellungen::laden(); v.extend(designbild(&e, &e.design)) } schreiben(&v) }
 pub async fn symbolsatz(s: ::symbole::Satz) -> Result<(), Fehler> { schreiben(&[("symbolsatz", s.id().into())])?; farben().await }
 pub async fn ordnerfarbe(f: Option<::symbole::Farbe>) -> Result<(), Fehler> { schreiben(&[("ordnerfarbe", f.map_or(::symbole::PASSEND, |f| f.id()).into())])?; farben().await }
 pub async fn nachtlicht(an: bool) -> Result<(), Fehler> { schreiben(&[("nachtlicht", an.into())])?; farben().await }
@@ -90,7 +90,7 @@ pub async fn zeiger(kde_feld: &str, gtk_feld: &str, w: String) -> Result<(), Feh
     sitzung().await?.emit_signal(None::<&str>, "/KGlobalSettings", "org.kde.KGlobalSettings", "notifyChange", &(5i32, 0i32)).await?; kwin_neu().await
 }
 /// Nur annehmen, was der Desktop auch zeichnen kann
-pub async fn bild(p: &str) -> Result<(), Fehler> { let q = p.to_string(); tokio::task::spawn_blocking(move || hintergrund::vorschau(&q)).await?.ok_or("kein lesbares Bild")?; hintergrund(p, "") }
+pub async fn bild(p: &str, ziel: kern::hintergrund::Ziel) -> Result<(), Fehler> { let q = p.to_string(); tokio::task::spawn_blocking(move || hintergrund::vorschau(&q)).await?.ok_or("kein lesbares Bild")?; let e = Einstellungen::laden(); let [h, d] = kern::hintergrund::einsetzen(ziel, [&e.hintergrund, &e.hintergrund_dunkel], p, ""); hintergrund(&h, &d) }
 
 /// Eine Einstellung für alles: Desktop und eigene Programme lesen `desktop.toml`, KDE-Programme und Fenstertitel ihre Schriften aus kdeglobals,
 /// GTK, Firefox und Thunderbird den Textfaktor von GSettings (Flatpak-Apps über das Portal)

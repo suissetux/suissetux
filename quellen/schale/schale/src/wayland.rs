@@ -10,6 +10,7 @@ use smithay_client_toolkit::{activation::{ActivationHandler, ActivationState, Re
 use std::{collections::HashMap, time::{Duration, Instant}};
 use wayland_client::{Connection, Proxy, QueueHandle, globals::registry_queue_init, protocol::{wl_keyboard::WlKeyboard, wl_output::{Transform, WlOutput}, wl_pointer::WlPointer, wl_seat::WlSeat, wl_surface::WlSurface}};
 use wayland_protocols::wp::{alpha_modifier::v1::client::{wp_alpha_modifier_surface_v1::WpAlphaModifierSurfaceV1, wp_alpha_modifier_v1::WpAlphaModifierV1}, fractional_scale::v1::client::{wp_fractional_scale_manager_v1::WpFractionalScaleManagerV1, wp_fractional_scale_v1::{self, WpFractionalScaleV1}}, viewporter::client::{wp_viewport::WpViewport, wp_viewporter::WpViewporter}};
+use wayland_protocols_plasma::output_order::v1::client::kde_output_order_v1::{self, KdeOutputOrderV1};
 use wayland_protocols_plasma::fake_input::client::org_kde_kwin_fake_input::OrgKdeKwinFakeInput;
 use wayland_protocols_plasma::plasma_window_management::client::{org_kde_plasma_window::{self, OrgKdePlasmaWindow}, org_kde_plasma_window_management::{self as pwm, OrgKdePlasmaWindowManagement}};
 
@@ -21,7 +22,7 @@ pub struct Schale {
     pub registry: RegistryState, pub sitze: SeatState, pub ausgaben: OutputState, pub shm: Shm, pub comp: CompositorState, pub layer: LayerShell, pub viewporter: Option<WpViewporter>, pub bruch: Option<WpFractionalScaleManagerV1>, alpha: Option<WpAlphaModifierV1>, pub glaswerk: crate::glas::Glaswerk, lager: HashMap<Art, Speicher>, warm_nr: u32, pub fenster_verw: Option<OrgKdePlasmaWindowManagement>, pub aktivierung: Option<ActivationState>,
     pub qh: QueueHandle<Self>, pub lh: LoopHandle<'static, Self>, pub tastatur: Option<WlKeyboard>, pub maus: Option<ThemedPointer>, pub sitz: Option<WlSeat>, pub serie: u32, pub mods: Modifiers,
     pub mittel: Mittel, pub z: Zustand, pub fl: Vec<Flaeche>, pub skala: HashMap<String, f32>, pub nr: u64, pub proxys: HashMap<String, OrgKdePlasmaWindow>, pub dienste: Dienste, pub ton: Option<ton::Dienst>, pub ablage: ablage::Dienst, tippen: Option<OrgKdeKwinFakeInput>, /// Taste mit dem „v“ je Tastaturbelegung und die gewählte Belegung
-    v_tasten: Vec<u32>, belegung: u32, pub ev: channel::Sender<Ereignis>,
+    reihe: Reihe, v_tasten: Vec<u32>, belegung: u32, pub ev: channel::Sender<Ereignis>,
     /// Laufende Nummern, damit veraltete Antworten und Fristen verfallen
     pub such_nr: u64, pub kalender_auf: Option<WlOutput>, pub anzeige_nr: u32, pub frage_nr: u32, pub ende: bool, pub mini: HashMap<(String, u64), (u32, u32)>, pub aktion_marke: HashMap<u64, Aktion>, pub ton_gezogen: Option<Instant>, pub wetter_stand: Option<Instant>,
     pub conn: Connection, zeiger: CursorIcon, pub meldung_nr: u32, pub blaettert: bool, pub bildstand: Option<(std::path::PathBuf, Option<std::time::SystemTime>)>, /// Welche Aktionen zur zuletzt gewählten Datei passen, für „Teilen“
@@ -34,6 +35,17 @@ pub struct Schale {
     /// Bluetooth: schon einmal gelesen? Zuletzt gemeldeter Stand je Gerät; Geräte, deren Verbindung abgerissen ist
     pub bt_gelesen: bool, pub bt_gemeldet: HashMap<String, bool>, pub bt_verloren: std::collections::HashSet<String>,
 }
+/// Reihenfolge der Bildschirme nach KWin, der Hauptbildschirm zuerst. Dort stehen die Symbole des Desktops und die Mitteilungen
+#[derive(Default)]
+pub struct Reihe { _dienst: Option<KdeOutputOrderV1>, gilt: Vec<String>, kommt: Vec<String> }
+impl Reihe {
+    fn neu(g: &wayland_client::globals::GlobalList, qh: &QueueHandle<Schale>) -> Self { Self { _dienst: g.bind(qh, 1..=1, Still).ok(), ..Default::default() } }
+    /// Der vorderste, den es gerade gibt; ohne Angabe von KWin der erste überhaupt
+    fn vorderster(&self, da: &[String]) -> Option<usize> { self.gilt.iter().find_map(|n| da.iter().position(|d| d == n)).or((!da.is_empty()).then_some(0)) }
+}
+impl Dispatch2<KdeOutputOrderV1, Schale> for Still { fn event(&self, s: &mut Schale, _: &KdeOutputOrderV1, e: kde_output_order_v1::Event, _: &Connection, _: &QueueHandle<Schale>) {
+    match e { kde_output_order_v1::Event::Output { output_name } => s.reihe.kommt.push(output_name), kde_output_order_v1::Event::Done => { let n = std::mem::take(&mut s.reihe.kommt); if n != s.reihe.gilt { s.reihe.gilt = n; s.haupt_neu() } } _ => {} }
+} }
 struct Still; struct Bruch(WlSurface); struct FensterNr(String);
 impl Dispatch2<WpViewporter, Schale> for Still { fn event(&self, _: &mut Schale, _: &WpViewporter, _: <WpViewporter as Proxy>::Event, _: &Connection, _: &QueueHandle<Schale>) {} }
 impl Dispatch2<WpViewport, Schale> for Still { fn event(&self, _: &mut Schale, _: &WpViewport, _: <WpViewport as Proxy>::Event, _: &Connection, _: &QueueHandle<Schale>) {} }
@@ -69,6 +81,11 @@ fn beruehrt(f: &crate::zustand::Fenster, ((sx, sy), (sb, sh)): ((i32, i32), (i32
     let (x, y, b, h) = (f.ort.0, f.ort.1, f.ort.2 as i32, f.ort.3 as i32); !f.minimiert && !f.verborgen && b > 0 && x < sx + sb && x + b > sx && y < sy + sh && (y + h) as f32 >= (sy + sh) as f32 - streifen - 1.0
 }
 #[cfg(test)]
+#[test] fn hauptbildschirm() {
+    let n = |v: &[&str]| v.iter().map(|s| s.to_string()).collect::<Vec<_>>(); let r = Reihe { gilt: n(&["DP-2", "DP-1"]), ..Default::default() };
+    assert_eq!(r.vorderster(&n(&["DP-1", "DP-2"])), Some(1)); assert_eq!(r.vorderster(&n(&["DP-1"])), Some(0), "der Hauptbildschirm ist abgesteckt"); assert_eq!(r.vorderster(&n(&["HDMI-1"])), Some(0)); assert_eq!(r.vorderster(&[]), None); assert_eq!(Reihe::default().vorderster(&n(&["DP-1", "DP-2"])), Some(0));
+}
+#[cfg(test)]
 #[test] fn fenster_an_der_leiste() {
     let f = |ort| crate::zustand::Fenster { ort, ..Default::default() }; let (l, r) = (((0, 0), (1920, 1080)), ((1920, 0), (1920, 1080)));
     assert!(beruehrt(&f((0, 0, 1920, 1016)), l, 64.0) && !beruehrt(&f((0, 0, 1920, 1016)), r, 64.0), "maximiert, nur auf seinem Bildschirm"); assert!(!beruehrt(&f((100, 100, 800, 600)), l, 64.0) && beruehrt(&f((100, 500, 800, 600)), l, 64.0));
@@ -91,7 +108,7 @@ impl OutputHandler for Schale {
     fn update_output(&mut self, _: &Connection, _: &QueueHandle<Self>, o: WlOutput) { let n = self.schirmmass(&o); if !self.fl.iter().any(|f| f.ausgabe == o) { self.karten_weg(); self.tisch_ordnen(); return self.schirm_da(o) }
         // KWin meldet sich auch, wenn sich an der Grösse nichts ändert: Dann bleiben Startmenü, Mitteilungen und Anzeige stehen
         if !self.fl.iter().any(|f| f.ausgabe == o && f.schirm != n) { return } self.karten_weg(); for f in self.fl.iter_mut().filter(|f| f.ausgabe == o && f.schirm != n) { f.schirm = n; f.neu_zeichnen() } self.tisch_ordnen() }
-    fn output_destroyed(&mut self, _: &Connection, _: &QueueHandle<Self>, o: WlOutput) { self.karten_weg(); self.fl.retain(|f| f.ausgabe != o); self.tisch_ordnen(); if !self.z.meldungen.is_empty() { self.meldungen_zeigen() } }
+    fn output_destroyed(&mut self, _: &Connection, _: &QueueHandle<Self>, o: WlOutput) { self.karten_weg(); self.fl.retain(|f| f.ausgabe != o); self.haupt_neu() }
 }
 impl LayerShellHandler for Schale {
     fn closed(&mut self, _: &Connection, _: &QueueHandle<Self>, l: &LayerSurface) { self.fl.retain(|f| &f.layer != l); }
@@ -153,7 +170,11 @@ impl Schale {
         let Some(art) = [Art::Start, Art::Schnell, Art::Kalender].get(n as usize % 4).copied() else { return }; if art == Art::Start { self.plaetze_neu(); let (k, e) = (self.skala_von(&o) * self.z.einst.text(), &self.z.einst.menue); if e.zoom > 100 { let g = e.symbol as f32 * e.schrift.max(1) as f32 / 100.0 * k; for a in self.z.angeheftet() { self.mittel.vorladen(&symbol(a), g) } } }
         let (schirm, s) = (self.schirmmass(&o), self.skala_von(&o)); flaeche::vorbereiten(art, self.lager.entry(art).or_default(), &self.shm, &mut self.mittel, &self.z, schirm, s); self.spaeter(Duration::from_millis(120), Spaeter::Vorwaermen(n + 1))
     }
-    fn schirm_da(&mut self, o: WlOutput) { if self.fl.iter().any(|f| f.ausgabe == o && f.art == Art::Leiste) { return } self.oeffnen(Art::Grund, &o, (0.0, 0.0)); self.oeffnen(Art::Leiste, &o, (0.0, 0.0)); self.tisch_ordnen() }
+    fn schirm_da(&mut self, o: WlOutput) { if self.fl.iter().any(|f| f.ausgabe == o && f.art == Art::Leiste) { return } self.oeffnen(Art::Grund, &o, (0.0, 0.0)); self.oeffnen(Art::Leiste, &o, (0.0, 0.0)); self.haupt_neu() }
+    /// Der Hauptbildschirm, wie er in den Einstellungen steht
+    pub fn haupt(&self) -> Option<WlOutput> { let mut v: Vec<WlOutput> = self.ausgaben.outputs().collect(); let n: Vec<String> = v.iter().map(|o| self.ausgabename(o)).collect(); self.reihe.vorderster(&n).map(|i| v.swap_remove(i)) }
+    /// Ein Bildschirm kam, ging oder wurde Hauptbildschirm: Symbole und Mitteilungen ziehen dorthin
+    fn haupt_neu(&mut self) { self.tisch_ordnen(); let h = self.haupt(); self.fl.retain(|f| f.art != Art::Meldungen || Some(&f.ausgabe) == h.as_ref()); if !self.z.meldungen.is_empty() { self.meldungen_zeigen() } }
     pub fn oeffnen(&mut self, art: Art, o: &WlOutput, ort: (f32, f32)) -> u64 {
         let schirm = self.schirmmass(o); let angelegt = self.fl.iter().any(|f| f.art == Art::Leiste && f.ausgabe == *o && f.angelegt); let b = art.bau(&self.z, &mut self.mittel, schirm, ort, angelegt); let s = self.comp.create_surface(&self.qh);
         let v = self.viewporter.as_ref().map(|v| v.get_viewport(&s, &self.qh, Still)); let br = self.bruch.as_ref().filter(|_| v.is_some()).map(|m| m.get_fractional_scale(&s, &self.qh, Bruch(s.clone())));
@@ -218,7 +239,7 @@ pub fn laufen() -> Result<(), Box<dyn std::error::Error>> {
     kern::symbole::setzen(z.einst.symbolwahl()); let mut mittel = Mittel::neu(); mittel.symbole_neu(z.einst.dunkel());
     let fenster_verw = globals.bind(&qh, 13..=18, Still).map_err(|e| eprintln!("Fensterliste fehlt (Berechtigung in der .desktop-Datei?): {e}")).ok();
     let ablage = ablage::Dienst::neu(ev.clone(), z.einst.ablage_verlauf); let tippen: Option<OrgKdeKwinFakeInput> = globals.bind(&qh, 4..=4, Still).map_err(|e| eprintln!("Einfügen aus der Zwischenablage: {e}")).ok(); if let Some(t) = &tippen { t.authenticate("SuisseTux".into(), "Zwischenablage".into()) }
-    let mut s = Schale { registry: RegistryState::new(&globals), sitze: SeatState::new(&globals, &qh), ausgaben: OutputState::new(&globals, &qh), shm: Shm::bind(&globals, &qh)?, comp: CompositorState::bind(&globals, &qh)?, layer, viewporter: globals.bind(&qh, 1..=1, Still).ok(), bruch: globals.bind(&qh, 1..=1, Still).ok(), alpha: globals.bind(&qh, 1..=1, Still).ok(), glaswerk: crate::glas::Glaswerk::neu(&globals, &qh), lager: HashMap::new(), warm_nr: 0, fenster_verw, aktivierung: ActivationState::bind(&globals, &qh).ok(),
+    let mut s = Schale { reihe: Reihe::neu(&globals, &qh), registry: RegistryState::new(&globals), sitze: SeatState::new(&globals, &qh), ausgaben: OutputState::new(&globals, &qh), shm: Shm::bind(&globals, &qh)?, comp: CompositorState::bind(&globals, &qh)?, layer, viewporter: globals.bind(&qh, 1..=1, Still).ok(), bruch: globals.bind(&qh, 1..=1, Still).ok(), alpha: globals.bind(&qh, 1..=1, Still).ok(), glaswerk: crate::glas::Glaswerk::neu(&globals, &qh), lager: HashMap::new(), warm_nr: 0, fenster_verw, aktivierung: ActivationState::bind(&globals, &qh).ok(),
         qh, lh: lh.clone(), tastatur: None, maus: None, sitz: None, serie: 0, kalender_auf: None, mods: Modifiers::default(), mittel, z, fl: vec![], skala: HashMap::new(), nr: 0, proxys: HashMap::new(), dienste: dienste::beginnen(ev.clone()), ton: ton::Dienst::neu(ev.clone()), ablage, tippen, v_tasten: vec![], belegung: 0, ev: ev.clone(), such_nr: 0, anzeige_nr: 0, frage_nr: 0, ende: false, mini: HashMap::new(), aktion_marke: HashMap::new(), ton_gezogen: None, wetter_stand: None, conn: conn.clone(), zeiger: CursorIcon::Default, meldung_nr: 0, blaettert: false, bildstand: None, teilbar: vec![], dateimenue: None, vorschau: None, leiste_gedrueckt: None, tisch: Default::default(), daten_verw: None, daten_ger: None, takt: Default::default(), gruss: Some(Instant::now()), gruss_wartet: false, symbolversuch: 0, symbol_wartet: false, wache: Default::default(), updates: None, offene: None, bt_gelesen: false, bt_gemeldet: HashMap::new(), bt_verloren: Default::default() };
     s.daten_verw = DataDeviceManagerState::bind(&globals, &s.qh).map_err(|e| eprintln!("Zwischenablage: {e}")).ok();
     WaylandSource::new(conn, queue).insert(lh.clone())?;

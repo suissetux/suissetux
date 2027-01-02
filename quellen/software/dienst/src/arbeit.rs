@@ -424,15 +424,19 @@ async fn treiber_fertig(g: &Gemeinsam, v: &Vorher) -> Weiter<()> {
     if soll.is_empty() || gut == 0 || fehlt.iter().any(|f| f.starts_with(&format!("{laeuft}:"))) { return Err((Grund::Fehlgeschlagen, fehlt.join("\n"))) }
     for f in &fehlt { eprintln!("Treiber: {f}") }
     // Der neue Treiber gehört auch ins Startabbild, sonst lädt der nächste Start noch den alten
-    let _sperre = startdateien().await;
-    let (ok, t) = lauf(g, "dracut", &["--force", "--regenerate-all"], (0.9, 1.0), false).await;
+    let (ok, t) = startdateien_neu(g).await;
     if !ok { return Err((Grund::Fehlgeschlagen, ende(&t, 8))) }
-    let _ = lauf(g, "update-grub", &[], (1.0, 1.0), false).await;
     let mut s = treiber::Stand::laden();
     (s.lage, s.version, s.wartet, s.gescheitert) = (treiber::Lage::Eingespielt, soll.clone(), None, String::new());
     s.neu = Some((v.version.clone(), soll, treiber::jetzt()));
     if let Err(e) = s.sichern() { eprintln!("Treiberstand: {e}") }
     Ok(())
+}
+/// Startabbilder und Bootmenü neu, ausserhalb von apt: Der Startwächter muss es wissen, sonst warnte er beim nächsten Start vor dem neuen Startabbild.
+/// `update-grub` nimmt die Sperre des Bootmenüs selbst: Hielten wir sie noch, warteten beide aufeinander
+async fn startdateien_neu(g: &Gemeinsam) -> (bool, String) {
+    let sperre = startdateien().await; waechter("vorher").await; let r = lauf(g, "dracut", &["--force", "--regenerate-all"], (0.9, 1.0), false).await;
+    drop(sperre); let _ = lauf(g, "update-grub", &[], (1.0, 1.0), false).await; waechter("nachher").await; r
 }
 /// Solange wir Startabbilder und Bootmenü neu schreiben, hält `suissetux-staende` keinen Stand fest: Er enthielte sonst ein halb geschriebenes Startabbild. Dieselben zwei Sperren in derselben Reihenfolge wie dort
 async fn startdateien() -> Vec<std::fs::File> {
@@ -452,7 +456,7 @@ async fn treiber_zurueck(g: &Gemeinsam, v: &Vorher) {
     // NVIDIA behält frühere Fassungen in der Quelle
     let (ok, t) = lauf(g, "apt-get", &[APT, &["-o", "APT::Install-Recommends=false", "--allow-downgrades", "install"], &p[..]].concat(), (0.0, 0.9), false).await;
     if !ok { eprintln!("Rückweg: {}", ende(&t, 8)) }
-    let _sperre = startdateien().await; let _ = lauf(g, "dracut", &["--force", "--regenerate-all"], (0.9, 1.0), false).await; let _ = lauf(g, "update-grub", &[], (1.0, 1.0), false).await;
+    let _ = startdateien_neu(g).await;
 }
 
 /// Heruntergeladene Datei für Flatpak. Die eigene Kopie wird nochmals gelesen: Sie muss gültig und, ausser beim Bündel, unterschrieben sein.

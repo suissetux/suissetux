@@ -219,7 +219,7 @@ THEMAfi
 /// Btrfs: Das Menü mit den früheren Ständen steht zehn Sekunden da, Enter startet sofort. In den Einstellungen Vorgemerktes startet ohne Warten
 const SICHTBAR: &str = r#"function sx_startbild {
   if [ -n "$theme" -a -f "$prefix/themes/suissetux/start.png" ]; then
-    background_image -m stretch "$prefix/themes/suissetux/start.png"
+    if [ "$sx_bild" != 1 ]; then background_image -m stretch "$prefix/themes/suissetux/start.png"; fi
     clear
   fi
 }
@@ -228,6 +228,7 @@ set timeout=10
 if [ "${boot_once}" = true ]; then set timeout=1; fi
 if [ -n "${sx_wieder}" ]; then set timeout=60; fi
 THEMA"#;
+/// Das Startbild liegt schon vor dem Menü bereit: GRUB räumt den Schirm beim Verlassen des Menüs und entpackte es sonst erst dann, so lange war alles schwarz
 const THEMA: &str = r#"if loadfont unicode; then
   set gfxmode=1920x1080,1600x900,1280x720,auto
   load_video
@@ -235,6 +236,9 @@ const THEMA: &str = r#"if loadfont unicode; then
   if terminal_output gfxterm; then
     insmod gfxmenu
     insmod png
+    if [ -f "$prefix/themes/suissetux/start.png" ]; then
+      if background_image -m stretch "$prefix/themes/suissetux/start.png"; then set sx_bild=1; export sx_bild; fi
+    fi
     if [ -f "$prefix/themes/suissetux/icons/sx-start.png" ]; then
       set theme="$prefix/themes/suissetux/theme-ZEILEN.txt"
       set sx_l="                                                            "

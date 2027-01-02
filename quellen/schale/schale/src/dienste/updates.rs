@@ -9,6 +9,10 @@ pub const ALLE: Duration = Duration::from_secs(4 * 3600);
 /// Was beim Ausschalten geschah, steht bald nach dem Anmelden da
 const GLEICH: Duration = Duration::from_secs(8);
 const TAKT: Duration = Duration::from_secs(20);
+/// So oft eine kurze Nachfrage, ob in unserer Quelle etwas Neues liegt (1 KB). Erst dann wird gezählt
+const NACHSEHEN: Duration = Duration::from_secs(5 * 60);
+/// Liess sich Neues nicht übernehmen, nicht alle fünf Minuten dasselbe versuchen
+const NOCHMALS: Duration = Duration::from_secs(30 * 60);
 
 /// Wann zuletzt etwas geändert wurde, in Nanosekunden
 pub type Spur = Vec<Option<u64>>;
@@ -38,21 +42,33 @@ fn bericht() -> Option<crate::daten::Nachricht> {
     let d = kern::daten_ordner().join("suissetux/updates-gemeldet"); if std::fs::read_to_string(&d).is_ok_and(|t| t.trim() == b.wann.to_string()) { return None } kern::sicher_schreiben(&d, &b.wann.to_string()).ok()?;
     (b.zahl > 0 || !b.probleme.is_empty()).then(|| crate::bedienung::berichttext(b.zahl, &b.probleme))
 }
-async fn fragen() -> Result<Option<Updatestand>, Fehler> {
-    let k = tokio::process::Command::new("suisoftware").arg("--stand").stdin(std::process::Stdio::null()).stderr(std::process::Stdio::null()).kill_on_drop(true).output();
+/// Liegt in unserer Quelle etwas Neues?
+async fn neues() -> bool {
+    let k = tokio::process::Command::new("suisoftware").arg("--neues").stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null()).kill_on_drop(true).status();
+    matches!(tokio::time::timeout(Duration::from_secs(40), k).await, Ok(Ok(s)) if s.success())
+}
+/// Vergangen, auch wenn die Uhr zurückgestellt wurde
+fn vorbei(z: Option<SystemTime>, d: Duration) -> bool { z.is_none_or(|z| z.elapsed().map_or(true, |v| v >= d)) }
+/// `frisch`: vorher die Listen erneuern, wenn sie alt sind oder Neues da ist
+async fn fragen(frisch: bool) -> Result<Option<Updatestand>, Fehler> {
+    let k = tokio::process::Command::new("suisoftware").args(&["--stand", "--frisch"][..if frisch { 2 } else { 1 }]).stdin(std::process::Stdio::null()).stderr(std::process::Stdio::null()).kill_on_drop(true).output();
     let o = tokio::time::timeout(Duration::from_secs(20 * 60), k).await??; if !o.status.success() { return Ok(None) } Ok(Some(serde_json::from_slice(&o.stdout)?))
 }
 /// `an`: wird die Erinnerung gewünscht? Ohne sie geschieht hier gar nichts, auch keine Abfrage im Internet.
 pub async fn laufen(ev: Ev, an: impl Fn() -> bool) {
     if an() && let Some((s, spur)) = Gemerkt::lesen() { let _ = ev.send(Ereignis::Updates(s, spur, false)); }
     tokio::time::sleep(GLEICH).await; if let Some(n) = bericht() { let _ = ev.send(Ereignis::Gemeldet(n)); } tokio::time::sleep(ERST - GLEICH).await;
-    let (mut zuletzt, mut gesehen, mut vorher) = (None::<SystemTime>, vec![], neuigkeiten()); let mut war_an = true;
+    let (mut zuletzt, mut gesehen, mut vorher) = (None::<SystemTime>, vec![], neuigkeiten()); let mut war_an = true; let (mut nachgesehen, mut versucht) = (None::<SystemTime>, None::<SystemTime>);
     loop {
         let ist_an = an(); let jetzt = neuigkeiten();
         if ist_an {
             // Nach einer Änderung erst warten, bis sie einen Takt lang ruht: Beim Einspielen ändert sich dauernd etwas
-            let faellig = zuletzt.is_none_or(|z| z.elapsed().map_or(true, |d| d >= ALLE)) || jetzt != gesehen && jetzt == vorher;
-            if faellig { gesehen = jetzt.clone(); let vor = spur(); let antwort = fragen().await; let spur = gilt(vor, spur()); gesehen = gilt(gesehen, neuigkeiten()); match antwort { Ok(Some(s)) => { zuletzt = Some(SystemTime::now()); Gemerkt::sichern(&s, &spur); if ev.send(Ereignis::Updates(s, spur, true)).is_err() { return } } Ok(None) => zuletzt = Some(SystemTime::now()), Err(e) => { eprintln!("Updates: {e}"); zuletzt = Some(SystemTime::now()) } } }
+            let mut frisch = vorbei(zuletzt, ALLE);
+            if !frisch && vorbei(nachgesehen, NACHSEHEN) { nachgesehen = Some(SystemTime::now()); if !neues().await { versucht = None } else if vorbei(versucht, NOCHMALS) { versucht = Some(SystemTime::now()); frisch = true } }
+            let faellig = frisch || jetzt != gesehen && jetzt == vorher;
+            if faellig { gesehen = jetzt.clone(); let vor = spur(); let antwort = fragen(frisch).await; let nach = spur(); let still = gilt(vor.clone(), nach.clone()) == nach; let spur = gilt(vor, nach);
+                // Die Listen hat diese Abfrage selbst erneuert: kein Grund, gleich nochmals zu zählen
+                gesehen = if frisch && still { nachgesehen = Some(SystemTime::now()); neuigkeiten() } else { gilt(gesehen, neuigkeiten()) }; match antwort { Ok(Some(s)) => { zuletzt = Some(SystemTime::now()); Gemerkt::sichern(&s, &spur); if ev.send(Ereignis::Updates(s, spur, true)).is_err() { return } } Ok(None) => zuletzt = Some(SystemTime::now()), Err(e) => { eprintln!("Updates: {e}"); zuletzt = Some(SystemTime::now()) } } }
         } else if war_an { zuletzt = None; let _ = std::fs::remove_file(Gemerkt::datei()); if ev.send(Ereignis::Updates(Updatestand::default(), vec![], true)).is_err() { return } }
         war_an = ist_an; vorher = jetzt; tokio::time::sleep(TAKT).await;
     }

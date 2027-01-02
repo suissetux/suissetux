@@ -99,7 +99,7 @@ impl Laden {
         }
         v.extend(self.treiber_zeile());
         v.extend(self.kwin_zeilen());
-        v.push(self.stand_zeile(eigen("glocke"), t("An Updates erinnern"), t("Steht in der Mitteilungszentrale und meldet sich alle vier Stunden, bis alles eingespielt ist").into(), self.schalter(self.aussehen.erinnern, Message::Erinnern), None));
+        v.push(self.stand_zeile(eigen("glocke"), t("An Updates erinnern"), t(if self.aussehen.erinnern { "Meldet neue Updates und fragt beim Ausschalten, ob sie gleich eingespielt werden sollen" } else { "Ausgeschaltet: Updates werden nicht gemeldet, und der PC schaltet ohne Nachfrage aus" }).into(), self.schalter(self.aussehen.erinnern, Message::Erinnern), None));
         column![txt(t("Das wird geprüft"), 18.0, p.text, *FETT), block(p, v)].spacing(12).into()
     }
 

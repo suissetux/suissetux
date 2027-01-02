@@ -143,7 +143,10 @@ fn sieht(a: &App, was: &str) -> bool { sim(a).find(was).is_ok() }
     a.d.aussehen.as_mut().unwrap().menue = 56; assert!(sieht(&a, "Eigene Grösse aus „Startmenü einrichten“")); a.seite = Seite::Aussehen;
     for (w, t, f) in [("Sehr schnell", "Tempo(SehrSchnell)", 0.25), ("Vollständig", "Tempo(Vollstaendig)", 1.5), ("Aus", "Tempo(Aus)", 0.0)] { klick(&mut a, w); assert_eq!(letzte(&a), t); assert_eq!(a.tempo, f) }
     // Ein Klick nimmt das helle und das dunkle Bild zusammen
-    klick(&mut a, "SuisseTux Berge"); let Some(Tat::Bild { hell, dunkel }) = a.getan.last() else { panic!() }; assert!(hell.contains("SuisseTux-Berge/contents/images/") && dunkel.contains("SuisseTux-Berge/contents/images_dark/")); klick(&mut a, "Eigenes Bild auswählen"); assert_eq!(letzte(&a), "BildWaehlen"); klick(&mut a, "Berge, gezeichnet"); assert_eq!(letzte(&a), r#"Bild { hell: "", dunkel: "" }"#);
+    klick(&mut a, "SuisseTux Berge"); let Some(Tat::Bild { hell, dunkel }) = a.getan.last() else { panic!() }; assert!(hell.contains("SuisseTux-Berge/contents/images/") && dunkel.contains("SuisseTux-Berge/contents/images_dark/")); klick(&mut a, "Eigenes Bild auswählen"); assert_eq!(letzte(&a), "BildWaehlen(Beide)"); klick(&mut a, "Berge, gezeichnet"); assert_eq!(letzte(&a), r#"Bild { hell: "", dunkel: "" }"#);
+    // Nur für den dunklen Modus: Das helle Bild bleibt, und die Zeile sagt, was wo gilt
+    klick(&mut a, "SuisseTux Berge"); klick(&mut a, "Nur dunkel"); assert!(!sieht(&a, "Berge, gezeichnet")); klick(&mut a, "Eigenes Bild auswählen"); assert_eq!(letzte(&a), "BildWaehlen(Dunkel)"); let x = a.d.aussehen.as_mut().unwrap(); x.bild_dunkel = concat!(env!("CARGO_MANIFEST_DIR"), "/../desktop/hintergrund/SuisseTUX-Schwung/contents/screenshot.jpg").into(); mit_bildern(&mut a);
+    assert!(sieht(&a, "Hell: SuisseTux Berge, dunkel: screenshot.jpg")); bild(&a, "hell-45-BildNurDunkel"); klick(&mut a, "Hell und dunkel"); bild(&a, "hell-46-BildBeide"); klick(&mut a, "Nur hell"); klick(&mut a, "SuisseTux Berge"); let Some(Tat::Bild { dunkel, .. }) = a.getan.last() else { panic!() }; assert!(dunkel.ends_with("screenshot.jpg"));
 }
 fn waehlen(a: &mut App, o: Schriftort) { let r = iced::Rectangle { x: 600.0, y: 120.0, width: 240.0, height: 38.0 }; let _ = a.update(Message::WahlAuf(Feld::Schrift(o), r)); }
 #[test] fn schrift_je_bereich() {

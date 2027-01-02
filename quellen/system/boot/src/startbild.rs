@@ -46,10 +46,21 @@ pub fn zeichnen(ordner: &Path, b: usize, h: usize) -> io::Result<Bild> {
     let kamm = 0.655; let m = (bf / 2560.0).max(hf * (1.0 - kamm) / 785.0); z.darauf(&Bild::laden(&ordner.join("berge.png"))?.skaliert((2560.0 * m) as usize, (800.0 * m) as usize), ((bf - 2560.0 * m) / 2.0) as i64, (hf * kamm - 9.0 * m) as i64);
     Ok(z)
 }
-pub fn speichern(i: &Bild, ziel: &Path) -> io::Result<()> {
+/// Grösste Auflösung, in der GRUB das Menü zeigt. Ein grösseres Bild müsste es langsam entpacken und dann doch verkleinern
+const GRUB: (usize, usize) = (1920, 1080);
+/// Gezeichnet im Seitenverhältnis des Bildschirms, gespeichert höchstens so gross, wie GRUB es braucht; GRUB zieht es wieder auf den ganzen Schirm
+pub fn fuer_grub(i: Bild) -> Bild { let (b, h) = (i.b.min(GRUB.0), i.h.min(GRUB.1)); if (b, h) == (i.b, i.h) { i } else { i.skaliert(b, h) } }
+/// Für welchen Bildschirm die Datei gezeichnet ist: steht darin, denn die Grösse allein sagt es nicht
+pub fn gezeichnet_fuer(png: &[u8]) -> Option<(usize, usize)> {
+    let i = png::Decoder::new(io::Cursor::new(png)).read_info().ok()?; let i = i.info();
+    let t = i.uncompressed_latin1_text.iter().find(|t| t.keyword == MERKMAL).and_then(|t| t.text.split_once('x')).and_then(|(b, h)| Some((b.parse().ok()?, h.parse().ok()?)));
+    Some(t.unwrap_or((i.width as usize, i.height as usize)))
+}
+const MERKMAL: &str = "Bildschirm";
+pub fn speichern(i: &Bild, (sb, sh): (usize, usize), ziel: &Path) -> io::Result<()> {
     let rgb: Vec<u8> = i.p.chunks_exact(4).flat_map(|q| [q[0], q[1], q[2]]).collect(); let neu = ziel.with_extension("neu");
     let mut k = png::Encoder::new(io::BufWriter::new(fs::File::create(&neu)?), i.b as u32, i.h as u32); k.set_color(png::ColorType::Rgb); k.set_depth(png::BitDepth::Eight); k.set_compression(png::Compression::Balanced);
-    let mut k = k.write_header().map_err(io::Error::other)?; k.write_image_data(&rgb).map_err(io::Error::other)?; k.finish().map_err(io::Error::other)?; fs::rename(neu, ziel)
+    k.add_text_chunk(MERKMAL.into(), format!("{sb}x{sh}")).map_err(io::Error::other)?; let mut k = k.write_header().map_err(io::Error::other)?; k.write_image_data(&rgb).map_err(io::Error::other)?; k.finish().map_err(io::Error::other)?; fs::rename(neu, ziel)
 }
 /// Auflösung des eingebauten, sonst des ersten angeschlossenen Bildschirms
 pub fn bildschirm(drm: &Path) -> (usize, usize) { angeschlossen(drm).unwrap_or((1920, 1080)) }
@@ -71,6 +82,13 @@ mod tests {
             let himmel = f(5, h * 6 / 10).2; for x in [5, b / 3, b / 2, b - 5] { let hell = (h * 65 / 100..h * 9 / 10).map(|y| f(x, y).2).max().unwrap(); assert!(hell > himmel + 40, "{b}x{h} {x}: {hell} {himmel}") }
             let rand: std::collections::HashSet<_> = (0..b).step_by(7).map(|x| f(x, h - 1)).collect(); assert!(rand.len() > 8, "{b}x{h}: unten fehlen die Berge");
         }
+    }
+    #[test] fn hoechstens_so_gross_wie_grub() {
+        let o = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../boot/bilder"); let d = std::env::temp_dir().join(format!("start-{}.png", std::process::id()));
+        for (s, g) in [((3440, 1440), (1920, 1080)), ((2560, 1600), (1920, 1080)), ((1366, 768), (1366, 768)), ((1080, 1920), (1080, 1080))] {
+            let i = fuer_grub(zeichnen(&o, s.0, s.1).unwrap()); assert_eq!((i.b, i.h), g); speichern(&i, s, &d).unwrap(); let p = fs::read(&d).unwrap(); assert_eq!(gezeichnet_fuer(&p), Some(s)); assert!(i.p[i.p.len() - 4..] != [0, 0, 0, 0]);
+        }
+        fs::remove_file(&d).unwrap(); assert_eq!(gezeichnet_fuer(b"kein Bild"), None);
     }
     #[test] fn bildschirm_wahl() {
         let d = std::env::temp_dir().join(format!("drm-{}", std::process::id()));

@@ -6,8 +6,6 @@
 use crate::{THEMA, startbild, startbild_neu, waechter};
 use std::{collections::BTreeSet, fs, io, os::unix::fs::{MetadataExt, PermissionsExt}, path::Path, process::{Command, ExitCode, Stdio}};
 
-/// Breite und Höhe aus dem Kopf einer PNG-Datei
-fn png_mass(d: &[u8]) -> Option<(usize, usize)> { let z = |i: usize| d.get(i..i + 4).map(|b| u32::from_be_bytes([b[0], b[1], b[2], b[3]]) as usize); (d.get(..8)? == b"\x89PNG\r\n\x1a\n").then(|| Some((z(16)?, z(20)?)))? }
 /// Kernel mit Startabbild, neuster zuerst
 fn kernel(boot: &Path) -> Vec<String> {
     let mut v: Vec<String> = fs::read_dir(boot).into_iter().flatten().flatten().filter_map(|e| e.file_name().to_str()?.strip_prefix("vmlinuz-").map(str::to_owned)).filter(|k| !k.contains("..") && boot.join(format!("initrd.img-{k}")).is_file()).collect();
@@ -40,7 +38,7 @@ fn erneuern(boot: &Path, k: &str, neuster: &str) -> io::Result<()> {
 pub fn lauf() -> ExitCode {
     // Dieselbe Sperre wie apt und dpkg; sie gilt, bis dieses Programm endet
     let Ok(_sperre) = staende::kontrolle::frei_von_paketen() else { println!("Gerade werden Pakete eingerichtet, beim nächsten Start wieder"); return ExitCode::SUCCESS };
-    let bild = Path::new(THEMA).join("start.png"); let schirm = startbild::angeschlossen(Path::new("/sys/class/drm")); let ist = fs::read(&bild).ok().and_then(|d| png_mass(&d));
+    let bild = Path::new(THEMA).join("start.png"); let schirm = startbild::angeschlossen(Path::new("/sys/class/drm")); let ist = fs::read(&bild).ok().and_then(|d| startbild::gezeichnet_fuer(&d));
     let neues_bild = schirm.filter(|s| ist.is_some_and(|i| i != *s)); let boot = Path::new("/boot");
     let text = |p: &str| fs::read_to_string(p).unwrap_or_default(); let start = text("/proc/stat").lines().find_map(|z| z.strip_prefix("btime ")?.trim().parse().ok()).unwrap_or(0);
     let laeuft = text("/proc/sys/kernel/osrelease"); let alte = veraltet(boot, laeuft.trim(), start); if neues_bild.is_none() && alte.is_empty() { return ExitCode::SUCCESS }
@@ -52,7 +50,6 @@ pub fn lauf() -> ExitCode {
 #[cfg(test)]
 mod tests {
     use super::*;
-    #[test] fn mass() { let d = fs::read(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../boot/grub/hintergrund.png")).unwrap(); let (b, h) = png_mass(&d).unwrap(); assert!(b > 600 && h > 400 && b < 9000); assert_eq!(png_mass(b"GIF89a"), None); assert_eq!(png_mass(&d[..18]), None) }
     #[test] fn kein_teil_fehlt_still() {
         let m = |t: &str| t.split(' ').map(str::to_owned).collect::<BTreeSet<_>>(); let voll = m("base console-setup crypt plymouth"); assert!(fehlt(&voll, &voll, &voll).is_empty()); assert_eq!(fehlt(&voll, &voll, &m("base crypt plymouth")), ["console-setup"]);
         // Ein mit dem Update weggefallenes oder neues Teil hält nichts auf

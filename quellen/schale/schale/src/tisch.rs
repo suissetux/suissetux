@@ -43,7 +43,10 @@ impl Schale {
     // ---- Einträge und Plätze
     /// Raster und Plätze neu bestimmen; neue Einträge behalten von da an ihren Platz
     pub fn tisch_ordnen(&mut self) {
-        let Some(i) = self.fl.iter().position(|f| f.art == Art::Grund) else { return }; let (s, nr) = (self.fl[i].schirm, self.fl[i].nr); let e = &self.z.einst.desktop; let t = &mut self.z.tisch; t.nr = nr;
+        let h = self.haupt(); let Some(i) = self.fl.iter().position(|f| f.art == Art::Grund && Some(&f.ausgabe) == h.as_ref()).or_else(|| self.fl.iter().position(|f| f.art == Art::Grund)) else { return }; let (s, nr) = (self.fl[i].schirm, self.fl[i].nr);
+        // Auf einen anderen Bildschirm umgezogen: Der bisherige zeigt wieder nur sein Bild
+        if nr != self.z.tisch.nr { let alt = self.z.tisch.nr; for f in self.fl.iter_mut().filter(|f| f.art == Art::Grund && (f.nr == alt || f.nr == nr)) { f.neu_zeichnen() } }
+        let e = &self.z.einst.desktop; let t = &mut self.z.tisch; t.nr = nr;
         t.raster = Raster::neu(e.groesse, self.z.einst.schriften.desktop.faktor(), s.0, s.1 - ansicht::leiste::hoehe(&self.z.einst)); let alles = std::mem::take(&mut t.eintraege); let mut alles = if e.symbole { alles } else { vec![] }; alles.retain(|x| match x.art { E::Rechner => e.arbeitsplatz, E::Heim => e.heim, _ => true }); schreibtisch::sortieren(&mut alles, e.sortierung); t.eintraege = alles;
         t.plaetze = schreibtisch::verteilen(&t.eintraege, if e.anordnen { EMPTY.get_or_init(Default::default) } else { &e.plaetze }, &t.raster);
         let da: HashSet<&String> = t.eintraege.iter().map(|e| &e.id).collect(); t.wahl.retain(|w| da.contains(w)); if t.maus.as_ref().is_some_and(|m| !da.contains(m)) { t.maus = None }

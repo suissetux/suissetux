@@ -45,6 +45,8 @@ set -e
 printf 'SuisseTux \\n \\l\n\n' > /etc/issue; echo SuisseTux > /etc/issue.net
 # Begrüssung in der Textanmeldung: nur die von Debian ersetzen, nie eine eigene
 if [ ! -s /etc/motd ] || grep -q 'Debian GNU/Linux system' /etc/motd; then cp /usr/share/suissetux/motd /etc/motd; fi
+# Der kleinere Schreibpuffer gilt auch für einen Stick, der schon steckt
+if [ "$1" = configure ] && [ -d /run/udev ]; then udevadm control --reload || true; udevadm trigger --subsystem-match=block --property-match=ID_BUS=usb --action=change || true; fi
 exit 0
 X
 paket suissetux-release "ca-certificates" "SuisseTux: Systemname, Paketquellen und Grundeinstellungen"

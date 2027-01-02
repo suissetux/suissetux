@@ -6,7 +6,8 @@ fn main() {
     if args.iter().any(|a| a == "--version" || a == "-V") { println!("suisoftware {}", env!("CARGO_PKG_VERSION")); return }
     if args.iter().any(|a| a == "--help" || a == "-h") { println!("suisoftware [--updates | --app <id> | --suche <text> | --entfernen <starter> | appstream:<id> | <Paketdatei>]"); return }
     if rustix::process::geteuid().is_root() { eprintln!("suisoftware: bitte als normaler Benutzer starten"); std::process::exit(2) }
-    if args.iter().any(|a| a == "--stand") { std::process::exit(if suisoftware::stand::ausgeben() { 0 } else { 3 }) }
+    if args.iter().any(|a| a == "--stand") { std::process::exit(if suisoftware::stand::ausgeben(args.iter().any(|a| a == "--frisch")) { 0 } else { 3 }) }
+    if args.iter().any(|a| a == "--neues") { std::process::exit(if suisoftware::stand::neues_da() { 0 } else { 1 }) }
     // Ein schon eingerichtetes AppImage startet auf Doppelklick gleich selbst
     if let [p] = &args[..] && let Some(e) = umgebung::appimage_da(p) { let e = std::os::unix::process::CommandExt::exec(&mut std::process::Command::new(e)); eprintln!("suisoftware: {e}") }
     let ruf = Ruf::aus(&args);

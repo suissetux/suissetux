@@ -150,7 +150,7 @@ impl Schale {
     }
     fn umschalten(&mut self, art: Art, o: &WlOutput) -> bool { let offen = self.fl.iter().any(|f| f.art == art && !f.zu && &f.ausgabe == o); if offen { self.zu() } else { self.karte(art, o, (0.0, 0.0)) } !offen }
     /// Bildschirm für Tastenkürzel: der mit der Maus, sonst der erste
-    fn hier(&self) -> Option<WlOutput> { self.fl.iter().find(|f| f.maus.is_some()).map(|f| f.ausgabe.clone()).or_else(|| self.ausgaben.outputs().next()) }
+    fn hier(&self) -> Option<WlOutput> { self.fl.iter().find(|f| f.maus.is_some()).map(|f| f.ausgabe.clone()).or_else(|| self.haupt()) }
     /// Vorschau der Fenster wegnehmen (Klick, Menü, Ziehen)
     pub fn vorschau_weg(&mut self) { if self.vorschau.take().is_some() { self.dienste.tun(Befehl::Vorschau(String::new())) } }
     /// Lebende Bilder der Fenster zeigt das KWin-Skript; hier steht nur, wo und welche
@@ -161,7 +161,7 @@ impl Schale {
     }
     pub fn hinweis_weg(&mut self) { for f in self.fl.iter_mut().filter(|f| f.art == Art::Hinweis) { f.schliessen(&self.comp) } }
     /// Ohne Mitteilung gibt es auch keine Fläche dafür: Eine leere läge unsichtbar über den Fenstern
-    pub fn meldungen_zeigen(&mut self) { if self.z.meldungen.is_empty() { return self.fl.retain(|f| f.art != Art::Meldungen) } if let Some(f) = self.fl.iter_mut().find(|f| f.art == Art::Meldungen) { f.neu_zeichnen(); return } if let Some(o) = self.ausgaben.outputs().next() { self.oeffnen(Art::Meldungen, &o, (0.0, 0.0)); } }
+    pub fn meldungen_zeigen(&mut self) { if self.z.meldungen.is_empty() { return self.fl.retain(|f| f.art != Art::Meldungen) } if let Some(f) = self.fl.iter_mut().find(|f| f.art == Art::Meldungen) { f.neu_zeichnen(); return } if let Some(o) = self.haupt() { self.oeffnen(Art::Meldungen, &o, (0.0, 0.0)); } }
     /// Bilder nur so lange behalten, wie ihre Mitteilung sichtbar ist oder im Verlauf steht
     fn mitteilungsbilder(&mut self) { let z = &mut self.z; let (v, m) = (&z.verlauf, &z.meldungen); z.bilder.retain(|k, _| k.strip_prefix("mt:").is_none_or(|k| k.parse().is_ok_and(|k: u32| v.iter().any(|m| m.id == k) || m.iter().any(|m| m.0.id == k)))) }
     fn meldung_weg(&mut self, id: u32) { self.z.meldungen.retain(|m| m.0.id != id); self.mitteilungsbilder(); if self.z.meldungen.is_empty() { self.fl.retain(|f| f.art != Art::Meldungen) } else { self.schmutz(Art::Meldungen) } }
@@ -366,7 +366,7 @@ impl Schale {
     fn updates(&mut self, s: Updatestand) {
         let (alt, zuletzt) = self.updates.take().unwrap_or_default(); let da = self.z.verlauf.iter().any(|m| m.id == UPDATES);
         let Some((titel, text, aktionen)) = updatetext(&s) else { self.updates = Some((s, None)); for id in self.z.verlauf.iter().filter(|m| m.id == UPDATES || m.aktionen.iter().any(|a| a.0 == NEUSTART)).map(|m| m.id).collect::<Vec<_>>() { self.z.verlauf.retain(|m| m.id != id); self.meldung_weg(id) } self.schmutz(Art::Schnell); return self.schmutz(Art::Leiste) };
-        let erinnern = zuletzt.is_none_or(|z| z.elapsed().map_or(true, |d| d + Duration::from_secs(300) >= crate::dienste::updates::ALLE)); if !erinnern && (s == alt || !da) { self.updates = Some((s, zuletzt)); return }
+        let erinnern = zuletzt.is_none_or(|z| z.elapsed().map_or(true, |d| d + Duration::from_secs(300) >= crate::dienste::updates::ALLE)); let erinnern = erinnern || neues_dabei(&alt, &s); if !erinnern && (s == alt || !da) { self.updates = Some((s, zuletzt)); return }
         // Die Meldung von Sui-Software, dass ein Neustart fehlt, sagt dasselbe: nie beide nebeneinander
         for id in self.z.verlauf.iter().filter(|m| m.id != UPDATES && m.aktionen.iter().any(|a| a.0 == NEUSTART)).map(|m| m.id).collect::<Vec<_>>() { self.z.verlauf.retain(|m| m.id != id); self.meldung_weg(id) }
         let m = Mitteilung { id: UPDATES, app: "Sui-Software".into(), symbol: "suisoftware".into(), titel, text, aktionen, dauer: 12_000, zeit: Some(chrono::Local::now()), klang: Some(Klang::Hinweis), ..Default::default() };
@@ -448,6 +448,8 @@ fn bttext(g: &BtGeraet, verloren: bool) -> String { if g.verbunden { match g.akk
 fn kennung(w: &[usize]) -> String { format!("k:{}", w.iter().map(usize::to_string).collect::<Vec<_>>().join(".")) }
 fn weg_aus(id: &str) -> Option<Vec<usize>> { id.strip_prefix("k:")?.split('.').map(|n| n.parse().ok()).collect() }
 /// Am Akku nur mit genug Vorrat und nie, wenn bloss Firmware wartet (die braucht das Netzteil); ohne Netz nur, was nichts mehr lädt
+/// Kommt ein Update dazu, wird es gleich gemeldet, auch wenn jemand die letzte Erinnerung eben weggeklickt hat
+fn neues_dabei(alt: &Updatestand, neu: &Updatestand) -> bool { neu.zahl > 0 && !neu.neustart && neu.namen.iter().any(|n| !alt.namen.contains(n)) }
 fn mitnehmbar(s: &Updatestand, akku: Option<&Akku>, netz: &Netz) -> bool { s.zahl > 0 && s.sofort && akku.is_none_or(|a| a.laedt || a.prozent >= 30 && !s.nur_firmware) && (s.laden == 0 || !netz.da || netz.kabel || netz.wlan.is_some()) }
 /// Womit eine Mitteilung an einen Ort führt. Die in `NUR_EIGENE` gelten nur für Meldungen von SuisseTux selbst (Kennung ab 0x5000_0000), nie für die einer App.
 const ZIELE: [&str; 9] = ["druckerneu:", "seite:", "app:", "laufwerk:", "ort:", "partitionen:", "drucker:", "datei:", "zeigen:"];
@@ -468,6 +470,10 @@ mod tests {
     #[test] fn bluetooth_aussetzer() {
         let mut g = std::collections::HashMap::from([("/kopf".to_string(), true)]); assert!(!bt_anders(&mut g, "/kopf", true)); assert!(!bt_anders(&mut g, "/kopf", true));
         assert!(bt_anders(&mut g, "/kopf", false)); assert!(!bt_anders(&mut g, "/kopf", false)); assert!(bt_anders(&mut g, "/kopf", true)); assert!(!bt_anders(&mut g, "/neu", false)); assert!(bt_anders(&mut g, "/neu", true));
+    }
+    #[test] fn neues_update_meldet_sich_gleich() {
+        let s = |n: &[&str]| Updatestand { zahl: n.len() as u32, namen: n.iter().map(|x| x.to_string()).collect(), ..Default::default() };
+        assert!(neues_dabei(&s(&[]), &s(&["SuisseTux"])) && neues_dabei(&s(&["Firefox"]), &s(&["Firefox", "SuisseTux"])) && !neues_dabei(&s(&["Firefox", "Kate"]), &s(&["Kate"])) && !neues_dabei(&s(&["Kate"]), &s(&[])));
     }
     #[test] fn updates_in_worten() {
         let s = |zahl, n: &[&str], neustart| updatetext(&Updatestand { zahl, namen: n.iter().map(|x| x.to_string()).collect(), neustart, ..Default::default() }); assert!(s(0, &[], false).is_none());
