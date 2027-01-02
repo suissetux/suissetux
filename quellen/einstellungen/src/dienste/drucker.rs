@@ -21,14 +21,16 @@ async fn optionen(kennung: &str, stand: i32) -> Vec<Druckoption> {
     if let Some(v) = gemerkt(|m| m.get(kennung).filter(|x| x.0 == stand && stand != 0).map(|x| x.1.clone())) { return v }
     let v = ipp::ppd(kennung).await.map(|p| optionen_aus(&p, kern::sprache::kuerzel())).unwrap_or_default(); gemerkt(|m| m.insert(kennung.into(), (stand, v.clone()))); v
 }
+/// So lange darf die Frage, ob ein Drucker eingeschaltet ist, eine Seite aufhalten. Wer im Netz da ist, antwortet viel schneller; alles andere trägt die Wache nach
+const GLEICH: Duration = Duration::from_millis(150);
 pub async fn lesen() -> Druckseite {
-    let Ok(mut v) = druckstand::lesen(t("Dokument")).await.inspect_err(|e| eprintln!("Drucker: {e}")) else { return Druckseite::default() }; druckstand::eintragen(&mut v).await; druckstand::direkt::ergaenzen(&mut v, Duration::from_secs(60));
+    let Ok(mut v) = druckstand::lesen(t("Dokument")).await.inspect_err(|e| eprintln!("Drucker: {e}")) else { return Druckseite::default() }; druckstand::eintragen_in(&mut v, GLEICH).await; druckstand::direkt::ergaenzen(&mut v, Duration::from_secs(60));
     let auftraege = v.iter().flat_map(|d| d.auftraege.iter().map(|a| Druckauftrag { nr: a.nr, drucker: d.name.clone(), titel: a.titel.clone(), laeuft: a.laeuft && !d.weg })).collect(); let mut drucker = vec![];
-    for d in v { drucker.push(Drucker { optionen: optionen(&d.kennung, d.geaendert).await, auftraege: d.auftraege.len() as u32, kennung: d.kennung, name: d.name, ort: d.ort, modell: d.modell, adresse: d.adresse, standard: d.standard, stand: d.stand, grund: d.grund, tinte: d.tinte, weg: d.weg }) }
+    for d in v { drucker.push(Drucker { optionen: optionen(&d.kennung, d.geaendert).await, auftraege: d.auftraege.len() as u32, kennung: d.kennung, name: d.name, ort: d.ort, modell: d.modell, adresse: d.adresse, standard: d.standard, stand: d.stand, grund: d.grund, tinte: d.tinte, weg: d.weg, offen: d.offen }) }
     Druckseite { erinnern: kern::einstellungen::Einstellungen::nachlesen().is_none_or(|e| e.toner_erinnerung), anbieten: kern::einstellungen::Einstellungen::nachlesen().is_none_or(|e| e.drucker_anbieten), dienst: true, drucker, auftraege }
 }
 /// Namen für die Seite „Geräte“, der Standarddrucker zuerst; wer fehlt, steht mit dabei
-pub async fn namen() -> Option<Vec<String>> { let mut v = druckstand::lesen("").await.ok()?; druckstand::eintragen(&mut v).await; Some(v.into_iter().map(|d| if d.weg { format!("{} ({})", d.name, t("Nicht verbunden")) } else { d.name }).collect()) }
+pub async fn namen() -> Option<Vec<String>> { let mut v = druckstand::lesen("").await.ok()?; druckstand::eintragen_in(&mut v, GLEICH).await; Some(v.into_iter().map(|d| if d.weg { format!("{} ({})", d.name, t("Nicht verbunden")) } else { d.name }).collect()) }
 
 // ------------------------------------------------------------------ Möglichkeiten eines Druckers (PPD)
 /// Was die Hersteller verschieden nennen, heisst bei uns gleich

@@ -277,3 +277,5 @@ application/vnd.appimage=suisoftware.desktop
 application/x-iso9660-appimage=suisoftware.desktop
 x-scheme-handler/flatpak+https=suisoftware.desktop
 x-scheme-handler/appstream=suisoftware.desktop
+# Programme von KDE wollen damit die Systemeinstellungen von Plasma öffnen
+x-scheme-handler/systemsettings=suieinstellungen.desktop

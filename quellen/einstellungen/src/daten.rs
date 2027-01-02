@@ -38,6 +38,16 @@ impl Seite {
             _ => return None,
         })
     }
+    /// Andere Programme von KDE öffnen die Systemeinstellungen von Plasma über `systemsettings://<modul>/…`. Die gibt es hier nicht, darum kommt die passende Seite von uns.
+    /// `None`: kein solcher Aufruf. `Some(None)`: nichts zu zeigen. Nach dem Anmelden eines Tastenkürzels öffnet das Portal von sich aus eine Übersicht; das Kürzel gilt da schon.
+    pub fn von_plasma(wort: &str) -> Option<Option<&'static str>> {
+        let r = wort.strip_prefix("systemsettings:")?.trim_start_matches('/'); let m = r.split(['/', '?', '#']).next().unwrap_or(""); let m = m.strip_prefix("kcm_").unwrap_or(m);
+        Some(Some(match m {
+            "keys" | "khotkeys" => return Some(None), "kscreen" | "nightcolor" | "nightlight" => "bildschirm", "pulseaudio" | "soundtheme" => "ton", "lookandfeel" | "colors" | "style" | "desktoptheme" | "wallpaper" | "animations" => "aussehen", "fonts" | "icons" | "cursortheme" => "schriften",
+            "networkmanagement" | "netpref" => "internet", "proxy" => "proxy", "bluetooth" => "bluetooth", "kdeconnect" => "handy", "mouse" | "touchpad" => "maus", "keyboard" | "virtualkeyboard" => "tastatur", "printer_manager" => "drucker", "firewall" => "firewall",
+            "users" => "benutzer", "screenlocker" => "sicherheit", "powerdevilprofilesconfig" | "mobile_power" | "energyinfo" => "energie", "clock" | "regionandlang" | "translations" => "zeit", "autostart" | "componentchooser" | "filetypes" => "apps", "about-distro" => "info", _ => "",
+        }))
+    }
     /// Zeile, die zu diesem Aufruf gehört: Sie leuchtet auf und rollt ins Bild
     pub fn stelle(wort: &str) -> Option<&'static str> { match kern::suche::schlicht(wort.trim().trim_start_matches('-')).trim_start_matches("internet:") { "taskleiste" => Some("Taskleiste"), "hotspot" => Some("Hotspot"), "flugmodus" => Some("Flugmodus"), "apparmor" => Some("Schutz vor schädlichen Programmen (AppArmor)"), "virenschutz" | "antivirus" => Some("Antivirenprogramm"), _ => None } }
     /// „drucker:<kennung>“: Dieser Drucker soll aufgeklappt sein
@@ -246,7 +256,8 @@ pub use druckstand::{Stand as Druckstand, Tinte};
 pub struct Druckoption { pub schluessel: String, pub name: String, pub jetzt: String, pub werte: Vec<(String, String)>, pub rang: u8 }
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Drucker { pub kennung: String, pub name: String, pub ort: String, pub modell: String, pub adresse: String, pub standard: bool, pub stand: Druckstand, pub grund: Option<&'static str>, pub auftraege: u32, pub tinte: Vec<Tinte>, pub optionen: Vec<Druckoption>, /// Eingerichtet, aber ausgeschaltet oder abgesteckt
-    pub weg: bool }
+    pub weg: bool, /// Steht noch nicht fest
+    pub offen: bool }
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Druckauftrag { pub nr: i32, pub drucker: String, pub titel: String, pub laeuft: bool }
 /// `dienst`: CUPS antwortet
@@ -430,6 +441,8 @@ pub enum Folge { Nichts, /// `true`: Es gibt gespeicherte Passwörter, die noch 
 mod tests {
     use super::*;
     #[test] fn namen_fuer_den_aufruf() {
+        for (w, s) in [("systemsettings://kcm_keys/app", Some(None)), ("systemsettings:kcm_users", Some(Some("benutzer"))), ("systemsettings://kcm_gibtesnicht", Some(Some(""))), ("systemsettings:", Some(Some(""))), ("drucker", None)] { assert_eq!(Seite::von_plasma(w), s, "{w}") }
+        for m in ["kscreen", "pulseaudio", "style", "icons", "netpref", "proxy", "bluetooth", "kdeconnect", "mouse", "keyboard", "printer_manager", "firewall", "users", "screenlocker", "energyinfo", "clock", "autostart", "about-distro"] { assert!(Seite::aus(Seite::von_plasma(&format!("systemsettings://kcm_{m}")).unwrap().unwrap()).is_some(), "{m}") }
         for (w, s) in [("anzeige", Seite::Bildschirm), ("Geräte", Seite::Geraete), ("WLAN", Seite::Wlan), ("netzwerk", Seite::Internet), ("internet:kabel", Seite::Kabel), ("internet:wlan", Seite::Wlan), ("internet:vpn", Seite::Vpn), ("internet:proxy", Seite::Proxy), ("hotspot", Seite::Internet), ("Über", Seite::Info), ("schlüssel", Seite::Sicherheit), ("energie", Seite::Energie), ("akku", Seite::Energie), ("benutzer", Seite::Benutzer), ("taskleiste", Seite::Schriften), ("fingerabdruck", Seite::Sicherheit), ("ufw", Seite::Firewall), ("drucker", Seite::Drucker), ("bildschirm", Seite::Bildschirm), ("aussehen", Seite::Aussehen), ("system", Seite::System)] { assert_eq!(Seite::aus(w), Some(s), "{w}") }
         assert_eq!(Seite::aus("quatsch"), None); assert_eq!((Seite::stelle("internet:hotspot"), Seite::stelle("flugmodus"), Seite::stelle("internet")), (Some("Hotspot"), Some("Flugmodus"), None));
         for s in Seite::ALLE { assert!(Seite::BEREICHE.contains(&s.bereich())); assert_eq!(Seite::aus(s.name()), Some(s), "{s:?}"); assert_eq!(Seite::aus(&s.name().to_lowercase().replace(' ', "-")), Some(s)) }

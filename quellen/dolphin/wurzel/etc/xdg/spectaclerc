@@ -1,0 +1,8 @@
+# Original: SuisseTux, https://github.com/suissetux/suissetux · © 2026 SuisseTux · GPL-3.0-or-later mit Zusatz nach Ziffer 7 (LIZENZ-ZUSATZ.md): Dieser Vermerk muss erhalten bleiben.
+# Druck-Taste: zuerst der rechteckige Bereich, danach das, was der Benutzer zuletzt gewählt hat.
+# Spectacle nimmt sonst immer den ganzen Bildschirm und beachtet die gemerkte Auswahl nicht.
+[General]
+launchAction=UseLastUsedCapturemode
+
+[GuiConfig]
+captureMode=0

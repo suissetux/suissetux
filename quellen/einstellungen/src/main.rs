@@ -3,7 +3,8 @@
 use suieinstellungen::{app::App, daten::Seite, dienste, stil, umgebung};
 
 fn main() {
-    let a: Vec<String> = std::env::args().skip(1).collect();
+    let mut a: Vec<String> = std::env::args().skip(1).collect();
+    if let Some(s) = a.first().and_then(|w| Seite::von_plasma(w)) { let Some(s) = s else { return }; a.clear(); if !s.is_empty() { a.push(s.into()) } }
     match a.first().map(String::as_str) {
         Some("--waechter") => std::process::exit(dienste::anzeige::wache(&a[1..])),
         Some("--rueckweg") => std::process::exit(dienste::anzeige::rueckweg()),
@@ -21,6 +22,6 @@ fn main() {
     // Mit grösserem Text öffnet sich das Fenster etwas grösser, aber nie über den Bildschirm hinaus
     let k = { let f = kern::einstellungen::Einstellungen::laden().text(); f.min(1.25) / f }; let g = |b: f32, h: f32| iced::Size::new(b, h);
     let fenster = iced::window::Settings { size: g(1120.0 * k, 780.0 * k), /* iced nimmt diese Angabe beim Öffnen ohne die Textgrösse */ min_size: Some(g(620.0, 505.0)), platform_specific: iced::window::settings::PlatformSpecific { application_id: "suieinstellungen".into(), ..Default::default() }, ..Default::default() };
-    let r = iced::application(move || App::start(seite, stelle, drucker.clone(), neuer.clone()), App::update, App::view).title(App::titel).theme(App::thema).scale_factor(App::faktor).subscription(App::subscription).default_font(stil::schrift()).antialiasing(true).window(fenster).run();
+    let r = iced::application(move || App::start(seite, stelle, drucker.clone(), neuer.clone()), App::update, App::view).title(App::titel).theme(App::thema).scale_factor(App::faktor).subscription(App::subscription).default_font(stil::schrift()).antialiasing(true).window(fenster).executor::<suieinstellungen::ablauf::Ablauf>().run();
     if let Err(e) = r { eprintln!("suieinstellungen: {e}"); std::process::exit(1) }
 }

@@ -21,8 +21,9 @@ pub async fn name(n: &str) -> Result<(), Fehler> {
 }
 
 pub async fn geraete() -> Geraete {
-    let b = bluetooth::lesen().await.unwrap_or_default(); let t = tastatur::lesen().await;
-    Geraete { bluetooth: b.da.then_some(b.an), verbunden: b.geraete.iter().filter(|g| g.verbunden).map(|g| g.name.clone()).collect(), drucker: drucker::namen().await, belegung: t.gewaehlt.iter().map(|b| b.name.clone()).collect::<Vec<_>>().join(", "), handys: handy::namen().await }
+    // Alles zugleich: Die Seite erscheint so schnell wie die langsamste Antwort, nicht wie alle zusammen
+    let (b, t, drucker, handys) = tokio::join!(bluetooth::lesen(), tastatur::lesen(), drucker::namen(), handy::namen()); let b = b.unwrap_or_default();
+    Geraete { bluetooth: b.da.then_some(b.an), verbunden: b.geraete.iter().filter(|g| g.verbunden).map(|g| g.name.clone()).collect(), drucker, belegung: t.gewaehlt.iter().map(|b| b.name.clone()).collect::<Vec<_>>().join(", "), handys }
 }
 fn datei(p: &str) -> String { std::fs::read_to_string(p).unwrap_or_default() }
 /// `Model name : AMD Ryzen 9 …` ohne Beiwerk

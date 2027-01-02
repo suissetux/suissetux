@@ -6,7 +6,7 @@ pub mod erreichbar;
 pub mod ipp;
 pub mod suche;
 use ipp::Gruppe;
-pub use erreichbar::{eintragen, erreichbar, wache};
+pub use erreichbar::{eintragen, eintragen_in, erreichbar, wache};
 pub use suche::Druckfund;
 pub type Fehler = Box<dyn std::error::Error + Send + Sync>;
 

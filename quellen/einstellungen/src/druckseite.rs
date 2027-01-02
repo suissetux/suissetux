@@ -6,7 +6,7 @@ use iced::{Alignment::Center, Color, Fill, widget::{Column, Row, column, contain
 /// Was der Drucker gerade macht, in einem Satz
 fn zustand(d: &Drucker) -> String {
     if d.weg { return [t("Nicht verbunden").to_string(), d.ort.clone()].into_iter().chain((d.auftraege > 0).then(|| wartend(d))).filter(|s| !s.is_empty()).collect::<Vec<_>>().join(" · ") }
-    let s = match (d.stand, d.grund) { (Druckstand::Angehalten, Some(g)) => format!("{} · {}", t("Angehalten"), t(g)), (Druckstand::Angehalten, None) => t("Angehalten").into(), (_, Some(g)) => t(g).into(), (Druckstand::Druckt, None) => t("Druckt gerade").into(), (Druckstand::Bereit, None) => t("Bereit").into() };
+    let s = match (d.stand, d.grund) { (Druckstand::Bereit, None) if d.offen => t("Wird geprüft …").into(), (Druckstand::Angehalten, Some(g)) => format!("{} · {}", t("Angehalten"), t(g)), (Druckstand::Angehalten, None) => t("Angehalten").into(), (_, Some(g)) => t(g).into(), (Druckstand::Druckt, None) => t("Druckt gerade").into(), (Druckstand::Bereit, None) => t("Bereit").into() };
     [s, d.ort.clone()].into_iter().chain((d.auftraege > 0).then(|| wartend(d))).filter(|s| !s.is_empty()).collect::<Vec<_>>().join(" · ")
 }
 fn wartend(d: &Drucker) -> String { if d.auftraege == 1 { t("1 Auftrag").into() } else { tf("{n} Aufträge", &[("{n}", &d.auftraege.to_string())]) } }

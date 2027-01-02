@@ -30,9 +30,22 @@ pub async fn erreichbar(adresse: &str) -> Option<bool> {
     }
 }
 /// Höchstens drei Adressen zu einem Rechnernamen. Eine Suche läuft auch nach der Frist zu Ende; darum sind es nie mehr als vier zugleich, sonst blieben für alles andere keine Hintergrundfäden.
+/// Namen auf „.local“ beantwortet Avahi über den Bus. Das lässt sich jederzeit abbrechen; die Suche des Systems hält dagegen ihren Faden fünf Sekunden fest, wenn niemand antwortet, und ein Programm, das sich schliessen will, müsste darauf warten.
 async fn namen(server: &str, tor: u16, frist: Duration) -> Vec<SocketAddr> {
+    if let Ok(a) = server.parse::<IpAddr>() { return vec![SocketAddr::new(a, tor)] }
+    if server.trim_end_matches('.').to_ascii_lowercase().ends_with(".local") && let Some(v) = tokio::time::timeout(frist, avahi(server.trim_end_matches('.'))).await.unwrap_or(Some(vec![])) { return v.into_iter().map(|a| SocketAddr::new(a, tor)).collect() }
     static PLATZ: tokio::sync::Semaphore = tokio::sync::Semaphore::const_new(4); let s = server.to_string();
     tokio::time::timeout(frist, async { let platz = PLATZ.acquire().await.ok()?; tokio::spawn(async move { let _platz = platz; tokio::net::lookup_host((s.as_str(), tor)).await.map(|v| v.take(3).collect::<Vec<_>>()).ok() }).await.ok().flatten() }).await.ok().flatten().unwrap_or_default()
+}
+/// `None`: Avahi läuft nicht, dann bleibt nur die Suche des Systems. Die Antwort auf IPv4 genügt; IPv6 zählt nur, wenn es keine gibt
+async fn avahi(name: &str) -> Option<Vec<IpAddr>> {
+    type Antwort = (i32, i32, String, i32, String, u32); let c = zbus::Connection::system().await.ok()?;
+    let frage = async |art: i32| match c.call_method(Some("org.freedesktop.Avahi"), "/", Some("org.freedesktop.Avahi.Server"), "ResolveHostName", &(-1i32, art, name, art, 0u32)).await {
+        Ok(a) => Some(a.body().deserialize::<Antwort>().ok().and_then(|a| a.4.parse::<IpAddr>().ok())), Err(zbus::Error::MethodError(n, ..)) if n.as_str().starts_with("org.freedesktop.Avahi.") => Some(None), Err(_) => None };
+    let (v4, v6) = (frage(0), frage(1)); tokio::pin!(v4, v6);
+    // Die meisten antworten nur auf eines von beiden: Der Erste mit einer Adresse gewinnt
+    let (erste, rest) = tokio::select! { a = &mut v4 => (a?, 6), a = &mut v6 => (a?, 4) }; if let Some(a) = erste && (rest == 6 || !a.is_ipv6()) { return Some(vec![a]) }
+    let zweite = if rest == 6 { v6.await? } else { tokio::time::timeout(Duration::from_millis(600), v4).await.ok().flatten().flatten() }; Some([zweite, erste].into_iter().flatten().collect())
 }
 /// Adressen eines Netzdruckers. Kündigt er sich nicht mehr an, kommt nach zwei Sekunden eine leere Liste
 async fn orte(w: &Weg) -> Vec<SocketAddr> {
@@ -116,10 +129,12 @@ impl Wache {
     /// Meldet sich bei jeder Änderung
     pub fn aenderungen(&self) -> tokio::sync::watch::Receiver<u64> { self.neu.subscribe() }
     /// Was gerade gilt. Beim allerersten Mal wartet der Aufruf kurz auf das Ergebnis.
-    pub async fn stand(&'static self, adresse: &str) -> Option<bool> {
+    pub async fn stand(&'static self, adresse: &str) -> Option<bool> { self.stand_in(adresse, Duration::from_millis(1600)).await }
+    /// Dasselbe mit eigener Frist. `None` heisst dann auch: noch nicht bekannt, `aenderungen` meldet es
+    pub async fn stand_in(&'static self, adresse: &str, frist: Duration) -> Option<bool> {
         let w = weg(adresse); if w == Weg::Unbekannt { return None } if matches!(w, Weg::Usb { .. }) { let da = erreichbar(adresse).await; self.setzen(adresse, da) }
         let los = self.merk(adresse, |m| { m.gefragt = Some(Instant::now()); !std::mem::replace(&mut m.laeuft, true) }); let mut neu = self.aenderungen(); if los { tokio::spawn(self.wachen(adresse.to_string(), w)); }
-        let _ = tokio::time::timeout(Duration::from_millis(1600), async { while self.merk(adresse, |m| m.da).is_none() { if neu.changed().await.is_err() { return } } }).await; self.merk(adresse, |m| m.da)
+        let _ = tokio::time::timeout(frist, async { while self.merk(adresse, |m| m.da).is_none() { if neu.changed().await.is_err() { return } } }).await; self.merk(adresse, |m| m.da)
     }
     async fn wachen(&'static self, a: String, w: Weg) {
         let mut ziel: Option<SocketAddr> = None; let mut stumm = false;
@@ -135,8 +150,10 @@ impl Wache {
     }
 }
 /// Trägt bei jedem Drucker ein, ob er gerade fehlt
-pub async fn eintragen(v: &mut [crate::Drucker]) {
-    let mut l = tokio::task::JoinSet::new(); for (i, d) in v.iter().enumerate() { let a = d.adresse.clone(); l.spawn(async move { (i, wache().stand(&a).await, weg(&a) == Weg::Unbekannt) }); }
+pub async fn eintragen(v: &mut [crate::Drucker]) { eintragen_in(v, Duration::from_millis(1600)).await }
+/// Für ein Fenster, das sofort etwas zeigen soll: Was bis dahin nicht feststeht, gilt als `offen`
+pub async fn eintragen_in(v: &mut [crate::Drucker], frist: Duration) {
+    let mut l = tokio::task::JoinSet::new(); for (i, d) in v.iter().enumerate() { let a = d.adresse.clone(); l.spawn(async move { (i, wache().stand_in(&a, frist).await, weg(&a) == Weg::Unbekannt) }); }
     while let Some(r) = l.join_next().await { if let Ok((i, s, fremd)) = r { v[i].weg = s == Some(false); v[i].offen = s.is_none() && !fremd } }
 }
 #[cfg(test)]
@@ -147,6 +164,12 @@ mod tests {
         let w: &'static Wache = Box::leak(Box::default()); let l = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap(); let t = l.local_addr().unwrap(); let a = format!("ipp://{t}/ipp/print"); let mut n = w.aenderungen();
         assert_eq!(w.stand(&a).await, Some(true)); n.borrow_and_update(); drop(l); let s = Instant::now(); tokio::time::timeout(Duration::from_secs(5), n.changed()).await.unwrap().unwrap(); assert!(s.elapsed() < Duration::from_secs(4)); assert_eq!(w.stand(&a).await, Some(false));
         let l = tokio::net::TcpListener::bind(t).await.unwrap(); tokio::time::timeout(Duration::from_secs(5), n.changed()).await.unwrap().unwrap(); assert_eq!(w.stand(&a).await, Some(true)); drop(l); assert_eq!(w.stand("cups-pdf:/").await, None);
+    }
+    /// Ein Name, den niemand kennt: Die Seite wartet nicht darauf, und beim Beenden bleibt kein Faden hängen
+    #[test] fn unbekannter_name_haelt_nichts_auf() {
+        let l = tokio::runtime::Builder::new_multi_thread().enable_all().build().unwrap(); let s = Instant::now();
+        l.block_on(async { let mut v = vec![crate::Drucker { adresse: "ipp://gibt-es-nicht-7.local:631/ipp/print".into(), ..Default::default() }]; eintragen_in(&mut v, Duration::from_millis(150)).await });
+        assert!(s.elapsed() < Duration::from_millis(600), "{:?}", s.elapsed()); assert_eq!(l.block_on(namen("192.0.2.9", 631, Duration::from_secs(2))), ["192.0.2.9:631".parse().unwrap()]); l.shutdown_background();
     }
     #[tokio::test] async fn niemand_antwortet() {
         for stumm in [false, true] {
