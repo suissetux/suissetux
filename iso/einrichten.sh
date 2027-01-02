@@ -6,10 +6,8 @@ mkdir -p "$R/opt"; cp -r arbeit/repo "$R/opt/suissetux-repo"; chown -R 0:0 "$R/o
 # mmdebstrap nennt den Schlüssel am Ort des Baurechners; im Live-System liegt er im Paket von Debian
 rm -f "$R"/etc/apt/sources.list.d/0*.list; sed -i 's#signed-by=[^] ]*/debian.gpg#signed-by=/usr/share/keyrings/debian-archive-keyring.gpg#' "$R/etc/apt/sources.list"; ! grep -q "signed-by=/tmp" "$R/etc/apt/sources.list"
 export NETZ=1; P="suissetux-release suissetux-boot suissetux-schluessel suissetux-cs9711 suissetux-klang suissetux-installer"; [ "${PRUEF:-0}" = 1 ] && P="$P openssh-server"
-# Startabbild erst am Schluss, sonst entsteht es für jedes Paket neu
-c dpkg-divert --quiet --local --rename --divert /usr/bin/dracut.echt --add /usr/bin/dracut; ln -s true "$R/usr/bin/dracut"
-c sh -c "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends $P" 2>&1 | grep -E "^(E:|W:|Err)|error" || true
-rm "$R/usr/bin/dracut"; c dpkg-divert --quiet --local --rename --remove /usr/bin/dracut
+# Startabbild erst am Schluss, sonst entsteht es für jedes Paket neu: INITRD=No beachtet Debians Haken /etc/kernel/postinst.d/dracut. Nie dracut selbst beiseitestellen, das tut schon suissetux-boot (dpkg-divert)
+c sh -c "apt-get update -qq && INITRD=No DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends $P" 2>&1 | grep -E "^(E:|W:|Err)|error" || true
 c dpkg -s suissetux-installer | grep -q "^Status: install ok installed"
 cp -r --no-preserve=ownership iso/wurzel/. "$R/"; install -Dm755 arbeit/ziel-system/release/medium-suche "$R/usr/lib/dracut/modules.d/80suissetux-medium/medium-suche"; install -Dm755 arbeit/ziel-system/release/grafik-probe "$R/usr/local/bin/grafik-probe"; rm -f "$R/etc/dracut.conf.d/50-suissetux.conf" "$R/etc/apt/sources.list.d/medium.list" "$R"/opt/suissetux-repo/suissetux-installer_*.deb; cp iso/dracut.conf "$R/etc/dracut.conf.d/50-medium.conf"
 echo suissetux > "$R/etc/hostname"; printf '127.0.0.1 localhost\n127.0.1.1 suissetux\n' > "$R/etc/hosts"; echo LANG=C.UTF-8 > "$R/etc/locale.conf"; : > "$R/etc/machine-id"; rm -f "$R/var/lib/dbus/machine-id"

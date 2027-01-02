@@ -312,7 +312,7 @@ DPkg::Pre-Invoke { "[ ! -x /usr/lib/suissetux/notfall ] || /usr/lib/suissetux/no
 DPkg::Post-Invoke { "[ ! -x /usr/lib/suissetux/uefi-eintrag ] || /usr/lib/suissetux/uefi-eintrag paket"; };
 X
 # Das Paket grub-efi-amd64-signed ruft grub-install auf, ohne grub2/update_nvram zu beachten: Jedes GRUB-Update legte im UEFI „debian“ an. Darum steht dieser Aufruf davor (dpkg-divert, siehe preinst)
-mkdir -p "$Z/usr/sbin"; cat > "$Z/usr/sbin/grub-install" <<'X'
+mkdir -p "$Z/usr/sbin" "$Z/usr/bin"; cat > "$Z/usr/sbin/grub-install" <<'X'
 #!/bin/sh
 # SuisseTux: GRUB einrichten wie immer, aber nie ins UEFI schreiben. Dort steht schon der eine Eintrag. Das Original liegt daneben als grub-install.debian
 exec /usr/sbin/grub-install.debian --no-nvram "$@"
@@ -333,16 +333,69 @@ rm -f "$n" "$n.new"; [ -s /boot/grub/grub.cfg ] || exec /usr/sbin/update-grub.de
 echo "update-grub: Das neue Bootmenü ist unvollständig, das bisherige bleibt" >&2; exit 1
 X
 chmod 755 "$Z/usr/sbin/update-grub"
+# Debians dracut schreibt das Startabbild am Ort: Ist die Startpartition voll, löscht es die unfertige Datei, und die alte ist schon überschrieben. Dieser Kernel startete nicht mehr.
+# Darum entsteht das neue zuerst unter /var/tmp, und erst wenn es sicher Platz hat, ersetzt es das alte. Alle anderen Aufrufe gehen unverändert an das Original
+cat > "$Z/usr/bin/dracut" <<'X'
+#!/bin/sh
+# SuisseTux: ein vorhandenes Startabbild nie verlieren, auch nicht bei voller Startpartition. Das Original liegt daneben als dracut.debian
+O=/usr/bin/dracut.debian
+alle=; still=; zwang=; ziel=; k=; fremd=; kver=
+for a; do
+  if [ -n "$kver" ]; then k=$a; kver=; continue; fi
+  case "$a" in
+    --regenerate-all) alle=1;; -q|--quiet) still=--quiet;; -f|--force) zwang=1;;
+    --kver) kver=1;; --kver=*) k=${a#--kver=};;
+    -*) fremd=1;;
+    *) if [ -z "$ziel" ]; then ziel=$a; elif [ -z "$k" ]; then k=$a; else fremd=1; fi;;
+  esac
+done
+[ -z "$fremd$kver" ] && [ -n "$zwang" ] || exec "$O" "$@"
+if [ -n "$alle" ]; then
+  [ -z "$ziel$k" ] || exec "$O" "$@"
+  r=0
+  for m in /lib/modules/*; do
+    [ -f "$m/modules.dep" ] || [ -f "$m/modules.dep.bin" ] || continue
+    "$0" --force $still --kver="${m##*/}" || r=1
+  done
+  exit $r
+fi
+[ -n "$k" ] || exec "$O" "$@"
+alt=/boot/initrd.img-$k
+# Nur ein Startabbild, das es schon gibt, ist zu schützen
+[ "${ziel:-$alt}" = "$alt" ] && [ -s "$alt" ] && [ ! -L "$alt" ] || exec "$O" "$@"
+
+umask 077
+nein() { echo "dracut: $1. Das bisherige Startabbild von $k bleibt" >&2; exit 1; }
+neu=/boot/.initrd-$k.neu; rm -f "$neu"
+d=$(mktemp -d /var/tmp/suissetux-dracut.XXXXXX) || nein "Kein Platz für ein neues Startabbild"
+trap 'rm -rf "$d"' EXIT; trap 'exit 1' HUP INT TERM
+NO_POST_UPDATE_HOOKS=1 "$O" --force $still "$d/initrd" "$k" || nein "Das neue Startabbild ist nicht fertig geworden"
+gross=$(stat -c %s "$d/initrd") && vorher=$(stat -c %s "$alt") && frei=$(df -B1 --output=avail /boot | tail -n 1 | tr -d ' ') || nein "Der freie Platz liess sich nicht lesen"
+# Ein Startabbild ist nie plötzlich viel kleiner; dann fehlte etwas
+[ "$gross" -ge $((vorher / 2)) ] || nein "Das neue Startabbild ist zu klein"
+luft=$((20 * 1024 * 1024))
+if [ "$frei" -ge $((gross + luft)) ]; then
+  # Daneben schreiben und in einem Zug austauschen
+  cp "$d/initrd" "$neu" && cmp -s "$d/initrd" "$neu" && sync "$neu" && mv -f "$neu" "$alt" || { rm -f "$neu"; nein "Das neue Startabbild liess sich nicht schreiben"; }
+elif [ $((frei + vorher)) -ge $((gross + luft)) ]; then
+  # Für beide zugleich reicht es nicht, für das neue allein sicher: am Ort ersetzen wie Debian
+  cp "$d/initrd" "$alt" && cmp -s "$d/initrd" "$alt" && sync "$alt" || { echo "dracut: Das Startabbild von $k liess sich nicht schreiben" >&2; exit 1; }
+else nein "Auf der Startpartition ist zu wenig Platz"; fi
+sync /boot
+[ ! -d /etc/initramfs/post-update.d ] || run-parts --arg="$k" --arg="$alt" /etc/initramfs/post-update.d
+exit 0
+X
+chmod 755 "$Z/usr/bin/dracut"; sh -n "$Z/usr/bin/dracut"
 cat > "$Z/DEBIAN/preinst" <<'X'
 #!/bin/sh
 set -e
-case "$1" in install|upgrade) for p in grub-install update-grub; do dpkg-divert --package suissetux-boot --add --rename --divert /usr/sbin/$p.debian /usr/sbin/$p; done;; esac
+case "$1" in install|upgrade) for p in sbin/grub-install sbin/update-grub bin/dracut; do dpkg-divert --package suissetux-boot --add --rename --divert /usr/$p.debian /usr/$p; done;; esac
 exit 0
 X
 cat > "$Z/DEBIAN/postrm" <<'X'
 #!/bin/sh
 set -e
-case "$1" in remove|abort-install|disappear) for p in grub-install update-grub; do dpkg-divert --package suissetux-boot --remove --rename --divert /usr/sbin/$p.debian /usr/sbin/$p; done;; esac
+case "$1" in remove|abort-install|disappear) for p in sbin/grub-install sbin/update-grub bin/dracut; do dpkg-divert --package suissetux-boot --remove --rename --divert /usr/$p.debian /usr/$p; done;; esac
 exit 0
 X
 cat > "$Z/usr/lib/systemd/system/suissetux-uefi.service" <<'X'
