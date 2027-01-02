@@ -371,8 +371,8 @@ d=$(mktemp -d /var/tmp/suissetux-dracut.XXXXXX) || nein "Kein Platz für ein neu
 trap 'rm -rf "$d"' EXIT; trap 'exit 1' HUP INT TERM
 NO_POST_UPDATE_HOOKS=1 "$O" --force $still "$d/initrd" "$k" || nein "Das neue Startabbild ist nicht fertig geworden"
 gross=$(stat -c %s "$d/initrd") && vorher=$(stat -c %s "$alt") && frei=$(df -B1 --output=avail /boot | tail -n 1 | tr -d ' ') || nein "Der freie Platz liess sich nicht lesen"
-# Ein Startabbild ist nie plötzlich viel kleiner; dann fehlte etwas
-[ "$gross" -ge $((vorher / 2)) ] || nein "Das neue Startabbild ist zu klein"
+# Viel kleiner darf es werden, etwa ohne den Treiber von NVIDIA. Ein ganzes Startabbild hat aber immer weit mehr als 16 MB
+[ "$gross" -ge $((16 * 1024 * 1024)) ] || nein "Das neue Startabbild ist zu klein"
 luft=$((20 * 1024 * 1024))
 if [ "$frei" -ge $((gross + luft)) ]; then
   # Daneben schreiben und in einem Zug austauschen
