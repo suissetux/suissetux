@@ -69,13 +69,18 @@ impl Smb {
     } }
 }
 thread_local! { static ZUGANG: std::cell::Cell<*const Zugang> = const { std::cell::Cell::new(std::ptr::null()) } }
+/// Was ein Fehler von libsmbclient bedeutet. EINVAL steht dort für jede Ablehnung ohne eigene Nummer, vor allem für die Anmeldung: Viele NAS und Windows zeigen ohne Konto nicht einmal die Liste der Freigaben.
+/// Wie Dolphin fragen wir dann nach dem Zugang. `liste`: gefragt war nach allen Freigaben, da kann keine einzelne fehlen
+fn grund(e: i32, liste: bool) -> Grund {
+    match e { libc::EACCES | libc::EPERM | libc::EINVAL => Grund::Anmeldung, libc::ENOENT | libc::ENODEV | libc::ENOTDIR | libc::ENXIO => if liste { Grund::Kein } else { Grund::Fehlt }, libc::ETIMEDOUT | libc::EHOSTUNREACH | libc::ENETUNREACH | libc::EHOSTDOWN => Grund::Stumm, libc::ECONNREFUSED | libc::ECONNRESET | libc::ECONNABORTED => Grund::Kein, e => Grund::Sonst(e) }
+}
 /// Freigaben eines Servers (Adresse ohne Pfad) oder Probe, ob sich die Freigabe öffnen lässt
 pub fn fragen(a: &Adresse, nutzer: &str, passwort: &Geheim) -> Result<Vec<String>, Grund> {
     let smb = Smb::laden().ok_or(Grund::Sonst(0))?; let z = (!nutzer.is_empty()).then(|| Zugang { nutzer: CString::new(nutzer).unwrap_or_default(), passwort: zeroize::Zeroizing::new(passwort.as_bytes().to_vec()) }); let ohne = Adresse { nutzer: String::new(), ..a.clone() };
     match smb.lesen(&ohne.url(), z.as_ref()).ok_or(Grund::Sonst(0))? {
         // 3 = Dateifreigabe; Namen mit „$“ sind für die Verwaltung
         Ok(v) => { let mut v: Vec<String> = v.into_iter().filter(|(t, n)| a.pfad.is_empty() && *t == 3 && !n.ends_with('$')).map(|x| x.1).collect(); v.sort_by_key(|n| n.to_lowercase()); v.dedup(); Ok(v) }
-        Err(e) => Err(match e { libc::EACCES | libc::EPERM => Grund::Anmeldung, libc::ENOENT | libc::ENODEV | libc::ENOTDIR | libc::EINVAL | libc::ENXIO => Grund::Fehlt, libc::ETIMEDOUT | libc::EHOSTUNREACH | libc::ENETUNREACH | libc::EHOSTDOWN => Grund::Stumm, libc::ECONNREFUSED | libc::ECONNRESET | libc::ECONNABORTED => Grund::Kein, e => Grund::Sonst(e) }),
+        Err(e) => Err(grund(e, a.pfad.is_empty())),
     }
 }
 
@@ -118,5 +123,6 @@ mod tests {
         let leer = "<xbel>\n</xbel>\n"; let a = Adresse::neu("nas/A & B").unwrap(); let t = ergaenzt(leer, &a, 7).unwrap(); assert!(t.contains("href=\"smb://nas/A%20%26%20B\"") && t.contains("<title>A &amp; B</title>") && t.ends_with("</bookmark>\n</xbel>\n")); assert!(ergaenzt(&t, &a, 8).is_none());
         let b = ergaenzt(&t, &Adresse::neu("alt/A & B").unwrap(), 9).unwrap(); assert!(b.contains("<title>A &amp; B (alt)</title>")); let mit = Adresse::neu("smb://anna@nas/A%20%26%20B").unwrap(); let c = ergaenzt(&b, &mit, 9).unwrap(); assert!(c.contains("href=\"smb://anna@nas/A%20%26%20B\"") && c.matches("<bookmark ").count() == 2); assert!(ergaenzt(&c, &mit, 9).is_none() && ergaenzt(&c, &a, 9).is_none()); assert!(ergaenzt("kaputt", &a, 1).is_none());
     }
+    #[test] fn ablehnung_heisst_anmelden() { for liste in [true, false] { for e in [libc::EINVAL, libc::EACCES, libc::EPERM] { assert_eq!(grund(e, liste), Grund::Anmeldung) } } assert_eq!((grund(libc::ENOENT, true), grund(libc::ENOENT, false)), (Grund::Kein, Grund::Fehlt)); assert_eq!(grund(libc::ETIMEDOUT, true), Grund::Stumm); }
     #[test] fn ende_steht_immer() { let mut z = [1i8; 5]; unsafe { legen(z.as_mut_ptr().cast(), 5, b"abcdefg") } assert_eq!(z, [97, 98, 99, 100, 0]); }
 }
